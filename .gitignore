@@ -46,3 +46,19 @@ $RECYCLE.BIN/
 **/__pycache__/
 **/.venv/
 **/venv/
+
+# --- CLVS Claude Code ---
+CLAUDE.local.md
+.claude/settings.local.json
+# reports/ 폴더는 유지하고 내용만 제외 (Code Analyzer --output-file 은 폴더를 만들지 않는다)
+reports/*
+!reports/.gitkeep
+# 데이터 이관 원천·적재·결과 파일 (고객 실데이터 — 커밋하지 않는다)
+migration-data/*
+!migration-data/.gitkeep
+# sf data bulk results 를 다른 폴더에서 실행해 생긴 결과 파일
+*-success-records.csv
+*-failed-records.csv
+*-unprocessed-records.csv
+# 교육 캡쳐를 개인정보 Org(Full Sandbox 등)에서 찍는 프로젝트는 아래 줄의 주석을 푼다 (docs/training/README.md)
+# docs/training/*/shots/

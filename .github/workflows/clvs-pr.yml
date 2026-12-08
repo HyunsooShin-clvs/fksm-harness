@@ -1,0 +1,124 @@
+# CLVS PR 점검 (템플릿 0.16.0) — docs/git-workflow.md §7
+# develop·release·main 으로 열린 PR 에서 커밋 형식, Code Analyzer, LWC, (설정 시) 대상 Org validate 를 돌린다.
+# 배포(deploy start·quick)는 하지 않는다.
+name: clvs-pr
+
+on:
+  pull_request:
+    branches: [develop, release, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clvs-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  commit-format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 커밋 메시지 형식 ([REQ-…]·[DEF-…]·[CR-…]·[IF-…]·[CMN])
+        run: |
+          node .claude/skills/clvs-salesforce/skills/pr/scripts/check-commits.js \
+            "origin/${{ github.base_ref }}..${{ github.event.pull_request.head.sha }}"
+
+  code-analyzer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4 # PMD·CPD 엔진 (JDK 11+)
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: actions/setup-python@v5 # Flow Scanner 엔진 (Python 3.10+)
+        with:
+          python-version: "3.12"
+      - name: Salesforce CLI · Code Analyzer 설치
+        run: |
+          npm install --global @salesforce/cli
+          sf plugins install @salesforce/plugin-code-analyzer
+      - name: Code Analyzer (High 이상이면 실패)
+        run: |
+          mkdir -p reports
+          sf code-analyzer run --workspace . --target force-app \
+            --severity-threshold 2 \
+            --output-file reports/code-analyzer.html \
+            --output-file reports/code-analyzer.json
+      - name: 결과 보관
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: code-analyzer
+          path: reports/code-analyzer.*
+
+  lwc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: package.json 확인
+        id: pkg
+        run: |
+          if [ -f package.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.pkg.outputs.present == 'true'
+        with:
+          node-version: 20
+      - name: lint · Jest
+        if: steps.pkg.outputs.present == 'true'
+        run: |
+          npm ci
+          npm run lint --if-present
+          npm run test:unit --if-present
+
+  validate:
+    # 저장소 변수 SF_VALIDATE=true 일 때만. 환경(develop·release·main)마다 Org 인증 secrets 를 둔다 (docs/git-workflow.md §6·§7)
+    if: vars.SF_VALIDATE == 'true'
+    needs: [commit-format, code-analyzer]
+    runs-on: ubuntu-latest
+    environment: ${{ github.base_ref }}
+    env:
+      TEST_LEVEL: ${{ vars.SF_TEST_LEVEL || 'RunLocalTests' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Salesforce CLI 설치
+        run: npm install --global @salesforce/cli
+      - name: JWT 로그인 (CI 전용 연동 사용자)
+        env:
+          SF_JWT_KEY: ${{ secrets.SF_JWT_KEY }}
+        run: |
+          printf '%s' "$SF_JWT_KEY" > "$RUNNER_TEMP/server.key"
+          sf org login jwt \
+            --client-id "${{ secrets.SF_CLIENT_ID }}" \
+            --username "${{ secrets.SF_USERNAME }}" \
+            --jwt-key-file "$RUNNER_TEMP/server.key" \
+            --instance-url "${{ vars.SF_INSTANCE_URL }}" \
+            --alias ci-target
+          rm -f "$RUNNER_TEMP/server.key"
+      - name: validate (저장하지 않음)
+        run: |
+          mkdir -p reports/validate
+          sf project deploy validate --source-dir force-app \
+            --target-org ci-target \
+            --test-level "$TEST_LEVEL" \
+            --coverage-formatters json-summary \
+            --results-dir reports/validate \
+            --wait 120
+      - name: 결과 보관
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validate-${{ github.base_ref }}
+          path: reports/validate

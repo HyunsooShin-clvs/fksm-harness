@@ -1,0 +1,5 @@
+{
+  "env": {
+    "CLVS_PROD_WRITE": "ask"
+  }
+}

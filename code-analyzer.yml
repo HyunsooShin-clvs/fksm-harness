@@ -1,0 +1,135 @@
+# Salesforce Code Analyzer v5 — CLVS 기본 설정
+#
+# 실행 (프로젝트 루트, 이 파일이 있으면 --config-file 없이 자동 적용):
+#   sf code-analyzer run --workspace . --target force-app --rule-selector Recommended --view table
+#   sf code-analyzer run --workspace . --target force-app --rule-selector Recommended --severity-threshold 2 --output-file reports/code-analyzer.html
+#   sf code-analyzer run --workspace . --target force-app/main/default/flows --rule-selector flow     # Flow만
+#   sf code-analyzer rules --rule-selector Recommended --view table                                   # 적용될 규칙 확인
+# 선택자: 콜론(:)은 AND, 쉼표(,)는 OR. 예) "pmd:Security", "(pmd,flow):(1,2)"
+# 심각도: 1 Critical / 2 High / 3 Moderate / 4 Low / 5 Info. deploy-check 는 --severity-threshold 2 (High 이상이면 실패)
+#
+# 엔진 요구 사항 (Salesforce 공식): PMD·CPD·Graph Engine(sfge) → JDK 11+, Flow Scanner → Python 3.10+
+#   java/python 을 PATH에서 못 찾으면 engines.pmd.java_command / engines.flow.python_command 에 경로를 적는다.
+# 전체 설정 예시 생성: sf code-analyzer config --output-file code-analyzer.full.yml
+# 문서: https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/guide/config-custom.html
+#
+# 원칙: 회사 공통 기준은 이 파일 그대로 쓰고, 고객사 사정(레거시 코드 등)으로 끄거나 낮추는 규칙은
+#       아래 rules 블록에 항목을 추가하고 "# 고객사 조정: <사유>" 주석을 단다 (맨 아래 예시 참고).
+
+# log_folder 는 지정하지 않는다(기본값: OS 임시 폴더). 존재하지 않는 폴더를 지정하면 실행 전에 오류가 난다.
+# reports/ 는 .gitignore 대상이라 clone 직후에는 없으므로 log_folder: reports 를 쓰지 않는다.
+
+# 분석 대상에서 제외 — 하네스 내장본·의존성·로컬 캐시
+ignores:
+  files:
+    - "**/.claude/**"
+    - "**/node_modules/**"
+    - "**/.sfdx/**"
+    - "**/.sf/**"
+
+# ---------------------------------------------------------------------------
+# CLVS 표준에 맞춘 심각도·태그 조정
+#  - CLVS 표준 위반은 High(2)로 올려 deploy-check(--severity-threshold 2)에서 걸리게 한다
+#  - 태그를 바꿀 때는 원래 태그를 유지하고 "Recommended" 와 "CLVS" 를 덧붙인다 (기본 실행에 포함)
+# ---------------------------------------------------------------------------
+rules:
+  pmd:
+    # sharing 선언 필수 (clvs-apex-standards 1장)
+    ApexSharingViolations:
+      severity: "High"
+      tags: ["Recommended", "Security", "Apex", "CLVS"]
+    # 루프 안 SOQL/DML 금지 (3장)
+    OperationWithLimitsInLoop:
+      severity: "High"
+      tags: ["Recommended", "Performance", "Apex", "CLVS"]
+    # 하드코딩 Id 금지 (3장)
+    AvoidHardcodingId:
+      severity: "High"
+      tags: ["Recommended", "ErrorProne", "Apex", "CLVS"]
+    # Trigger 에는 Handler 호출만 (2장)
+    AvoidLogicInTrigger:
+      severity: "High"
+      tags: ["Recommended", "BestPractices", "Apex", "CLVS"]
+    # 테스트 메서드마다 Assert (6장)
+    ApexUnitTestClassShouldHaveAsserts:
+      severity: "High"
+      tags: ["Recommended", "BestPractices", "Apex", "CLVS"]
+    # 신규 @future 금지 → Queueable (4장)
+    AvoidFutureAnnotation:
+      severity: "Moderate"
+      tags: ["Recommended", "BestPractices", "Apex", "CLVS"]
+    # Queueable Chain 실패 추적은 Finalizer (4장)
+    QueueableWithoutFinalizer:
+      severity: "Moderate"
+      tags: ["Recommended", "BestPractices", "Apex", "CLVS"]
+    # 운영 코드에 System.debug 를 남기지 않는다 (5장)
+    AvoidDebugStatements:
+      severity: "Moderate"
+      tags: ["Recommended", "Performance", "Apex", "CLVS"]
+    # 인증정보 하드코딩 금지 → Named Credential / External Credential
+    # (기본 태그는 AppExchange 뿐이라 Recommended 실행에 빠져 있다)
+    AvoidHardcodedCredentialsInHttpHeader:
+      severity: "High"
+      tags: ["Recommended", "AppExchange", "Security", "Apex", "CLVS"]
+    AvoidHardcodedCredentialsInVarDecls:
+      severity: "High"
+      tags: ["Recommended", "AppExchange", "Security", "Apex", "CLVS"]
+    AvoidHardcodedCredentialsInVarAssign:
+      severity: "High"
+      tags: ["Recommended", "AppExchange", "Security", "Apex", "CLVS"]
+    AvoidHardcodedCredentialsInFieldDecls:
+      severity: "High"
+      tags: ["Recommended", "AppExchange", "Security", "Apex", "CLVS"]
+    # Session Id 로 직접 API 호출 금지 → Named Credential
+    AvoidUnauthorizedGetSessionIdInApex:
+      tags: ["Recommended", "AppExchange", "Security", "Apex", "CLVS"]
+
+  flow:
+    # DML·Action·Subflow 의 Fault Path 필수 (clvs-flow-standards 3장)
+    MissingFaultHandler:
+      severity: "High"
+      tags: ["Recommended", "BestPractices", "XML", "CLVS"]
+    # Record Type·Queue·사용자 Id 하드코딩 금지
+    HardcodedId:
+      severity: "High"
+      tags: ["Recommended", "BestPractices", "XML", "CLVS"]
+    # Flow·요소 Description 작성
+    MissingDescription:
+      tags: ["Recommended", "CodeStyle", "XML", "CLVS"]
+
+# ---------------------------------------------------------------------------
+# CLVS 사용자 정의 규칙 (regex 엔진). 정규식에는 g 플래그가 반드시 있어야 한다.
+# ---------------------------------------------------------------------------
+engines:
+  regex:
+    custom_rules:
+      ClvsNoSecurityEnforced:
+        regex: /\bWITH\s+SECURITY_ENFORCED\b/gi
+        file_extensions: [".cls", ".trigger"]
+        description: "WITH SECURITY_ENFORCED 대신 WITH USER_MODE 를 사용한다. API 67.0 이상 Apex에서는 WITH SECURITY_ENFORCED 를 쓸 수 없다."
+        violation_message: "WITH SECURITY_ENFORCED → WITH USER_MODE (또는 AccessLevel.USER_MODE) 로 바꾸세요."
+        severity: "High"
+        tags: ["Recommended", "Security", "CLVS"]
+      ClvsNoHardcodedEndpoint:
+        regex: /\.setEndpoint\s*\(\s*'https?:/gi
+        file_extensions: [".cls"]
+        description: "Callout endpoint 는 Named Credential(callout:<이름>)로 지정한다. URL·인증정보를 코드에 두지 않는다."
+        violation_message: "setEndpoint 에 URL이 하드코딩되어 있습니다. Named Credential 을 만들고 'callout:<NamedCredential>/<path>' 를 사용하세요."
+        severity: "High"
+        tags: ["Recommended", "Security", "CLVS"]
+      ClvsNoHardcodedOrgUrl:
+        regex: /https?:\/\/[A-Za-z0-9-]+(--[A-Za-z0-9]+)?\.(sandbox\.|develop\.|scratch\.)?(my\.salesforce\.com|lightning\.force\.com|my\.site\.com|my\.salesforce-sites\.com)/gi
+        file_extensions: [".cls", ".trigger", ".js", ".html"]
+        description: "Org 고유 URL(My Domain 등)을 하드코딩하지 않는다. Sandbox 생성·refresh 나 My Domain 변경 시 깨진다."
+        violation_message: "Salesforce Org URL이 하드코딩되어 있습니다. Apex는 URL.getOrgDomainUrl() 또는 System.DomainCreator, 연동은 Named Credential 을 사용하세요."
+        severity: "High"
+        tags: ["Recommended", "ErrorProne", "CLVS"]
+
+# ---------------------------------------------------------------------------
+# 고객사 조정 예시 — 위 rules 블록 안에 넣는다 (rules 키를 새로 만들지 않는다).
+#   pmd:
+#     AvoidDebugStatements:
+#       severity: "Low"   # 고객사 조정: 레거시 코드 정리 전까지 (ADR-0005)
+#     ApexDoc:
+#       disabled: true    # 고객사 조정: 고객사 문서 규칙 별도 (ADR-0006)
+# ---------------------------------------------------------------------------

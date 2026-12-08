@@ -1,0 +1,56 @@
+{
+  "client": "FKSM",
+  "phase": "build",
+  "orgs": {
+    "production": ["fksm-harness-prod"],
+    "nonProduction": [
+      "fksm-harness-dev",
+      "fksm-harness-qa",
+      "fksm-harness-uat"
+    ],
+    "productionDomains": ["login.salesforce.com"],
+    "productionOrgIds": ["00DdJ000002WeIv"],
+    "personalData": ["clvs-uat"]
+  },
+  "hooks": {
+    "apexCheck": true,
+    "apexWarnings": true,
+    "metadataCheck": true,
+    "metadataWarnings": true,
+    "flowCheck": true,
+    "flowWarnings": true,
+    "lwcCheck": true,
+    "lwcWarnings": true,
+    "formatOnEdit": false,
+    "verifyOrgs": true,
+    "personalDataCheck": true,
+    "mcpCheck": true,
+    "protectedFiles": true,
+    "gitCheck": true,
+    "sharedDocCheck": true
+  },
+  "security": {
+    "privilegedPermissionSets": [],
+    "allowProfilePermissions": false,
+    "nonPersonalObjects": [],
+    "allowedMcpServers": []
+  },
+  "git": {
+    "protectedBranches": ["main", "release", "develop"],
+    "branchOrgs": {
+      "develop": "clvs-qa",
+      "release": "clvs-uat",
+      "main": "clvs-prod"
+    },
+    "commitPattern": ""
+  },
+  "training": {
+    "org": "clvs-uat",
+    "baseUrl": "https://fksm--partial.sandbox.lightning.force.com",
+    "viewport": [1600, 900]
+  },
+  "core": {
+    "version": "",
+    "components": []
+  }
+}
