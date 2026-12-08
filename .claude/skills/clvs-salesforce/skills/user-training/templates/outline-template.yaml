@@ -1,0 +1,102 @@
+# 사용자 교육자료 구성 (docs/training/<deck>/outline.yaml)
+# - 이 파일이 교육자료의 원본이다. PPT는 build_deck.py 로 다시 만든다 (PPT를 직접 고치면 다음 생성 때 사라진다).
+# - 경로는 이 파일이 있는 폴더 기준이다.
+# - 슬라이드 문구는 고객이 화면에서 보는 Label 그대로 쓴다 (API Name 금지). 버튼은 [ ], 탭·메뉴·필드는 **굵게**.
+
+deck:
+  client: "{고객사명}"
+  project: "Salesforce {프로젝트명}"
+  title: 사용자 교육자료
+  version: v0.1                 # 고객 전달 때 v1.0, 이후 갱신마다 v1.n
+  date: 2026-01-01
+  logo: ../assets/client-logo.png   # 없으면 오른쪽 위 고객사 로고 자리를 비운다
+  output: "{고객사명}_사용자교육자료_v0.1.pptx"
+  roles: [영업사원, 영업팀장]    # 교육 대상 역할 (기준 설계 security.md 의 PSG 직무명)
+  basis:                        # 구성 근거 (구성 모드가 채운다)
+    requirements: docs/requirements/README.md
+    baseline: docs/design/baseline/README.md (v1.0)
+    release: docs/release/<YYYY-MM-DD>_<alias>.md
+
+sections:
+  - title: 세일즈포스 기본 사용법
+    slides:
+      - id: 01-01
+        type: step                # step(화면+설명) | overview(프로세스 개요) | text(설명만)
+        title: "[공통] 로그인"
+        roles: []                 # 비우면 모든 역할 교육자료에 포함
+        req: []
+        shots:
+          - file: shots/01-01_login.png
+            desc: Sandbox 로그인 화면
+            manual: true          # 로그인·MFA 화면은 사람이 캡쳐한다
+        marks:                    # 수동 캡쳐 강조: box = [x, y, w, h] (이미지 대비 0~1)
+          - {box: [0.40, 0.42, 0.20, 0.06], n: 1}
+        panel:
+          heading: 로그인
+          steps:
+            - text: "**로그인 URL** 접속"
+              sub: ["Sandbox: https://{mydomain}--{sandbox}.sandbox.my.salesforce.com"]
+            - "사용자 이름과 비밀번호 입력 후 [로그인] 클릭"
+            - "MFA 인증 완료"
+          note: "*운영환경과 Sandbox는 각각 MFA 인증이 필요합니다."
+
+  - title: "{업무} 프로세스"
+    slides:
+      - id: 02-00
+        type: overview
+        title: "{업무} 프로세스 개요"
+        description: "{한 문장 요약}"
+        flow:                     # 또는 image: shots/02-00_overview.png
+          - {name: 리드 등록, role: 영업사원}
+          - {name: 영업기회 전환, role: 영업사원}
+          - {name: 견적 작성, role: 영업사원}
+          - {name: 견적 승인, role: 영업팀장}
+        req: [REQ-SAL-001, REQ-SAL-002]
+
+      - id: 02-01
+        type: step
+        title: "[계정] 신규 계정 등록 방법"
+        roles: [영업사원]
+        req: [REQ-SAL-001]
+        shots:
+          - file: shots/02-01_account-list.png
+            desc: 계정 목록보기
+            capture:
+              role: 영업사원
+              path: /lightning/o/Account/list?filterName=Recent
+              highlight:
+                - {target: {role: link, name: 계정}, n: 1}
+                - {target: {role: button, name: 새로 만들기}, n: 2}
+          - file: shots/02-01_account-new.png
+            desc: 새 계정 입력 화면
+            place: {x: 0.42, y: 0.38, w: 0.58}   # 두 번째 이미지부터 겹쳐 놓을 위치 (영역 대비 0~1)
+            capture:
+              role: 영업사원
+              path: /lightning/o/Account/list?filterName=Recent
+              steps:
+                - click: {role: button, name: 새로 만들기}
+              clip: modal
+              highlight:
+                - {target: {role: button, name: 저장}, n: 3}
+        panel:
+          heading: 신규 계정 등록 방법
+          steps:
+            - "**계정** 탭 선택"
+            - "목록보기 화면에서 **[새로 만들기]** 버튼 클릭"
+            - "**필수(*)** 항목을 포함해 입력 후 [저장] 클릭"
+        notes: "강사 메모 (슬라이드 노트로 들어간다)"
+
+  - title: 자주 묻는 질문
+    slides:
+      - id: 09-01
+        type: text
+        title: 자주 묻는 질문
+        panel:
+          heading: 자주 묻는 질문
+          steps:
+            - text: "**Q. 레코드가 보이지 않습니다.**"
+              numbered: false
+              sub: ["담당 레코드와 공유된 레코드만 조회됩니다. 필요하면 관리자에게 공유를 요청하세요."]
+
+history:                        # 갱신 모드가 한 줄씩 추가한다
+  - {version: v0.1, date: 2026-01-01, change: 최초 구성}

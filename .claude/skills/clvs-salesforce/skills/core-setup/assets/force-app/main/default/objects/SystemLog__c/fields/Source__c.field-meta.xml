@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source__c</fullName>
+    <description>CLVS Core — 로그를 남긴 위치. Apex 는 클래스.메서드, Flow 는 Flow API Name.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>로그를 남긴 Apex 클래스.메서드 또는 Flow API Name</inlineHelpText>
+    <label>출처</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

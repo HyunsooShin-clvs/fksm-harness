@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>CLVS Core FlowLogAction 으로 SystemLog__c 에 남긴다.</description>
+        <name>LogToSystemLog</name>
+        <label>시스템 로그 기록</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <actionName>FlowLogAction</actionName>
+        <actionType>apex</actionType>
+        <faultConnector>
+            <targetReference>MarkLogFailed</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>level</name>
+            <value>
+                <elementReference>level</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>message</name>
+            <value>
+                <elementReference>errorMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>source</name>
+            <value>
+                <elementReference>sourceName</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <apiVersion>67.0</apiVersion>
+    <assignments>
+        <description>로그 기록이 실패해도 호출한 Flow 를 멈추지 않는다. 실패 여부만 출력 변수 logFailed 로 돌려준다.</description>
+        <name>MarkLogFailed</name>
+        <label>로그 실패 표시</label>
+        <locationX>440</locationX>
+        <locationY>242</locationY>
+        <assignmentItems>
+            <assignToReference>logFailed</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>CLVS Core 1.0.0 — 공통 오류 로그 Subflow. 각 Flow 의 DML·Action·Subflow Fault Path 에서 호출한다. 입력: sourceName, errorMessage({!$Flow.FaultMessage}), recordId, level(기본 Error). 출력: logFailed. 결과는 시스템 로그(SystemLog__c)에서 본다.</description>
+    <environments>Default</environments>
+    <interviewLabel>Common_AL_LogError {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>공통 오류 로그 기록</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>LogToSystemLog</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>오류 메시지. Fault Path 에서는 {!$Flow.FaultMessage} 를 넘긴다.</description>
+        <name>errorMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>로그 레벨: Error(기본) / Warn / Info</description>
+        <name>level</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>Error</stringValue>
+        </value>
+    </variables>
+    <variables>
+        <description>로그 기록이 실패했으면 true. 호출한 Flow 는 멈추지 않는다.</description>
+        <name>logFailed</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <description>관련 레코드 Id (선택). Record-Triggered Flow 에서는 {!$Record.Id}</description>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>호출한 Flow 의 API Name (예: Opportunity_AS_CreateFollowUpTask)</description>
+        <name>sourceName</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

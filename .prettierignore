@@ -9,3 +9,5 @@
 .vscode
 
 coverage/
+# CLVS harness plugin (source: clvs-claude-harness)
+.claude/skills/clvs-salesforce/

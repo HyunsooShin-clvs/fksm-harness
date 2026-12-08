@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Message__c</fullName>
+    <description>CLVS Core — 로그 내용. 예외면 메시지와 원인(Cause)까지 들어간다. 개인정보는 넣지 않는다.</description>
+    <inlineHelpText>로그 내용 (예외 메시지와 원인)</inlineHelpText>
+    <label>메시지</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

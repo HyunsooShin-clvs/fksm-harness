@@ -1,0 +1,132 @@
+{
+  "name": "CLVS Core",
+  "version": "1.0.0",
+  "apiVersion": "67.0",
+  "sourceRoot": "force-app/main/default",
+  "labelsFile": "labels/CustomLabels.labels-meta.xml",
+  "templateSuffix": ".template",
+  "components": [
+    {
+      "id": "trigger-handler",
+      "title": "Trigger Handler",
+      "summary": "TriggerHandler 기반 클래스(이벤트 분기, Handler별·전체 우회, 재귀 깊이 한도, isChanged), 우회 Custom Permission과 데이터 이관용 PS",
+      "requires": [],
+      "files": [
+        "classes/TriggerHandler.cls",
+        "classes/TriggerHandler.cls-meta.xml",
+        "classes/TriggerHandlerTest.cls",
+        "classes/TriggerHandlerTest.cls-meta.xml",
+        "customPermissions/Bypass_Triggers.customPermission-meta.xml",
+        "permissionsets/PS_TriggerBypass.permissionset-meta.xml"
+      ],
+      "labels": [],
+      "projectOwned": []
+    },
+    {
+      "id": "logger",
+      "title": "Logger",
+      "summary": "Logger(Apex) → SystemLogEvent__e(Publish Immediately) → SystemLog__c 저장, 보관 기간 정리 배치, 로그 조회 PS",
+      "requires": [],
+      "files": [
+        "classes/Logger.cls",
+        "classes/Logger.cls-meta.xml",
+        "classes/LoggerTest.cls",
+        "classes/LoggerTest.cls-meta.xml",
+        "classes/SystemLogEventTriggerHandler.cls",
+        "classes/SystemLogEventTriggerHandler.cls-meta.xml",
+        "classes/SystemLogPurgeBatch.cls",
+        "classes/SystemLogPurgeBatch.cls-meta.xml",
+        "classes/SystemLogPurgeBatchTest.cls",
+        "classes/SystemLogPurgeBatchTest.cls-meta.xml",
+        "triggers/SystemLogEventTrigger.trigger",
+        "triggers/SystemLogEventTrigger.trigger-meta.xml",
+        "objects/SystemLog__c/SystemLog__c.object-meta.xml",
+        "objects/SystemLog__c/fields/ExceptionType__c.field-meta.xml",
+        "objects/SystemLog__c/fields/Level__c.field-meta.xml",
+        "objects/SystemLog__c/fields/Message__c.field-meta.xml",
+        "objects/SystemLog__c/fields/Quiddity__c.field-meta.xml",
+        "objects/SystemLog__c/fields/RecordIds__c.field-meta.xml",
+        "objects/SystemLog__c/fields/RequestId__c.field-meta.xml",
+        "objects/SystemLog__c/fields/Source__c.field-meta.xml",
+        "objects/SystemLog__c/fields/StackTrace__c.field-meta.xml",
+        "objects/SystemLog__c/fields/User__c.field-meta.xml",
+        "objects/SystemLog__c/listViews/All.listView-meta.xml",
+        "objects/SystemLog__c/listViews/Errors.listView-meta.xml",
+        "objects/SystemLogEvent__e/SystemLogEvent__e.object-meta.xml",
+        "objects/SystemLogEvent__e/fields/ExceptionType__c.field-meta.xml",
+        "objects/SystemLogEvent__e/fields/Level__c.field-meta.xml",
+        "objects/SystemLogEvent__e/fields/Message__c.field-meta.xml",
+        "objects/SystemLogEvent__e/fields/Quiddity__c.field-meta.xml",
+        "objects/SystemLogEvent__e/fields/RecordIds__c.field-meta.xml",
+        "objects/SystemLogEvent__e/fields/RequestId__c.field-meta.xml",
+        "objects/SystemLogEvent__e/fields/Source__c.field-meta.xml",
+        "objects/SystemLogEvent__e/fields/StackTrace__c.field-meta.xml",
+        "objects/SystemLogEvent__e/fields/UserId__c.field-meta.xml",
+        "permissionsets/PS_LogViewer.permissionset-meta.xml"
+      ],
+      "labels": [],
+      "projectOwned": []
+    },
+    {
+      "id": "error-handling",
+      "title": "Error Handling",
+      "summary": "BusinessException(사용자용 업무 예외), ControllerErrorHandler(LWC·Aura Controller 예외 → 사용자 메시지 + Logger)",
+      "requires": ["logger"],
+      "files": [
+        "classes/BusinessException.cls",
+        "classes/BusinessException.cls-meta.xml",
+        "classes/ControllerErrorHandler.cls",
+        "classes/ControllerErrorHandler.cls-meta.xml",
+        "classes/ControllerErrorHandlerTest.cls",
+        "classes/ControllerErrorHandlerTest.cls-meta.xml"
+      ],
+      "labels": ["Core_NoAccess", "Core_UnexpectedError"],
+      "projectOwned": []
+    },
+    {
+      "id": "flow-logging",
+      "title": "Flow Logging",
+      "summary": "FlowLogAction(Invocable) + 공통 Fault Path Subflow Common_AL_LogError",
+      "requires": ["logger"],
+      "files": [
+        "classes/FlowLogAction.cls",
+        "classes/FlowLogAction.cls-meta.xml",
+        "classes/FlowLogActionTest.cls",
+        "classes/FlowLogActionTest.cls-meta.xml",
+        "flows/Common_AL_LogError.flow-meta.xml"
+      ],
+      "labels": [],
+      "projectOwned": []
+    },
+    {
+      "id": "test-data",
+      "title": "Test Data Factory",
+      "summary": "TestDataFactory 골격(객체별 기본값, Bulk 생성, 사용자 + PS·PSG 할당). 설치 후 프로젝트 소유 — 갱신 때 덮어쓰지 않는다",
+      "requires": [],
+      "files": [
+        "classes/TestDataFactory.cls",
+        "classes/TestDataFactory.cls-meta.xml",
+        "classes/TestDataFactoryTest.cls",
+        "classes/TestDataFactoryTest.cls-meta.xml"
+      ],
+      "labels": [],
+      "projectOwned": [
+        "classes/TestDataFactory.cls",
+        "classes/TestDataFactoryTest.cls"
+      ]
+    },
+    {
+      "id": "lwc-utils",
+      "title": "LWC Utils",
+      "summary": "c/ldsUtils — reduceErrors(LDS·Apex·JS 오류 메시지 추출), showErrorToast, showSuccessToast + Jest 테스트",
+      "requires": [],
+      "files": [
+        "lwc/ldsUtils/ldsUtils.js",
+        "lwc/ldsUtils/ldsUtils.js-meta.xml",
+        "lwc/ldsUtils/__tests__/ldsUtils.test.js.template"
+      ],
+      "labels": ["Core_ErrorTitle", "Core_SuccessTitle", "Core_UnexpectedError"],
+      "projectOwned": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RequestId__c</fullName>
+    <description>CLVS Core — Request.getCurrent().getRequestId() — 같은 트랜잭션의 로그를 묶어 보고, 디버그 로그·Event Monitoring 과 대조할 때 쓴다.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>같은 트랜잭션에서 남긴 로그는 같은 값</inlineHelpText>
+    <label>요청 Id</label>
+    <length>64</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

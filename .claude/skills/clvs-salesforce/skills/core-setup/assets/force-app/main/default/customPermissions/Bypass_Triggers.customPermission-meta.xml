@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>CLVS Core — 보유 사용자는 모든 TriggerHandler 를 우회한다 (TriggerHandler.isBypassed). 데이터 이관·일괄 보정 사용자에게 PS_TriggerBypass 로 작업 기간에만 준다.</description>
+    <isLicensed>false</isLicensed>
+    <label>트리거 우회</label>
+</CustomPermission>

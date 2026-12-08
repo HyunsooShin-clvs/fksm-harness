@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>CLVS Core — LWC 공통 유틸: 오류 메시지 추출(reduceErrors), 오류·완료 토스트</description>
+    <isExposed>false</isExposed>
+</LightningComponentBundle>

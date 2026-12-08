@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Bypass_Triggers</name>
+    </customPermissions>
+    <description>CLVS Core — 모든 TriggerHandler 우회 (Custom Permission Bypass_Triggers). 데이터 이관·일괄 보정을 하는 사용자에게 작업 기간에만 할당하고 끝나면 해제한다. 업무 사용자·PSG 에 넣지 않는다. Flow 와 Validation Rule 은 우회하지 않는다.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>트리거 우회 (데이터 이관)</label>
+</PermissionSet>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quiddity__c</fullName>
+    <description>CLVS Core — Request.getCurrent().getQuiddity() — SYNCHRONOUS, QUEUEABLE, BATCH_APEX, AURA 등.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>로그를 남긴 실행 방식 (화면, 배치, Queueable 등)</inlineHelpText>
+    <label>실행 컨텍스트</label>
+    <length>40</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

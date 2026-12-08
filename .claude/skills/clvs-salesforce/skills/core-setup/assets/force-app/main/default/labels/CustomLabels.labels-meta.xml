@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_ErrorTitle</fullName>
+        <categories>CLVS Core</categories>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>CLVS Core 오류 토스트 제목</shortDescription>
+        <value>오류가 발생했습니다</value>
+    </labels>
+    <labels>
+        <fullName>Core_NoAccess</fullName>
+        <categories>CLVS Core</categories>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>CLVS Core 권한 부족 안내</shortDescription>
+        <value>이 작업을 할 권한이 없습니다. 필요하면 관리자에게 권한을 요청하세요.</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuccessTitle</fullName>
+        <categories>CLVS Core</categories>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>CLVS Core 완료 토스트 제목</shortDescription>
+        <value>완료되었습니다</value>
+    </labels>
+    <labels>
+        <fullName>Core_UnexpectedError</fullName>
+        <categories>CLVS Core</categories>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>CLVS Core 예상하지 못한 오류 안내</shortDescription>
+        <value>처리 중 오류가 발생했습니다. 같은 문제가 반복되면 관리자에게 문의하세요.</value>
+    </labels>
+</CustomLabels>

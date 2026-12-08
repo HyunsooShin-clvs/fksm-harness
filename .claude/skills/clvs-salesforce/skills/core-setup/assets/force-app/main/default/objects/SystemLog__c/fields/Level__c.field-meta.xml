@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Level__c</fullName>
+    <description>CLVS Core — 로그 레벨. Error(오류), Warn(경고), Info(정보). Logger.LEVEL_* 상수와 같은 값이다.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>오류 / 경고 / 정보</inlineHelpText>
+    <label>레벨</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Error</fullName>
+                <default>false</default>
+                <label>오류</label>
+            </value>
+            <value>
+                <fullName>Warn</fullName>
+                <default>false</default>
+                <label>경고</label>
+            </value>
+            <value>
+                <fullName>Info</fullName>
+                <default>false</default>
+                <label>정보</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

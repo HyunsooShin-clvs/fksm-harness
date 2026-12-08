@@ -1,0 +1,81 @@
+// CLVS Core — c/ldsUtils Jest 테스트
+// core-setup 이 설치할 때 파일 이름의 .template 을 떼고 복사한다.
+// (플러그인 내장본 안에서는 LWC Jest 가 이 파일을 테스트로 잡지 않도록 .template 으로 둔다)
+import { reduceErrors, showErrorToast, showSuccessToast } from 'c/ldsUtils';
+
+describe('c/ldsUtils', () => {
+    describe('reduceErrors', () => {
+        it('Apex 예외(AuraHandledException)의 메시지를 꺼낸다', () => {
+            expect(reduceErrors({ body: { message: '이미 제출된 견적입니다.' }, status: 500 })).toEqual(['이미 제출된 견적입니다.']);
+        });
+
+        it('UI API 조회 오류 배열을 펼친다', () => {
+            expect(reduceErrors({ body: [{ message: '조회 오류 1' }, { message: '조회 오류 2' }] })).toEqual(['조회 오류 1', '조회 오류 2']);
+        });
+
+        it('UI API 저장 오류는 페이지 오류와 필드 오류를 모두 꺼낸다', () => {
+            const error = {
+                body: {
+                    message: 'An error occurred while trying to update the record.',
+                    output: {
+                        errors: [{ message: '견적 금액은 0보다 커야 합니다.' }],
+                        fieldErrors: { Name: [{ message: '필수 입력입니다.' }] }
+                    }
+                }
+            };
+            expect(reduceErrors(error)).toEqual(['견적 금액은 0보다 커야 합니다.', '필수 입력입니다.']);
+        });
+
+        it('감싸지 않은 Apex DML 오류(pageErrors·fieldErrors)를 꺼낸다', () => {
+            const error = {
+                body: {
+                    pageErrors: [{ statusCode: 'FIELD_CUSTOM_VALIDATION_EXCEPTION', message: '승인자를 지정하세요.' }],
+                    fieldErrors: { Amount: [{ message: '금액 오류' }] }
+                }
+            };
+            expect(reduceErrors(error)).toEqual(['승인자를 지정하세요.', '금액 오류']);
+        });
+
+        it('배열·JS 오류·문자열·빈 값을 함께 처리한다', () => {
+            expect(reduceErrors([new Error('JS 오류'), '문자열 오류', null, undefined, { statusText: 'Server Error' }, {}])).toEqual([
+                'JS 오류',
+                '문자열 오류',
+                'Server Error'
+            ]);
+        });
+    });
+
+    describe('토스트', () => {
+        it('오류 토스트는 메시지를 합쳐 sticky error 로 보낸다', () => {
+            const component = { dispatchEvent: jest.fn() };
+            showErrorToast(component, [{ body: { message: 'A' } }, new Error('B')]);
+
+            expect(component.dispatchEvent).toHaveBeenCalledTimes(1);
+            const event = component.dispatchEvent.mock.calls[0][0];
+            expect(event.type).toBe('lightning__showtoast'); // lightning/platformShowToastEvent
+            expect(event.detail.title).toBe('c.Core_ErrorTitle');
+            expect(event.detail.message).toBe('A\nB');
+            expect(event.detail.variant).toBe('error');
+            expect(event.detail.mode).toBe('sticky');
+        });
+
+        it('메시지를 꺼내지 못하면 공통 오류 문구를 보여준다', () => {
+            const component = { dispatchEvent: jest.fn() };
+            showErrorToast(component, {}, '저장 실패');
+
+            const event = component.dispatchEvent.mock.calls[0][0];
+            expect(event.detail.title).toBe('저장 실패');
+            expect(event.detail.message).toBe('c.Core_UnexpectedError');
+        });
+
+        it('완료 토스트는 success 로 보낸다', () => {
+            const component = { dispatchEvent: jest.fn() };
+            showSuccessToast(component, '제출했습니다.');
+
+            const event = component.dispatchEvent.mock.calls[0][0];
+            expect(event.detail.title).toBe('c.Core_SuccessTitle');
+            expect(event.detail.message).toBe('제출했습니다.');
+            expect(event.detail.variant).toBe('success');
+        });
+    });
+});

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>CLVS Core — 로그 전달용 Platform Event. Publish Immediately 라 업무 트랜잭션이 롤백되어도 로그가 남는다. Logger 만 발행하고 SystemLogEventTrigger 만 구독한다.</description>
+    <eventType>HighVolume</eventType>
+    <label>시스템 로그 이벤트</label>
+    <pluralLabel>시스템 로그 이벤트</pluralLabel>
+    <publishBehavior>PublishImmediately</publishBehavior>
+</CustomObject>
