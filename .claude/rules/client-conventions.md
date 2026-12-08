@@ -16,10 +16,16 @@ paths:
 
 `/clvs-salesforce:core-setup` 결과를 적는다. 설치 기록의 원본은 `.claude/clvs.json` 의 `core` 이고, 이 절은 Claude와 리뷰어가 읽는 설명이다.
 
-- 설치: {예: CLVS Core 1.0.0 — trigger-handler, logger, error-handling, flow-logging, test-data, lwc-utils / 미설치}
-- 고객사 프레임워크로 대체: {예: Trigger 기반 클래스 = 고객사 `TriggerHandler`(Kevin O'Hara, 메서드에 인자 없음) — Core trigger-handler 미설치 / 없음}
-- 로그 보관 기간: {예: SystemLog__c 90일 — SystemLogPurgeBatch 매일 03:00, 운영 등록은 배포 담당자}
-- Core 파일 수정: {프로젝트에서 고친 Core 파일과 사유·승인자 / 없음 — TestDataFactory 는 프로젝트 소유라 적지 않는다}
+- 설치: 미설치 — PL 결정 (2026-12-08, `core-setup 점검 --target-org fksm-harness-dev` 후). 6개 구성요소 모두 설치하지 않고 고객사 프레임워크를 쓴다. 표준 skill 이 Core 이름(`Logger`, `BusinessException`, `ControllerErrorHandler`, `Common_AL_LogError`, `c/ldsUtils`, `Bypass_Triggers`)을 말하면 아래 고객사 구성요소로 바꿔 읽고, 대응이 없는 것은 새로 만들지 않는다.
+- 고객사 프레임워크로 대체:
+  - Trigger: 고객사 `TriggerHandler` (Kevin O'Hara 계열 — loopCount·`setMaxLoopCount()`, Handler 단위 `TriggerHandler.bypass('<Handler>')`/`clearBypass()`). Handler 는 `TriggerHandler_<Object>` 이름으로 상속하고 `public override void afterInsert()` 처럼 인자 없이 `Trigger.new`·`Trigger.oldMap` 을 쓴다. Core 의 전체 우회(Custom Permission `Bypass_Triggers`, `PS_TriggerBypass`)와 `isChanged()` 는 없다 — 데이터 이관 때 Trigger 우회 방법은 이관 계획에서 정한다.
+  - 로그: 고객사 `Log.createLog(Log.LogWrapper)` + `Log__c` (Record Type InboundAPI·OutboundAPI·Automation, Type Batch·Queueable·Flow·Trigger). 연동·배치·비동기 처리 기록에 쓴다. 일반 DML 저장이라 트랜잭션이 롤백되면 로그도 사라진다. Core `Logger`·`SystemLog__c` 없음.
+  - 사용자 예외·Controller 오류 변환(Core error-handling): 고객사 대응 없음 — Controller 는 `AuraHandledException` 으로 사용자 메시지를 던지고, 공통 클래스가 필요해지면 ADR 로 정한다.
+  - Flow Fault Path(Core flow-logging): `Common_AL_LogError` 없음 — Fault Path 처리 방식은 첫 Flow 개발 때 PL 이 정한다 (기존 고객사 Flow 18개 중 5개만 Fault Path 사용).
+  - 테스트 데이터: 고객사 `TestDataFactory` (`createUser()`, `createSalesDatas()`, `createAccountsAndContacts()`, `createOpportunities()` 등 static 메서드, 테스트 클래스 43개 사용). Core `TestDataFactory.DEFAULTS` API 아님.
+  - LWC 오류 유틸(Core lwc-utils): `c/ldsUtils` 없음 — 오류 표시는 컴포넌트에서 `ShowToastEvent` 로 한다. 공통 유틸이 필요해지면 ADR 로 정한다.
+- 로그 보관 기간: `Log__c` 정리 배치 확인 필요 (SystemLog__c 해당 없음)
+- Core 파일 수정: 없음 (Core 미설치)
 
 ## 화면 디자인
 
