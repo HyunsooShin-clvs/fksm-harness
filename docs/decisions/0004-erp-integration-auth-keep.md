@@ -1,7 +1,7 @@
 # 0004. 개선요청 범위에서는 기존 ERP 연동 인증 방식을 유지한다
 
 - 일자: 2026-12-08 / 결정자: {PL 이름}
-- 관련: REQ-SAL-002, REQ-SAL-011, REQ-SVC-001, REQ-INT-001 · 기준 설계 README §3 #7, `automation.md` §5 (`IF-ERP-001`~`005`)
+- 관련: REQ-SAL-002, REQ-SAL-011, REQ-SVC-001, REQ-INT-001 · 기준 설계 README §3 #3 (v0.2 까지 #7), `automation.md` §5 (`IF-ERP-001`~`005`)
 
 ## 배경
 
