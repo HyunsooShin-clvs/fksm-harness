@@ -1,7 +1,7 @@
 # 0001. 신규 API Name 은 기존 Org 관례를 따른다
 
 - 일자: 2026-12-08 / 결정자: {PL 이름}
-- 관련: REQ-SAL-002, REQ-SAL-010, REQ-SAL-011, REQ-SAL-012 · 기준 설계 README §3 #1
+- 관련: 1차 REQ-SAL-002, REQ-SVC-001, REQ-SVC-002 · 2차 REQ-SAL-010~012 · 기준 설계 README §3 #1
 
 ## 배경
 
@@ -22,6 +22,6 @@ CLVS 명명 표준(`clvs-metadata-naming`)은 Custom Field API Name 을 PascalCa
 
 ## 영향
 
-- 기준 설계 신규 필드 13개(`Std_Dir_Cost__c` 등)와 `CloseType__c` 값 `패키지 수주실패` 가 이 형식이다.
+- 기준 설계 v0.3(1차) 신규 필드 5개(`Std_Dir_Cost__c` 등)가 이 형식이다. 2차를 기준 설계에 넣을 때 신규 필드와 `CloseType__c` 값 `패키지 수주실패` 도 이 형식을 따른다.
 - 새로 만드는 Custom Object·Permission Set·Custom Label 의 이름 규칙은 이 결정의 범위 밖이다 — 필요해지면 이 ADR 을 갱신한다.
 - `clvs-metadata-naming` 기준으로 점검하는 리뷰(`sf-code-reviewer`)는 형식 차이를 이 ADR 로 예외 처리한다.
