@@ -16,14 +16,15 @@
 
 ## 구성
 
-| 파일                   | 내용                                                                          |
-| ---------------------- | ----------------------------------------------------------------------------- |
-| `README.md`            | 개요, 객체 목록, ERD, 충돌·미결, 버전 이력, 변경 요청 처리                    |
-| `data-model.md`        | 객체별 필드, Record Type·화면, Validation Rule, Picklist 값 집합              |
-| `automation.md`        | 객체별 자동화 진입점과 처리 순서, 승인, 스케줄·비동기, 연동, 알림             |
-| `security.md`          | OWD, Role, Permission Set·PSG, 객체·필드 권한, Sharing Rule, system mode 범위 |
-| `traceability.md`      | REQ × 구성요소 추적표, 공유 구성요소                                          |
-| `requests/<REQ-ID>.md` | 기능 브랜치에서 남긴 기준 설계 변경 요청 (요청자만 쓴다, 행은 덧붙이기만)     |
+| 파일                                              | 내용                                                                                                                                                                                             |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `README.md`                                       | 개요, 객체 목록, ERD, 충돌·미결, 버전 이력, 변경 요청 처리                                                                                                                                       |
+| `data-model.md`                                   | 객체별 필드, Record Type·화면, Validation Rule, Picklist 값 집합                                                                                                                                 |
+| `automation.md`                                   | 객체별 자동화 진입점과 처리 순서, 승인, 스케줄·비동기, 연동, 알림                                                                                                                                |
+| `security.md`                                     | OWD, Role, Permission Set·PSG, 객체·필드 권한, Sharing Rule, system mode 범위                                                                                                                    |
+| `traceability.md`                                 | REQ × 구성요소 추적표, 공유 구성요소                                                                                                                                                             |
+| `requests/<REQ-ID>.md`                            | 기능 브랜치에서 남긴 기준 설계 변경 요청 (요청자만 쓴다, 행은 덧붙이기만)                                                                                                                        |
+| `../deliverables/FKSM_기준설계_검토_v<버전>.xlsx` | 사람이 검토·협의하는 검토서. 원장에서 `python scripts/baseline/build_review_xlsx.py` 로 만들고, 검토 의견(노란 칸)은 `scripts/baseline/read_review_xlsx.py` 로 읽어 원장에 반영한 뒤 다시 만든다 |
 
 ## 구성요소 상태
 
