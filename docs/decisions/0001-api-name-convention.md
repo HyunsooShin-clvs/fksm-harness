@@ -22,6 +22,6 @@ CLVS 명명 표준(`clvs-metadata-naming`)은 Custom Field API Name 을 PascalCa
 
 ## 영향
 
-- 기준 설계 신규 필드 9개(`Std_Dir_Cost__c` 등)와 `CloseType__c` 값 `패키지 수주실패` 가 이 형식이다.
+- 기준 설계 신규 필드 13개(`Std_Dir_Cost__c` 등)와 `CloseType__c` 값 `패키지 수주실패` 가 이 형식이다.
 - 새로 만드는 Custom Object·Permission Set·Custom Label 의 이름 규칙은 이 결정의 범위 밖이다 — 필요해지면 이 ADR 을 갱신한다.
 - `clvs-metadata-naming` 기준으로 점검하는 리뷰(`sf-code-reviewer`)는 형식 차이를 이 ADR 로 예외 처리한다.

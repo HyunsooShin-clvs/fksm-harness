@@ -5,7 +5,7 @@
 
 ## 배경
 
-CLVS 권한 모델은 기능 단위 Permission Set + 직무 단위 Permission Set Group 이고 Profile 에는 최소 권한만 둔다. FKSM 운영 Org 는 영업 Profile 4종(활성 53명)이 업무 객체 CRUD 를 Profile 로 받고, 고객사 Permission Set Group 은 없다 (권한·보안 점검 2026-12-08). 개선요청 범위에서 신규 필드 11개의 FLS 와 신규 Apex 클래스 2개의 접근 권한이 필요하다.
+CLVS 권한 모델은 기능 단위 Permission Set + 직무 단위 Permission Set Group 이고 Profile 에는 최소 권한만 둔다. FKSM 운영 Org 는 영업 Profile 4종(활성 53명)이 업무 객체 CRUD 를 Profile 로 받고, 고객사 Permission Set Group 은 없다 (권한·보안 점검 2026-12-08). 개선요청 범위에서 신규 필드 13개의 FLS 와 신규 Apex 클래스 2개의 접근 권한이 필요하다.
 
 ## 결정
 
