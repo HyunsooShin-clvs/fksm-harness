@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OpportunityValidationRule_03</fullName>
+    <active>true</active>
+    <description>패키지 유형이 EPC Bidding이면 프로젝트_예산용 기회 / 패키지 유형이 OEM Bidding이면 프로젝트_구매용 기회를 생성할 수 있습니다.</description>
+    <errorConditionFormula>OR(
+	AND(
+		TEXT(Package__r.Type__c) == &quot;EPC Bidding&quot;,
+		TEXT( Type ) != &quot;프로젝트_예산용&quot;		
+	),
+	AND(
+		TEXT(Package__r.Type__c) == &quot;OEM Bidding&quot;,
+		AND( TEXT( Type ) != &quot;프로젝트_구매용&quot;,
+		     TEXT( Type ) != &quot;FA&quot;
+                    )
+	)
+)</errorConditionFormula>
+    <errorMessage>패키지 유형이 EPC Bidding이면 프로젝트_예산용 기회 / 패키지 유형이 OEM Bidding이면 프로젝트_구매용 혹은 FA 기회를 생성할 수 있습니다.</errorMessage>
+</ValidationRule>

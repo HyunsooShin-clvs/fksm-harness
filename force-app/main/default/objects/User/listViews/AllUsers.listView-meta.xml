@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AllUsers</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>CORE.USERS.TITLE</columns>
+    <columns>CORE.USERS.USERNAME</columns>
+    <columns>CORE.USERS.EMAIL</columns>
+    <columns>Emp_No__c</columns>
+    <columns>CORE.USERS.DEPARTMENT</columns>
+    <columns>Department__c</columns>
+    <columns>Department_Code__c</columns>
+    <columns>ApprovalProcess_Role__c</columns>
+    <columns>F_ApprovalStartStep__c</columns>
+    <columns>CORE.USER_ROLE.NAME</columns>
+    <columns>CORE.PROFILE.NAME</columns>
+    <columns>MANAGER</columns>
+    <columns>CORE.USERS.LAST_LOGIN</columns>
+    <columns>HAS_AUTHENTICATOR</columns>
+    <filterScope>Everything</filterScope>
+    <label>모든 사용자</label>
+    <language>ko</language>
+</ListView>

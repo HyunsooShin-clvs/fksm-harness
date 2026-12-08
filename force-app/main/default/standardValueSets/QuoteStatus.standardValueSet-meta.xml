@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>초안</fullName>
+        <default>true</default>
+        <label>초안</label>
+        <allowEmail>true</allowEmail>
+    </standardValue>
+    <standardValue>
+        <fullName>Application 검토</fullName>
+        <default>false</default>
+        <label>Application 검토</label>
+        <allowEmail>true</allowEmail>
+    </standardValue>
+    <standardValue>
+        <fullName>검토완료</fullName>
+        <default>false</default>
+        <label>검토완료</label>
+        <allowEmail>true</allowEmail>
+    </standardValue>
+    <standardValue>
+        <fullName>승인요청</fullName>
+        <default>false</default>
+        <label>승인요청</label>
+        <allowEmail>true</allowEmail>
+    </standardValue>
+    <standardValue>
+        <fullName>고객 제출완료</fullName>
+        <default>false</default>
+        <label>고객 제출완료</label>
+        <allowEmail>true</allowEmail>
+    </standardValue>
+    <standardValue>
+        <fullName>마감</fullName>
+        <default>false</default>
+        <label>마감</label>
+        <allowEmail>true</allowEmail>
+    </standardValue>
+</StandardValueSet>

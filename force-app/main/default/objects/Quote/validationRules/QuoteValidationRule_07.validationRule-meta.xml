@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QuoteValidationRule_07</fullName>
+    <active>true</active>
+    <description>수동으로 &quot;승인요청&quot; 단계로 변경할 수 없습니다.
+&quot;승인을 위해 제출&quot;  버튼을 눌러주세요.</description>
+    <errorConditionFormula>AND(ISCHANGED(Status), 
+TEXT(Status) == &apos;승인요청&apos;, 
+ NOT(
+    AND(
+      F_Approval_Line__c = &apos;팀장&apos;,
+      OwnerId = $User.Id
+    )
+  ))</errorConditionFormula>
+    <errorMessage>수동으로 &quot;승인요청&quot; 단계로 변경할 수 없습니다.
+&quot;승인을 위해 제출&quot;  버튼을 눌러주세요.</errorMessage>
+</ValidationRule>

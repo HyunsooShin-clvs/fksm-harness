@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Project_No__c</columns>
+    <columns>Project_Type__c</columns>
+    <columns>Use_Cust__c</columns>
+    <columns>EPC__c</columns>
+    <columns>Stage__c</columns>
+    <columns>AVL__c</columns>
+    <columns>OWNER.LAST_NAME</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Spare_Exp_Cost__c</columns>
+    <columns>IsErpCode_Yn__c</columns>
+    <columns>F_Country_Code__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <label>01. 모든 프로젝트</label>
+</ListView>

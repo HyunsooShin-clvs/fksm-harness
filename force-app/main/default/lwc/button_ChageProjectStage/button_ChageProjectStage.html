@@ -1,0 +1,22 @@
+<template>
+    <div>
+            
+        <!-- Modal Header -->
+        <header class="slds-modal__header">
+            <h2 class="slds-modal__title slds-hyphenate slds-text-heading_medium">프로젝트 투자취소</h2>
+        </header>
+
+        <!-- Modal Content -->
+        <div class="slds-p-around_small slds-align_absolute-center" style="padding-top: 100px; padding-bottom: 100px;">
+            프로젝트를 <b style="color : #be0000;"> '투자취소'</b>로 처리하시겠습니까?
+        </div>
+
+        <!-- Modal Footer -->
+        <footer class="slds-modal__footer">
+            <div class="slds-m-top_medium slds-text-align_right">
+                <lightning-button variant="destructive-text" label={label.buttonCancel} onclick={handleClose}></lightning-button> 
+                <lightning-button class="slds-m-left_small" variant="brand" label={label.buttonSave} name="save" onclick={handleSave}></lightning-button>
+            </div>
+        </footer>
+    </div>
+</template>

@@ -1,0 +1,129 @@
+<apex:page renderAs="pdf" controller="Ctr_ReportPdfInfo" standardStylesheets="false" applyBodyTag="false" showHeader="false">
+<head>
+    <style>
+        @page {
+            size:A4;
+            margin-left, margin-right:10mm;
+            margin-top:14mm;
+        }
+
+        body { 
+            font-family: 'Arial Unicode MS'; 
+        }
+
+        body strong {
+            color: black;
+            font-size: 10.8px;
+        }
+
+</style>
+</head>
+
+<body>
+
+    <div style="overflow:hidden;">   
+        <div style="width:33.3333%; float:left; vertical-align:middle;">
+            <apex:image url="{!$Resource.KSMLogo}" style="width:78px; height:29px;"/>
+        </div>
+        <!-- <div style="width:33.3333%; float:left; text-align:center;">
+            <div style="font-size:16px;">일일업무보고</div>
+        </div> -->
+        <div style="width:33.3333%; float:left; vertical-align:middle; text-align:center">
+            <apex:image url="{!$Resource.ReportTitleTextImage}" style="width:92px; height:19px;"/>
+        </div>        
+        <div style="width:33.3333%; float:left;"></div>
+    </div>
+
+    <div style="border: solid 1px rgb(0, 0, 0); margin-top: 8px;">
+
+        <div style="overflow:hidden;">   
+            <div style="border-right: solid 1px rgb(0, 0, 0); width:6.3%; height:28px; float:left; text-align:center; background-color:#e2e2e2;">
+                <div style="padding-top:7px; font-size:9px;">부서</div>
+            </div>
+            
+
+            <div style="border-right: solid 1px rgb(0, 0, 0); width:27.5%; height:28px; float:left; text-align:center;">
+                <div style="padding-top:6.5px; font-size:11px;">FKSM 영업부</div>
+            </div>
+            
+            
+            <div style="border-right: solid 1px rgb(0, 0, 0); width:10.8%; height:28px; float:left; text-align:center; background-color:#e2e2e2;">
+                <div style="padding-top:7px; font-size:9px;">작성일자</div>
+            </div>
+
+            <div style="width:54.95%; height:28px; float:left; text-align:center;">
+                <div style="padding-top:6.5px; font-size:11px;"><apex:outputText value="{!reportDate}" escape="false"/></div>
+            </div>
+        </div>
+    </div>
+
+    <div style="border-left: solid 1px rgb(0, 0, 0); border-right: solid 1px rgb(0, 0, 0); border-bottom: solid 1px rgb(0, 0, 0); font-size:10px; min-height:300px;">
+        <apex:outputPanel rendered="{!LEN(TRIM(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(activityDetail,'<br>',''), '</br>', ''),'<p>',''),'</p>','')))==0}">
+            <div style="padding-left:7px; padding-top:12px;">
+                [ 금일 실시 사항 ] 
+            </div>    
+        </apex:outputPanel>
+
+        <apex:outputPanel rendered="{!LEN(TRIM(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(activityDetail,'<br>',''), '</br>', ''),'<p>',''),'</p>','')))!=0}">
+            <div style="padding-left:7px; padding-top:12px; padding-bottom:10px; padding-right:30px;">
+                [ 금일 실시 사항 ] 
+                <div style="color:rgb(66, 66, 66); padding-top:5px;">
+                    <apex:outputText value="{!activityDetail}" escape="false"/>
+                </div>
+            </div>
+        </apex:outputPanel>
+    </div>
+
+    <div style="border-left: solid 1px rgb(0, 0, 0); border-right: solid 1px rgb(0, 0, 0); border-bottom: solid 1px rgb(0, 0, 0); font-size:10px; min-height:300px;">
+        <apex:outputPanel rendered="{!LEN(TRIM(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(scheduledActivityDetail,'<br>',''), '</br>', ''),'<p>',''),'</p>','')))==0}">
+            <div style="padding-left:7px; padding-top:12px;">
+                [ 예정 사항 ] 
+            </div>    
+        </apex:outputPanel>
+
+        <apex:outputPanel rendered="{!LEN(TRIM(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(scheduledActivityDetail,'<br>',''), '</br>', ''),'<p>',''),'</p>','')))!=0}">
+            <div style="padding-left:7px; padding-top:12px; padding-bottom:10px; padding-right:30px;">
+                [ {!reportDatePlusOne} 예정 사항 ] 
+                <div style="color:rgb(66, 66, 66); padding-top:5px;">
+                    <apex:outputText value="{!scheduledActivityDetail}" escape="false"/>
+                </div>
+            </div>
+        </apex:outputPanel>
+    </div>
+
+    <div style="border-left: solid 1px rgb(0, 0, 0); border-right: solid 1px rgb(0, 0, 0); border-bottom: solid 1px rgb(0, 0, 0); font-size:10px; min-height:80px;">
+        <apex:outputPanel rendered="{!LEN(TRIM(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(escalationReport,'<br>',''), '</br>', ''),'<p>',''),'</p>','')))==0}">
+            <div style="padding-left:7px; padding-top:12px;">
+                [ Escalation Report ]
+            </div>    
+        </apex:outputPanel>
+
+        <apex:outputPanel rendered="{!LEN(TRIM(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(escalationReport,'<br>',''), '</br>', ''),'<p>',''),'</p>','')))!=0}">
+            <div style="padding-left:7px; padding-top:12px; padding-bottom:10px; padding-right:30px;">
+                [ Escalation Report ] 
+                <div style="color:rgb(66, 66, 66); padding-top:5px;">
+                    <apex:outputText value="{!escalationReport}" escape="false"/>
+                </div>
+            </div>
+        </apex:outputPanel>
+    </div>
+
+    <div style="border-left: solid 1px rgb(0, 0, 0); border-right: solid 1px rgb(0, 0, 0); border-bottom: solid 1px rgb(0, 0, 0); font-size:10px; min-height:120px;">
+        <apex:outputPanel rendered="{!LEN(TRIM(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(other,'<br>',''), '</br>', ''),'<p>',''),'</p>','')))==0}">
+            <div style="padding-left:7px; padding-top:12px;">
+                [ 그 외 기타 ] 
+            </div>      
+        </apex:outputPanel>
+
+        <apex:outputPanel rendered="{!LEN(TRIM(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(other,'<br>',''), '</br>', ''),'<p>',''),'</p>','')))!=0}">
+            <div style="padding-left:7px; padding-top:12px; padding-bottom:10px; padding-right:30px;">
+                [ 그 외 기타 ] 
+                <div style="color:rgb(66, 66, 66); padding-top:5px;">
+                    <apex:outputText value="{!other}" escape="false"/>
+                </div>
+            </div>
+        </apex:outputPanel>
+    </div>
+    
+</body>
+</apex:page>

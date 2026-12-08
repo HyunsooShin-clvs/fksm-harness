@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <!-- Custom Tab 으로 등록하여 standard__navItemPage 로 이동 가능 -->
+        <target>lightning__Tab</target>
+        <!-- Lightning App Builder 에서 페이지로 배치 가능 (선택) -->
+        <target>lightning__AppPage</target>
+    </targets>
+</LightningComponentBundle>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>CJ</fullName>
+        <default>false</default>
+        <label>정기지불</label>
+    </customValue>
+    <customValue>
+        <fullName>PP</fullName>
+        <default>false</default>
+        <label>선지급</label>
+    </customValue>
+    <customValue>
+        <fullName>CAD</fullName>
+        <default>false</default>
+        <label>CAD</label>
+    </customValue>
+    <customValue>
+        <fullName>DP</fullName>
+        <default>false</default>
+        <label>DP</label>
+    </customValue>
+    <customValue>
+        <fullName>T1</fullName>
+        <default>false</default>
+        <label>Net 30days</label>
+    </customValue>
+    <customValue>
+        <fullName>T2</fullName>
+        <default>false</default>
+        <label>Net 60days</label>
+    </customValue>
+    <customValue>
+        <fullName>T3</fullName>
+        <default>false</default>
+        <label>Net 90days</label>
+    </customValue>
+    <customValue>
+        <fullName>T4</fullName>
+        <default>false</default>
+        <label>Net 45days</label>
+    </customValue>
+    <customValue>
+        <fullName>LS</fullName>
+        <default>false</default>
+        <label>L/C at sight</label>
+    </customValue>
+    <customValue>
+        <fullName>LU</fullName>
+        <default>false</default>
+        <label>L/C usance</label>
+    </customValue>
+    <customValue>
+        <fullName>CC</fullName>
+        <default>false</default>
+        <label>Credit Card</label>
+    </customValue>
+    <customValue>
+        <fullName>ET</fullName>
+        <default>false</default>
+        <label>기타</label>
+    </customValue>
+    <customValue>
+        <fullName>AT</fullName>
+        <default>false</default>
+        <label>계좌이체</label>
+    </customValue>
+    <customValue>
+        <fullName>MT</fullName>
+        <default>false</default>
+        <label>자동이체</label>
+    </customValue>
+    <customValue>
+        <fullName>결제조건2</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>결제조건2</label>
+    </customValue>
+    <customValue>
+        <fullName>결제조건1</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>결제조건1</label>
+    </customValue>
+    <masterLabel>결제조건(Quote)</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

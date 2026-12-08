@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>수주성공</fullName>
+        <default>false</default>
+        <label>수주성공</label>
+    </customValue>
+    <customValue>
+        <fullName>수주실패</fullName>
+        <default>false</default>
+        <label>수주실패</label>
+    </customValue>
+    <customValue>
+        <fullName>정보 미확인 마감</fullName>
+        <default>false</default>
+        <label>정보 미확인 마감</label>
+    </customValue>
+    <customValue>
+        <fullName>오류</fullName>
+        <default>false</default>
+        <label>오류</label>
+    </customValue>
+    <customValue>
+        <fullName>진행중</fullName>
+        <default>false</default>
+        <label>진행중</label>
+    </customValue>
+    <masterLabel>패키지 상태</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

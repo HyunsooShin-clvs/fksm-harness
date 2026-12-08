@@ -1,0 +1,370 @@
+/* 페이지 컨테이너 스타일 */
+.page-container {
+  padding: 0.5rem;
+  margin: 1rem;
+  width: 95vw;
+  overflow: visible;
+}
+
+/* 페이지 헤더 스타일 */
+.page-header {
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e5e5e5;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #16325c;
+  font-weight: 300;
+}
+
+/* 페이지 콘텐츠 스타일 */
+.page-content {
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+}
+
+/* 페이지 푸터 스타일 */
+.page-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e5e5;
+  text-align: center;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.list {
+  padding-top: 3px;
+}
+
+.custom-table-container {
+  overflow: visible;
+  margin-bottom: 1rem;
+}
+
+.custom-table-container table {
+  min-width: 100%;
+}
+
+.custom-table-container th,
+.custom-table-container td {
+  white-space: nowrap;
+  padding: 0.5rem;
+}
+
+.custom-table-container .slds-input {
+  border: none;
+  background: transparent;
+  padding: 0.25rem;
+}
+
+.custom-table-container .slds-input:focus {
+  background: white;
+  border: 1px solid #1589ee;
+}
+
+.custom-table-container tr:hover {
+  background-color: #fafbfc;
+}
+
+/* 버튼 그룹 스타일링 */
+.button-group {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.button-group lightning-button-icon {
+  flex-shrink: 0;
+  color: #c23934;
+}
+
+.button-group lightning-button-icon:hover {
+  color: #a61a14;
+}
+
+/* 행 추가/단가조회 버튼 레이아웃 */
+.button-layout {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.button-layout .center-section {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.button-layout .right-section {
+  margin-left: auto;
+  margin-right: 1rem;
+}
+
+.button-layout .spacer {
+  flex: 1;
+}
+
+/* 단가정보 행 스타일 */
+.price-info-row {
+  background-color: #ffffff;
+}
+
+.price-info-row td {
+  padding: 0.3rem;
+  vertical-align: top;
+}
+
+.price-info-container {
+  padding: 0.3rem;
+  margin-left: 1rem;
+}
+
+.price-info-header {
+  margin-bottom: 0.3rem;
+}
+
+.price-info-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.price-info-title h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.price-info-filters {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  margin: 0 1rem;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #54698d;
+  white-space: nowrap;
+}
+
+.filter-group lightning-combobox {
+  min-width: 120px;
+}
+
+.price-info-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.price-info-buttons lightning-button {
+  margin-right: 0.5rem;
+}
+
+.price-info-title lightning-button-icon {
+  color: #54698d;
+}
+
+.price-info-title lightning-button-icon:hover {
+  color: #1589ee;
+}
+
+/* 단가정보 한 줄 표시 */
+.price-details {
+  padding-top: 0.5rem;
+  border-top: 1px solid #e5e5e5;
+}
+
+.price-info-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+}
+
+.price-item {
+  white-space: nowrap;
+}
+
+.price-item strong {
+  font-weight: 600;
+}
+
+/* 견적상세 섹션 행 스타일 */
+.detail-section-row {
+  background-color: #fafbfc;
+}
+
+.detail-section-row td {
+  padding: 0.3rem;
+  vertical-align: top;
+}
+
+.detail-section-container {
+  padding: 0.3rem;
+  margin-left: 1rem;
+}
+
+.detail-section-header {
+  margin-bottom: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.detail-section-header h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.detail-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.detail-section-title lightning-button-icon {
+  color: #54698d;
+}
+
+.detail-section-title lightning-button-icon:hover {
+  color: #1589ee;
+}
+
+/* 견적상세 상세 섹션 스타일 */
+.detail-details {
+  padding-top: 0.5rem;
+}
+
+/* 견적상세 테이블 내부 스타일 */
+.detail-section-container .custom-table-container {
+  margin-bottom: 0.5rem;
+}
+
+.detail-section-container .custom-table-container table {
+  font-size: 0.85rem;
+}
+
+.detail-section-container .custom-table-container th,
+.detail-section-container .custom-table-container td {
+  padding: 0.25rem 0.5rem;
+}
+
+/* 견적행아이템 세트 구분 스타일 */
+.quote-item-set {
+  margin-bottom: 2rem;
+  border: 2px solid #e5e5e5;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: visible;
+  position: relative;
+}
+
+.quote-item-set:nth-child(even) {
+  background-color: #fafbfc;
+  border-color: #d8dde6;
+}
+
+.quote-item-set .main-row {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.quote-item-set:nth-child(even) .main-row {
+  background-color: #ffffff;
+}
+
+.quote-item-set .price-info-row {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.quote-item-set:nth-child(even) .price-info-row {
+  background-color: #ffffff;
+}
+
+.quote-item-set .detail-section-row {
+  background-color: #ffffff;
+}
+
+.quote-item-set:nth-child(even) .detail-section-row {
+  background-color: #ffffff;
+}
+
+/* 세트 헤더 스타일 */
+.set-header {
+  background: linear-gradient(135deg, #1a71be 0%, #1e80d5 100%);
+  color: white;
+  padding: 0.75rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.set-header .set-number {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.set-header .set-title {
+  flex: 1;
+}
+
+/* 세트 내부 테이블 스타일 조정 */
+.quote-item-set .custom-table-container {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background-color: #f4f4f4;
+}
+
+.quote-item-set .custom-table-container table {
+  border: none;
+  border-radius: 0;
+}
+
+.quote-item-set .custom-table-container th {
+  background-color: #ffffff;
+  border-bottom: 2px solid #e5e5e5;
+  font-weight: 600;
+  border-top: none;
+}
+
+.quote-item-set:nth-child(even) .custom-table-container th {
+  background-color: #f0f2f5;
+}
+
+.quote-item-set .custom-table-container td {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* 세트 간격 조정 */
+.quote-item-set + .quote-item-set {
+  margin-top: 1.5rem;
+}
+.slds-modal__content {
+  overflow: initial;
+}

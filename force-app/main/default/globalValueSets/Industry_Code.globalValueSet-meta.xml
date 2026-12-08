@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>CHE</fullName>
+        <default>false</default>
+        <label>화학</label>
+    </customValue>
+    <customValue>
+        <fullName>ENG</fullName>
+        <default>false</default>
+        <label>에너지</label>
+    </customValue>
+    <customValue>
+        <fullName>GEN</fullName>
+        <default>false</default>
+        <label>일반산업</label>
+    </customValue>
+    <customValue>
+        <fullName>OIL</fullName>
+        <default>false</default>
+        <label>오일 및 가스</label>
+    </customValue>
+    <customValue>
+        <fullName>WTR</fullName>
+        <default>false</default>
+        <label>수처리</label>
+    </customValue>
+    <customValue>
+        <fullName>Code1</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Code1</label>
+    </customValue>
+    <masterLabel>산업군코드</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QuoteValidationRule_01</fullName>
+    <active>false</active>
+    <description>승인중/승인완료 견적은 수정할 수 없습니다.</description>
+    <errorConditionFormula>AND($Profile.Name != &quot;시스템 관리자&quot;,
+OR(  
+       TEXT(Approval_Status__c) == &apos;승인&apos;,
+       TEXT(Approval_Status__c) == &apos;대기&apos;,
+       TEXT(Status) == &apos;고객 제출완료&apos;
+      )
+)</errorConditionFormula>
+    <errorMessage>승인중/승인완료 견적은 수정할 수 없습니다.</errorMessage>
+</ValidationRule>

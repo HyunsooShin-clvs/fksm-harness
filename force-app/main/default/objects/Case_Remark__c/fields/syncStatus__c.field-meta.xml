@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>syncStatus__c</fullName>
+    <label>연동상태</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>연동 성공</fullName>
+                <default>false</default>
+                <label>연동 성공</label>
+            </value>
+            <value>
+                <fullName>연동 실패</fullName>
+                <default>false</default>
+                <label>연동 실패</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

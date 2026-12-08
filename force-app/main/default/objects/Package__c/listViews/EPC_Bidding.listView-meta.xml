@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EPC_Bidding</fullName>
+    <columns>Package_No__c</columns>
+    <columns>NAME</columns>
+    <columns>Project__c</columns>
+    <columns>Type__c</columns>
+    <columns>Equipment_Type_Package__c</columns>
+    <columns>EPC__c</columns>
+    <columns>Stage__c</columns>
+    <columns>Quantity_Item__c</columns>
+    <columns>Quantity_Equipment__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Type__c</field>
+        <operation>equals</operation>
+        <value>EPC Bidding</value>
+    </filters>
+    <label>02. EPC Bidding 패키지</label>
+</ListView>

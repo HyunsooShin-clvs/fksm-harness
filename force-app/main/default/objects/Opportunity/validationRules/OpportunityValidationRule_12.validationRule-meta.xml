@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OpportunityValidationRule_12</fullName>
+    <active>true</active>
+    <description>기회를 &apos;수주&apos; 단계 및 &apos;수주성공&apos; 마감유형으로 변경할 수 없습니다. 수주성공 사유를 입력해야합니다.</description>
+    <errorConditionFormula>AND(
+ AND(
+  ISCHANGED(StageName),
+  TEXT(StageName) == &apos;수주&apos;
+ ),
+ AND(
+  ISCHANGED(CloseType__c),
+  TEXT(CloseType__c) == &apos;수주성공&apos;
+ ), 
+ OR(
+  TEXT(CloseType__c) == null,
+  TEXT(Reason_Success__c) == null
+ )
+)</errorConditionFormula>
+    <errorMessage>기회를 &apos;수주&apos; 단계 및 &apos;수주성공&apos; 마감유형으로 변경할 수 없습니다. 수주성공 사유를 입력해야합니다.</errorMessage>
+</ValidationRule>

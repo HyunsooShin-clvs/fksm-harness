@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>고객수신자료</fullName>
+        <default>false</default>
+        <label>고객수신자료</label>
+    </customValue>
+    <customValue>
+        <fullName>고객제출자료</fullName>
+        <default>false</default>
+        <label>고객제출자료</label>
+    </customValue>
+    <customValue>
+        <fullName>내부공유자료</fullName>
+        <default>false</default>
+        <label>내부공유자료</label>
+    </customValue>
+    <customValue>
+        <fullName>GTEC수신자료</fullName>
+        <default>false</default>
+        <label>GTEC수신자료</label>
+    </customValue>
+    <customValue>
+        <fullName>MSDS</fullName>
+        <default>false</default>
+        <label>MSDS</label>
+    </customValue>
+    <masterLabel>파일 업로드 폴더</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

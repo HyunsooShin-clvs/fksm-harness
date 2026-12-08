@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>회사정보</label>
+    <protected>false</protected>
+    <values>
+        <field>Address__c</field>
+        <value xsi:type="xsd:string">경기도 김포시 대곶면 소래로 66</value>
+    </values>
+    <values>
+        <field>Company_Name__c</field>
+        <value xsi:type="xsd:string">한국씰마스타</value>
+    </values>
+    <values>
+        <field>ENG_Address__c</field>
+        <value xsi:type="xsd:string">66, Sorae-ro, Daegot-myeon, Gimpo-si, Gyeonggi-do, Republic of Korea</value>
+    </values>
+    <values>
+        <field>ENG_Company_Name__c</field>
+        <value xsi:type="xsd:string">Flowserve</value>
+    </values>
+    <values>
+        <field>ENG_Fax__c</field>
+        <value xsi:type="xsd:string">(031) 982-2307</value>
+    </values>
+    <values>
+        <field>ENG_President_Name__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ENG_Tel__c</field>
+        <value xsi:type="xsd:string">(031) 983-7700</value>
+    </values>
+    <values>
+        <field>FAX__c</field>
+        <value xsi:type="xsd:string">(031) 982-2307</value>
+    </values>
+    <values>
+        <field>President_Name__c</field>
+        <value xsi:type="xsd:string">대표이사 김윤호</value>
+    </values>
+    <values>
+        <field>TEL__c</field>
+        <value xsi:type="xsd:string">(031) 983-7700</value>
+    </values>
+</CustomMetadata>

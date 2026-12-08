@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>F_Quote_No__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(OR(ISNULL(Project__c ), ISBLANK(Project__c ) ), &apos;&apos;,
+Project__r.Project_No__c&amp; &quot;-&quot; &amp; Est_Reg_No_Pkg__r.Package_No__c &amp; &quot;-&quot; &amp; Opportunity.OEM__r.Cust_Abbr__c &amp; &quot;-R&quot; &amp; TEXT(Est_Reg_No_Rev__c))
+
+
+
+/* 2026.05.28 이전에 사용하던 견적번호 수식 */
+/*
+IF(OR(ISNULL(Project__c ),  ISBLANK(Project__c ) ), &apos;&apos;, 
+Project__r.Project_No__c&amp; &quot;-&quot; &amp; Est_Reg_No_Pkg__r.Package_No__c &amp; &quot;-&quot; &amp; Opportunity.Account.Cust_Abbr__c &amp; &quot;-R&quot; &amp;  TEXT(Est_Reg_No_Rev__c))
+*/</formula>
+    <label>견적번호</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

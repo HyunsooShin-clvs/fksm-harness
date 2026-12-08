@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>F_Use_Cust_Qrc_Div__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(
+TEXT(Use_Cust__r.Use_Cust_Qrc_Div__c ),
+&quot;100000&quot;, &quot;본사&quot;,
+&quot;150501&quot;, &quot;영남 QRC&quot;,
+&quot;150502&quot;, &quot;여수 QRC&quot;,
+&quot;150503&quot;, &quot;대산 QRC&quot;,
+&quot;400000&quot;, &quot;해외&quot;,
+&quot;400001&quot;, &quot;미정&quot;,
+&quot;&quot;
+)</formula>
+    <label>사용처관할지</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

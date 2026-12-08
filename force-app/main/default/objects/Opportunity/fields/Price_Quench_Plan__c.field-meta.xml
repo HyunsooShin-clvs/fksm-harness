@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Price_Quench_Plan__c</fullName>
+    <label>Quench Plan 금액</label>
+    <summarizedField>OpportunityLineItem.Total_Price__c</summarizedField>
+    <summaryFilterItems>
+        <field>OpportunityLineItem.System_ProductName__c</field>
+        <operation>equals</operation>
+        <value>Quench Plan</value>
+    </summaryFilterItems>
+    <summaryForeignKey>OpportunityLineItem.OpportunityId</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

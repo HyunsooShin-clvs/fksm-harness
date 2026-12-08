@@ -1,0 +1,110 @@
+/* 페이지 컨테이너 */
+.page-container {
+  padding: 0.5rem;
+  margin: 1rem;
+  width: 100vw;
+  min-height: 100vh;
+}
+
+.page-header {
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e5e5e5;
+}
+
+.page-content {
+  margin-bottom: 2rem;
+}
+
+.page-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 2px solid #e5e5e5;
+}
+
+.button-container {
+  text-align: center;
+}
+
+/* 출력용 필드 배경 스타일 */
+.output-field {
+  background-color: rgba(135, 206, 235, 0.1); /* 하늘색 투명 배경 */
+  border: 1px solid rgba(135, 206, 235, 0.3); /* 하늘색 테두리 */
+  border-radius: 4px;
+  position: relative;
+  padding: 0.3rem;
+}
+
+.output-field::before {
+  content: "📄 출력용";
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  font-size: 11px;
+  color: #0066cc;
+  font-weight: bold;
+  background-color: rgba(135, 206, 235, 0.2);
+  padding: 2px 6px;
+  border-radius: 3px;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+/* 섹션 헤더와 콘텐츠 너비 제한 */
+.section-header {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.section-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* 그룹화된 필드 스타일 */
+.output-field .slds-form-element__label {
+  font-weight: bold;
+  color: #353535;
+  margin-bottom: 0;
+}
+
+.output-field .slds-grid {
+  align-items: end;
+}
+
+/* .output-field .slds-col {
+    padding: 0 0.25rem;
+} */
+
+/* 견적유효기간과 납품기일 블록 내부 필드 너비 조정 */
+.output-field .slds-form-element__control .slds-grid .slds-col {
+  min-width: 0;
+  flex: 1;
+}
+
+.output-field .slds-form-element__control .slds-grid .slds-col lightning-input,
+.output-field .slds-form-element__control .slds-grid .slds-col lightning-combobox {
+  width: 100%;
+}
+
+.output-field .slds-form-element__control .slds-grid .slds-col lightning-input .slds-input,
+.output-field .slds-form-element__control .slds-grid .slds-col lightning-combobox .slds-combobox {
+  min-width: 0;
+  width: 100%;
+}
+
+/* 견적유효기간 2개 필드 너비 조정 */
+.output-field .slds-form-element__control .slds-grid .slds-size_1-of-2 {
+  flex: 0 0 45%;
+  max-width: 45%;
+}
+
+/* 납품기일 3개 필드 너비 조정 */
+.output-field .slds-form-element__control .slds-grid .slds-size_1-of-3 {
+  flex: 0 0 30%;
+  max-width: 30%;
+}
+
+.end-user-region-content {
+  margin-top: 10px;
+}

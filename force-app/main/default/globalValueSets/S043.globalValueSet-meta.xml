@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>100</fullName>
+        <default>false</default>
+        <label>영업 No Action Needed</label>
+    </customValue>
+    <customValue>
+        <fullName>110</fullName>
+        <default>false</default>
+        <label>확정사양 미전달</label>
+    </customValue>
+    <customValue>
+        <fullName>113</fullName>
+        <default>false</default>
+        <label>승인도면 미전달</label>
+    </customValue>
+    <customValue>
+        <fullName>115</fullName>
+        <default>false</default>
+        <label>Repair 명세 추가 미승인</label>
+    </customValue>
+    <customValue>
+        <fullName>130</fullName>
+        <default>false</default>
+        <label>Revision 가능성으로 보류</label>
+    </customValue>
+    <customValue>
+        <fullName>190</fullName>
+        <default>false</default>
+        <label>영업 Revision 중</label>
+    </customValue>
+    <customValue>
+        <fullName>198</fullName>
+        <default>false</default>
+        <label>청구서 완결(조건부)</label>
+    </customValue>
+    <customValue>
+        <fullName>199</fullName>
+        <default>false</default>
+        <label>청구서 완결</label>
+    </customValue>
+    <customValue>
+        <fullName>200</fullName>
+        <default>false</default>
+        <label>기술 No Action Needed</label>
+    </customValue>
+    <customValue>
+        <fullName>210</fullName>
+        <default>false</default>
+        <label>확정사양 미접수</label>
+    </customValue>
+    <customValue>
+        <fullName>213</fullName>
+        <default>false</default>
+        <label>승인도 미접수</label>
+    </customValue>
+    <customValue>
+        <fullName>214</fullName>
+        <default>false</default>
+        <label>Repair 선발주중</label>
+    </customValue>
+    <customValue>
+        <fullName>220</fullName>
+        <default>false</default>
+        <label>BM 미작성</label>
+    </customValue>
+    <customValue>
+        <fullName>221</fullName>
+        <default>false</default>
+        <label>Repair 명세 코드미확정</label>
+    </customValue>
+    <customValue>
+        <fullName>222</fullName>
+        <default>false</default>
+        <label>제작도면 미출도</label>
+    </customValue>
+    <customValue>
+        <fullName>223</fullName>
+        <default>false</default>
+        <label>승인도 미출도</label>
+    </customValue>
+    <customValue>
+        <fullName>225</fullName>
+        <default>false</default>
+        <label>선발주서 요청</label>
+    </customValue>
+    <customValue>
+        <fullName>230</fullName>
+        <default>false</default>
+        <label>기술담당자 미입력</label>
+    </customValue>
+    <customValue>
+        <fullName>231</fullName>
+        <default>false</default>
+        <label>선발주서 접수완료</label>
+    </customValue>
+    <customValue>
+        <fullName>280</fullName>
+        <default>false</default>
+        <label>기술개발오더진행</label>
+    </customValue>
+    <customValue>
+        <fullName>290</fullName>
+        <default>false</default>
+        <label>영업 Revision 미승인</label>
+    </customValue>
+    <customValue>
+        <fullName>299</fullName>
+        <default>false</default>
+        <label>기술업무 완결</label>
+    </customValue>
+    <customValue>
+        <fullName>29B</fullName>
+        <default>false</default>
+        <label>기술 Revision 미승인</label>
+    </customValue>
+    <customValue>
+        <fullName>300</fullName>
+        <default>false</default>
+        <label>기술 최종 확정</label>
+    </customValue>
+    <customValue>
+        <fullName>511</fullName>
+        <default>false</default>
+        <label>포장의뢰</label>
+    </customValue>
+    <customValue>
+        <fullName>520</fullName>
+        <default>false</default>
+        <label>조립완료일 미입력</label>
+    </customValue>
+    <customValue>
+        <fullName>521</fullName>
+        <default>false</default>
+        <label>조립미결 / 비고1참조</label>
+    </customValue>
+    <customValue>
+        <fullName>530</fullName>
+        <default>false</default>
+        <label>부분조립 완결</label>
+    </customValue>
+    <customValue>
+        <fullName>540</fullName>
+        <default>false</default>
+        <label>QRC Job 지방발송 대기 (완료)</label>
+    </customValue>
+    <customValue>
+        <fullName>541</fullName>
+        <default>false</default>
+        <label>QRC Job 지방발송 대기 (부분)</label>
+    </customValue>
+    <customValue>
+        <fullName>590</fullName>
+        <default>false</default>
+        <label>590</label>
+    </customValue>
+    <customValue>
+        <fullName>599</fullName>
+        <default>false</default>
+        <label>조립업무 완결</label>
+    </customValue>
+    <customValue>
+        <fullName>59B</fullName>
+        <default>false</default>
+        <label>기술 BM Revision 미승인</label>
+    </customValue>
+    <customValue>
+        <fullName>59J</fullName>
+        <default>false</default>
+        <label>생산미접수</label>
+    </customValue>
+    <customValue>
+        <fullName>600</fullName>
+        <default>false</default>
+        <label>출고관리 No Action Needed</label>
+    </customValue>
+    <customValue>
+        <fullName>610</fullName>
+        <default>false</default>
+        <label>미출고</label>
+    </customValue>
+    <customValue>
+        <fullName>611</fullName>
+        <default>false</default>
+        <label>출고정지(미결재-신용한도제한)</label>
+    </customValue>
+    <customValue>
+        <fullName>620</fullName>
+        <default>false</default>
+        <label>부분출고</label>
+    </customValue>
+    <customValue>
+        <fullName>650</fullName>
+        <default>false</default>
+        <label>거래처재고</label>
+    </customValue>
+    <customValue>
+        <fullName>699</fullName>
+        <default>false</default>
+        <label>출고 완료</label>
+    </customValue>
+    <customValue>
+        <fullName>710</fullName>
+        <default>false</default>
+        <label>미발행</label>
+    </customValue>
+    <customValue>
+        <fullName>720</fullName>
+        <default>false</default>
+        <label>미수금</label>
+    </customValue>
+    <customValue>
+        <fullName>510</fullName>
+        <default>false</default>
+        <label>수주부품미출고</label>
+    </customValue>
+    <customValue>
+        <fullName>500</fullName>
+        <default>false</default>
+        <label>조립 불필요</label>
+    </customValue>
+    <customValue>
+        <fullName>114</fullName>
+        <default>false</default>
+        <label>Repair 명세 미작성</label>
+    </customValue>
+    <masterLabel>영업기술생산상태(S043)</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

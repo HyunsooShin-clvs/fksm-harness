@@ -1,0 +1,11 @@
+<template>
+  <lightning-modal-header label="Repair/AS 복제"></lightning-modal-header>
+  <lightning-modal-body>
+    <template lwc:if={isLoading}>
+      <lightning-spinner alternative-text="데이터 로딩 중..."></lightning-spinner>
+    </template>
+    <template lwc:else>
+      <c-create-case prefill-data={prefillData} onclosemodal={handleClose}></c-create-case>
+    </template>
+  </lightning-modal-body>
+</template>

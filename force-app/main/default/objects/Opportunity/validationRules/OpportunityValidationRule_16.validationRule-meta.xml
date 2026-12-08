@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OpportunityValidationRule_16</fullName>
+    <active>true</active>
+    <description>단계를 마감으로 변경하려면 마감유형을 반드시 입력해야 합니다.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(StageName, &quot;수주&quot;) 
+    || ISPICKVAL(StageName, &quot;수주실패&quot;),
+    ISBLANK(TEXT(CloseType__c))
+)</errorConditionFormula>
+    <errorMessage>단계를 마감으로 변경하려면 마감유형을 반드시 입력해야 합니다.</errorMessage>
+</ValidationRule>

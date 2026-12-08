@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <!-- 필수 설정 -->
+            <property
+                name="componentTitle"
+                type="String"
+                label="컴포넌트 제목"
+                description="관련목록 헤더에 표시할 제목 (예: 활동 내역)"
+                default="활동 관련 목록"
+                required="true"/>
+            <!-- 선택 설정 -->
+            <property
+                name="iconName"
+                type="String"
+                label="아이콘 이름"
+                description="SLDS 아이콘 이름 (예: standard:task, standard:event)"
+                default="standard:task"/>
+            <property
+                name="fieldsToDisplay"
+                type="String"
+                label="표시 필드 (쉼표 구분)"
+                description="Task 필드 API 이름을 쉼표로 구분 (예: ActivityDate,Type,OwnerId,WhatId,WhoId,Status,Priority). 비워두면 ActivityDate, Type이 기본 표시됩니다."/>
+            <property
+                name="columnLabelsCSV"
+                type="String"
+                label="컬럼 레이블 (쉼표 구분, 선택)"
+                description="필드 순서에 맞춰 컬럼 제목을 쉼표로 구분. 생략하면 필드의 기본 레이블을 사용합니다."/>
+            <property
+                name="activityTypes"
+                type="String"
+                label="활동 유형"
+                description="표시할 활동 유형: Task,Event (모두), Task (할일만), Event (이벤트만)"
+                default="Task,Event"/>
+            <property
+                name="maxPreviewRecords"
+                type="Integer"
+                label="카드 미리보기 레코드 수"
+                description="카드에 표시할 최대 레코드 수. 초과 시 '모두 보기' 링크가 표시됩니다. (기본값: 5)"
+                default="5"/>
+            <property
+                name="orderByField"
+                type="String"
+                label="정렬 기준"
+                description="정렬 필드와 방향을 공백으로 구분 (예: ActivityDate DESC, Subject ASC)"
+                default="ActivityDate DESC"/>
+            <property
+                name="showNewButton"
+                type="Boolean"
+                label="새로 만들기 버튼 표시"
+                description="헤더에 새 할일/새 이벤트 버튼을 표시합니다."
+                default="false"/>
+            <property
+                name="showRowActions"
+                type="Boolean"
+                label="행 액션 표시 (편집/삭제)"
+                description="각 행 오른쪽에 편집·삭제 액션 메뉴를 표시합니다."
+                default="false"/>
+            <property
+                name="viewAllTabApiName"
+                type="String"
+                label="모두 보기 탭 API 이름"
+                description="'모두 보기' 클릭 시 이동할 Custom Tab의 API 이름. 설정 시에만 '모두 보기' 링크가 표시됩니다."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

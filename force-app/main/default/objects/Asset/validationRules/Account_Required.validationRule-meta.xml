@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Required</fullName>
+    <active>true</active>
+    <description>거래처 필수 체크</description>
+    <errorConditionFormula>ISBLANK(AccountId)</errorConditionFormula>
+    <errorMessage>거래처는 필수 입력입니다.</errorMessage>
+</ValidationRule>

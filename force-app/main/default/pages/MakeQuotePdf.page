@@ -1,0 +1,683 @@
+<apex:page renderAs="pdf" controller="Ctr_QuotePdfInfo" showHeader="false" sidebar="false"  standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false">
+
+
+<html>
+<head>
+    <style>
+         @page {
+        size:A4;
+        margin: 10mm 10mm 3mm 10mm;
+        }
+        body { font-family: 'Arial Unicode MS'; }
+
+
+        body {
+            font-size: 15px;
+            margin: 15px;
+            line-height: 1.3;
+            padding-bottom: 10px;
+        }
+
+        .title {
+            display: block;
+            font-size: 30px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px auto;
+            padding: 0 10px;
+        }
+        .title::after {
+            content: "";
+            display: block;
+            width: 300px;
+            height: 1px;
+            background-color: black;
+            margin: 10px auto 0 auto;
+        }
+        span.label {
+            display: inline-block;
+            /* width: 150px; */
+            font-weight: bold;
+        }
+
+        .company-info .info-text {
+            max-width: 100%;
+            width: 100%;
+            font-size: 17px;
+            line-height: 1.3;
+            margin-bottom: 5px;
+            box-sizing: border-box;
+        }
+
+        .customer-info{
+            margin-left: 8px;
+            font-size: 17px;
+        }
+
+        .customer-info-text{
+            display: inline-block;
+            border-bottom: 1px solid #444444;
+            padding-bottom: 2px;
+        }
+
+        .table-title{
+            margin-top: 10px;
+        }
+
+
+        .quote-table{
+            padding-bottom: 0;
+            /* background-color: #0080ff; */
+            
+        }
+
+        table {
+            width: 100%;
+            page-break-inside: auto;
+            table-layout: fixed;
+            -fs-table-paginate: paginate;
+            border-collapse: collapse;
+            border-spacing: 0;
+            margin-bottom: 10px;
+        }
+        
+
+        
+        table th {
+            border: none;
+            padding: 6px 6px 6px 6px;
+            text-align: center;
+            border-bottom: 1px dotted #c5c5c5;
+            vertical-align: top;
+            font-size: 15px;
+        }
+
+       table td {
+            border: none;
+            padding: 18px 6px 1px 6px;
+            text-align: center;
+            border-top: none;
+            border-bottom: 1px dotted #c5c5c5;
+            vertical-align: top;
+            font-size: 15px;
+        }
+
+        table td:first-child {
+            padding-right: 2px;
+        }
+        
+        table td:first-child + td {
+            text-align: left;
+            padding-left: 2px;
+        }
+
+        table th {
+            text-align: center;
+            border-top: 2px solid #0080ff;
+            border-bottom: 2px solid #0080ff;
+        }
+        /* 단가, 금액 컬럼은 div로 인라인 스타일로 처리 */
+
+        
+        /* 테이블 헤더/푸터 그룹 설정 */
+        thead {
+            display: table-header-group;
+            page-break-inside: avoid;
+        }
+        
+        tfoot {
+            display: table-footer-group;
+        }
+        
+        thead tr {
+            page-break-inside: avoid;
+            page-break-after: avoid;
+        }
+        
+
+
+        .remark {
+            margin-top: 10px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            white-space: pre-line;
+            line-height: 1.4;
+            page-break-inside: avoid;
+        }
+        .page-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            width: 100%;
+            margin: 0;
+            padding: 2px 0 0 0;
+            text-align: center;
+            font-size: 9px;
+            box-sizing: border-box;
+            border-top: 2px solid #0080ff;
+        }
+        
+        /* 페이지 카운터 설정 */
+        @page {
+            counter-increment: page;
+        }
+        
+        .page-number::before {
+            content: counter(page);
+        }
+        
+        .total-pages::after {
+            content: counter(pages);
+        }
+        .page-break {
+            page-break-before: always;
+        }
+        
+        .terms-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        /* 2단 레이아웃 - 테이블 방식 */
+        .terms {
+            color: #575757;
+            font-size: 10px;
+            line-height: 1.4;
+            text-align: justify;
+        }
+        .terms-table {
+            width: 100%;
+            border: none;
+        }
+        .terms-table td {
+            width: 50%;
+            vertical-align: top;
+            padding: 0 10px 0 0;
+            border: none;
+        }
+        
+        .terms-table td:last-child {
+            padding: 0 0 0 30px;
+        }
+        .terms div {
+            margin-bottom: 8px;
+        }
+        
+        .terms p {
+            margin: 0 0 6px 0;
+        }
+        
+        /* 상세 아이템 스타일 */
+        .detail-sequence {
+            padding-left: 0px;
+        }
+        
+        
+        .detail-item-row td {
+            /* line-height: 1.2; */
+            font-size: 13px;
+            padding-top: 4px;
+        }
+        
+        /* 테이블 행 페이지 브레이크 설정 */
+        tr {
+            page-break-inside: auto;
+        }
+        
+        .main-item-row {
+            page-break-inside: avoid;
+        }
+        
+        .main-item-row td {
+            border-top: none;
+            font-size: 13px;
+
+        }
+        
+        tbody .main-item-row:first-of-type td {
+            border-top: none !important;
+            border-bottom: none !important;
+        }
+        
+        .detail-item-row {
+            page-break-inside: avoid;
+            page-break-before: auto;
+            page-break-after: auto;
+        }
+        
+        tbody {
+            display: table-row-group;
+            page-break-inside: auto;
+        }
+        
+
+        /* Text Area 필드 줄바꿈 처리 */
+        .product-name {
+            white-space: pre-line;
+            line-height: 1.4;
+            width: 100%;
+        }
+
+        /* quote-info 테이블 스타일 */
+        .quote-info-table {
+            width: 100%;
+            border: none;
+            margin-top: 10px;
+        }
+        
+        .quote-info-table td {
+            width: 50%;
+            vertical-align: top;
+            padding: 0;
+            border: none;
+            text-align: left;
+        }
+
+        
+        .quote-info-right {
+            padding-left: 10px;
+        }
+
+
+        .header-section{
+            width: 100%;
+            margin-left: 20px;
+        }
+
+        .logo-company-info-section{
+            width: 100%;
+            display: table;
+            table-layout: fixed;
+        }
+
+        .logo{
+            display: table-cell;
+            width: 60%;
+            padding: 10px;
+            vertical-align: top;
+        }
+
+        .company-info{
+            display: table-cell;
+            width: 50%;
+            padding: 5px;
+            vertical-align: top;
+            position: relative;
+        }
+        
+        .company-info .signature {
+            position: absolute;
+            right: 55px;
+            top: 38%;
+            transform: translateY(-70%);
+            width: 90px;
+            height: 90px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        /* 품목 행과 상세 행 구분 스타일 - 기본 스타일로 통일 */
+        
+        /* 견적 요약 스타일 */
+        .quote-title {
+            text-align: left;
+            font-size: 14.5px;
+            font-weight: bold;
+            padding: 5px 0;
+            border-top: none;
+            border-bottom: none ;
+        }
+
+        /* 옵션에 따른 상세 아이템 숨김 스타일 */
+        .detail-item-row.hidden {
+            display: none;
+        }
+
+        /* 옵션에 따른 단가/금액 숨김 스타일 */
+        .price-hidden {
+            display: none;
+        }
+
+        /* 약관 이미지 페이지 */
+        .terms-page {
+            page-break-before: always;
+        }
+        .terms-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .total-amount-underline {
+            display: inline-block;
+            border-bottom: 1px solid #999;
+            padding-bottom: 2px;
+        }
+        
+        .president-title {
+            font-size: 14px;
+        }
+        .president-name {
+            white-space: pre;
+        }
+        
+        .quote-table{
+            margin-bottom: 5px;
+        }
+
+    </style>
+</head>
+    <body>
+
+    <!-- Page 1 -->
+
+    <div class="title">
+        <apex:outputText rendered="{!lang == 'ENG'}">Quotation</apex:outputText>
+        <apex:outputText rendered="{!lang != 'ENG'}">견&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;적&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;서</apex:outputText>
+    </div>
+
+
+    <div class="header-section">
+            <!-- 로고영역 -->
+        <div class="logo-company-info-section">
+                <div class="logo">        
+                    <apex:image url="{!$Resource.Logo}" style="width: 150px; height: 60px;" />
+                    <div><strong>Flow Solutions Group</strong></div>
+                </div>
+
+
+                <!-- company Info 영역역-->
+                <div class="company-info">
+                        <div class="info-text">
+                            <div>
+                                <apex:outputText rendered="{!lang !='ENG'}">{!companyName}</apex:outputText>
+                                <apex:outputText rendered="{!lang =='ENG'}">{!engCompanyName}</apex:outputText>
+                            </div>
+                            <div>
+                                <apex:outputText rendered="{!lang !='ENG'}">{!address}</apex:outputText>
+                                <apex:outputText rendered="{!lang =='ENG'}">{!engAddress}</apex:outputText>
+                            </div>
+                            <div>
+                                <apex:outputText rendered="{!lang !='ENG'}">TEL : {!tel}</apex:outputText>
+                                <apex:outputText rendered="{!lang =='ENG'}">TEL : {!engTel}</apex:outputText>
+                            </div>
+                            <div>
+                                <apex:outputText rendered="{!lang !='ENG'}">FAX : {!fax}</apex:outputText>
+                                <apex:outputText rendered="{!lang =='ENG'}">FAX : {!engFax}</apex:outputText>
+                            </div>
+                            <div>
+                                <apex:outputText rendered="{!lang !='ENG'}" escape="false">
+                                    <span class="president-title">{!presidentTitle}</span> <span  escape="false" class="president-name">{!presidentNameOnly}</span>
+                                </apex:outputText>
+                                <apex:outputText rendered="{!lang =='ENG'}">{!engPresidentName}</apex:outputText>
+                            </div>
+                        </div>
+                    <div class="signature">
+                        <apex:image url="{!$Resource.Signature}" style="width: 100%; height: 100%;" />
+                    </div>
+                </div>
+        </div>
+
+            <!--quote info Section -->
+
+            <div class="customer-info">
+                <span class="customer-info-text">       
+                    <apex:outputText rendered="{!lang == 'ENG'}">Quotation to &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {!accountName}</apex:outputText>
+                    <apex:outputText rendered="{!lang != 'ENG'}">{!accountName}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;귀중</apex:outputText>
+                </span>
+                <div class="customer-name-text">        
+                    <apex:outputText rendered="{!lang != 'ENG' && NOT(ISBLANK(accountContactName))}">{!accountContactName} {!accountContactTitle}님</apex:outputText>
+                    <apex:outputText rendered="{!lang == 'ENG' && NOT(ISBLANK(accountContactName))}">To {!accountContactName}</apex:outputText>
+
+                </div>
+            </div>
+            <div class="quote-info">
+                <table class="quote-info-table">
+                    <tr>
+                        <td class="quote-info-left">
+                            <div>
+                                <span class="label">
+                                    <apex:outputText rendered="{!lang == 'ENG'}">【&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Quote date&nbsp;&nbsp;&nbsp;&nbsp;】</apex:outputText>
+                                    <apex:outputText rendered="{!lang != 'ENG'}">【&nbsp;&nbsp;견&nbsp;&nbsp;적&nbsp;&nbsp;일&nbsp;&nbsp;자&nbsp;&nbsp;】</apex:outputText>
+                                </span> {!specificationSubmissionDate}
+                            </div>
+                            
+                            <div>
+                                <span class="label">
+                                    <apex:outputText rendered="{!lang == 'ENG'}">【&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Delivery&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;】</apex:outputText>
+                                    <apex:outputText rendered="{!lang != 'ENG'}">【&nbsp;&nbsp;납&nbsp;&nbsp;품&nbsp;&nbsp;기&nbsp;&nbsp;일&nbsp;&nbsp;】</apex:outputText>
+                                </span> {!delivStatus} &nbsp;{!delivTerm}{!delivTermUnit}
+                            </div>                           
+                            
+                            <div>
+                                <span class="label">
+                                    <apex:outputText rendered="{!lang == 'ENG'}">【Delivery&nbsp;condition】</apex:outputText>
+                                    <apex:outputText rendered="{!lang != 'ENG'}">【&nbsp;&nbsp;납&nbsp;&nbsp;품&nbsp;&nbsp;장&nbsp;&nbsp;소&nbsp;&nbsp;】</apex:outputText>
+                                </span> {!deliveryAddress}
+                            </div>
+                            <div>
+                                <span class="label">
+                                    <apex:outputText rendered="{!lang == 'ENG'}">【&nbsp;&nbsp;&nbsp;&nbsp;Prepared by&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;】</apex:outputText>
+                                    <apex:outputText rendered="{!lang != 'ENG'}">【&nbsp;&nbsp;담&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;당&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;자&nbsp;&nbsp;】</apex:outputText>
+                                </span>
+                                <apex:outputText rendered="{!lang != 'ENG'}" value=" {!owner} / {!ownerDepartment}" />
+                                <apex:outputText rendered="{!lang == 'ENG'}" value=" {!ownerEngName}" />
+                            </div>
+                            <br/>
+                            <div style="width:500px"><span class="label"  >
+                                <apex:outputText rendered="{!lang != 'ENG'}">【&nbsp;&nbsp;금&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;액&nbsp;&nbsp;】</apex:outputText>
+                                <apex:outputText rendered="{!lang == 'ENG'}">【&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;】</apex:outputText>
+                                </span> 
+                                <span class="total-amount-underline">
+                                    &nbsp;&nbsp;{!currencyCode} {!formattedTotalAmount}&nbsp;&nbsp;&nbsp;
+                                </span>
+                                <apex:outputText rendered="{!lang == 'ENG'}" > (VAT Excluded)</apex:outputText>
+                                <apex:outputText rendered="{!lang != 'ENG'}"> (부가세 별도)</apex:outputText>
+                            </div>
+                        </td>
+                        <td class="quote-info-right">
+                            <div>
+                                <span class="label">
+                                    <apex:outputText rendered="{!lang == 'ENG'}">【&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Quote No &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;】</apex:outputText>
+                                    <apex:outputText rendered="{!lang != 'ENG'}">【&nbsp;&nbsp;견&nbsp;&nbsp;&nbsp;&nbsp;적&nbsp;&nbsp;&nbsp;&nbsp;번&nbsp;&nbsp;&nbsp;호&nbsp;&nbsp;】</apex:outputText>
+                                </span> {!estRegNo}
+                            </div>
+                            <div>
+                                <span class="label">
+                                    <apex:outputText rendered="{!lang == 'ENG'}">【&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Payment&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;】</apex:outputText>
+                                    <apex:outputText rendered="{!lang != 'ENG'}">【&nbsp;&nbsp;대금&nbsp;&nbsp;지불&nbsp;&nbsp;조건&nbsp;&nbsp;】</apex:outputText>
+                                </span> {!paymentCondition}
+                            </div>
+                            <div>
+                                <span class="label">
+                                    <apex:outputText rendered="{!lang == 'ENG'}">【&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Validity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;】</apex:outputText>
+                                    <apex:outputText rendered="{!lang != 'ENG'}">【&nbsp;&nbsp;견적&nbsp;&nbsp;유효&nbsp;&nbsp;기간&nbsp;&nbsp;】</apex:outputText>
+                                </span>    <apex:outputText rendered="{!lang != 'ENG'}"> 견적 후</apex:outputText>
+                                           <apex:outputText rendered="{!lang == 'ENG'}"> after quotation</apex:outputText> 
+                                {!expireTerm}&nbsp;{!expireTermUnit}
+                            </div>
+                            <div>
+                                <span class="label">
+                                    <apex:outputText rendered="{!lang == 'ENG'}">【&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Currency&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;】</apex:outputText>
+                                </span> <apex:outputText rendered="{!lang == 'ENG'}"> {!currencyCode}</apex:outputText>
+                        </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+    </div>
+    <!-- Table -->
+    <div class="table-title">
+        <apex:outputText rendered="{!lang != 'ENG'}">아래와 같이 견적합니다.</apex:outputText>
+        <apex:outputText rendered="{!lang == 'ENG'}">We are pleased to provide our quotation as follows.</apex:outputText>
+    </div>
+
+    <table class="quote-table">
+        <thead>
+            <tr>
+                <th style="width: 5%; text-align: left;">
+                    <apex:outputText rendered="{!lang == 'ENG'}">No</apex:outputText>
+                    <apex:outputText rendered="{!lang != 'ENG'}">순번</apex:outputText>
+                </th>
+                <th style="width: 42%;">
+                    <apex:outputText rendered="{!lang == 'ENG'}">Description</apex:outputText>
+                    <apex:outputText rendered="{!lang != 'ENG'}">품명 및 규격</apex:outputText>
+                </th>
+                <th style="width: 5%;">
+                    <apex:outputText rendered="{!lang == 'ENG'}">Unit</apex:outputText>
+                    <apex:outputText rendered="{!lang != 'ENG'}">단위</apex:outputText>
+                </th>
+                <th style="width: 5%;">
+                    <apex:outputText rendered="{!lang == 'ENG'}">Q’ty</apex:outputText>
+                    <apex:outputText rendered="{!lang != 'ENG'}">수량</apex:outputText>
+                </th>
+                <th style="width: 13%;">
+                    <apex:outputText rendered="{!lang == 'ENG'}">Unit Price</apex:outputText>
+                    <apex:outputText rendered="{!lang != 'ENG'}">단가</apex:outputText>
+                </th>
+                <th style="width: 18%;">
+                    <apex:outputText rendered="{!lang == 'ENG'}">Amount Price({!currencyCode})</apex:outputText>
+                    <apex:outputText rendered="{!lang != 'ENG'}">금액({!currencyCode})</apex:outputText>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+
+                <tr>
+                    <td colspan="6" class="quote-title">
+                        <apex:outputText value="{!title}" escape="false" />
+                    </td>
+                </tr>
+            
+
+            <apex:repeat value="{!quoteLineItemWrappers}" var="wrapper">
+                <!-- 메인 견적행아이템 -->
+                <tr class="main-item-row">
+                    <td style="text-align: left;">{!wrapper.sequenceNumber}.</td>
+                    <td>
+                        <div class="product-name">
+                            <apex:outputText value="{!wrapper.lineItem.Product_Name__c}" escape="false" />
+                        </div>
+                        <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(wrapper.lineItem.Product_Code__c)) && lang != 'ENG'}" escape="false">
+                            <br/>품목코드 : {!wrapper.lineItem.Product_Code__c}
+                        </apex:outputText>
+                        <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(wrapper.lineItem.Product_Code__c)) && lang == 'ENG'}" escape="false">
+                            <br/>BM No. : {!wrapper.lineItem.Product_Code__c}
+                        </apex:outputText>
+                        <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(wrapper.lineItem.DWG_No__c)) && lang != 'ENG'}" escape="false">
+                            <br/>도면번호 : {!wrapper.lineItem.DWG_No__c}
+                        </apex:outputText>
+                        <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(wrapper.lineItem.DWG_No__c)) && lang == 'ENG'}" escape="false">
+                            <br/>Drawing No. : {!wrapper.lineItem.DWG_No__c}
+                        </apex:outputText>
+                        <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(wrapper.lineItem.Equipment_Item_No__c)) && lang != 'ENG'}" escape="false">
+                            <br/>Equip Item No. : {!wrapper.lineItem.Equipment_Item_No__r.Name}
+                        </apex:outputText>
+                        <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(wrapper.lineItem.Equipment_Item_No__c)) && lang == 'ENG'}" escape="false">
+                            <br/>Equip Item No. : {!wrapper.lineItem.Equipment_Item_No__r.Name}
+                        </apex:outputText>
+                        <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(wrapper.lineItem.Cust_Item_No__c)) && lang != 'ENG'}" escape="false">
+                            <br/>고객자재번호 : {!wrapper.lineItem.Cust_Item_No__c}
+                        </apex:outputText>
+                        <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(wrapper.lineItem.Cust_Item_No__c)) && lang == 'ENG'}" escape="false">
+                            <br/>Customer Material No. : {!wrapper.lineItem.Cust_Item_No__c}
+                        </apex:outputText>
+                        <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(wrapper.lineItem.Repair_No__c))}" escape="false">
+                            <br/>Repair No. : {!wrapper.lineItem.Repair_No__c}
+                        </apex:outputText>
+                        <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(wrapper.lineItem.Remark__c)) && lang != 'ENG'}" escape="false">
+                            <br/>비고 : <div class="product-name">{!wrapper.lineItem.Remark__c}</div>
+                        </apex:outputText>
+                        <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(wrapper.lineItem.Remark__c)) && lang == 'ENG'}" escape="false">
+                            <br/>Remark : <div class="product-name">{!wrapper.lineItem.Remark__c}</div>
+                        </apex:outputText>
+                    </td>
+                    <td><apex:outputText value="{!wrapper.lineItem.Est_Unit__c}" /></td>
+                    <td><apex:outputText value="{!wrapper.formattedQuantity}" /></td>
+                    <td><div style="text-align: right;"><apex:outputText value="{!wrapper.formattedUnitPrice}" rendered="{!OR(NOT(showDetailItems), wrapper.detailItems.size == 0)}" /></div></td>
+                    <td><div style="text-align: right;"><apex:outputText value="{!wrapper.formattedTotalPrice}" /></div></td>
+                </tr>
+                
+                <!-- 견적행아이템 상세들 -->
+                <apex:repeat value="{!wrapper.detailItems}" var="detailItem" rendered="{!showDetailItems}">
+                    <tr class="detail-item-row">
+                        <td class="detail-sequence">{!wrapper.sequenceNumber}.{!detailItem.detailItem.Sort_Order__c}</td>
+                        <td class="detail-content">
+                        <div class="product-name">
+                            <apex:outputText value="{!detailItem.detailItem.Detail_Name__c}" escape="false" />
+                        </div>
+                            <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(detailItem.detailItem.Dwg_Ref__c)) && lang != 'ENG'}" escape="false">
+                                <br/>Dwg.ref : {!detailItem.detailItem.Dwg_Ref__c}
+                            </apex:outputText>
+                            <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(detailItem.detailItem.Dwg_Ref__c)) && lang == 'ENG'}" escape="false">
+                                <br/>Drawing No. : {!detailItem.detailItem.Dwg_Ref__c}
+                            </apex:outputText>
+                            <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(detailItem.detailItem.Detail_Product_Code__c)) && lang != 'ENG'}" escape="false">
+                                <br/>품목코드 : {!detailItem.detailItem.Detail_Product_Code__c}
+                            </apex:outputText>
+                            <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(detailItem.detailItem.Detail_Product_Code__c)) && lang == 'ENG'}" escape="false">
+                                <br/>BM No. : {!detailItem.detailItem.Detail_Product_Code__c}
+                            </apex:outputText>
+                            <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(detailItem.detailItem.Remarks__c)) && lang != 'ENG'}" escape="false">
+                                <br/>비고 : <div class="product-name">{!detailItem.detailItem.Remarks__c}</div>
+                            </apex:outputText>
+                            <apex:outputText rendered="{!showProductNameDetails && NOT(ISBLANK(detailItem.detailItem.Remarks__c)) && lang == 'ENG'}" escape="false">
+                                <br/>Remark : <div class="product-name">{!detailItem.detailItem.Remarks__c}</div>
+                            </apex:outputText>
+                        </td>
+                        <td><apex:outputText value="{!detailItem.detailItem.Unit__c}" /></td>
+                        <td><apex:outputText value="{!detailItem.detailItem.Quantity__c}" /></td>
+                        <td><div style="text-align: right;"><apex:outputText value="{!detailItem.formattedUnitPrice}" rendered="{!showDetailPrices}" /></div></td>
+                        <td><div style="text-align: right;"><apex:outputText value="{!detailItem.formattedTotalPrice}" rendered="{!showDetailPrices}" /></div></td>
+                    </tr>
+                </apex:repeat>
+            </apex:repeat>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="6" style="height: 25px; border: none; padding: 0; line-height: 0; font-size: 0;"></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <!-- Remark -->
+    <apex:outputPanel layout="block" styleClass="remark" rendered="{!NOT(ISBLANK(externalRemarks))}">
+        <apex:outputText >REMARK</apex:outputText> <br/>
+        <apex:outputText value="{!externalRemarks}" escape="false" />
+    </apex:outputPanel>
+
+    <!-- Footer -->
+    <div class="page-footer">
+            <span class="page-number"></span> of <span class="total-pages"></span>
+    </div>
+
+    <!-- 약관 이미지 페이지 (언어별) -->
+    <apex:outputPanel rendered="{!lang != 'ENG'}">
+        <div class="terms-page">
+            <apex:image url="{!$Resource.KorTermAndCondition1}" styleClass="terms-image" />
+        </div>
+    </apex:outputPanel>
+
+    <apex:outputPanel rendered="{!lang == 'ENG'}">
+        <div class="terms-page">
+            <apex:image url="{!$Resource.EngTermAndCondition1}" styleClass="terms-image" />
+        </div>
+        <div class="terms-page">
+            <apex:image url="{!$Resource.EngTermAndCondition2}" styleClass="terms-image" />
+        </div>
+        <div class="terms-page">
+            <apex:image url="{!$Resource.EngTermAndCondition3}" styleClass="terms-image" />
+        </div>
+        <div class="terms-page">
+            <apex:image url="{!$Resource.EngTermAndCondition4}" styleClass="terms-image" />
+        </div>
+        <div class="terms-page">
+            <apex:image url="{!$Resource.EngTermAndCondition5}" styleClass="terms-image" />
+        </div>
+    </apex:outputPanel>
+
+</body>
+</html>
+</apex:page>

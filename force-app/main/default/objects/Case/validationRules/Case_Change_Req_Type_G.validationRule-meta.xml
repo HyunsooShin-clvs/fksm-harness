@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Change_Req_Type_G</fullName>
+    <active>true</active>
+    <description>요청구분을 일반으로 변경할때는 필수값을 입력해야 합니다.</description>
+    <errorConditionFormula>/*요청구분이 일반으로 변경될 경우*/
+  AND(
+    AND(
+      ISPICKVAL(Req_Type__c, &apos;G&apos;),
+      ISCHANGED(Req_Type__c)
+    ),
+    
+   
+    OR(
+      ISBLANK(TRIM(TEXT(Sale_Item_Group__c))),
+      ISBLANK(TRIM(TEXT(Analysys_Dept_Cd2__c))),
+      ISBLANK(TRIM(TEXT(Dept_Cd__c))),
+      ISBLANK(TRIM(TEXT(Toxidade_Yn__c))),
+      ISBLANK(TRIM(TEXT(Inventory_Yn__c))),
+      ISBLANK(TRIM(TEXT(Use_Dt__c))),
+    
+      /* 2. 일반 텍스트 및 날짜 필드 검증 (ISBLANK 사용) */
+      ISBLANK(Item_Cd__c), 
+      ISBLANK(Equip_Item_No__c), 
+      ISBLANK(Due_Dt__c),
+    
+      /* 3. 조회(Lookup) 및 ID 필드 검증 (ISNULL 사용) */
+      ISBLANK(Use_Cust__c),
+      ISBLANK(AccountId)
+    )
+  )</errorConditionFormula>
+    <errorMessage>요청구분을 일반으로 변경할때는 필수값을 입력해야 합니다.</errorMessage>
+</ValidationRule>

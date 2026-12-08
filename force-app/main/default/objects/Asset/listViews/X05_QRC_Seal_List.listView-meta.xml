@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X05_QRC_Seal_List</fullName>
+    <columns>ASSET.NAME</columns>
+    <columns>Item_No__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Dwg_No__c</columns>
+    <columns>BoM__c</columns>
+    <columns>Model__c</columns>
+    <columns>Equipment_Type__c</columns>
+    <columns>Related_Cust__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>F_Use_Cust_Qrc_Div__c</field>
+        <operation>contains</operation>
+        <value>영남</value>
+    </filters>
+    <filters>
+        <field>ASSET.STATUS</field>
+        <operation>equals</operation>
+        <value>신규</value>
+    </filters>
+    <label>05.1 영남QRC Seal List(신규)</label>
+</ListView>

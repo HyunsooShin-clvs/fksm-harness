@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AllProducts</fullName>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>Product_Code__c</columns>
+    <columns>Draw_No__c</columns>
+    <columns>Draw_Sheet_No__c</columns>
+    <columns>Draw_Rev__c</columns>
+    <columns>In_Seal_Type_Code__c</columns>
+    <columns>Inner_Seal_Size__c</columns>
+    <columns>In_Seal_Size_UOM__c</columns>
+    <columns>Sales_Item_Group__c</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>PRODUCT2.CREATED_DATE</columns>
+    <columns>PRODUCT2.LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <label>01. 모든 품목</label>
+</ListView>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X02</fullName>
+    <columns>NAME</columns>
+    <columns>OWNER.LAST_NAME</columns>
+    <columns>Department__c</columns>
+    <columns>Account__c</columns>
+    <columns>Year__c</columns>
+    <columns>Month__c</columns>
+    <columns>Purpose_Amount__c</columns>
+    <columns>Execution_Target_Amount__c</columns>
+    <columns>Accumulated_Performance_Amount__c</columns>
+    <columns>F_Attainment_Rate__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>Month__c</field>
+        <operation>equals</operation>
+        <value>12</value>
+    </filters>
+    <filters>
+        <field>Account__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>03. 이번달/거래처가 있는 목표</label>
+</ListView>

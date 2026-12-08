@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AllOrders</fullName>
+    <columns>ORDERS.ORDER_NUMBER</columns>
+    <columns>So_No__c</columns>
+    <columns>SALES.ACCOUNT.NAME</columns>
+    <columns>Use_Cust__c</columns>
+    <columns>So_Type__c</columns>
+    <columns>ORDERS.EFFECTIVE_DATE</columns>
+    <columns>Sale_Duty__c</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>ORDERS.CREATED_DATE</columns>
+    <columns>ORDERS.LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <label>모든 수주</label>
+</ListView>

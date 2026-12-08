@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Compact_Layout</fullName>
+    <fields>Repair_Req_No__c</fields>
+    <fields>CaseNumber</fields>
+    <fields>AccountId</fields>
+    <fields>Equip_Item_No__c</fields>
+    <fields>Sale_Status__c</fields>
+    <fields>Repair_Status__c</fields>
+    <label>Case Compact Layout</label>
+</CompactLayout>

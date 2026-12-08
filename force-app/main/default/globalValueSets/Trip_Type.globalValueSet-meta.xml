@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>D</fullName>
+        <default>false</default>
+        <label>국내</label>
+    </customValue>
+    <customValue>
+        <fullName>G</fullName>
+        <default>false</default>
+        <label>해외</label>
+    </customValue>
+    <masterLabel>출장구분</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

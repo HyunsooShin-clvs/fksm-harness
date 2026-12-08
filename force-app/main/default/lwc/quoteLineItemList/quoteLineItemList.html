@@ -1,0 +1,166 @@
+<template>
+    <div class="slds-card slds-card_boundary">
+        <lightning-card icon-name={iconName}>
+
+            <div slot="title" class="slds-media slds-media_center">
+                <span class="slds-text-heading_small">{cardTitle}</span>
+            </div>
+
+            <div slot="actions">
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    variant="border-filled"
+                    alternative-text="새로 고침"
+                    title="새로 고침"
+                    onclick={handleRefresh}>
+                </lightning-button-icon>
+            </div>
+
+            <div class="slds-card__body" style="margin-bottom: -9px;">
+
+                <template lwc:if={isLoading}>
+                    <div class="slds-is-relative" style="height: 60px;">
+                        <lightning-spinner alternative-text="로딩 중..." size="small"></lightning-spinner>
+                    </div>
+                </template>
+
+                <template lwc:if={hasError}>
+                    <div class="slds-notify slds-notify_alert slds-alert_error slds-m-around_small" role="alert">
+                        <span class="slds-assistive-text">오류</span>
+                        <lightning-icon
+                            icon-name="utility:error"
+                            alternative-text="오류"
+                            size="x-small"
+                            variant="inverse"
+                            class="slds-m-right_x-small">
+                        </lightning-icon>
+                        <p>{error}</p>
+                    </div>
+                </template>
+
+                <template lwc:if={hasNoRecords}>
+                    <div class="slds-align_absolute-center slds-p-vertical_medium">
+                        <p class="slds-text-body_regular slds-text-color_weak">견적 제품이 없습니다.</p>
+                    </div>
+                </template>
+
+                <template lwc:if={hasRecords}>
+                    <div class="table-scroll-wrapper">
+                        <table class="slds-table slds-table_fixed-layout slds-table_bordered slds-table_resizable-cols">
+                            <colgroup>
+                                <col class="col-rownum" />
+                                <template for:each={_flatColumns} for:item="col">
+                                    <col key={col.key} style={col.colStyle} />
+                                </template>
+                            </colgroup>
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col" rowspan={headerRowspan} class="th-col-header col-rownum-th">
+                                        <div class="slds-th__action slds-text-link_reset">
+                                            <span class="slds-truncate" title="#">#</span>
+                                        </div>
+                                    </th>
+                                    <template for:each={_headerRow1} for:item="hdr">
+                                        <th key={hdr.key}
+                                            scope="col"
+                                            class={hdr.thClass}
+                                            colspan={hdr.colspan}
+                                            rowspan={hdr.rowspan}>
+                                            <div class={hdr.contentClass}
+                                                 data-sortfield={hdr.fieldName}
+                                                 onclick={handleSort}>
+                                                <span class="slds-truncate" title={hdr.label}>{hdr.label}</span>
+                                                <template lwc:if={hdr.hasSortIcon}>
+                                                    <lightning-icon icon-name={hdr.sortIconName} size="xx-small" class={hdr.sortIconClass}></lightning-icon>
+                                                </template>
+                                            </div>
+                                            <template lwc:if={hdr.showResize}>
+                                                <span class="slds-resizable">
+                                                    <span class="slds-resizable__handle"
+                                                          data-colkey={hdr.key}
+                                                          onmousedown={handleResizeStart}>
+                                                        <span class="slds-resizable__divider"></span>
+                                                    </span>
+                                                </span>
+                                            </template>
+                                        </th>
+                                    </template>
+                                </tr>
+                                <template lwc:if={hasGroups}>
+                                    <tr class="slds-line-height_reset">
+                                        <template for:each={_headerRow2} for:item="hdr">
+                                            <th key={hdr.key}
+                                                scope="col"
+                                                class={hdr.thClass}>
+                                                <div class={hdr.contentClass}
+                                                     data-sortfield={hdr.fieldName}
+                                                     onclick={handleSort}>
+                                                    <span class="slds-truncate" title={hdr.label}>{hdr.label}</span>
+                                                    <lightning-icon icon-name={hdr.sortIconName} size="xx-small" class={hdr.sortIconClass}></lightning-icon>
+                                                </div>
+                                                <span class="slds-resizable">
+                                                    <span class="slds-resizable__handle"
+                                                          data-colkey={hdr.key}
+                                                          onmousedown={handleResizeStart}>
+                                                        <span class="slds-resizable__divider"></span>
+                                                    </span>
+                                                </span>
+                                            </th>
+                                        </template>
+                                    </tr>
+                                </template>
+                            </thead>
+                            <tbody>
+                                <template for:each={_renderRows} for:item="row">
+                                    <tr key={row.Id} data-recordid={row.Id}>
+                                        <td class="col-rownum-td">
+                                            <span class="slds-truncate">{row._rowNum}</span>
+                                        </td>
+                                        <template for:each={row._cells} for:item="cell">
+                                            <td key={cell.key} data-label={cell.key} class="slds-cell-wrap">
+                                                <template lwc:if={cell.isCellLink}>
+                                                    <button type="button"
+                                                            class="link-cell-btn"
+                                                            data-recordid={cell.linkRecordId}
+                                                            onclick={handleLinkClick}>
+                                                        {cell.urlLabel}
+                                                    </button>
+                                                </template>
+                                                <template lwc:elseif={cell.isCurrency}>
+                                                    <lightning-formatted-number
+                                                        value={cell.value}
+                                                        format-style="currency"
+                                                        currency-code="KRW"
+                                                        minimum-fraction-digits="0">
+                                                    </lightning-formatted-number>
+                                                </template>
+                                                <template lwc:elseif={cell.isDate}>
+                                                    <lightning-formatted-date-time
+                                                        value={cell.value}
+                                                        year="numeric"
+                                                        month="2-digit"
+                                                        day="2-digit">
+                                                    </lightning-formatted-date-time>
+                                                </template>
+                                                <template lwc:elseif={cell.isNumber}>
+                                                    <lightning-formatted-number value={cell.value}></lightning-formatted-number>
+                                                </template>
+                                                <template lwc:elseif={cell.isBoolean}>
+                                                    <lightning-input type="checkbox" checked={cell.value} disabled variant="label-hidden"></lightning-input>
+                                                </template>
+                                                <template lwc:else>
+                                                    {cell.value}
+                                                </template>
+                                            </td>
+                                        </template>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+
+            </div>
+        </lightning-card>
+    </div>
+</template>

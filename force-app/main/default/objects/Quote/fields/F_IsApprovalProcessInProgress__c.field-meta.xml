@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>F_IsApprovalProcessInProgress__c</fullName>
+    <formula>TEXT(Approval_Status__c) == &apos;대기&apos;</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>승인 프로세스 진행중</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

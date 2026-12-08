@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>소문자 들어오면 대문자로 변경</description>
+        <name>Set_Upper_RepCust</name>
+        <label>Set_Upper_RepCust</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Rep_Cust_Cd__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ModUpper</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>등록한 대표거래처의 소문자 및 공백 정리</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>대문자로 변경</description>
+        <name>ModUpper</name>
+        <dataType>String</dataType>
+        <expression>UPPER(TRIM({!$Record.Rep_Cust_Cd__c}))</expression>
+    </formulas>
+    <interviewLabel>거래처_저장전_대표거래처값_보정 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>거래처_저장전_대표거래처값_보정</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Upper_RepCust</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Rep_Cust_Cd__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

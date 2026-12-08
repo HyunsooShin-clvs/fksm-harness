@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inbound_API</fullName>
+    <columns>NAME</columns>
+    <columns>ClassName__c</columns>
+    <columns>StatusCode__c</columns>
+    <columns>Status__c</columns>
+    <columns>Method__c</columns>
+    <columns>Endpoint__c</columns>
+    <columns>RequestTime__c</columns>
+    <columns>RequestBody__c</columns>
+    <columns>ResponseTime__c</columns>
+    <columns>ResponseBody__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>CREATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Log__c.InboundAPI</value>
+    </filters>
+    <filters>
+        <field>ClassName__c</field>
+        <operation>equals</operation>
+        <value>Ctr_UpdateSeal</value>
+    </filters>
+    <label>Inbound API</label>
+</ListView>

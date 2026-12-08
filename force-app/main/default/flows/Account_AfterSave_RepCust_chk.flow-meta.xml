@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>get 해온 거래처가 없거나, 대표거래처코드가 비어있으면 : ERP거래처코드로 치환
+아닐경우 : 그대로</description>
+        <name>IF_Exists_Account</name>
+        <label>IF_Exists_Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>기본 결과</defaultConnectorLabel>
+        <rules>
+            <name>NOT_EXISTS</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_Account.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Rep_Cust_Cd__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UPDATE_RepCustCd</targetReference>
+            </connector>
+            <label>NOT_EXISTS</label>
+        </rules>
+    </decisions>
+    <description>거래처 저장 후 대표거래처 값 CRM에 없는 거래처이거나 빈 값일 경우
+ERP 거래처코드와 동일하게 UPDATE</description>
+    <environments>Default</environments>
+    <interviewLabel>거래처_저장후_대표거래처값_보정 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>거래처_저장후_대표거래처값_보정</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>입력한 &apos;대표거래처코드&apos; 가 &apos;ERP거래처코드&apos; 로 등록된 데이터 찾아오기</description>
+        <name>GET_Account</name>
+        <label>GET_Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>IF_Exists_Account</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Cust_Cd__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Rep_Cust_Cd__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>get 해온 거래처가 없거나, 대표거래처코드가 비어있으면 : ERP거래처코드로 치환</description>
+        <name>UPDATE_RepCustCd</name>
+        <label>UPDATE_RepCustCd</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Rep_Cust_Cd__c</field>
+            <value>
+                <elementReference>$Record.Cust_Cd__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>GET_Account</targetReference>
+        </connector>
+        <object>Account</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>1000</fullName>
+        <default>true</default>
+        <label>1000</label>
+    </customValue>
+    <masterLabel>법인코드</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

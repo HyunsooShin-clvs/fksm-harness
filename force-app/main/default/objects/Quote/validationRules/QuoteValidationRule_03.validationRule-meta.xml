@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QuoteValidationRule_03</fullName>
+    <active>false</active>
+    <description>견적금액이 0원인 경우 견적의 상태를 변경할 수 없습니다.
+초안, 검토완료로 변경 가능</description>
+    <errorConditionFormula>AND(
+   TotalPrice == 0, ISCHANGED(Status),
+      OR (TEXT(Status) == &apos;승인요청&apos;,
+          TEXT(Status) == &apos;고객 제출완료&apos;,
+          TEXT(Status) == &apos;마감&apos;
+      )
+)</errorConditionFormula>
+    <errorMessage>견적금액이 0원인 경우 견적의 상태를 변경할 수 없습니다.</errorMessage>
+</ValidationRule>

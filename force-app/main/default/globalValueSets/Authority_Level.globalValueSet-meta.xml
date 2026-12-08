@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>최종결재권자</fullName>
+        <default>false</default>
+        <label>최종결재권자</label>
+    </customValue>
+    <customValue>
+        <fullName>중간검토자</fullName>
+        <default>false</default>
+        <label>중간검토자</label>
+    </customValue>
+    <customValue>
+        <fullName>실무담당자</fullName>
+        <default>false</default>
+        <label>실무담당자</label>
+    </customValue>
+    <customValue>
+        <fullName>기타</fullName>
+        <default>false</default>
+        <label>기타</label>
+    </customValue>
+    <masterLabel>권한정도</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

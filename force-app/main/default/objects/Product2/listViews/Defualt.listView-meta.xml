@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Defualt</fullName>
+    <booleanFilter>1 OR 2</booleanFilter>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>Product_Code__c</columns>
+    <columns>Item_Nm__c</columns>
+    <columns>PRODUCT2.ACTIVE</columns>
+    <columns>Is_Basic__c</columns>
+    <columns>Is_Basic_AM__c</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>PRODUCT2.CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Is_Basic__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Is_Basic_AM__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>02. 기본 품목</label>
+</ListView>

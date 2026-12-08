@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OpportunityValidationRule_15</fullName>
+    <active>true</active>
+    <description>현재 기회 또는 같은 패키지의 기회 중, 프로젝트와 기회에 등록된 사용처가 다릅니다.</description>
+    <errorConditionFormula>AND(
+ RecordType.DeveloperName == &apos;First_Fit&apos;,
+ AND(
+  ISCHANGED(StageName),
+  OR(
+   TEXT(StageName) == &apos;수주&apos;,
+   TEXT(StageName) == &apos;수주실패&apos;
+  )
+ ),
+ Project__c != null,
+ Use_Cust__c != null,
+ Use_Cust__c != Project__r.Use_Cust__c 
+)</errorConditionFormula>
+    <errorMessage>현재 기회 또는 같은 패키지의 기회 중, 프로젝트와 기회에 등록된 사용처가 다릅니다.</errorMessage>
+</ValidationRule>

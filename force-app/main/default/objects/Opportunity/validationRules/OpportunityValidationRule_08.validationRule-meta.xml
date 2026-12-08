@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OpportunityValidationRule_08</fullName>
+    <active>true</active>
+    <description>올바른 마감유형을 선택하세요.
+OEM Bidding / 프로젝트_예산용 기회의 수주 마감유형은 수주성공 또는 우회수주 입니다.</description>
+    <errorConditionFormula>AND(
+ RecordType.DeveloperName = &apos;First_Fit&apos;,
+ OR(
+  ISCHANGED(StageName),
+  TEXT(StageName) == &apos;수주&apos;
+ ),
+ TEXT(Package__r.Type__c) == &apos;OEM Bidding&apos;,
+ OR(
+  TEXT(CloseType__c) == &apos;OEM 전환&apos;
+ )
+)</errorConditionFormula>
+    <errorMessage>올바른 마감유형을 선택하세요.
+OEM Bidding / 프로젝트_예산용 기회의 수주 마감유형은 수주성공 또는 우회수주 입니다.</errorMessage>
+</ValidationRule>

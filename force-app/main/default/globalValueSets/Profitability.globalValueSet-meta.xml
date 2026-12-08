@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>DCD</fullName>
+        <default>false</default>
+        <label>직접비 이하</label>
+    </customValue>
+    <customValue>
+        <fullName>DCU</fullName>
+        <default>false</default>
+        <label>직접비 이상</label>
+    </customValue>
+    <masterLabel>수익성</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

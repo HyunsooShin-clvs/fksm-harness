@@ -1,0 +1,17 @@
+:host {
+    display: block;
+    padding: var(--lwc-spacingMedium, 1rem);
+}
+
+.repCustAll-header {
+    margin-bottom: var(--lwc-spacingSmall, 0.75rem);
+}
+
+.repCustAll-card {
+    margin-top: 0;
+}
+
+.repCustAll-spinner {
+    height: 10rem;
+    position: relative;
+}

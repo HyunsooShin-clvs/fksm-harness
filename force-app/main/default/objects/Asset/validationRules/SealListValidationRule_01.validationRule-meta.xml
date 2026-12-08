@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SealListValidationRule_01</fullName>
+    <active>true</active>
+    <description>거래처, Seal List 이름, 도면번호, BOM, Company, Item No는 수정할 수 없습니다.</description>
+    <errorConditionFormula>OR(
+    ISCHANGED(AccountId),
+    ISCHANGED(Name),
+    ISCHANGED(BoM__c),
+    ISCHANGED(Company__c),
+    ISCHANGED(Dwg_No__c)
+)</errorConditionFormula>
+    <errorMessage>거래처, Seal List 이름, 도면번호, BOM, Company, Item No는 수정할 수 없습니다.</errorMessage>
+</ValidationRule>

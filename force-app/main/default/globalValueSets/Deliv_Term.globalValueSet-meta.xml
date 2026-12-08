@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>DOM</fullName>
+        <default>false</default>
+        <label>국내운송</label>
+    </customValue>
+    <customValue>
+        <fullName>EXP</fullName>
+        <default>false</default>
+        <label>해외운송</label>
+    </customValue>
+    <masterLabel>물품인도조건</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

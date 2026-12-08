@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CloseType__c</fullName>
+    <label>마감 유형</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>StageName</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>수주성공</fullName>
+                <default>false</default>
+                <label>수주성공</label>
+            </value>
+            <value>
+                <fullName>우회수주</fullName>
+                <default>false</default>
+                <label>우회수주</label>
+            </value>
+            <value>
+                <fullName>OEM 전환</fullName>
+                <default>false</default>
+                <label>OEM 전환</label>
+            </value>
+            <value>
+                <fullName>수주실패</fullName>
+                <default>false</default>
+                <label>수주실패</label>
+            </value>
+            <value>
+                <fullName>OEM 수주실패</fullName>
+                <default>false</default>
+                <label>OEM 수주실패</label>
+            </value>
+            <value>
+                <fullName>EPC 수주실패</fullName>
+                <default>false</default>
+                <label>EPC 수주실패</label>
+            </value>
+            <value>
+                <fullName>No-Bid</fullName>
+                <default>false</default>
+                <label>No-Bid</label>
+            </value>
+            <value>
+                <fullName>견적 요청 후 종료</fullName>
+                <default>false</default>
+                <label>견적 요청 후 종료</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>수주실패</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>OEM 수주실패</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>EPC 수주실패</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>No-Bid</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>견적 요청 후 종료</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주</controllingFieldValue>
+            <valueName>수주성공</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주</controllingFieldValue>
+            <valueName>우회수주</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주</controllingFieldValue>
+            <valueName>OEM 전환</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

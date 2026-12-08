@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QuoteValidationRule_04</fullName>
+    <active>true</active>
+    <description>진행중인 견적의뢰의 상태변경은 Application 팀만 가능합니다.
++ Application 만 수정 가능 + 검토 완료 상태 이상일 경우는 현업도 수정 가능</description>
+    <errorConditionFormula>AND(
+   OR( RecordType.DeveloperName == &apos;Quote_Req&apos;,
+       RecordType.DeveloperName == &apos;NonQuote_Req&apos;),
+   ISCHANGED(Status), 
+   OR( TEXT(Status) == &apos;Application 검토&apos;,
+       TEXT(PRIORVALUE(Status)) == &apos;Application 검토&apos;,
+       AND(
+             TEXT(Status) == &apos;검토완료&apos;,
+             NOT(
+                 OR(TEXT(PRIORVALUE(Status)) == &apos;승인요청&apos;,
+                    TEXT(PRIORVALUE(Status)) == &apos;고객 제출완료&apos;,
+                    TEXT(PRIORVALUE(Status)) == &apos;마감&apos;
+                    )
+                 )
+            )
+     ),
+    $User.Department != &apos;Application팀&apos;,
+    TEXT($User.Department__c) != &apos;FK150143&apos;
+
+)</errorConditionFormula>
+    <errorMessage>진행중인 견적의뢰의 상태변경은 Application 팀만 가능합니다.</errorMessage>
+</ValidationRule>

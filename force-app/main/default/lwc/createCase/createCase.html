@@ -1,0 +1,1031 @@
+<template>
+  <div class="page-container">
+    <!-- 로딩 스피너 -->
+    <lightning-spinner lwc:if={isLoading} alternative-text="처리 중..."></lightning-spinner>
+
+    <!-- Page Content -->
+    <div class="page-content">
+
+      <!-- ────────────────────────────────────── -->
+      <!-- General 섹션들                         -->
+      <!-- ────────────────────────────────────── -->
+      <lightning-layout-item size="12" class="slds-p-horizontal_small slds-m-vertical_x-small">
+            <div class="item-search-section">
+              <div class="item-search-section__header">
+                <lightning-icon icon-name="utility:search" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                <span>품목 조회</span>
+              </div>
+              <div class="item-search-section__body">
+                <div class="slds-grid slds-gutters slds-m-bottom_small">
+                  <div class="slds-col slds-size_3-of-4">
+                    <lightning-input
+                      label="품목코드"
+                      value={itemSearchCode}
+                      onchange={handleItemSearchCodeChange}
+                      placeholder="품목코드를 입력하세요"
+                    ></lightning-input>
+                  </div>
+                  <div class="slds-col slds-size_1-of-4 slds-align-bottom">
+                    <lightning-button
+                      label="조회"
+                      variant="brand"
+                      onclick={handleSearch}
+                      class="slds-m-top_large"
+                    ></lightning-button>
+                  </div>
+                </div>
+
+                <template lwc:if={itemSearchAttempted}>
+                  <template lwc:if={isItemResultValid}>
+                    <div class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_small" role="alert">
+                      <lightning-icon icon-name="utility:success" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                      조회된 건수 : {itemSearchResultCount}개
+                    </div>
+                    <lightning-datatable
+                      key-field="id"
+                      data={itemSearchResult}
+                      columns={itemTableColumns}
+                      selected-rows={selectedItemRowIds}
+                      onrowselection={handleItemRowSelection}
+                      max-row-selection="1"
+                      class="slds-m-bottom_small"
+                    ></lightning-datatable>
+                    <div class="slds-grid slds-grid_align-end">
+                      <lightning-button
+                        label="적용"
+                        variant="brand"
+                        onclick={handleItemApply}
+                        disabled={isItemApplyDisabled}
+                      ></lightning-button>
+                    </div>
+                  </template>
+                  <template lwc:else>
+                    <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                      <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                      조회 결과가 없습니다.
+                    </div>
+                  </template>
+                </template>
+              </div>
+            </div>
+          </lightning-layout-item>
+
+      <!-- 섹션 1: 요청 기본 정보 -->
+      <div class="slds-section slds-is-open">
+        <h3 class="slds-section__title slds-theme_shade section-header">
+          <span class="slds-truncate" title="요청 기본 정보">&nbsp;요청 기본 정보</span>
+        </h3>
+        <div class="slds-section__content">
+          <lightning-layout multiple-rows class="slds-m-around_small section-content">
+            
+            <!-- Row 1: 접수자/요청구분 -->
+             <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <div class="slds-form-element slds-form-element_horizontal">
+                <lightning-record-picker
+                  label="접수자"
+                  object-api-name="User"
+                  variant="label-inline"
+                  value={itemReqPickerValue}
+                  display-info={userDisplayInfo}
+                  onchange={handleItemReqChange}
+                  name="Item_Req__c"
+                  required
+                ></lightning-record-picker>
+              </div>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-combobox
+                label="요청구분"
+                variant="label-inline"
+                value={formData.Req_Type__c}
+                options={requestTypeOptions}
+                name="Req_Type__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-combobox>
+            </lightning-layout-item>
+           
+            
+            <!-- Row 2: 거래처 / 요청일 -->
+             <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <div class="slds-form-element slds-form-element_horizontal">
+                <lightning-record-picker
+                  label="거래처"
+                  object-api-name="Account"
+                  name="AccountId"
+                  value={formData.AccountId}
+                  display-info={accountDisplayInfo}
+                  matching-info={accountMatchingInfo}
+                  onchange={handleAccountChange}
+                  required
+                ></lightning-record-picker>
+              </div>
+            </lightning-layout-item>
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-combobox
+                label="분석처"
+                variant="label-inline"
+                value={formData.Analysys_Dept_Cd2__c}
+                options={analysisCenterOptions}
+                placeholder="--없음--"
+                name="Analysys_Dept_Cd2__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-combobox>
+            </lightning-layout-item>
+
+            <!-- Row 3: 영업담당 / 요청일 -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <div class="slds-form-element slds-form-element_horizontal">
+                <lightning-record-picker
+                  label="영업담당"
+                  object-api-name="User"
+                  value={formData.SalesManager__c}
+                  display-info={userDisplayInfo}
+                  onchange={handleSalesManagerChange}
+                  required
+                ></lightning-record-picker>
+              </div>
+            </lightning-layout-item>
+            
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+              type="date"
+              label="요청일"
+              variant="label-inline"
+              value={formData.Req_Dt__c}
+              name="Req_Dt__c"
+              onchange={handleFieldChange}
+              required
+              ></lightning-input>
+            </lightning-layout-item>
+            
+            <!-- Row 4: 부서 / 현품도착일 -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                label="부서"
+                variant="label-inline"
+                value={departmentLabel}
+                name="Department"
+                readonly
+                required
+              ></lightning-input>
+            </lightning-layout-item>
+           
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                type="date"
+                label="현품 도착일"
+                variant="label-inline"
+                value={formData.Item_Req_Rcpt_Dt__c}
+                name="Item_Req_Rcpt_Dt__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-input>
+            </lightning-layout-item>
+
+            
+            <!-- Row 5: Repair 명세 요구납기일 -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <!-- 여백 -->
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                type="date"
+                label="Repair명세 요구납기일"
+                variant="label-inline"
+                value={formData.Due_Dt__c}
+                name="Due_Dt__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-input>
+            </lightning-layout-item>
+           
+
+          </lightning-layout>
+        </div>
+      </div>
+
+      <!-- 섹션 2: 납기 일정 -->
+      <div class="slds-section slds-is-open">
+        <h3 class="slds-section__title slds-theme_shade section-header">
+          <span class="slds-truncate" title="납기 일정">&nbsp;납기 일정</span>
+        </h3>
+        <div class="slds-section__content">
+          <lightning-layout multiple-rows class="slds-m-around_small section-content">
+
+            <!-- Row 1 -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <div class="slds-form-element slds-form-element_horizontal">
+                <lightning-record-picker
+                  data-id="preOrderPicker"
+                  label="기수주"
+                  object-api-name="OrderProduct__c"
+                  value={formData.Pre_OrderProduct__c}
+                  onchange={handleExistingOrderChange}
+                  display-info={preOrderDisplayInfo}
+                  matching-info={preOrderMatchingInfo}
+                  required={isAsType}
+                ></lightning-record-picker>
+              </div>
+            </lightning-layout-item>
+
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                type="date"
+                label="제품출고 최초 요구납기"
+                variant="label-inline"
+                value={formData.Delivery_Dt__c}
+                name="Delivery_Dt__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-input>
+            </lightning-layout-item>
+
+            <!-- Row 2 -->
+             <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                label="기수주번호"
+                variant="label-inline"
+                value={formData.Pre_So_No__c}
+                name="Pre_So_No__c"
+                readonly
+              ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                type="number"
+                label="ER Job SEQ"
+                variant="label-inline"
+                value={formData.Pre_Job_Seq__c}
+                name="Pre_Job_Seq__c"
+                onchange={handleFieldChange}
+              ></lightning-input>
+            </lightning-layout-item>
+            
+            <!-- Row 3 -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                label="기수주순번"
+                variant="label-inline"
+                value={formData.Pre_So_Seq__c}
+                name="Pre_So_Seq__c"
+                readonly
+              ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                label="ER JOB NO"
+                variant="label-inline"
+                value={formData.Pre_Job_No__c}
+                name="Pre_Job_No__c"
+                onchange={handleFieldChange}
+              ></lightning-input>
+            </lightning-layout-item>
+            
+            <!-- Row 4 -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                label="기수주 Job 출고일"
+                variant="label-inline"
+                value={formData.Pre_Dn_Dt__c}
+                name="Pre_Dn_Dt__c"
+                readonly
+              ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <!-- 여백 -->
+            </lightning-layout-item>
+
+            <!-- Row 5 -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                label="Warranty 대상여부"
+                variant="label-inline"
+                value={warrantyEligibleLabel}
+                name="Warranty_Flag__c"
+                readonly
+              ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <!-- 여백 -->
+            </lightning-layout-item>
+
+          </lightning-layout>
+        </div>
+      </div>
+
+      <!-- 섹션 3: 거래처 / 사용처 / 품목 정보 -->
+      <div class="slds-section slds-is-open">
+        <h3 class="slds-section__title slds-theme_shade section-header">
+          <span class="slds-truncate" title="고객 / 사용처 / 품목 정보">&nbsp; 사용처 / 품목 정보</span>
+        </h3>
+        <div class="slds-section__content">
+          <lightning-layout multiple-rows class="slds-m-around_small section-content">
+
+            <!-- Row 1: 거래처 / Requalification Test -->
+           
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-combobox
+                label="Requalification Test"
+                variant="label-inline"
+                value={formData.Requalification_Test_Yn__c}
+                placeholder="--없음--"
+                options={requalificationTestOptions}
+                name="Requalification_Test_Yn__c"
+                onchange={handleFieldChange}
+              ></lightning-combobox>
+            </lightning-layout-item>
+
+            <!-- Row 2: 사용처 / Requalification Test Cost -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <div class="slds-form-element slds-form-element_horizontal">
+                <lightning-record-picker
+                  label="사용처"
+                  object-api-name="Account"
+                  name="Use_Cust__c"
+                  value={formData.Use_Cust__c}
+                  display-info={accountDisplayInfo}
+                  matching-info={accountMatchingInfo}
+                  onchange={handleUseCustChange}
+                  required
+                ></lightning-record-picker>
+              </div>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                type="number"
+                label="Requalification Test Cost"
+                variant="label-inline"
+                value={formData.Requalification_Test_Cost__c}
+                name="Requalification_Test_Cost__c"
+                onchange={handleFieldChange}
+                disabled={isRequalificationCostDisabled}
+              ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <!-- claude: Use_Cust__c Account의 Use_Cust_Qrc_Div__c label 표시, 저장은 formData.Use_Cust_Qrc_Div__c(API value) -->
+              <lightning-input
+                label="사용처 관할지"
+                variant="label-inline"
+                value={_useCustQrcDivLabel}
+                name="Use_Cust_Qrc_Div__c"
+                readonly
+                required
+              ></lightning-input>
+            </lightning-layout-item>
+
+            <!-- Row 3: 품목코드 / Equip Item No -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <div class="slds-form-element slds-form-element_horizontal">
+                <lightning-record-picker
+                    label="Seal List Item No"
+                    object-api-name="Asset"
+                    name="AssetId"
+                    value={formData.AssetId}
+                    display-info={assetDisplayInfo}
+                    matching-info={assetMatchingInfo}
+                    onchange={handleAssetChange}
+                    required={isAssetRequired}
+                  ></lightning-record-picker>
+                </div>
+            </lightning-layout-item>
+             <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                label="품목코드"
+                variant="label-inline"
+                value={formData.Item_Cd__c}
+                name="Item_Cd__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-input>
+            </lightning-layout-item>
+
+            <!-- Row 4: 품목명 / 유체명 --> 
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                label="고객제출용 Item No"
+                variant="label-inline"
+                value={formData.Equip_Item_No__c}
+                name="Equip_Item_No__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-input>
+            </lightning-layout-item>
+             <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                label="품목명"
+                variant="label-inline"
+                value={formData.Item_Name__c}
+                name="Item_Name__c"
+              ></lightning-input>
+            </lightning-layout-item>
+           
+
+            <!-- Row 5: 영업품목 / 유독성 -->
+             <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                label="유체명"
+                variant="label-inline"
+                value={formData.Fluid_Name__c}
+                name="Fluid_Name__c"
+                onchange={handleFieldChange}
+              ></lightning-input>
+            </lightning-layout-item>
+             <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-combobox
+                label="영업품목그룹"
+                variant="label-inline"
+                value={formData.Sale_Item_Group__c}
+                placeholder="--없음--"
+                options={itemGroupOptions}
+                name="Sale_Item_Group__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-combobox>
+            </lightning-layout-item>
+           
+            <!-- Row 6: MSDS / 고객 Spare Seal 보유 여부 -->
+             <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-combobox
+                label="유독성"
+                variant="label-inline"
+                value={formData.Toxidade_Yn__c}
+                placeholder="--없음--"
+                options={toxicityOptions}
+                name="Toxidade_Yn__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-combobox>
+            </lightning-layout-item>
+             <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-combobox
+                  label="품목"
+                  variant="label-inline"
+                  value={formData.Item__c}
+                  placeholder="--없음--"
+                  options={itemOptions}
+                  name="Item__c"
+                  onchange={handleFieldChange}
+                  required
+                ></lightning-combobox>
+            </lightning-layout-item>
+           
+            <!-- Row 7: 수량 -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                type="number"
+                label="수량"
+                variant="label-inline"
+                value={formData.Req_Qty__c}
+                name="Req_Qty__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-combobox
+                label="고객 Spare Seal 보유 여부"
+                variant="label-inline"
+                value={formData.Inventory_Yn__c}
+                placeholder="--없음--"
+                options={customerSpareSealOptions}
+                name="Inventory_Yn__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-combobox>
+            </lightning-layout-item>
+
+            
+
+          </lightning-layout>
+        </div>
+      </div>
+
+      <!-- 섹션 4: 처리 정보 -->
+      <div class="slds-section slds-is-open">
+        <h3 class="slds-section__title slds-theme_shade section-header">
+          <span class="slds-truncate" title="처리 정보">&nbsp;처리 정보</span>
+        </h3>
+        <div class="slds-section__content">
+          <lightning-layout multiple-rows class="slds-m-around_small section-content">
+
+            <!-- Row 1: Report 제출 / Repair 반납 -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-combobox
+                label="Report 여부"
+                variant="label-inline"
+                value={formData.Report_Yn2__c}
+                placeholder="--없음--"
+                options={reportReissueOptions}
+                name="Report_Yn2__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-combobox>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-combobox
+                label="Repair 반납"
+                variant="label-inline"
+                value={formData.Repair_Return_Yn__c}
+                placeholder="--없음--"
+                options={repairReturnOptions}
+                name="Repair_Return_Yn__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-combobox>
+            </lightning-layout-item>
+
+            <!-- Row 2: Report 요구납기일 / 사진필요 -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-input
+                type="date"
+                label="Report 요구납기일"
+                variant="label-inline"
+                value={formData.Report_Due_Dt__c}
+                name="Report_Due_Dt__c"
+                onchange={handleFieldChange}
+                required={isReportRequiredField}
+              ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-combobox
+                label="사진필요여부"
+                variant="label-inline"
+                value={formData.Photo_Yn__c}
+                placeholder="--없음--"
+                options={photoRequiredOptions}
+                name="Photo_Yn__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-combobox>
+            </lightning-layout-item>
+
+            <!-- Row 3: 상태 / 사용기간 -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-combobox
+                label="영업상태"
+                variant="label-inline"
+                value={formData.Sale_Status__c}
+                placeholder="--없음--"
+                options={statusOptions}
+                name="Sale_Status__c"
+                onchange={handleFieldChange}
+              ></lightning-combobox>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-combobox
+                label="사용기간"
+                variant="label-inline"
+                value={formData.Use_Dt__c}
+                placeholder="--없음--"
+                options={usagePeriodOptions}
+                name="Use_Dt__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-combobox>
+            </lightning-layout-item>
+
+            <!-- Row 4: 원인분석필요유무 / -->
+            <lightning-layout-item size="6" class="slds-p-horizontal_small">
+              <lightning-combobox
+                label="원인분석필요유무"
+                variant="label-inline"
+                value={formData.AnalysisRequiredYn__c}
+                placeholder="--없음--"
+                options={analysisRequiredYnOptions}
+                name="AnalysisRequiredYn__c"
+                onchange={handleFieldChange}
+                required
+              ></lightning-combobox>
+            </lightning-layout-item>
+          </lightning-layout>
+        </div>
+      </div>
+
+      <!-- ────────────────────────────────────── -->
+      <!-- MSDS 파일첨부 섹션 -->
+      <!-- ────────────────────────────────────── -->
+      <div class="slds-section slds-is-open">
+        <h3 class="slds-section__title slds-theme_shade section-header">
+          <span class="slds-truncate" title="MSDS 파일첨부">&nbsp;MSDS 파일첨부</span>
+        </h3>
+        <div class="slds-section__content">
+          <div class="slds-m-around_small">
+            <lightning-file-upload
+                label="파일 선택 (최대 10개)"
+                name="fileUploader"
+                accept={acceptedFormats}
+                record-id={myRecordId}
+                onuploadfinished={handleUploadFinished}
+                onclick={handleFileClick}
+                multiple>
+            </lightning-file-upload>
+            <template lwc:if={uploadedFiles.length}>
+              <div class="file-table slds-m-top_x-small">
+                <div class="file-table-header">
+                  <div class="th action-col"></div>
+                  <div class="th icon-col"></div>
+                  <div class="th name-col">파일명</div>
+                  <div class="th size-col">크기</div>
+                  <div class="th date-col">업로드일</div>
+                </div>
+                <template for:each={uploadedFiles} for:item="f">
+                  <div key={f.contentDocumentId} data-doc-id={f.contentDocumentId} ondeleted={handleFileDeleted}>
+                    <c-file-foldering-item file={f}></c-file-foldering-item>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+
+      <!-- ────────────────────────────────────── -->
+      <!-- AS 내역 섹션들 (요청유형 = AS일 때만 표시) -->
+      <!-- ────────────────────────────────────── -->
+      <template lwc:if={isAsType}>
+
+        <!-- 섹션 5: 불만내용 -->
+        <div class="slds-section slds-is-open">
+          <h3 class="slds-section__title slds-theme_shade section-header">
+            <span class="slds-truncate" title="불만내용">&nbsp;불만내용</span>
+          </h3>
+          <div class="slds-section__content">
+            <lightning-layout multiple-rows class="slds-m-around_small section-content">
+
+              <!-- Row 1: 불만내용구분 / 불만접수원 -->
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-combobox
+                  label="불만내용구분"
+                  variant="label-inline"
+                  value={formData.Claim_Type__c}
+                  placeholder="--없음--"
+                  options={complaintCategoryOptions}
+                  name="Claim_Type__c"
+                  required={isAsType}
+                  onchange={handleFieldChange}
+                ></lightning-combobox>
+              </lightning-layout-item>
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-combobox
+                  label="불만접수원"
+                  variant="label-inline"
+                  value={formData.Claim_Rcpt_From__c}
+                  placeholder="--없음--"
+                  options={complaintSourceOptions}
+                  name="Claim_Rcpt_From__c"
+                  required={isAsType}
+                  onchange={handleFieldChange}
+                ></lightning-combobox>
+              </lightning-layout-item>
+
+              <!-- Row 2: 불만발생시점 / 불만심각도 -->
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-combobox
+                  label="불만발생시점"
+                  variant="label-inline"
+                  value={formData.Claim_Issue_Time__c}
+                  placeholder="--없음--"
+                  options={complaintTimingOptions}
+                  name="Claim_Issue_Time__c"
+                  required={isAsType}
+                  onchange={handleFieldChange}
+                ></lightning-combobox>
+              </lightning-layout-item>
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-combobox
+                  label="불만심각도"
+                  variant="label-inline"
+                  value={formData.Claim_Serious_Degree__c}
+                  placeholder="--없음--"
+                  options={complaintSeverityOptions}
+                  name="Claim_Serious_Degree__c"
+                  required={isAsType}
+                  onchange={handleFieldChange}
+                ></lightning-combobox>
+              </lightning-layout-item>
+
+              <!-- Row 3: AS 출장 요구 여부 -->
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-combobox
+                  label="AS 출장 요구 여부"
+                  variant="label-inline"
+                  value={formData.Cust_Visit_Req__c}
+                  placeholder="--없음--"
+                  options={visitRequiredOptions}
+                  name="Cust_Visit_Req__c"
+                  required={isAsType}
+                  onchange={handleFieldChange}
+                ></lightning-combobox>
+              </lightning-layout-item>
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <!-- 여백 -->
+              </lightning-layout-item>
+
+              <!-- Row 4: 불만내용 (전체 너비) -->
+              <lightning-layout-item size="12" class="slds-p-horizontal_small">
+                <lightning-textarea
+                  label="불만내용"
+                  value={formData.Claim_Contents__c}
+                  name="Claim_Contents__c"
+                  required={isAsType}
+                  onchange={handleFieldChange}
+                ></lightning-textarea>
+              </lightning-layout-item>
+
+              <!-- Row 5: 특기사항 (전체 너비) -->
+              <lightning-layout-item size="12" class="slds-p-horizontal_small">
+                <lightning-textarea
+                  label="특기사항"
+                  value={formData.Claim_Remark__c}
+                  name="Claim_Remark__c"
+                  onchange={handleFieldChange}
+                ></lightning-textarea>
+              </lightning-layout-item>
+
+            </lightning-layout>
+          </div>
+        </div>
+
+        <!-- 섹션 7: 비용정산 -->
+        <div class="slds-section slds-is-open">
+          <h3 class="slds-section__title slds-theme_shade section-header">
+            <span class="slds-truncate" title="비용정산">&nbsp;비용정산</span>
+          </h3>
+          <div class="slds-section__content">
+            <lightning-layout multiple-rows class="slds-m-around_small section-content">
+
+              <!-- Row 1: 출장인원 / 출장일수 -->
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-input
+                  type="number"
+                  label="출장인원"
+                  variant="label-inline"
+                  value={formData.Trip_Person_Num__c}
+                  name="Trip_Person_Num__c"
+                  onchange={handleFieldChange}
+                ></lightning-input>
+              </lightning-layout-item>
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-input
+                  type="number"
+                  label="출장일수"
+                  variant="label-inline"
+                  value={formData.Trip_Day__c}
+                  name="Trip_Day__c"
+                  onchange={handleFieldChange}
+                ></lightning-input>
+              </lightning-layout-item>
+
+              <!-- Row 2: 출장인원구분 / 출장구분 -->
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-combobox
+                  label="출장인원구분"
+                  variant="label-inline"
+                  value={formData.Office_Job_Yn__c}
+                  placeholder="--없음--"
+                  options={personnelTypeOptions}
+                  name="Office_Job_Yn__c"
+                  onchange={handleFieldChange}
+                ></lightning-combobox>
+              </lightning-layout-item>
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-combobox
+                  label="출장구분"
+                  variant="label-inline"
+                  value={formData.Trip_Type__c}
+                  placeholder="--없음--"
+                  options={tripTypeOptions}
+                  name="Trip_Type__c"
+                  onchange={handleFieldChange}
+                ></lightning-combobox>
+              </lightning-layout-item>
+
+              <!-- Row 3: 비용정산 여부(필수) / 보상수주 Job No -->
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-combobox
+                  label="비용정산 여부"
+                  variant="label-inline"
+                  value={formData.Charge_Yn__c}
+                  placeholder="--없음--"
+                  options={costSettlementOptions}
+                  name="Charge_Yn__c"
+                  required={isAsType}
+                  onchange={handleFieldChange}
+                ></lightning-combobox>
+              </lightning-layout-item>
+
+            </lightning-layout>
+          </div>
+        </div>
+
+        <!-- 섹션 8: 고객정보 -->
+        <div class="slds-section slds-is-open">
+          <h3 class="slds-section__title slds-theme_shade section-header">
+            <span class="slds-truncate" title="고객정보">&nbsp;고객정보</span>
+          </h3>
+          <div class="slds-section__content">
+            <lightning-layout multiple-rows class="slds-m-around_small section-content">
+
+              <!-- Row 1: 고객 전화번호 / 고객 담당부서 -->
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-input
+                  label="고객 전화번호"
+                  variant="label-inline"
+                  value={formData.Cust_Tel__c}
+                  name="Cust_Tel__c"
+                  onchange={handleFieldChange}
+                ></lightning-input>
+              </lightning-layout-item>
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-input
+                  label="고객 담당부서"
+                  variant="label-inline"
+                  value={formData.Cust_Dept_Nm__c}
+                  name="Cust_Dept_Nm__c"
+                  onchange={handleFieldChange}
+                ></lightning-input>
+              </lightning-layout-item>
+
+              <!-- Row 2: 고객 담당자명 -->
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-input
+                  label="고객 담당자명"
+                  variant="label-inline"
+                  value={formData.Cust_Duty__c}
+                  name="Cust_Duty__c"
+                  onchange={handleFieldChange}
+                ></lightning-input>
+              </lightning-layout-item>
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <!-- 여백 -->
+              </lightning-layout-item>
+
+              <!-- Row 3: 기타요구사항 (전체 너비) -->
+              <lightning-layout-item size="12" class="slds-p-horizontal_small">
+                <lightning-textarea
+                  label="기타 요구사항"
+                  value={formData.Cust_Etc_Remark__c}
+                  name="Cust_Etc_Remark__c"
+                  onchange={handleFieldChange}
+                ></lightning-textarea>
+              </lightning-layout-item>
+
+            </lightning-layout>
+          </div>
+        </div>
+
+        <!-- 섹션 9: 영업팀장 -->
+        <div class="slds-section slds-is-open">
+          <h3 class="slds-section__title slds-theme_shade section-header">
+            <span class="slds-truncate" title="영업담당 의견">&nbsp;영업팀장</span>
+          </h3>
+          <div class="slds-section__content">
+            <lightning-layout multiple-rows class="slds-m-around_small section-content">
+
+              <!-- Row 1: 의견 등록일 / 의견 등록자 -->
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <lightning-input
+                  type="date"
+                  label="의견 등록일"
+                  variant="label-inline"
+                  value={formData.Sales_Mgr_Comment_Dt__c}
+                  name="Sales_Mgr_Comment_Dt__c"
+                  onchange={handleFieldChange}
+                ></lightning-input>
+              </lightning-layout-item>
+              <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                <div class="slds-form-element slds-form-element_horizontal">
+                  <lightning-record-picker
+                    label="의견 등록자"
+                    object-api-name="User"
+                    value={salesMgrPickerValue}
+                    display-info={userDisplayInfo}
+                    onchange={handleSalesMgrChange}
+                  ></lightning-record-picker>
+                </div>
+              </lightning-layout-item>
+
+              <!-- Row 2: 영업담당의견 (전체 너비) -->
+              <lightning-layout-item size="12" class="slds-p-horizontal_small">
+                <lightning-textarea
+                  label="영업담당의견"
+                  value={formData.Sales_Mgr_Comment__c}
+                  name="Sales_Mgr_Comment__c"
+                  onchange={handleFieldChange}
+                ></lightning-textarea>
+              </lightning-layout-item>
+
+            </lightning-layout>
+          </div>
+        </div>
+
+      </template>
+      <!-- / AS 내역 섹션 끝 -->
+
+      <!-- 섹션: Remark -->
+      <div class="slds-section slds-is-open">
+        <h3 class="slds-section__title slds-theme_shade section-header">
+          <span class="slds-truncate" title="Remark">&nbsp;Remark</span>
+        </h3>
+        <div class="slds-section__content">
+          <div class="slds-m-around_small">
+
+            <div class="slds-m-bottom_x-small">
+              <lightning-button
+                label="추가"
+                icon-name="utility:add"
+                onclick={handleAddRemark}
+              ></lightning-button>
+            </div>
+
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+              <thead>
+                <tr class="slds-line-height_reset">
+                  <th scope="col" style="width:140px"><div class="slds-truncate">구분</div></th>
+                  <th scope="col"><div class="slds-truncate">Remark</div></th>
+                  <th scope="col" style="width:150px"><div class="slds-truncate">입력자</div></th>
+                  <th scope="col" style="width:140px"><div class="slds-truncate">입력부서</div></th>
+                  <th scope="col" style="width:50px"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <template for:each={remarkData} for:item="row">
+                  <tr key={row.id} class="slds-hint-parent">
+                    <td data-label="구분">
+                      <lightning-input
+                        variant="label-hidden"
+                        label="구분"
+                        value="영업"
+                        readonly
+                      ></lightning-input>
+                    </td>
+                    <td data-label="Remark">
+                      <lightning-textarea
+                        variant="label-hidden"
+                        label="비고"
+                        value={row.Remark__c}
+                        data-id={row.id}
+                        name="Remark__c"
+                        onchange={handleRemarkChange}
+                      ></lightning-textarea>
+                    </td>
+                    <td data-label="입력자">
+                      <lightning-record-picker
+                        label="입력자"
+                        object-api-name="User"
+                        variant="label-hidden"
+                        value={row.CreatedById}
+                        data-id={row.id}
+                        onchange={handleRemarkOwnerChange}
+                        display-info={userDisplayInfo}
+                      ></lightning-record-picker>
+                    </td>
+                    <td data-label="입력부서">
+                      <lightning-input
+                        label="입력부서"
+                        variant="label-hidden"
+                        value={row._deptLabel}
+                        data-id={row.id}
+                        readonly
+                      ></lightning-input>
+                    </td>
+                    <td>
+                      <lightning-button-icon
+                        icon-name="utility:delete"
+                        variant="bare"
+                        alternative-text="삭제"
+                        data-id={row.id}
+                        onclick={handleDeleteRemark}
+                      ></lightning-button-icon>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Page Footer -->
+    <div class="page-footer">
+      <div class="button-container">
+        <lightning-button
+          variant="destructive-text"
+          label="취소"
+          onclick={handleCancel}
+        ></lightning-button>
+        <lightning-button
+          variant="brand"
+          label="저장"
+          onclick={handleSave}
+        ></lightning-button>
+      </div>
+    </div>
+
+  </div>
+</template>

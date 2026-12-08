@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ProjectValidationRule_02</fullName>
+    <active>true</active>
+    <description>프로젝트 성격구분이 Major이고, 단계가 OEM Bidding인 경우
+수주EPC를 등록해야합니다.</description>
+    <errorConditionFormula>AND(
+ TEXT(Project_Type__c) == &apos;Major&apos;,
+ TEXT(Stage__c) == &apos;OEM Bidding&apos;,
+ EPC__c == null
+)</errorConditionFormula>
+    <errorMessage>프로젝트 성격구분이 Major이고, 단계가 OEM Bidding인 경우
+수주EPC를 등록해야합니다.</errorMessage>
+</ValidationRule>

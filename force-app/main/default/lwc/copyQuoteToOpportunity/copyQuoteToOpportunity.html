@@ -1,0 +1,31 @@
+<template>
+    <header class="slds-modal__header">
+        <div class="slds-grid slds-grid_align-center slds-text-heading_medium">동기화</div>
+    </header>
+
+    <template lwc:if={noSyncing}>
+        <div class="custom-content">
+            <div style="text-align:center;">
+                견적제품 및 견적제품상세 정보를 기회제품 및 기회제품상세에 덮어쓰시겠습니까?
+            </div>
+        </div>
+    </template>
+
+    <template lwc:if={syncing}>
+        <div class="custom-content">
+            <div style="text-align:center;">
+                기회가 이미 다른 견적(<a href={quoteLink} target="_blank">{existingQuoteName}</a>)과 동기화된 상태입니다. 
+                <br>
+                견적제품 및 견적제품상세 정보를 기회제품 및 기회제품상세에 덮어쓰시겠습니까?
+            </div>
+        </div>
+    </template>
+
+    <!-- 취소 및 확인 버튼 -->
+    <div class="slds-modal__footer" style="padding-top: 0px;">
+        <div class="slds-m-top_small">
+            <lightning-button class="slds-m-left_small" variant="neutral" label={label.buttonCancel} onclick={cancelCopy} disabled={isCopying}></lightning-button> 
+            <lightning-button class="slds-m-left_small" variant="brand" label={label.buttonCheck} onclick={doCopy} disabled={isCopying}></lightning-button> 
+        </div>
+    </div>
+</template>

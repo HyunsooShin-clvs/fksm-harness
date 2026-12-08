@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Change_ReportYN</fullName>
+    <active>true</active>
+    <description>Report 여부 바뀌면 Report 요구납기일 필수</description>
+    <errorConditionFormula>AND(
+    NOT(OR(
+        $Profile.Name = &quot;Minimum Access - API Only Integrations&quot;,
+        $Profile.Name = &quot;시스템 관리자&quot;
+    )),    
+
+    OR(
+        ISPICKVAL(Report_Yn2__c, &quot;T&quot;),
+        ISPICKVAL(Report_Yn2__c, &quot;F&quot;)
+    ),
+    ISBLANK(Report_Due_Dt__c)
+)</errorConditionFormula>
+    <errorMessage>Report 제출이 필요한 경우, Report 요구 납기일을 반드시 입력해야합니다.</errorMessage>
+</ValidationRule>

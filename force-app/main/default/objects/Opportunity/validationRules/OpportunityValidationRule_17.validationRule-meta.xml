@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OpportunityValidationRule_17</fullName>
+    <active>false</active>
+    <description>수주성공 단계로 변경 시에 본인의 연결된 견적이 존재해야함
+2026.05.11 KJW - 박정화차장님 요청 - 11번룰이랑 비슷한데 단계변화 X 시에도 가능</description>
+    <errorConditionFormula>AND(
+TEXT(StageName) == &apos;수주&apos;,
+ISCHANGED(CloseType__c),
+TEXT(CloseType__c) == &apos;수주성공&apos;,
+ISBLANK(SyncedQuote__c),
+
+OR(
+  RecordType.DeveloperName == &apos;First_Fit&apos;,
+  RecordType.DeveloperName == &apos;AM_Market&apos;
+)
+
+)</errorConditionFormula>
+    <errorMessage>기회를 &apos;수주&apos; 단계 및 &apos;수주성공&apos; 마감유형으로 변경할 수 없습니다. 최종 견적 정보에 연결된 견적이 없습니다.</errorMessage>
+</ValidationRule>

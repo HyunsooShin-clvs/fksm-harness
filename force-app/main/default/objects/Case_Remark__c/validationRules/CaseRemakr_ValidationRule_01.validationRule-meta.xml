@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CaseRemakr_ValidationRule_01</fullName>
+    <active>true</active>
+    <description>생산비고는 수정할 수 없습니다.</description>
+    <errorConditionFormula>AND(
+  NOT(OR(
+    $Profile.Name = &quot;Minimum Access - API Only Integrations&quot;
+
+  )),
+  TEXT( Div__c ) = &quot;W&quot;,
+
+  OR(
+    ISCHANGED( Remark__c ),
+    ISCHANGED( OwnerId )
+  )
+)</errorConditionFormula>
+    <errorMessage>생산비고는 수정할 수 없습니다.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,20 @@
+<template>
+    <header class="slds-modal__header">
+        <div class="slds-grid slds-grid_align-center slds-text-heading_medium">경쟁사 Seal 등록</div>
+    </header>
+
+    <div class="custom-content slds-m-top_large slds-m-bottom_large">
+        <div style="text-align:center;">
+            {bodyMessage}
+        </div>
+    </div>
+
+    <footer>
+        <div class="slds-modal__footer" style="padding-top: 0px;">
+            <div class="slds-m-top_small">
+                <lightning-button class="slds-m-left_small" variant="neutral" label={label.buttonCancel} onclick={cancelRegistration}></lightning-button> 
+                <lightning-button class="slds-m-left_small" variant="brand" label={label.buttonSave} onclick={saveRecords}></lightning-button> 
+            </div>
+        </div>
+    </footer>
+</template>

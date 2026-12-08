@@ -1,0 +1,337 @@
+<template>
+  <div class="page-container">
+    <lightning-spinner if:true={isLoading} alternative-text="Loading"></lightning-spinner>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1 class="slds-text-heading_large">견적 행 아이템 관리</h1>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-content">
+      <!-- 견적행아이템 세트들 -->
+      <template for:each={processedData} for:item="row" for:index="index">
+        <div key={row.Id} class="quote-item-set">
+          <!-- 세트 헤더 -->
+          <div class="set-header">
+            <span class="set-number">{row.order}</span>
+            <span class="set-title">견적행아이템</span>
+          </div>
+
+          <!-- 상위 견적 테이블 -->
+          <div class="custom-table-container">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+              <thead>
+                <tr class="slds-line-height_reset">
+                  <th class="slds-text-title_caps">순서</th>
+                  <th class="slds-text-title_caps">참조번호</th>
+                  <th class="slds-text-title_caps">품목분류</th>
+                  <th class="slds-text-title_caps">품목코드</th>
+                  <th class="slds-text-title_caps">품목명</th>
+                  <th class="slds-text-title_caps">도면번호</th>
+                  <th class="slds-text-title_caps">Cust Item No.</th>
+                  <th class="slds-text-title_caps">단위</th>
+                  <th class="slds-text-title_caps">수량</th>
+                  <th class="slds-text-title_caps">단가(외화)</th>
+                  <th class="slds-text-title_caps">금액(외화)</th>
+                  <th class="slds-text-title_caps">Repair No</th>
+                  <th class="slds-text-title_caps">비고</th>
+                  <th class="slds-text-title_caps">삭제</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- 메인 행 -->
+                <tr class="main-row" data-row-id={row.Id}>
+                  <td class="slds-cell-wrap">{row.order}</td>
+                  <td class="slds-cell-wrap">
+                    <lightning-input type="text" value={row.referenceNo} onchange={handleFieldChange} data-field="referenceNo" data-row-id={row.Id}> </lightning-input>
+                  </td>
+                  <td class="slds-cell-wrap">
+                    <lightning-combobox
+                      value={row.productCategory}
+                      onchange={handleFieldChange}
+                      data-field="productCategory"
+                      data-row-id={row.Id}
+                      options={productCategoryOptions}
+                      placeholder="분류를 선택하세요"
+                      disabled={row.salesforceId}
+                      required
+                      dropdown-alignment="auto"
+                    >
+                    </lightning-combobox>
+                  </td>
+                  <td class="slds-cell-wrap">
+                    <lightning-input type="text" value={row.productCode} onchange={handleFieldChange} data-field="productCode" data-row-id={row.Id} required> </lightning-input>
+                  </td>
+                  <td class="slds-cell-wrap">
+                    <lightning-input type="text" value={row.productName} onchange={handleFieldChange} data-field="productName" data-row-id={row.Id}> </lightning-input>
+                  </td>
+                  <td class="slds-cell-wrap">
+                    <lightning-input type="text" value={row.drawingNo} onchange={handleFieldChange} data-field="drawingNo" data-row-id={row.Id}> </lightning-input>
+                  </td>
+                  <td class="slds-cell-wrap">
+                    <lightning-input type="text" value={row.custItemNo} onchange={handleFieldChange} data-field="custItemNo" data-row-id={row.Id}> </lightning-input>
+                  </td>
+                  <td class="slds-cell-wrap">
+                    <lightning-combobox
+                      value={row.unit}
+                      onchange={handleFieldChange}
+                      data-field="unit"
+                      data-row-id={row.Id}
+                      options={unitOptions}
+                      placeholder="단위 선택"
+                      dropdown-alignment="auto"
+                    >
+                    </lightning-combobox>
+                  </td>
+                  <td class="slds-cell-wrap">
+                    <lightning-input type="number" value={row.quantity} onchange={handleFieldChange} data-field="quantity" data-row-id={row.Id} required> </lightning-input>
+                  </td>
+                  <td class="slds-cell-wrap">
+                    <lightning-input
+                      type="number"
+                      value={row.unitPrice}
+                      onchange={handleFieldChange}
+                      data-field="unitPrice"
+                      data-row-id={row.Id}
+                      disabled={row.unitPriceDisabled}
+                      required
+                    >
+                    </lightning-input>
+                  </td>
+                  <td class="slds-cell-wrap">
+                    <lightning-input type="number" value={row.totalPrice} onchange={handleFieldChange} data-field="totalPrice" data-row-id={row.Id} read-only="true">
+                    </lightning-input>
+                  </td>
+                  <td class="slds-cell-wrap">
+                    <lightning-input type="text" value={row.repairNo} onchange={handleFieldChange} data-field="repairNo" data-row-id={row.Id}> </lightning-input>
+                  </td>
+                  <td class="slds-cell-wrap">
+                    <lightning-input type="text" value={row.note} onchange={handleFieldChange} data-field="note" data-row-id={row.Id}> </lightning-input>
+                  </td>
+                  <td class="slds-cell-wrap">
+                    <div class="button-group">
+                      <lightning-button-icon icon-name="utility:delete" onclick={deleteRow} data-row-id={row.Id} size="large" title="삭제" variant="bare"> </lightning-button-icon>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 단가정보 행 (토글 가능) -->
+                <tr class="price-info-row">
+                  <td colspan="14" class="slds-cell-wrap">
+                    <div class="price-info-container">
+                      <div class="price-info-header">
+                        <div class="price-info-title">
+                          <h4>단가정보</h4>
+                          <div class="price-info-filters">
+                            <div class="filter-group">
+                              <label class="filter-label">Repurbish Level:</label>
+                              <lightning-combobox
+                                value={row.priceFilters.refurbishLevel}
+                                onchange={handlePriceFilterChange}
+                                data-filter="refurbishLevel"
+                                data-row-id={row.Id}
+                                options={refurbishLevelOptions}
+                                placeholder="전체"
+                                size="small"
+                                dropdown-alignment="auto"
+                              >
+                              </lightning-combobox>
+                            </div>
+                          </div>
+                          <div class="price-info-buttons">
+                            <lightning-button variant="neutral" label="단가조회" icon-name="utility:search" size="small" onclick={searchPriceForRow} data-row-id={row.Id}>
+                            </lightning-button>
+                            <lightning-button-icon icon-name="utility:down" size="medium" onclick={togglePriceInfo} data-row-id={row.Id} title="펼치기/접기" variant="bare">
+                            </lightning-button-icon>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- 단가정보 상세 (토글 상태에 따라 표시) -->
+                      <template if:true={row.priceExpanded}>
+                        <div class="price-details">
+                          <div class="price-info-line">
+                            <span class="price-item"><strong>종전가격:</strong> {row.priceInfo.Previous_Price__c}</span>
+                            <span class="price-item"><strong>기본비용:</strong> {row.priceInfo.Base_Cost__c}</span>
+                            <span class="price-item"><strong>추천판매가:</strong> {row.priceInfo.Suggested_Price__c}</span>
+                            <span class="price-item"><strong>기준일:</strong> {row.priceInfo.Base_Date__c}</span>
+                            <span class="price-item"><strong>예상납기:</strong> {row.priceInfo.Expected_Delivery__c}</span>
+                            <span class="price-item"><strong>Leadtime:</strong> {row.priceInfo.Lead_Time__c}</span>
+                            <span class="price-item"><strong>Repurbish Level:</strong> {row.priceInfo.Refurbish_Level__c}</span>
+                            <span class="price-item"><strong>Reference 유무:</strong> {row.priceInfo.Reference_Flag__c}</span>
+                            <span class="price-item"><strong>재질변경-Oring:</strong> {row.priceInfo.Material_Change_Oring__c}</span>
+                            <span class="price-item"><strong>재질변경 Face:</strong> {row.priceInfo.Material_Change_Face__c}</span>
+                            <span class="price-item"><strong>재질변경 Metal:</strong> {row.priceInfo.Material_Change_Metal__c}</span>
+                          </div>
+                        </div>
+                      </template>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 견적상세 섹션 (각 부모품목별로 항상 표시) -->
+                <tr class="detail-section-row">
+                  <td colspan="14" class="slds-cell-wrap">
+                    <div class="detail-section-container">
+                      <div class="detail-section-header">
+                        <div class="detail-section-title">
+                          <h4>견적상세</h4>
+                          <lightning-button-icon icon-name="utility:down" size="medium" onclick={toggleDetailSection} data-row-id={row.Id} title="펼치기/접기" variant="bare">
+                          </lightning-button-icon>
+                        </div>
+                      </div>
+
+                      <!-- 견적상세 테이블 (토글 상태에 따라 표시) -->
+                      <template if:true={row.detailExpanded}>
+                        <div class="detail-details">
+                          <div class="custom-table-container">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                              <thead>
+                                <tr class="slds-line-height_reset">
+                                  <th class="slds-text-title_caps">순서</th>
+                                  <th class="slds-text-title_caps">Dwg Ref.</th>
+                                  <th class="slds-text-title_caps">품목코드</th>
+                                  <th class="slds-text-title_caps">품목명</th>
+                                  <th class="slds-text-title_caps">단위</th>
+                                  <th class="slds-text-title_caps">수량</th>
+                                  <th class="slds-text-title_caps">단가(외화)</th>
+                                  <th class="slds-text-title_caps">금액(외화)</th>
+                                  <th class="slds-text-title_caps">비고</th>
+                                  <th class="slds-text-title_caps">삭제</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <template for:each={row.details} for:item="detailRow">
+                                  <tr key={detailRow.Id} class="slds-hint-parent">
+                                    <td class="slds-cell-wrap">{detailRow.order}</td>
+                                    <td class="slds-cell-wrap">
+                                      <lightning-input type="text" value={detailRow.dwgRef} onchange={handleDetailFieldChange} data-field="dwgRef" data-row-id={detailRow.Id}>
+                                      </lightning-input>
+                                    </td>
+                                    <td class="slds-cell-wrap">
+                                      <lightning-input
+                                        type="text"
+                                        value={detailRow.productCode}
+                                        onchange={handleDetailFieldChange}
+                                        data-field="productCode"
+                                        data-row-id={detailRow.Id}
+                                        required
+                                      >
+                                      </lightning-input>
+                                    </td>
+                                    <td class="slds-cell-wrap">
+                                      <lightning-input
+                                        type="text"
+                                        value={detailRow.productName}
+                                        onchange={handleDetailFieldChange}
+                                        data-field="productName"
+                                        data-row-id={detailRow.Id}
+                                      >
+                                      </lightning-input>
+                                    </td>
+                                    <td class="slds-cell-wrap">
+                                      <lightning-combobox
+                                        value={detailRow.unit}
+                                        onchange={handleDetailFieldChange}
+                                        data-field="unit"
+                                        data-row-id={detailRow.Id}
+                                        options={unitOptions}
+                                        placeholder="단위 선택"
+                                        dropdown-alignment="auto"
+                                      >
+                                      </lightning-combobox>
+                                    </td>
+                                    <td class="slds-cell-wrap">
+                                      <lightning-input
+                                        type="number"
+                                        value={detailRow.quantity}
+                                        onchange={handleDetailFieldChange}
+                                        data-field="quantity"
+                                        data-row-id={detailRow.Id}
+                                        required
+                                      >
+                                      </lightning-input>
+                                    </td>
+                                    <td class="slds-cell-wrap">
+                                      <lightning-input
+                                        type="number"
+                                        value={detailRow.unitPrice}
+                                        onchange={handleDetailFieldChange}
+                                        data-field="unitPrice"
+                                        data-row-id={detailRow.Id}
+                                        required
+                                      >
+                                      </lightning-input>
+                                    </td>
+                                    <td class="slds-cell-wrap">
+                                      <lightning-input
+                                        type="number"
+                                        value={detailRow.totalPrice}
+                                        onchange={handleDetailFieldChange}
+                                        data-field="totalPrice"
+                                        data-row-id={detailRow.Id}
+                                        read-only="true"
+                                      >
+                                      </lightning-input>
+                                    </td>
+                                    <td class="slds-cell-wrap">
+                                      <lightning-input type="text" value={detailRow.remarks} onchange={handleDetailFieldChange} data-field="remarks" data-row-id={detailRow.Id}>
+                                      </lightning-input>
+                                    </td>
+                                    <td class="slds-cell-wrap">
+                                      <div class="button-group">
+                                        <lightning-button-icon
+                                          icon-name="utility:delete"
+                                          onclick={deleteDetailRow}
+                                          data-row-id={detailRow.Id}
+                                          size="large"
+                                          title="삭제"
+                                          variant="bare"
+                                        >
+                                        </lightning-button-icon>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                </template>
+                              </tbody>
+                            </table>
+                          </div>
+
+                          <!-- 견적상세 행 추가 버튼 -->
+                          <div class="slds-m-top_medium" style="text-align: center">
+                            <lightning-button variant="neutral" label="견적상세 행 추가" icon-name="utility:add" onclick={addDetailRow} data-row-id={row.Id}> </lightning-button>
+                          </div>
+                        </div>
+                      </template>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- 견적행아이템 세트 끝 -->
+      </template>
+
+      <!-- 행 추가 버튼 -->
+      <div class="slds-m-top_medium button-layout">
+        <div class="spacer"></div>
+        <div class="center-section">
+          <lightning-button variant="neutral" label="행 추가" icon-name="utility:add" onclick={addRow}> </lightning-button>
+        </div>
+        <div class="right-section">
+          <!-- 전체 품목별 단가조회 버튼 제거됨 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Page Footer -->
+    <div class="page-footer">
+      <div class="button-container">
+        <lightning-button variant="destructive-text" class="slds-m-right_small" name="close" label={label.buttonClose} onclick={handleClose}></lightning-button>
+        <lightning-button variant="brand" name="save" label={label.buttonSave} onclick={handleSave}></lightning-button>
+      </div>
+    </div>
+  </div>
+</template>

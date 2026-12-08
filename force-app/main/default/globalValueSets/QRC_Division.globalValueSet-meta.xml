@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>010</fullName>
+        <default>false</default>
+        <label>본사</label>
+    </customValue>
+    <customValue>
+        <fullName>020</fullName>
+        <default>false</default>
+        <label>영남 QRC</label>
+    </customValue>
+    <customValue>
+        <fullName>030</fullName>
+        <default>false</default>
+        <label>여수 QRC</label>
+    </customValue>
+    <customValue>
+        <fullName>040</fullName>
+        <default>false</default>
+        <label>대산 QRC</label>
+    </customValue>
+    <masterLabel>QRC구분(S076)</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

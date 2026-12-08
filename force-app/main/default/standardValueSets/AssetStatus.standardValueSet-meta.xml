@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>신규</fullName>
+        <default>true</default>
+        <label>신규</label>
+    </standardValue>
+    <standardValue>
+        <fullName>활성</fullName>
+        <default>false</default>
+        <label>활성</label>
+    </standardValue>
+    <standardValue>
+        <fullName>비활성</fullName>
+        <default>false</default>
+        <label>비활성</label>
+    </standardValue>
+</StandardValueSet>

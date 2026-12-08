@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>So_No__c</columns>
+    <columns>So_Seq__c</columns>
+    <columns>So_Dt__c</columns>
+    <columns>So_Type__c</columns>
+    <columns>Account__c</columns>
+    <columns>Use_Cust__c</columns>
+    <columns>Sale_Duty__c</columns>
+    <columns>Sale_Dept_Cd__c</columns>
+    <columns>Item_Cd__c</columns>
+    <columns>So_Qty__c</columns>
+    <columns>SOAmt__c</columns>
+    <columns>SO_Amt_Loc__c</columns>
+    <columns>Act_So_Amt_Loc__c</columns>
+    <columns>Rev__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>모두</label>
+</ListView>

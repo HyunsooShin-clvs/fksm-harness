@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>F_Month_Diff_Unshipped_Amount__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    NOT(ISBLANK(Prod_End_Dt__c)),
+    
+    (YEAR(TODAY()) - YEAR(Prod_End_Dt__c)) * 12 +
+    (MONTH(TODAY()) - MONTH(Prod_End_Dt__c)),
+
+    /* ProdEndDt 없으면 DeliveryDt 기준 */
+    (YEAR(TODAY()) - YEAR(Delivery_Dt__c)) * 12 +
+    (MONTH(TODAY()) - MONTH(Delivery_Dt__c))
+)</formula>
+    <label>초과개월수(미출고)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

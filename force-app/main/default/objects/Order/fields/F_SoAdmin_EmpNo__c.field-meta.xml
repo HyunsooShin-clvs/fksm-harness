@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>F_SoAdmin_EmpNo__c</fullName>
+    <externalId>false</externalId>
+    <formula>Owner:User.Emp_No__c</formula>
+    <label>수주관리담당사번</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>Repair</fullName>
+        <default>false</default>
+        <label>Repair</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Conversion</fullName>
+        <default>false</default>
+        <label>Conversion</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Upgrade</fullName>
+        <default>false</default>
+        <label>Upgrade</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Spare</fullName>
+        <default>false</default>
+        <label>Spare</label>
+    </standardValue>
+    <standardValue>
+        <fullName>일반</fullName>
+        <default>false</default>
+        <label>일반</label>
+    </standardValue>
+    <standardValue>
+        <fullName>FA</fullName>
+        <default>false</default>
+        <label>FA</label>
+    </standardValue>
+    <standardValue>
+        <fullName>프로젝트_예산용</fullName>
+        <default>false</default>
+        <label>프로젝트_예산용</label>
+    </standardValue>
+    <standardValue>
+        <fullName>프로젝트_구매용</fullName>
+        <default>false</default>
+        <label>프로젝트_구매용</label>
+    </standardValue>
+    <standardValue>
+        <fullName>견적작성 불필요</fullName>
+        <default>false</default>
+        <label>견적작성 불필요</label>
+    </standardValue>
+    <standardValue>
+        <fullName>견적작성 필요</fullName>
+        <default>false</default>
+        <label>견적작성 필요</label>
+    </standardValue>
+</StandardValueSet>

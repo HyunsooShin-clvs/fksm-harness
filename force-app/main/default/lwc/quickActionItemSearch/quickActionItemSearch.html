@@ -1,0 +1,72 @@
+<template>
+  <lightning-spinner lwc:if={isLoading} alternative-text="처리 중..."></lightning-spinner>
+
+  <div class="slds-p-around_medium">
+    <div class="item-search-section">
+      <div class="item-search-section__header">
+        <lightning-icon icon-name="utility:search" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+        <span class="slds-text-heading_small">품목 조회</span>
+      </div>
+
+      <div class="item-search-section__body">
+        <div class="slds-grid slds-gutters slds-m-bottom_small">
+          <div class="slds-col slds-size_3-of-4">
+            <lightning-input
+              label="품목코드"
+              value={itemSearchCode}
+              onchange={handleItemSearchCodeChange}
+              placeholder="품목코드를 입력하세요"
+            ></lightning-input>
+          </div>
+          <div class="slds-col slds-size_1-of-4 slds-align-bottom">
+            <lightning-button
+              label="조회"
+              variant="brand"
+              onclick={handleSearch}
+              class="slds-m-top_large"
+            ></lightning-button>
+          </div>
+        </div>
+
+        <template lwc:if={itemSearchAttempted}>
+          <template lwc:if={isItemResultValid}>
+            <div class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_small" role="alert">
+              <lightning-icon icon-name="utility:success" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+              조회된 건수 : {itemSearchResultCount}개
+            </div>
+            <div class="item-search-section__datatable">
+              <lightning-datatable
+                key-field="id"
+                data={itemSearchResult}
+                columns={itemTableColumns}
+                selected-rows={selectedItemRowIds}
+                onrowselection={handleItemRowSelection}
+                max-row-selection="1"
+              ></lightning-datatable>
+            </div>
+          </template>
+          <template lwc:else>
+            <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+              <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+              조회 결과가 없습니다.
+            </div>
+          </template>
+        </template>
+      </div>
+    </div>
+  </div>
+
+  <div class="slds-grid slds-grid_align-end slds-p-horizontal_medium slds-p-bottom_medium">
+    <lightning-button
+      label="취소"
+      onclick={handleCancel}
+      class="slds-m-right_small"
+    ></lightning-button>
+    <lightning-button
+      label="적용"
+      variant="brand"
+      onclick={handleItemApply}
+      disabled={isItemApplyDisabled}
+    ></lightning-button>
+  </div>
+</template>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OrderProduct__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>수주(사용안함)</label>
+    <referenceTo>OrderProduct__c</referenceTo>
+    <relationshipLabel>고객불만</relationshipLabel>
+    <relationshipName>Case</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

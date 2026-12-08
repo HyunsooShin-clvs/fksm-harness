@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>F_Approval_Line__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( F_Opportunity_RecordType__c == &quot;AM_Market&quot;, 
+   IF( F_AM_ListPrice_Dc_Num__c &lt;= 0.35 ,&quot;팀장&quot;,
+      IF( AND(F_AM_ListPrice_Dc_Num__c &gt; 0.35, F_AM_ListPrice_Dc_Num__c &lt;= 0.45), &quot;팀장-부서장&quot;, &quot;팀장-부서장-본부장&quot;)
+      )
+,  IF( F_Opportunity_RecordType__c == &quot;First_Fit&quot;, 
+	  IF(AND(F_CMT__c&gt;=0, F_DMT__c &gt;=0 ),&quot;팀장&quot;, 
+		IF(AND(F_CMT__c &lt; 0, F_DMT__c &gt;= 0), &quot;팀장-부서장&quot;, &quot;팀장-부서장-본부장&quot;))
+,&quot;&quot;)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>결재선(수식)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

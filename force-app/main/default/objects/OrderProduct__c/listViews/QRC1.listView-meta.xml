@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QRC1</fullName>
+    <columns>NAME</columns>
+    <columns>So_No__c</columns>
+    <columns>So_Seq__c</columns>
+    <columns>Account__c</columns>
+    <columns>Project__c</columns>
+    <columns>So_Status__c</columns>
+    <columns>Item_Cd__c</columns>
+    <columns>So_Qty__c</columns>
+    <columns>SOAmt__c</columns>
+    <columns>Delivery_Dt__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>So_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Sale_Dept_Cd__c</field>
+        <operation>equals</operation>
+        <value>150501</value>
+    </filters>
+    <label>영남QRC</label>
+</ListView>

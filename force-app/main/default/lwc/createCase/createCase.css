@@ -1,0 +1,141 @@
+/* ── 페이지 레이아웃 ──────────────────────────────── */
+.page-container {
+    padding: 0.75rem;
+}
+
+.page-header {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e5e5e5;
+}
+
+.page-header h1 {
+    margin: 0;
+    color: #16325c;
+    font-weight: 300;
+}
+
+.page-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e5e5;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* ── 섹션 ─────────────────────────────────────────── */
+.slds-section {
+    margin-bottom: 0.75rem;
+    border: 1px solid #dddbda;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.section-header {
+    background-color: #f3f3f3;
+    border-bottom: 1px solid #dddbda;
+    color: #3e3e3c;
+    font-weight: bold;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.slds-section__content {
+    padding: 0.5rem 0;
+}
+
+.section-content {
+    padding-bottom: 0.5rem;
+}
+
+/* ── 품목 조회 서브 섹션 ──────────────────────────── */
+.item-search-section {
+    border: 1px solid #aeadac;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+}
+
+.item-search-section__header {
+    display: flex;
+    align-items: center;
+    background-color: #f3f3f3;
+    border-bottom: 1px solid #aeadac;
+    color: #3e3e3c;
+    font-weight: bold;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.item-search-section__badge {
+    margin-left: auto;
+    background-color: #aeadac;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.item-search-section__body {
+    padding: 0.75rem;
+}
+
+/* ── SLDS 라디오 버튼 fieldset 초기화 ────────────── */
+fieldset.slds-form-element {
+    border: none;
+    margin: 0;
+    padding: 0;
+    min-inline-size: unset;
+}
+
+/* ── ER Job Link 버튼 세로 정렬 ───────────────────── */
+.er-job-link-col {
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 0.25rem;
+}
+
+/* ── MSDS 업로드 파일 목록 ────────────────────────── */
+.file-table {
+    border: 1px solid var(--lwc-colorBorderSeparator);
+    border-radius: var(--lwc-borderRadiusMedium);
+    overflow: hidden;
+    overflow-x: auto;
+}
+
+.file-table-header {
+    display: flex;
+    align-items: stretch;
+    background-color: var(--lwc-colorBackgroundAlt);
+    border-bottom: 2px solid var(--lwc-colorBorderSeparator);
+    min-height: 2rem;
+}
+
+.th {
+    position: relative;
+    padding: 0 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--lwc-colorTextLabel);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    user-select: none;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.file-table .action-col { width: 76px;  min-width: 76px; }
+.file-table .icon-col   { width: 32px;  min-width: 32px; }
+.file-table .name-col   { width: 200px; min-width: 80px; overflow: hidden; }
+.file-table .size-col   { width: 65px;  min-width: 45px; }
+.file-table .date-col   { width: 85px;  min-width: 60px; }

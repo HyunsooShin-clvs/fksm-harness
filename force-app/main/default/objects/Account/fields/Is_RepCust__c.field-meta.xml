@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_RepCust__c</fullName>
+    <formula>Cust_Cd__c  =  Rep_Cust_Cd__c</formula>
+    <label>대표거래처</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

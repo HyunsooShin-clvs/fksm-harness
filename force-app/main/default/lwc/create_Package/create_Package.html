@@ -1,0 +1,278 @@
+<template>
+    
+    <!-- 패키지 유형 선택화면 -->
+    <template if:true={isTypePage}>
+        <div class="custom-modal">
+            
+            <!-- Modal Header -->
+            <header class="slds-modal__header">
+                <h2 class="slds-modal__title slds-hyphenate slds-text-heading_medium">새 패키지 생성</h2>
+            </header>
+
+            <!-- Modal Content -->
+            <div class="slds-p-around_small custom-content">
+                <div class="slds-form-element_horizontal">
+                    
+                    <!-- 필드 : 유형 -->
+                    <lightning-radio-group 
+                        name="Type__c"
+                        label={typeLabel}
+                        options={optionType}
+                        type="radio"
+                        value={type}
+                        onchange={handleChange}
+                        style="height: 100px; padding-left: 100px; align-content:center; font-size:15px;"
+                        required>
+                    </lightning-radio-group>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <footer class="slds-modal__footer">
+                <div class="slds-m-top_medium slds-text-align_right">
+                    <lightning-button variant="destructive-text" label={label.buttonCancel} onclick={handleClose}></lightning-button> 
+                    <lightning-button class="slds-m-left_small" variant="brand" label={label.buttonNext} onclick={handleNext}></lightning-button>
+                </div>
+            </footer>
+        </div>
+    </template>
+    
+    
+    <!-- 패키지 생성화면 -->
+    <template if:true={isCreatePage}>
+        <div class="custom-modal">
+            <lightning-spinner if:true={isLoading} size="small" alternative-text="로딩중"></lightning-spinner>
+            
+            <!-- Modal Header -->
+            <div class="slds-modal__header">
+                <h2 class="header slds-modal__title slds-hyphenate slds-text-heading_medium">새 패키지: {type}</h2>
+            </div>
+    
+            <!-- Modal Content -->
+            <div class="slds-p-around_small custom-content">
+    
+                <!-- 패키지 정보 섹션 -->
+                <div class="slds-section slds-is-open">
+                    <h3 class="slds-section__title slds-truncate slds-p-around_x-small slds-theme_shade">패키지 정보</h3>
+                    <div class="slds-section__content">
+                        <lightning-layout multiple-rows>
+    
+                            <!-- Column 1 -->
+                            <lightning-layout-item size="6" padding="horizontal-medium">
+                                
+                                <!-- 필드 : 패키지 이름 -->
+                                <lightning-input 
+                                    label={nameLabel} 
+                                    variant="label-inline" 
+                                    name="Name"
+                                    onchange={handleChange} 
+                                    required>
+                                </lightning-input>
+                                
+                                <!-- 필드 : 프로젝트 -->
+                                <div class="slds-form-element slds-form-element_horizontal">
+                                    <lightning-record-picker
+                                        label={projectLabel}
+                                        object-api-name="Project__c"
+                                        value={projectId}
+                                        onchange={handleChange}
+                                        disabled
+                                        required
+                                    >
+                                    </lightning-record-picker>
+                                </div>
+    
+                                <!-- 필드 : End User -->
+                                <div class="slds-form-element slds-form-element_horizontal">
+                                    <lightning-record-picker
+                                        label={endUserLabel}
+                                        name="Use_Cust__c"
+                                        object-api-name="Account"
+                                        value={useCust}
+                                        onchange={handleChange}
+                                        required
+                                    >
+                                    </lightning-record-picker>
+                                </div>
+    
+                                <!-- 필드 : EPC -->
+                                <div class="slds-form-element slds-form-element_horizontal">
+                                    <lightning-record-picker
+                                        label={epcLabel}
+                                        name="EPC__c"
+                                        object-api-name="Account"
+                                        value={epc}
+                                        onchange={handleChange}
+                                        required={isRequiredEPC}
+                                    >
+                                    </lightning-record-picker>
+                                </div>
+                            </lightning-layout-item>
+                            
+                            <!-- Column 2 -->
+                            <lightning-layout-item size="6" padding="horizontal-medium">
+    
+                                <!-- 필드 : 유형 -->
+                                <div class="slds-form-element slds-form-element_horizontal">
+                                    <lightning-combobox
+                                        label={typeLabel}
+                                        name="Type__c"
+                                        options={optionType}
+                                        placeholder={label.labelPlaceholder}
+                                        value={type}
+                                        onchange={handleChange}
+                                        variant="label-inline"
+                                        required
+                                    >
+                                    </lightning-combobox>
+                                </div>
+    
+                                <!-- 필드 : 단계 -->
+                                <div class="slds-form-element slds-form-element_horizontal">
+                                    <lightning-combobox
+                                        label={stageLabel}
+                                        name="Stage__c"
+                                        options={optionStage}
+                                        placeholder={label.labelPlaceholder}
+                                        value={stageName}
+                                        onchange={handleChange}
+                                        required
+                                    >
+                                    </lightning-combobox>
+                                </div>
+    
+                                <!-- 필드 : 장치구분 -->
+                                <div class="slds-form-element slds-form-element_horizontal">
+                                    <lightning-combobox
+                                        label={equipmentTypeLabel}
+                                        name="Equipment_Type_Package__c"
+                                        options={optionEquipmentType}
+                                        placeholder={label.labelPlaceholder}
+                                        onchange={handleChange}
+                                        required
+                                    >
+                                    </lightning-combobox>
+                                </div>
+    
+                                <!-- 필드 : MR No -->
+                                <lightning-input 
+                                    label={mrNoLabel} 
+                                    variant="label-inline" 
+                                    name="MR_No__c"
+                                    onchange={handleChange}>
+                                </lightning-input> 
+                                
+                                <!-- 필드 : GTEC Quote Ref -->
+                                <lightning-input 
+                                    label={gtecLabel} 
+                                    variant="label-inline" 
+                                    name="GTEC_Quote_Ref__c"
+                                    onchange={handleChange}>
+                                </lightning-input> 
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </div>
+    
+                <!-- 설명정보 섹션 -->
+                <div class="slds-section slds-is-open">
+                    <h3 class="slds-section__title slds-truncate slds-p-around_x-small slds-theme_shade">설명 정보</h3>
+                    <div class="slds-section__content">
+                        <lightning-layout>
+                            <lightning-layout-item size="12" padding="horizontal-medium">
+                                
+                                <!-- 필드 : 설명 -->
+                                <lightning-input 
+                                    label={descriptionLabel} 
+                                    variant="label-inline" 
+                                    name="Description__c"
+                                    onchange={handleChange}>
+                                </lightning-input>
+    
+                                <!-- 필드 : 구분 상세 설명 -->
+                                <lightning-input 
+                                    label={detailDescriptionLabel} 
+                                    variant="label-inline"
+                                    name="Category_Detail_Description__c"
+                                    onchange={handleChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </div>
+    
+                <!-- 장비정보 섹션 -->
+                <div class="slds-section slds-is-open">
+                    <h3 class="slds-section__title slds-truncate slds-p-around_x-small slds-theme_shade">장비 정보</h3>
+                    <div class="slds-section__content">
+                        <lightning-layout multiple-rows="">
+                            
+                            <!-- Column 1 -->
+                            <lightning-layout-item size="6" padding="horizontal-medium">
+                                
+                                <!-- 필드 : Equip Q'ty -->
+                                <lightning-input 
+                                    label={equipQuantityLabel} 
+                                    type="number" 
+                                    variant="label-inline"
+                                    name="Quantity_Equipment__c"
+                                    onchange={handleChange}
+                                    required
+                                    >
+                                </lightning-input>
+                                
+                                <!-- 필드 : Item Q'ty -->
+                                <lightning-input 
+                                    label={itemQuantityLabel} 
+                                    type="number" 
+                                    variant="label-inline" 
+                                    name="Quantity_Item__c"
+                                    onchange={handleChange}
+                                    required
+                                    >
+                                </lightning-input>
+                            </lightning-layout-item>
+    
+                            <!-- Column 2 -->
+                            <lightning-layout-item size="6" padding="horizontal-medium">
+                                
+                                <!-- 필드 : Spare 유무 -->
+                                <div class="slds-form-element slds-form-element_horizontal">
+                                    <lightning-combobox
+                                        label={hasSpareLabel}
+                                        name="Has_Spare__c"
+                                        options={optionHasSpare}
+                                        placeholder={label.labelPlaceholder}
+                                        onchange={handleChange}
+                                        variant="label-inline"
+                                        required={isRequiredHasSpare}
+                                    >
+                                    </lightning-combobox>
+                                </div>
+                                
+                                <!-- 필드 : Spare 상세 -->
+                                <lightning-input 
+                                    label={spareDetailLabel} 
+                                    variant="label-inline" 
+                                    name="Spare_Detail__c"
+                                    onchange={handleChange}>
+                                </lightning-input> 
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Modal Footer -->
+            <div class="slds-modal__footer" style="padding-top: 0px;">
+                
+                <!-- 버튼 영역 -->
+                <div class="slds-m-top_medium slds-text-align_right">
+                    <lightning-button variant="default" label={label.buttonPrevious} onclick={handlePrevious}></lightning-button> 
+                    <lightning-button class="slds-m-left_small" variant="destructive-text" label={label.buttonClose} onclick={handleClose}></lightning-button> 
+                    <lightning-button class="slds-m-left_small" variant="brand" label={label.buttonSave} onclick={handleSave}></lightning-button>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

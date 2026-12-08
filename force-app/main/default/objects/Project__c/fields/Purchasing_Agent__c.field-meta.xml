@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Purchasing_Agent__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>구매 담당자</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>프로젝트 (구매 담당자)</relationshipLabel>
+    <relationshipName>Project_PruchasingAgent</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>New</fullName>
+        <default>true</default>
+        <label>New</label>
+    </customValue>
+    <customValue>
+        <fullName>프로젝트조사</fullName>
+        <default>false</default>
+        <label>프로젝트조사</label>
+    </customValue>
+    <customValue>
+        <fullName>EPC Bidding</fullName>
+        <default>false</default>
+        <label>EPC Bidding</label>
+    </customValue>
+    <customValue>
+        <fullName>OEM Bidding</fullName>
+        <default>false</default>
+        <label>OEM Bidding</label>
+    </customValue>
+    <customValue>
+        <fullName>Holding</fullName>
+        <default>false</default>
+        <label>Holding</label>
+    </customValue>
+    <customValue>
+        <fullName>완료</fullName>
+        <default>false</default>
+        <label>완료</label>
+    </customValue>
+    <customValue>
+        <fullName>프로젝트 조사</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>프로젝트 조사</label>
+    </customValue>
+    <customValue>
+        <fullName>투자취소</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>투자취소</label>
+    </customValue>
+    <masterLabel>프로젝트 단계</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

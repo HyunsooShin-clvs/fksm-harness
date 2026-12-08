@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Related_Account__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>관련 거래처</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>활동</relationshipLabel>
+    <relationshipName>Activity_Account</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

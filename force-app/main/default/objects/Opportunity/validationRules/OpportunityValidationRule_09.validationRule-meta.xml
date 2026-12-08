@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OpportunityValidationRule_09</fullName>
+    <active>true</active>
+    <description>올바른 마감유형을 선택하세요.
+EPC Bidding / 프로젝트_예산용 기회의 수주실패 마감유형은 EPC 수주실패, No-Bid 기타예외 입니다.</description>
+    <errorConditionFormula>AND(
+ RecordType.DeveloperName = &apos;First_Fit&apos;,
+ OR(
+  ISCHANGED(StageName),
+  TEXT(StageName) == &apos;수주실패&apos;
+ ),
+ TEXT(Package__r.Type__c) == &apos;EPC Bidding&apos;,
+ OR(
+  TEXT(CloseType__c) == &apos;수주실패&apos;,
+  TEXT(CloseType__c) == &apos;OEM 수주실패&apos;
+ )
+)</errorConditionFormula>
+    <errorMessage>올바른 마감유형을 선택하세요.
+EPC Bidding / 프로젝트_예산용 기회의 수주실패 마감유형은 EPC 수주실패, No-Bid 기타예외 입니다.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>F_ApprovalStartStep__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+	TEXT(ApprovalProcess_Role__c)==&quot;팀원&quot;, &quot;1&quot;,
+	IF(
+		TEXT(ApprovalProcess_Role__c)==&quot;팀장&quot;, &quot;2&quot;,
+		IF(
+			TEXT(ApprovalProcess_Role__c)==&quot;부서장&quot;, &quot;3&quot;,
+			IF(
+				TEXT(ApprovalProcess_Role__c)==&quot;본부장&quot;, &quot;4&quot;, &quot;N&quot;
+			)
+		)
+	)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>승인프로세스 시작스텝</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>OpptySharingRule01</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>OpptySharingRule01</label>
+        <sharedTo>
+            <roleAndSubordinatesInternal>Head_Of_Business_Division</roleAndSubordinatesInternal>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Head_Of_Business_Division</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

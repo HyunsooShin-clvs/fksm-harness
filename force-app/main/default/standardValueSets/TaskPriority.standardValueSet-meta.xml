@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>상</fullName>
+        <default>false</default>
+        <label>상</label>
+        <highPriority>true</highPriority>
+    </standardValue>
+    <standardValue>
+        <fullName>중</fullName>
+        <default>true</default>
+        <label>중</label>
+        <highPriority>false</highPriority>
+    </standardValue>
+    <standardValue>
+        <fullName>하</fullName>
+        <default>false</default>
+        <label>하</label>
+        <highPriority>false</highPriority>
+    </standardValue>
+</StandardValueSet>

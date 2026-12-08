@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>New</fullName>
+        <default>false</default>
+        <label>New</label>
+    </customValue>
+    <customValue>
+        <fullName>Revision</fullName>
+        <default>false</default>
+        <label>Revision</label>
+    </customValue>
+    <customValue>
+        <fullName>TQ</fullName>
+        <default>false</default>
+        <label>TQ</label>
+    </customValue>
+    <customValue>
+        <fullName>Spec Summary</fullName>
+        <default>false</default>
+        <label>Spec Summary</label>
+    </customValue>
+    <masterLabel>Job Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>신규견적</fullName>
+        <default>false</default>
+        <label>신규견적</label>
+    </customValue>
+    <customValue>
+        <fullName>Revision 견적</fullName>
+        <default>false</default>
+        <label>Revision 견적</label>
+    </customValue>
+    <customValue>
+        <fullName>비교견적</fullName>
+        <default>false</default>
+        <label>비교견적</label>
+    </customValue>
+    <masterLabel>영업견적상태</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

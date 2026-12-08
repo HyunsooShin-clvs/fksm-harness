@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Application_required</fullName>
+    <columns>Project__c</columns>
+    <columns>Est_Reg_No_Pkg__c</columns>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>QUOTE.NAME</columns>
+    <columns>QUOTE.STATUS</columns>
+    <columns>Est_Reg_No_Rev__c</columns>
+    <columns>QUOTE.TOTALPRICE</columns>
+    <columns>App_Man_Id__c</columns>
+    <columns>Application_Expected_Completion_Date__c</columns>
+    <columns>App_Done_Dt__c</columns>
+    <columns>App_Req_Dt__c</columns>
+    <columns>App_Req_Yn__c</columns>
+    <columns>App_Recv_Dt__c</columns>
+    <columns>OPPORTUNITY.OWNER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>App_Req_Yn__c</field>
+        <operation>equals</operation>
+        <value>Y</value>
+    </filters>
+    <label>05. Application 견적 의뢰 접수건</label>
+</ListView>

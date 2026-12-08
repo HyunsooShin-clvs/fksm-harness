@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>150400</fullName>
+        <default>false</default>
+        <label>고객지원팀</label>
+    </customValue>
+    <customValue>
+        <fullName>151212</fullName>
+        <default>false</default>
+        <label>김포QRC</label>
+    </customValue>
+    <customValue>
+        <fullName>150502</fullName>
+        <default>false</default>
+        <label>여수QRC</label>
+    </customValue>
+    <customValue>
+        <fullName>150501</fullName>
+        <default>false</default>
+        <label>영남QRC</label>
+    </customValue>
+    <customValue>
+        <fullName>150503</fullName>
+        <default>false</default>
+        <label>대산QRC</label>
+    </customValue>
+    <masterLabel>분석처(SV15)</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

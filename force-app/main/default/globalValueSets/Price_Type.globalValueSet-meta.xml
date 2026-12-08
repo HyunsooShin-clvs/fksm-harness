@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>New</fullName>
+        <default>false</default>
+        <label>New</label>
+    </customValue>
+    <customValue>
+        <fullName>Refurbish</fullName>
+        <default>false</default>
+        <label>Refurbish</label>
+    </customValue>
+    <masterLabel>Price Type(단가조회)</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

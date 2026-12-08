@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>AAA</fullName>
+        <default>false</default>
+        <label>AAA</label>
+    </customValue>
+    <customValue>
+        <fullName>AA</fullName>
+        <default>false</default>
+        <label>AA</label>
+    </customValue>
+    <customValue>
+        <fullName>A</fullName>
+        <default>false</default>
+        <label>A</label>
+    </customValue>
+    <customValue>
+        <fullName>BBB</fullName>
+        <default>false</default>
+        <label>BBB</label>
+    </customValue>
+    <customValue>
+        <fullName>BB</fullName>
+        <default>false</default>
+        <label>BB</label>
+    </customValue>
+    <customValue>
+        <fullName>B</fullName>
+        <default>false</default>
+        <label>B</label>
+    </customValue>
+    <customValue>
+        <fullName>CCC</fullName>
+        <default>false</default>
+        <label>CCC 이하 (NR포함)</label>
+    </customValue>
+    <masterLabel>신용등급</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LT_Status__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(F_Sales_Item_Group__c, 
+  &quot;M:Pusher Seal&quot;, IF(F_Remain_Days__c&lt;= 30, &quot;긴급 LT 도래&quot;, IF(F_Remain_Days__c&lt;= 60, &quot;기준 LT 도래&quot;, &quot;정상&quot;)),
+  &quot;B:Bellows Seal&quot;, IF(F_Remain_Days__c&lt;= 45, &quot;긴급 LT 도래&quot;, IF(F_Remain_Days__c&lt;= 90, &quot;기준 LT 도래&quot;, &quot;정상&quot;)),
+  &quot;U:Seal Unit&quot;, IF(F_Remain_Days__c&lt;= 45, &quot;긴급 LT 도래&quot;, IF(F_Remain_Days__c&lt;= 90, &quot;기준 LT 도래&quot;, &quot;정상&quot;)),
+  &quot;C:Compressor&quot;, IF(F_Remain_Days__c&lt;= 60, &quot;긴급 LT 도래&quot;, IF(F_Remain_Days__c&lt;= 120, &quot;기준 LT 도래&quot;, &quot;정상&quot;)),
+  &quot;V:Auxiliary&quot;, IF(F_Remain_Days__c&lt;= 45, &quot;긴급 LT 도래&quot;, IF(F_Remain_Days__c&lt;= 90, &quot;기준 LT 도래&quot;, &quot;정상&quot;)),
+  &quot;N:Nuclear&quot;, IF(F_Remain_Days__c&lt;= 90, &quot;긴급 LT 도래&quot;, IF(F_Remain_Days__c&lt;= 180, &quot;기준 LT 도래&quot;, &quot;정상&quot;)),
+  /* 그 외 기본값 (M:Pusher Seal과 동일 기준) */
+  IF(F_Remain_Days__c&lt;= 30, &quot;긴급 LT 도래&quot;, IF(F_Remain_Days__c&lt;= 60, &quot;기준 LT 도래&quot;, &quot;정상&quot;))
+)</formula>
+    <label>LT 상태</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>110</fullName>
+        <default>false</default>
+        <label>현품 미전달</label>
+    </customValue>
+    <customValue>
+        <fullName>120</fullName>
+        <default>false</default>
+        <label>MSDS 미첨부</label>
+    </customValue>
+    <customValue>
+        <fullName>130</fullName>
+        <default>false</default>
+        <label>고객 미반납</label>
+    </customValue>
+    <customValue>
+        <fullName>199</fullName>
+        <default>false</default>
+        <label>영업 완료</label>
+    </customValue>
+    <masterLabel>영업상태(SV27)</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

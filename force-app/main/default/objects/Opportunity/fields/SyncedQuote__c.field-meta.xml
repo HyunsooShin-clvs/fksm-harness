@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SyncedQuote__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>연결된 견적</label>
+    <referenceTo>Quote</referenceTo>
+    <relationshipLabel>기회</relationshipLabel>
+    <relationshipName>SyncedQuote</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

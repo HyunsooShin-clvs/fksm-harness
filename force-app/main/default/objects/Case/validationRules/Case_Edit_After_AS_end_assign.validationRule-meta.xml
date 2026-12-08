@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Edit_After_AS_end_assign</fullName>
+    <active>true</active>
+    <description>(1) 결재 완료 (Approval_Status__c = Approved)
+(2) ERP 연동 완료 ( Confirm = true ) 
+(3) 완료결재승인 = &apos;Y&apos; ( As_End_Assign_Yn__c = Y)
+
+위 경우를 &apos;모두&apos; 만족하는 경우에는 일부 값만 바꿀 수 있다.</description>
+    <errorConditionFormula>AND(
+    Confirm__c == TRUE,
+    ISPICKVAL(As_End_Assign_Yn__c, &quot;Y&quot;),
+				ISPICKVAL(syncStatus__c, &quot;연동 성공&quot;),
+				
+
+    NOT(ISNEW()),
+				
+	NOT(OR(
+        $Profile.Name = &quot;Minimum Access - API Only Integrations&quot;,
+        $Profile.Name = &quot;시스템 관리자&quot;
+    )),
+				
+    NOT(
+        OR(
+            ISCHANGED(Trip_Person_Num__c),
+            ISCHANGED(Trip_Day__c),
+            ISCHANGED(Office_Job_Yn__c),
+            ISCHANGED(Trip_Type__c),
+            ISCHANGED(Sales_Mgr_Comment__c)
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>변경 가능한 필드가 아닙니다.
+(변경 가능 필드: 출장인원, 출장일수, 출장인원구분, 출장구분, 영업팀장의견)</errorMessage>
+</ValidationRule>

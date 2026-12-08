@@ -1,0 +1,423 @@
+<template>
+
+    <!-- 수주 등록화면 -->
+    <template lwc:if={isOrderPage}>
+        <div class="slds-modal__container custom-modal">
+            <lightning-spinner lwc:if={isLoading} size="small" alternative-text="로딩중"></lightning-spinner>
+           
+            <!-- Modal Header -->
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">수주 등록</h2>
+            </header>
+
+
+            <!-- Modal Content -->
+            <div class="slds-p-around_small custom-content">
+
+                <!-- 레코드 정보 영역 -->
+                <div>
+
+                    <!-- 수주 정보 섹션 -->
+                    <div class="slds-section slds-is-open">
+                        <h3 class="slds-section__title slds-truncate slds-p-around_x-small slds-theme_shade">수주 정보</h3>
+                        <div class="slds-section__content">
+                            <lightning-layout multiple-rows>
+                                
+                                <!-- Column 1 -->
+                                <lightning-layout-item size="8" padding="horizontal-medium">
+
+                                    <!-- 프로젝트 관련 정보 -->
+                                    <div class="slds-grid slds-gutters">
+                                        
+                                        <!-- 프로젝트 이름 -->
+                                        <div class="slds-col slds-size_3-of-4">
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <lightning-record-picker
+                                                    label={projectLabel}
+                                                    name="Project__c"
+                                                    object-api-name="Project__c"
+                                                    value={projectId}
+                                                    onchange={handleChange}
+                                                    filter={projectFilter}
+                                                    display-info={projectDisplayInfo}
+                                                  
+                                                >
+                                                </lightning-record-picker>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- 프로젝트 코드 -->
+                                        <div class="slds-col slds-size_1-of-4">
+                                            <lightning-input 
+                                                label={projectCodeLabel}
+                                                variant="label-hidden"
+                                                type="text" 
+                                                value={projectCode}
+                                                disabled>
+                                            </lightning-input>
+                                        </div>
+                                    </div>
+
+                                    <!-- 거래처 관련 정보 -->
+                                    <div class="slds-grid slds-gutters">
+                                        
+                                        <!-- 거래처 -->
+                                        <div class="slds-col slds-size_3-of-4">
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <lightning-record-picker
+                                                    label={accountLabel}
+                                                    name="AccountId"
+                                                    object-api-name="Account"
+                                                    value={accountId}
+                                                    onchange={handleChangeAccount}
+                                                    display-info={accountDisplayInfo}
+                                                    matching-info={accountMatchingInfo}
+                                                    required
+                                                >
+                                                </lightning-record-picker>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- 거래처 코드 -->
+                                        <div class="slds-col slds-size_1-of-4">
+                                            <lightning-input 
+                                                label={accountCodeLabel} 
+                                                variant="label-hidden"
+                                                type="text" 
+                                                value={custCode}
+                                                required
+                                                disabled
+                                                >
+                                            </lightning-input>
+                                        </div>
+                                    </div>
+
+                                    <!-- 중간거래처 관련 정보 -->
+                                    <div class="slds-grid slds-gutters">
+                                        <!-- 중간거래처  -->
+                                        <div class="slds-col slds-size_3-of-4">
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <lightning-record-picker
+                                                    label={midCustLabel}
+                                                    name="Mid_Cust__c"
+                                                    object-api-name="Account"
+                                                    value={midCustId}
+                                                    onchange={handleChangeAccount}
+                                                    display-info={accountDisplayInfo}
+                                                    matching-info={accountMatchingInfo}
+                                                >
+                                                </lightning-record-picker>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- 중간거래처 코드 -->
+                                        <div class="slds-col slds-size_1-of-4">
+                                            <lightning-input 
+                                                label={midCustCodeLabel} 
+                                                variant="label-hidden"
+                                                type="text" 
+                                                value={midCustCode}
+                                                disabled>
+                                            </lightning-input>
+                                        </div>
+                                    </div>
+
+                                    <!-- 사용처 정보 -->
+                                    <div class="slds-grid slds-gutters">
+                                        <!-- 사용처 -->
+                                        <div class="slds-col slds-size_3-of-4">
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <lightning-record-picker
+                                                    label={useCustLabel}
+                                                    name="Use_Cust__c"
+                                                    object-api-name="Account"
+                                                    value={useCustId}
+                                                    onchange={handleChangeAccount}
+                                                    display-info={accountDisplayInfo}
+                                                    matching-info={accountMatchingInfo}
+                                                    required
+                                                >
+                                                </lightning-record-picker>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- 사용처 코드 -->
+                                        <div class="slds-col slds-size_1-of-4">
+                                            <lightning-input 
+                                                label={useCustCodeLabel} 
+                                                variant="label-hidden"
+                                                type="text" 
+                                                value={useCustCode}
+                                                required
+                                                disabled>
+                                            </lightning-input>
+                                        </div>
+                                    </div>
+                                </lightning-layout-item>
+                                
+                                <!-- Column 2 -->
+                                <lightning-layout-item size="4" padding="horizontal-medium">
+                                    
+                                    <!-- 필드 : 수주형태 -->
+                                    <div class="slds-form-element slds-form-element_horizontal">
+                                        <lightning-combobox
+                                            label={soTypeLabel}
+                                            name="So_Type__c"
+                                            options={optionSoType}
+                                            placeholder={label.labelPlaceholder}
+                                            onchange={handleChange}
+                                            required
+                                        >
+                                        </lightning-combobox>
+                                    </div>
+
+                                    <!-- 필드 : 단가구분 -->
+                                    <div class="slds-form-element slds-form-element_horizontal">
+                                        <lightning-combobox
+                                            label={saleDivLabel}
+                                            name="Sale_Div__c"
+                                            options={optionSaleDiv}
+                                            placeholder={label.labelPlaceholder}
+                                            onchange={handleChange}
+                                            required
+                                        >
+                                        </lightning-combobox>
+                                    </div>
+
+                                    <!-- 필드 : 수요코드 -->
+                                    <div class="slds-form-element slds-form-element_horizontal">
+                                        <lightning-combobox
+                                            label={entCodeLabel}
+                                            name="Ent_Cd__c"
+                                            options={optionEntCode}
+                                            placeholder={label.labelPlaceholder}
+                                            onchange={handleChange}
+                                            required
+                                        >
+                                        </lightning-combobox>
+                                    </div>
+
+                                    <!-- 필드 : 사용처 관할지 -->
+                                    <div class="slds-form-element slds-form-element_horizontal">
+                                        <lightning-combobox
+                                            label={qrcDivisionLabel}
+                                            name="QRC_Division__c"
+                                            value={QRCDivision}
+                                            options={optionQRCDivision}
+                                            placeholder={label.labelPlaceholder}
+                                            onchange={handleChange}
+                                            required
+                                        >
+                                        </lightning-combobox>
+                                    </div>
+
+                                    <!-- 수주일자 -->
+                                    <lightning-input 
+                                        label={soDtLabel}
+                                        name="EffectiveDate" 
+                                        variant="label-inline"
+                                        type="date"
+                                        onchange={handleChange}
+                                        required>
+                                    </lightning-input>
+
+                                    <!-- 고객요구 납기 -->
+                                    <lightning-input 
+                                        label={deliveryDtLabel}
+                                        name="Delivery_Dt__c"
+                                        variant="label-inline"
+                                        type="date" 
+                                        onchange={handleChange}
+                                        required>
+                                    </lightning-input>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                    </div>
+
+                    <!-- 환종 정보 섹션 -->
+                    <template lwc:if={isForeignCurrency}>
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title slds-truncate slds-p-around_x-small slds-theme_shade">환종 정보</h3>
+                            <div class="slds-section__content">
+                                <lightning-layout multiple-rows>
+                                    <lightning-layout-item size="6" padding="horizontal-medium">
+                                        
+                                        <!-- 화폐단위 -->
+                                        <div class="slds-form-element slds-form-element_horizontal">
+                                            <lightning-combobox
+                                                label={currencyLabel}
+                                                name="Currency__c"
+                                                value={currency}
+                                                options={optionCurrency}
+                                                placeholder={label.labelPlaceholder}
+                                                onchange={handleChange}
+                                                disabled
+                                            >
+                                            </lightning-combobox>
+                                        </div>
+                                    </lightning-layout-item>
+    
+                                    <lightning-layout-item size="6" padding="horizontal-medium">
+    
+                                        <!-- 환율 -->
+                                        <lightning-input 
+                                            label={currencyRateLabel} 
+                                            variant="label-inline"
+                                            type="text" 
+                                            value={currencyRate}
+                                            disabled
+                                            >
+                                        </lightning-input>
+                                    </lightning-layout-item>
+                                </lightning-layout>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- 담당자 정보 섹션 -->
+                    <div class="slds-section slds-is-open">
+                        <h3 class="slds-section__title slds-truncate slds-p-around_x-small slds-theme_shade">담당자 정보</h3>
+                        <div class="slds-section__content">
+                            <lightning-layout multiple-rows>
+                                <lightning-layout-item size="6" padding="horizontal-medium">
+                                    
+                                    <!-- 담당자 이름 -->
+                                    <div class="slds-form-element slds-form-element_horizontal">
+                                        <lightning-record-picker
+                                            label={soAdminLabel}
+                                            name="OwnerId"
+                                            object-api-name="User"
+                                            value={soAdmin}
+                                            onchange={handleChangeUser}
+                                            required
+                                        >
+                                        </lightning-record-picker>
+                                    </div>
+                                </lightning-layout-item>
+
+                                <lightning-layout-item size="6" padding="horizontal-medium">
+
+                                    <!-- 사번 -->
+                                    <lightning-input 
+                                        label={soAdminNoLabel} 
+                                        variant="label-inline"
+                                        type="text" 
+                                        value={soAdminNo}
+                                        required
+                                        disabled
+                                        >
+                                    </lightning-input>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 수주 품목 정보 영역 -->
+                <h3 class="slds-section__title slds-truncate slds-p-around_x-small slds-theme_shade" style="margin-bottom: 10px;">수주 품목 목록</h3>
+                <div class="datatable-wrapper custom-content" style="height: 360px; overflow-y: auto;">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col" style="width: 2.5rem;">
+                                    <div class="slds-th__action slds-th__action_form">
+                                        <div class="slds-checkbox">
+                                            <input type="checkbox" id="selectAll" onchange={handleSelectAll} />
+                                            <label class="slds-checkbox__label" for="selectAll">
+                                                <span class="slds-checkbox_faux"></span>
+                                                <span class="slds-form-element__label slds-assistive-text">전체선택</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th scope="col"><div class="slds-truncate">품목코드</div></th>
+                                <th scope="col"><div class="slds-truncate">품목명</div></th>
+                                <th scope="col"><div class="slds-truncate">품목</div></th>
+                                <th scope="col"><div class="slds-truncate">Equip Item No</div></th>
+                                <th scope="col"><div class="slds-truncate">수량</div></th>
+                                <th scope="col"><div class="slds-truncate">{priceLabel}</div></th>
+                                <th scope="col"><div class="slds-truncate">{amtLabel}</div></th>
+                                <th scope="col" style="min-width: 220px;"><div class="slds-truncate">Repair No</div></th>
+                                <th scope="col" style="width: 8rem;"><div class="slds-truncate">분석처</div></th>
+                                <th scope="col" style="width: 6rem;"><div class="slds-truncate">QRC 제작여부</div></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={opportunityLineItems} for:item="item">
+                                <tr key={item.OpportunityLineItem__c}>
+                                    <!-- 행 선택 체크박스 -->
+                                    <td>
+                                        <div class="slds-checkbox">
+                                            <input type="checkbox"
+                                                   id={item.OpportunityLineItem__c}
+                                                   data-id={item.OpportunityLineItem__c}
+                                                   checked={item.isSelected}
+                                                   onchange={handleRowCheckbox} />
+                                            <label class="slds-checkbox__label" for={item.OpportunityLineItem__c}>
+                                                <span class="slds-checkbox_faux"></span>
+                                                <span class="slds-form-element__label slds-assistive-text">선택</span>
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><div class="slds-truncate" title={item.Item_Cd__c}>{item.Item_Cd__c}</div></td>
+                                    <td><div class="slds-truncate" title={item.Name}>{item.Name}</div></td>
+                                    <td><div class="slds-truncate" title={item.Product_Name__c}>{item.Product_Name__c}</div></td>
+                                    <td><div class="slds-truncate" title={item.EquipItem_Cd__c}>{item.EquipItem_Cd__c}</div></td>
+                                    <td><div class="slds-truncate">{item.So_Qty__c}</div></td>
+                                    <td><div class="slds-truncate">{item.SOPrice__c}</div></td>
+                                    <td><div class="slds-truncate">{item.SOAmt__c}</div></td>
+                                    <!-- Repair No: Case record-picker로 검색·선택 -->
+                                    <td>
+                                        <lightning-record-picker
+                                            label="Repair/AS"
+                                            variant="label-hidden"
+                                            object-api-name="Case"
+                                            value={item.Case__c}
+                                            filter={caseFilter}
+                                            display-info={caseDisplayInfo}
+                                            matching-info={caseMatchingInfo}
+                                            placeholder="Repair No 검색..."
+                                            data-id={item.OpportunityLineItem__c}
+                                            onchange={handleCaseChange}
+                                        ></lightning-record-picker>
+                                        <!-- Case 자동 맵핑 실패 시 원래 Repair_No__c 텍스트와 오류 안내 표시 -->
+                                        <template lwc:if={item.CaseMappingError}>
+                                            <p class="slds-text-body_small slds-text-color_error" title={item.Repair_No__c}>
+                                                Repair No 데이터가 조회되지 않습니다. (입력값: {item.Repair_No__c})
+                                            </p>
+                                        </template>
+                                    </td>
+                                    <!-- 분석처: 맵핑된 Case의 Analysys_Dept_Cd__c 라벨 표시 (읽기 전용) -->
+                                    <td>
+                                        <div class="slds-truncate" title={item.CaseAnalysisDeptLabel}>{item.CaseAnalysisDeptLabel}</div>
+                                    </td>
+                                    <!-- QRC_Make_Yn__c: Case 맵핑 시 자동 계산, 사용자 수동 수정 가능 -->
+                                    <td>
+                                        <lightning-combobox
+                                            label="QRC 제작여부"
+                                            variant="label-hidden"
+                                            value={item.QRC_Make_Yn__c}
+                                            options={optionQrcMakeYn}
+                                            placeholder="--"
+                                            data-id={item.OpportunityLineItem__c}
+                                            onchange={handleQrcMakeYnChange}
+                                        ></lightning-combobox>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <footer class="slds-modal__footer">
+                <div class="slds-m-top_small slds-m-bottom_medium" style="text-align: center;">
+                    <lightning-button variant="destructive-text" label={label.buttonClose} onclick={handleClose}></lightning-button> 
+                    <lightning-button class="slds-m-left_x-small" variant="brand" label={label.buttonSave} onclick={handleSave}></lightning-button>
+                </div>
+            </footer>
+        </div>
+    </template>
+</template>

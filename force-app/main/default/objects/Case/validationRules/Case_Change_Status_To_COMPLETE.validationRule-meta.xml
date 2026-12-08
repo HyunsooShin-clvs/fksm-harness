@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Change_Status_To_COMPLETE</fullName>
+    <active>false</active>
+    <description>완료 상태로 변경하기 위해서는 수주연동필드와 Report 작성일이 입력되어야 한다.</description>
+    <errorConditionFormula>AND(
+
+    ISPICKVAL(Status, &quot;완료&quot;),
+    NOT(ISPICKVAL(PRIORVALUE(Status), &quot;완료&quot;)),
+
+    OR(
+        NOT(Is_Order_Completed__c),
+        OR(ISBLANK(Report_Attach_Dt__c), ISNULL(Report_Attach_Dt__c))
+    )
+)</errorConditionFormula>
+    <errorMessage>완료 상태로 변경하기 위해서는 수주연동필드와 Report 작성일이 입력되어야 합니다.</errorMessage>
+</ValidationRule>

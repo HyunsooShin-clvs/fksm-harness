@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>내근</fullName>
+        <default>true</default>
+        <label>내근</label>
+    </customValue>
+    <customValue>
+        <fullName>외근</fullName>
+        <default>false</default>
+        <label>외근</label>
+    </customValue>
+    <description>활동구분</description>
+    <masterLabel>활동구분</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

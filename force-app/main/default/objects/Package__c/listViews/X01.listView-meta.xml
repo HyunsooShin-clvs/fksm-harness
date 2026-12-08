@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X01</fullName>
+    <columns>NAME</columns>
+    <columns>Project__c</columns>
+    <columns>EPC__c</columns>
+    <columns>Package_No__c</columns>
+    <columns>Type__c</columns>
+    <columns>Equipment_Type_Package__c</columns>
+    <columns>Stage__c</columns>
+    <columns>Quantity_Item__c</columns>
+    <columns>Quantity_Equipment__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Stage__c</field>
+        <operation>notContain</operation>
+        <value>수주실패,수주성공</value>
+    </filters>
+    <label>06. Open패키지</label>
+</ListView>

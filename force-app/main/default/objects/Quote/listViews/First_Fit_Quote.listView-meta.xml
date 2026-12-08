@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>First_Fit_Quote</fullName>
+    <columns>F_Opportunity_RecordType__c</columns>
+    <columns>QUOTE.RECORDTYPE</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>QUOTE.NAME</columns>
+    <columns>Est_Reg_No_Rev__c</columns>
+    <columns>QUOTE.STATUS</columns>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>F_Quote_No__c</columns>
+    <columns>QUOTE.TOTALPRICE</columns>
+    <columns>Approval_Status__c</columns>
+    <columns>F_Approval_Line__c</columns>
+    <columns>F_Use_Cust_Qrc_Div__c</columns>
+    <columns>OPPORTUNITY.OWNER</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>F_Opportunity_RecordType__c</field>
+        <operation>equals</operation>
+        <value>First_Fit</value>
+    </filters>
+    <label>03. First FIt 기회 견적</label>
+</ListView>

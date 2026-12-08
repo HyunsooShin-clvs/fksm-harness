@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ApprovalProcess_Role__c</fullName>
+    <description>*결재선
+팀원 -&gt; 팀장 -&gt; 부서장 -&gt; 본부장</description>
+    <inlineHelpText>*결재선
+팀원 -&gt; 팀장 -&gt; 부서장 -&gt; 본부장</inlineHelpText>
+    <label>승인프로세스 역할</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>팀원</fullName>
+                <default>false</default>
+                <label>팀원</label>
+            </value>
+            <value>
+                <fullName>팀장</fullName>
+                <default>false</default>
+                <label>팀장</label>
+            </value>
+            <value>
+                <fullName>부서장</fullName>
+                <default>false</default>
+                <label>부서장</label>
+            </value>
+            <value>
+                <fullName>본부장</fullName>
+                <default>false</default>
+                <label>본부장</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

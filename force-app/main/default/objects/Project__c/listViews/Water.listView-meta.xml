@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Water</fullName>
+    <columns>Project_Cd__c</columns>
+    <columns>NAME</columns>
+    <columns>Project_No__c</columns>
+    <columns>Project_Type__c</columns>
+    <columns>Use_Cust__c</columns>
+    <columns>EPC__c</columns>
+    <columns>Stage__c</columns>
+    <columns>AVL__c</columns>
+    <columns>OWNER.LAST_NAME</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Project_Type__c</field>
+        <operation>equals</operation>
+        <value>수처리</value>
+    </filters>
+    <label>04. 수처리 프로젝트</label>
+</ListView>

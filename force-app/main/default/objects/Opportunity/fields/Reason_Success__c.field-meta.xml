@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_Success__c</fullName>
+    <label>수주성공 사유</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>CloseType__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>FKSM 지정</fullName>
+                <default>false</default>
+                <label>FKSM 지정</label>
+            </value>
+            <value>
+                <fullName>최저가 입찰</fullName>
+                <default>false</default>
+                <label>최저가 입찰</label>
+            </value>
+            <value>
+                <fullName>기술 경쟁력/성능</fullName>
+                <default>false</default>
+                <label>기술 경쟁력/성능</label>
+            </value>
+            <value>
+                <fullName>영업 전략 실행 성과</fullName>
+                <default>false</default>
+                <label>영업 전략 실행 성과</label>
+            </value>
+            <value>
+                <fullName>납기/공급 안정성</fullName>
+                <default>false</default>
+                <label>납기/공급 안정성</label>
+            </value>
+            <value>
+                <fullName>프로젝트 실행 능력</fullName>
+                <default>false</default>
+                <label>프로젝트 실행 능력</label>
+            </value>
+            <value>
+                <fullName>브랜드/레퍼런스/신뢰도</fullName>
+                <default>false</default>
+                <label>브랜드/레퍼런스/신뢰도</label>
+            </value>
+            <value>
+                <fullName>고객 관계/대응력</fullName>
+                <default>false</default>
+                <label>고객 관계/대응력</label>
+            </value>
+            <value>
+                <fullName>서비스/유지보수 경쟁력</fullName>
+                <default>false</default>
+                <label>서비스/유지보수 경쟁력</label>
+            </value>
+            <value>
+                <fullName>제안/솔루션 경쟁력</fullName>
+                <default>false</default>
+                <label>제안/솔루션 경쟁력</label>
+            </value>
+            <value>
+                <fullName>계약 조건 (보증/지불조건)</fullName>
+                <default>false</default>
+                <label>계약 조건 (보증/지불조건)</label>
+            </value>
+            <value>
+                <fullName>경쟁사 이슈 (납기/가격/품질/기술 미충족)</fullName>
+                <default>false</default>
+                <label>경쟁사 이슈 (납기/가격/품질/기술 미충족)</label>
+            </value>
+            <value>
+                <fullName>외부 환경 영향 (환율/경쟁사 국가리스크/공급망 이슈)</fullName>
+                <default>false</default>
+                <label>외부 환경 영향 (환율/경쟁사 국가리스크/공급망 이슈)</label>
+            </value>
+            <value>
+                <fullName>기타</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>기타</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>수주성공</controllingFieldValue>
+            <valueName>FKSM 지정</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주성공</controllingFieldValue>
+            <valueName>최저가 입찰</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주성공</controllingFieldValue>
+            <valueName>기술 경쟁력/성능</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주성공</controllingFieldValue>
+            <valueName>영업 전략 실행 성과</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주성공</controllingFieldValue>
+            <valueName>납기/공급 안정성</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주성공</controllingFieldValue>
+            <valueName>프로젝트 실행 능력</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주성공</controllingFieldValue>
+            <valueName>브랜드/레퍼런스/신뢰도</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주성공</controllingFieldValue>
+            <valueName>고객 관계/대응력</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주성공</controllingFieldValue>
+            <valueName>서비스/유지보수 경쟁력</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주성공</controllingFieldValue>
+            <valueName>제안/솔루션 경쟁력</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주성공</controllingFieldValue>
+            <valueName>계약 조건 (보증/지불조건)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주성공</controllingFieldValue>
+            <valueName>경쟁사 이슈 (납기/가격/품질/기술 미충족)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주성공</controllingFieldValue>
+            <valueName>외부 환경 영향 (환율/경쟁사 국가리스크/공급망 이슈)</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Listview_DailyReport_All</fullName>
+    <columns>NAME</columns>
+    <columns>Date__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Report_Type__c</field>
+        <operation>equals</operation>
+        <value>일일보고</value>
+    </filters>
+    <label>01. 모든 보고</label>
+</ListView>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_Fail__c</fullName>
+    <label>수주실패 사유</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>CloseType__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>가격 경쟁력 부족</fullName>
+                <default>false</default>
+                <label>가격 경쟁력 부족</label>
+            </value>
+            <value>
+                <fullName>FLS 보상 거절</fullName>
+                <default>false</default>
+                <label>FLS 보상 거절</label>
+            </value>
+            <value>
+                <fullName>납기 경쟁력 부족</fullName>
+                <default>false</default>
+                <label>납기 경쟁력 부족</label>
+            </value>
+            <value>
+                <fullName>기술 사양 미달</fullName>
+                <default>false</default>
+                <label>기술 사양 미달</label>
+            </value>
+            <value>
+                <fullName>영업력 부족</fullName>
+                <default>false</default>
+                <label>영업력 부족</label>
+            </value>
+            <value>
+                <fullName>서비스/운영 지원평가 열위</fullName>
+                <default>false</default>
+                <label>서비스/운영 지원평가 열위</label>
+            </value>
+            <value>
+                <fullName>레퍼런스/신뢰도 부족</fullName>
+                <default>false</default>
+                <label>레퍼런스/신뢰도 부족</label>
+            </value>
+            <value>
+                <fullName>경쟁사 선점</fullName>
+                <default>false</default>
+                <label>경쟁사 선점</label>
+            </value>
+            <value>
+                <fullName>Vendor List 미등재</fullName>
+                <default>false</default>
+                <label>Vendor List 미등재</label>
+            </value>
+            <value>
+                <fullName>고객내부 정책/전략 변경</fullName>
+                <default>false</default>
+                <label>고객내부 정책/전략 변경</label>
+            </value>
+            <value>
+                <fullName>가격</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>가격</label>
+            </value>
+            <value>
+                <fullName>경쟁사 지정</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>경쟁사 지정</label>
+            </value>
+            <value>
+                <fullName>기타</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>기타</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>가격 경쟁력 부족</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>FLS 보상 거절</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>납기 경쟁력 부족</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>기술 사양 미달</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>영업력 부족</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>서비스/운영 지원평가 열위</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>레퍼런스/신뢰도 부족</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>경쟁사 선점</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>Vendor List 미등재</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수주실패</controllingFieldValue>
+            <valueName>고객내부 정책/전략 변경</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

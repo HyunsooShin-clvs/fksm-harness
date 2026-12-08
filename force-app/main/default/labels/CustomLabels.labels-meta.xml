@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Button_Cancel</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>버튼 - 취소</shortDescription>
+        <value>취소</value>
+    </labels>
+    <labels>
+        <fullName>Button_Check</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>버튼 - 확인</shortDescription>
+        <value>확인</value>
+    </labels>
+    <labels>
+        <fullName>Button_Close</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>버튼 - 닫기</shortDescription>
+        <value>닫기</value>
+    </labels>
+    <labels>
+        <fullName>Button_Delete</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>버튼 - 삭제</shortDescription>
+        <value>삭제</value>
+    </labels>
+    <labels>
+        <fullName>Button_Modify</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>버튼 - 수정</shortDescription>
+        <value>수정</value>
+    </labels>
+    <labels>
+        <fullName>Button_Next</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>버튼 - 다음</shortDescription>
+        <value>다음</value>
+    </labels>
+    <labels>
+        <fullName>Button_Previous</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>버튼 - 이전</shortDescription>
+        <value>이전</value>
+    </labels>
+    <labels>
+        <fullName>Button_Save</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>버튼 - 저장</shortDescription>
+        <value>저장</value>
+    </labels>
+    <labels>
+        <fullName>Button_Upload</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>버튼 - 업로드</shortDescription>
+        <value>업로드</value>
+    </labels>
+    <labels>
+        <fullName>Label_DefaultOption</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>라벨 - 선택목록 기본값</shortDescription>
+        <value>없음</value>
+    </labels>
+    <labels>
+        <fullName>Label_Placeholder</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>라벨 - Placeholder</shortDescription>
+        <value>옵션을 선택하세요</value>
+    </labels>
+    <labels>
+        <fullName>Quote_Title</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription>Quote_Title</shortDescription>
+        <value>견적서</value>
+    </labels>
+</CustomLabels>

@@ -1,0 +1,130 @@
+<template>
+    <!-- ── 페이지 헤더 ──────────────────────────────────────────────────────────── -->
+    <div class="slds-page-header slds-page-header_record-home activityRLAll-header">
+        <div class="slds-page-header__row">
+
+            <!-- 제목 영역 -->
+            <div class="slds-page-header__col-title">
+                <div class="slds-media">
+                    <div class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center">
+                        <span class="slds-icon_container">
+                            <lightning-icon
+                                icon-name={_iconName}
+                                size="large"
+                                alternative-text={_title}>
+                            </lightning-icon>
+                        </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <p class="slds-page-header__eyebrow">관련 목록</p>
+                        <h1 class="slds-page-header__title slds-truncate">{_title}</h1>
+                        <p class="slds-page-header__meta-text">{headerMeta}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 액션 영역 -->
+            <div class="slds-page-header__col-actions">
+                <div class="slds-page-header__controls">
+                    <template lwc:if={_showNewButton}>
+                        <div class="slds-page-header__control">
+                            <lightning-button-menu
+                                label="새로 만들기"
+                                alternative-text="새로 만들기"
+                                menu-alignment="right"
+                                variant="brand"
+                                onselect={handleNewRecord}>
+                                <lightning-menu-item value="Task"  label="새 할일"></lightning-menu-item>
+                                <lightning-menu-item value="Event" label="새 이벤트"></lightning-menu-item>
+                            </lightning-button-menu>
+                        </div>
+                    </template>
+                    <div class="slds-page-header__control">
+                        <lightning-button-icon
+                            icon-name="utility:refresh"
+                            variant="border-filled"
+                            alternative-text="새로 고침"
+                            title="새로 고침"
+                            onclick={handleRefresh}>
+                        </lightning-button-icon>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── 데이터 영역 ────────────────────────────────────────────────────────────── -->
+    <div class="slds-card activityRLAll-card">
+
+        <!-- 초기 로딩 -->
+        <template lwc:if={isInitialLoading}>
+            <div class="slds-is-relative activityRLAll-spinner">
+                <lightning-spinner alternative-text="로딩 중..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- 오류 -->
+        <template lwc:if={hasError}>
+            <div class="slds-notify slds-notify_alert slds-alert_error slds-m-around_medium" role="alert">
+                <span class="slds-assistive-text">오류</span>
+                <lightning-icon
+                    icon-name="utility:error"
+                    alternative-text="오류"
+                    size="x-small"
+                    variant="inverse"
+                    class="slds-m-right_x-small">
+                </lightning-icon>
+                <p>{error}</p>
+            </div>
+        </template>
+
+        <!-- 레코드 없음 -->
+        <template lwc:if={hasNoRecords}>
+            <div class="slds-illustration slds-illustration_small slds-align_absolute-center slds-p-vertical_xx-large">
+                <div class="slds-illustration__info slds-text-align_center">
+                    <p class="slds-text-heading_medium slds-text-color_weak">관련 활동이 없습니다.</p>
+                </div>
+            </div>
+        </template>
+
+        <!-- 데이터 테이블 -->
+        <template lwc:if={hasRecords}>
+            <lightning-datatable
+                key-field="Id"
+                data={records}
+                columns={columns}
+                show-row-number-column
+                hide-checkbox-column
+                sorted-by={sortedBy}
+                sorted-direction={sortedDirection}
+                onsort={handleSort}
+                onrowaction={handleRowAction}>
+            </lightning-datatable>
+
+            <!-- 더 보기 / 로딩 중 / 한계 안내 -->
+            <div class="slds-align_absolute-center slds-p-vertical_medium">
+
+                <template lwc:if={isLoadingMore}>
+                    <lightning-spinner alternative-text="불러오는 중..." size="small"></lightning-spinner>
+                </template>
+
+                <template lwc:elseif={hasMore}>
+                    <lightning-button
+                        label={loadMoreLabel}
+                        variant="neutral"
+                        onclick={handleLoadMore}>
+                    </lightning-button>
+                </template>
+
+                <template lwc:elseif={hasReachedLimit}>
+                    <p class="slds-text-body_small slds-text-color_weak">
+                        최대 1,000건까지 표시됩니다. (할일 500건 + 이벤트 500건)
+                    </p>
+                </template>
+
+            </div>
+        </template>
+
+    </div>
+</template>

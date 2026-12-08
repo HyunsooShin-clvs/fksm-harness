@@ -1,0 +1,82 @@
+<template>
+  <!-- 모달 컨테이너 -->
+  <div class="slds-modal__container custom-modal">
+    <lightning-spinner if:true={isLoading} alternative-text="PDF 생성 중..."></lightning-spinner>
+
+    <!-- 모달 헤더 -->
+    <header class="slds-modal__header">
+      <h2 class="slds-text-heading_medium">견적서 PDF 미리보기</h2>
+    </header>
+
+    <!-- 옵션 선택 화면 -->
+    <template if:true={showOptionSelection}>
+      <div class="slds-modal__content slds-p-around_medium">
+        <div class="pdf-option-container">
+          <div class="slds-grid slds-gutters">
+            <!-- 왼쪽 구역 -->
+            <div class="slds-col slds-size_1-of-2">
+              <div class="slds-form-element">
+                <lightning-radio-group
+                  name="pdfOption"
+                  label="1. 제품상세 출력 옵션"
+                  options={productDetailOptions}
+                  value={selectedOption}
+                  onchange={handleOptionChange}
+                  type="radio"
+                ></lightning-radio-group>
+              </div>
+            </div>
+
+            <!-- 오른쪽 구역 -->
+            <div class="slds-col slds-size_1-of-2">
+              <div class="slds-form-element">
+                <lightning-radio-group
+                  name="productNameOption"
+                  label="2. 품목명 출력 옵션"
+                  options={productNameOptions}
+                  value={selectedProductNameOption}
+                  onchange={handleProductNameOptionChange}
+                  type="radio"
+                ></lightning-radio-group>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slds-modal__footer">
+        <div class="slds-m-top_small slds-m-bottom_medium" style="text-align: center">
+          <lightning-button class="slds-m-left_x-small" variant="destructive-text" label={label.buttonClose} onclick={handleClose}></lightning-button>
+          <lightning-button class="slds-m-left_x-small" variant="brand" label={label.buttonNext} onclick={handleNext} disabled={isLoading}></lightning-button>
+        </div>
+      </footer>
+    </template>
+
+    <!-- PDF 미리보기 화면 -->
+    <template if:true={showPdf}>
+      <div class="pdf-container">
+        <iframe src={pdfUrl} width="100%" height="600px" frameborder="0" class="pdf-iframe"> </iframe>
+      </div>
+
+      <footer class="slds-modal__footer">
+        <div class="slds-m-top_small slds-m-bottom_medium" style="text-align: center">
+          <lightning-button class="slds-m-left_x-small" variant="default" label={label.buttonPrevious} onclick={handlePrevious}></lightning-button>
+          <lightning-button class="slds-m-left_x-small" variant="destructive-text" label={label.buttonClose} onclick={handleClose}></lightning-button>
+          <lightning-button class="slds-m-left_x-small" variant="brand" label="PDF 저장" onclick={handleDownload} disabled={isLoading}></lightning-button>
+          <lightning-button class="slds-m-left_x-small" variant="brand" label="새 탭에서 열기" onclick={handleSave}></lightning-button>
+        </div>
+      </footer>
+    </template>
+  </div>
+</template>
+
+<!--
+1. 견적서 미리보기 생성 전에 옵션을 선택하는 화면이 있어야함.
+옵션1: 견적제품상세 출력 O (기본)
+옵션2: 견적제품상세 출력 O + 견적제품상세 단가 및 금액 출력 X
+옵션3: 견적제품상세 출력 X
+
+2. 해당 옵션을 하나 선택하고 다음 버튼을 넘어가면, 현재 개발되어있는 화면이 보여지고, 관련 로직이 적용되어서 견적서 미리보기 화면이 나와야함.
+3. 견적서를 렌더할때는 해당 옵션에 따라서 관련 행/필드의 출력 여부가 결정되어야함.
+
+-->

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Listview_All</fullName>
+    <columns>DUE_DATE</columns>
+    <columns>SUBJECT</columns>
+    <columns>CORE.USERS.FULL_NAME</columns>
+    <columns>WHAT_NAME</columns>
+    <columns>WHO_NAME</columns>
+    <columns>PRIORITY</columns>
+    <columns>Action__c</columns>
+    <columns>Report__c</columns>
+    <columns>Is_DailyReport__c</columns>
+    <columns>QR_Type__c</columns>
+    <columns>Purpose_Detail__c</columns>
+    <columns>Is_Hosted__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <label>01. 모든 Task</label>
+</ListView>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_ZipCd_Chk</fullName>
+    <active>true</active>
+    <description>국내거래처일경우 도로명주소, 우편번호 필수값</description>
+    <errorConditionFormula>AND(ISPICKVAL(Country_Cd__c, &apos;KOR&apos;),ISBLANK(Zip_Cd__c))</errorConditionFormula>
+    <errorDisplayField>Zip_Cd__c</errorDisplayField>
+    <errorMessage>국내거래처의 경우 우편번호는 필수값입니다.</errorMessage>
+</ValidationRule>

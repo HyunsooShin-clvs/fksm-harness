@@ -1,0 +1,10 @@
+.slds-modal__content {
+    border-bottom-right-radius: 30px;
+    border-bottom-left-radius: 30px;
+}
+
+.slds-modal__container {
+    max-width: 90rem !important;
+    width: 90% !important;
+    background-color: transparent;
+}

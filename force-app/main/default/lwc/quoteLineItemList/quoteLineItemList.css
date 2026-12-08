@@ -1,0 +1,95 @@
+/* ── 스크롤 래퍼 ─────────────────────────────────────────────────────────── */
+.table-scroll-wrapper {
+    overflow-x: auto;
+}
+
+/* ── 컬럼 헤더 텍스트 스타일 (slds-text-title_caps 대체) ───────────────── */
+/* text-transform: uppercase 없이 font 크기/굵기만 적용 → 대소문자 보존 */
+.th-col-header {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--lwc-colorTextLabel, #3e3e3c);
+}
+
+/* ── 행 번호 열 ─────────────────────────────────────────────────────────── */
+.col-rownum {
+    width: 3.25rem;
+}
+
+.col-rownum-th {
+    text-align: center;
+}
+
+.col-rownum-th .slds-th__action {
+    padding: 0;
+    justify-content: center;
+}
+
+.col-rownum-td {
+    text-align: center;
+    color: var(--lwc-colorTextWeak, #706e6b);
+    font-size: 0.75rem;
+    padding: 0 0.5rem;
+}
+
+/* ── 정렬 아이콘 ─────────────────────────────────────────────────────────── */
+/*
+ * DOM에 항상 존재하되 기본은 투명.
+ * hover 시 반투명으로 표시되어 정렬 가능함을 알림.
+ * sort-icon--active 클래스가 붙으면 완전히 표시.
+ */
+.sort-icon {
+    flex-shrink: 0;
+    opacity: 0;
+    margin-left: 0.25rem;
+    transition: opacity 0.12s ease;
+}
+
+.sort-icon--active {
+    opacity: 1;
+}
+
+th:hover .sort-icon {
+    opacity: 0.45;
+}
+
+th:hover .sort-icon--active {
+    opacity: 1;
+}
+
+/* ── 그룹 헤더 ─────────────────────────────────────────────────────────────── */
+.grp-header {
+    text-align: center;
+    border-right: 1px solid var(--lwc-colorBorder, #dddbda) !important;
+}
+
+.grp-header-action {
+    justify-content: center;
+    cursor: default;
+    color: var(--lwc-colorTextLabel, #3e3e3c);
+    font-weight: 700;
+}
+
+/* ── 헤더 하단 테두리 ────────────────────────────────────────────────────── */
+thead th {
+    border-bottom: 1px solid var(--lwc-colorBorder, #dddbda) !important;
+}
+
+/* ── 셀 링크 버튼 ──────────────────────────────────────────────────────── */
+.link-cell-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+    font-family: inherit;
+    color: var(--lwc-colorTextLink, #0176d3);
+    cursor: pointer;
+    text-align: left;
+    word-break: break-word;
+    white-space: normal;
+}
+
+.link-cell-btn:hover {
+    text-decoration: underline;
+    color: var(--lwc-colorTextLinkActive, #014486);
+}

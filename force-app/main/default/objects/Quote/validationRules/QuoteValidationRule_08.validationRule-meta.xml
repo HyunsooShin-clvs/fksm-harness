@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QuoteValidationRule_08</fullName>
+    <active>true</active>
+    <description>현재 단계에서 &apos;고객제출완료&apos; 또는 &apos;마감&apos;단계로 변경할 수 없습니다.</description>
+    <errorConditionFormula>AND(
+  RecordType.DeveloperName &lt;&gt; &apos;NonQuote_Req&apos;,
+  ISCHANGED(Status),
+  OR(
+    TEXT(PRIORVALUE(Status)) == &apos;초안&apos;,
+    TEXT(PRIORVALUE(Status)) == &apos;Application 검토&apos;,
+    TEXT(PRIORVALUE(Status)) == &apos;검토완료&apos;
+  ),
+  OR(
+    TEXT(Status) == &apos;고객 제출완료&apos;,
+    TEXT(Status) == &apos;마감&apos;
+  )
+)</errorConditionFormula>
+    <errorMessage>현재 단계에서 &apos;고객제출완료&apos; 또는 &apos;마감&apos;단계로 변경할 수 없습니다.</errorMessage>
+</ValidationRule>

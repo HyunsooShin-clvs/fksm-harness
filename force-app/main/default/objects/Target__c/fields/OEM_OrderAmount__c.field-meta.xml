@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OEM_OrderAmount__c</fullName>
+    <formula>Accumulated_Performance_Amount__c +  JC_OrderAmount__c   + EBI_OrderAmount__c +  ETC_OrderAmount__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>누적실적금액 + J/C발주금액 + EBI발주금액 + 기타경쟁사 발주금액</inlineHelpText>
+    <label>OEM 발주금액</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

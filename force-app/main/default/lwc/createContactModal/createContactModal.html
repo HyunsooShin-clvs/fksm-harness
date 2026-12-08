@@ -1,0 +1,29 @@
+<template>
+  <!-- 고객담당자 생성 모달 -->
+  <template if:true={showModal}>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+          <h2 class="slds-text-heading_medium">새 고객담당자 생성</h2>
+          <button class="slds-button slds-button_icon slds-modal__close" onclick={handleClose}>
+            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+          </button>
+        </header>
+        <div class="slds-modal__content slds-p-around_medium">
+          <lightning-input type="text" label="이름" value={lastName} onchange={handleLastNameChange} required> </lightning-input>
+          <lightning-input type="text" label="영문이름" value={englishName} onchange={handleEnglishNameChange}> </lightning-input>
+
+          <lightning-record-picker object-api-name="Account" field-name="Name" label="거래처이름" value={contactAccountId} onchange={handleAccountChange} required>
+          </lightning-record-picker>
+          <lightning-input type="email" label="이메일" value={email} onchange={handleEmailChange}> </lightning-input>
+          <lightning-input type="tel" label="휴대전화번호" value={phone} onchange={handlePhoneChange}> </lightning-input>
+        </div>
+        <footer class="slds-modal__footer">
+          <lightning-button variant="neutral" label={label.buttonCancel} onclick={handleClose}></lightning-button>
+          <lightning-button variant="brand" label={label.buttonSave} onclick={handleSave} disabled={isLoading}></lightning-button>
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+</template>

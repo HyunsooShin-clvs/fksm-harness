@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Purpose_Detail__c</fullName>
+    <label>목적상세</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Activity_Purpose__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>견적</fullName>
+                <default>false</default>
+                <label>견적</label>
+            </value>
+            <value>
+                <fullName>회사소개</fullName>
+                <default>false</default>
+                <label>회사소개</label>
+            </value>
+            <value>
+                <fullName>제안서제출</fullName>
+                <default>false</default>
+                <label>제안서제출</label>
+            </value>
+            <value>
+                <fullName>수주 조건 협의/협상</fullName>
+                <default>false</default>
+                <label>수주 조건 협의/협상</label>
+            </value>
+            <value>
+                <fullName>Seal List /신규 장비 정보 확보</fullName>
+                <default>false</default>
+                <label>Seal List /신규 장비 정보 확보</label>
+            </value>
+            <value>
+                <fullName>경쟁사 DGS 개조</fullName>
+                <default>false</default>
+                <label>경쟁사 DGS 개조</label>
+            </value>
+            <value>
+                <fullName>경쟁사 Seal 개조</fullName>
+                <default>false</default>
+                <label>경쟁사 Seal 개조</label>
+            </value>
+            <value>
+                <fullName>Upgrade</fullName>
+                <default>false</default>
+                <label>Upgrade</label>
+            </value>
+            <value>
+                <fullName>신규 시장 개척</fullName>
+                <default>false</default>
+                <label>신규 시장 개척</label>
+            </value>
+            <value>
+                <fullName>프로젝트 정보 파악</fullName>
+                <default>false</default>
+                <label>프로젝트 정보 파악</label>
+            </value>
+            <value>
+                <fullName>프로젝트 Spec협의</fullName>
+                <default>false</default>
+                <label>프로젝트 Spec협의</label>
+            </value>
+            <value>
+                <fullName>프로젝트 도서협의</fullName>
+                <default>false</default>
+                <label>프로젝트 도서협의</label>
+            </value>
+            <value>
+                <fullName>프로젝트 일정/진행 협의</fullName>
+                <default>false</default>
+                <label>프로젝트 일정/진행 협의</label>
+            </value>
+            <value>
+                <fullName>시운전</fullName>
+                <default>false</default>
+                <label>시운전</label>
+            </value>
+            <value>
+                <fullName>Trouble Shooting</fullName>
+                <default>false</default>
+                <label>Trouble Shooting</label>
+            </value>
+            <value>
+                <fullName>현장 점검/고객 대응</fullName>
+                <default>false</default>
+                <label>현장 점검/고객 대응</label>
+            </value>
+            <value>
+                <fullName>고객 불만 대응</fullName>
+                <default>false</default>
+                <label>고객 불만 대응</label>
+            </value>
+            <value>
+                <fullName>클레임 분석</fullName>
+                <default>false</default>
+                <label>클레임 분석</label>
+            </value>
+            <value>
+                <fullName>출하/납품</fullName>
+                <default>false</default>
+                <label>출하/납품</label>
+            </value>
+            <value>
+                <fullName>납기 관리</fullName>
+                <default>false</default>
+                <label>납기 관리</label>
+            </value>
+            <value>
+                <fullName>납기 이슈 협의</fullName>
+                <default>false</default>
+                <label>납기 이슈 협의</label>
+            </value>
+            <value>
+                <fullName>수금 협의</fullName>
+                <default>false</default>
+                <label>수금 협의</label>
+            </value>
+            <value>
+                <fullName>미수금 관리</fullName>
+                <default>false</default>
+                <label>미수금 관리</label>
+            </value>
+            <value>
+                <fullName>경쟁사정보수집</fullName>
+                <default>false</default>
+                <label>경쟁사정보수집</label>
+            </value>
+            <value>
+                <fullName>고객 동향</fullName>
+                <default>false</default>
+                <label>고객 동향</label>
+            </value>
+            <value>
+                <fullName>시장 동향</fullName>
+                <default>false</default>
+                <label>시장 동향</label>
+            </value>
+            <value>
+                <fullName>사내 KOM</fullName>
+                <default>false</default>
+                <label>사내 KOM</label>
+            </value>
+            <value>
+                <fullName>내부 유관부서 미팅</fullName>
+                <default>false</default>
+                <label>내부 유관부서 미팅</label>
+            </value>
+            <value>
+                <fullName>Flowserve 협의</fullName>
+                <default>false</default>
+                <label>Flowserve 협의</label>
+            </value>
+            <value>
+                <fullName>구매 오더 (PO) 접수 및 검토</fullName>
+                <default>false</default>
+                <label>구매 오더 (PO) 접수 및 검토</label>
+            </value>
+            <value>
+                <fullName>ER-Job Survey 결재</fullName>
+                <default>false</default>
+                <label>ER-Job Survey 결재</label>
+            </value>
+            <value>
+                <fullName>GTEC &amp; ATS 협의 (FLS)</fullName>
+                <default>false</default>
+                <label>GTEC &amp; ATS 협의 (FLS)</label>
+            </value>
+            <value>
+                <fullName>유관부서 협의/문의(사내)_Technical</fullName>
+                <default>false</default>
+                <label>유관부서 협의/문의(사내)_Technical</label>
+            </value>
+            <value>
+                <fullName>유관부서 협의/문의(사내)_Commercial</fullName>
+                <default>false</default>
+                <label>유관부서 협의/문의(사내)_Commercial</label>
+            </value>
+            <value>
+                <fullName>고객 문의 대응</fullName>
+                <default>false</default>
+                <label>고객 문의 대응</label>
+            </value>
+            <value>
+                <fullName>선정 특이 사항 _ Seal &amp; Plan</fullName>
+                <default>false</default>
+                <label>선정 특이 사항 _ Seal &amp; Plan</label>
+            </value>
+            <value>
+                <fullName>선정 특이 사항 _ Project Spec</fullName>
+                <default>false</default>
+                <label>선정 특이 사항 _ Project Spec</label>
+            </value>
+            <value>
+                <fullName>홈페이지/대표전화 문의</fullName>
+                <default>false</default>
+                <label>홈페이지/대표전화 문의</label>
+            </value>
+            <value>
+                <fullName>거래처 관계 관리</fullName>
+                <default>false</default>
+                <label>거래처 관계 관리</label>
+            </value>
+            <value>
+                <fullName>경조사 참석</fullName>
+                <default>false</default>
+                <label>경조사 참석</label>
+            </value>
+            <value>
+                <fullName>Abnormal견적</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Abnormal견적</label>
+            </value>
+            <value>
+                <fullName>Seal List 신규 Item</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Seal List 신규 Item</label>
+            </value>
+            <value>
+                <fullName>개조/업그레이드</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>개조/업그레이드</label>
+            </value>
+            <value>
+                <fullName>고객 미팅</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>고객 미팅</label>
+            </value>
+            <value>
+                <fullName>네고협의</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>네고협의</label>
+            </value>
+            <value>
+                <fullName>비견적의뢰</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>비견적의뢰</label>
+            </value>
+            <value>
+                <fullName>접대</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>접대</label>
+            </value>
+            <value>
+                <fullName>현장방문</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>현장방문</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>프로젝트 수행</controllingFieldValue>
+            <valueName>프로젝트 정보 파악</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>프로젝트 수행</controllingFieldValue>
+            <valueName>프로젝트 Spec협의</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>프로젝트 수행</controllingFieldValue>
+            <valueName>프로젝트 도서협의</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>프로젝트 수행</controllingFieldValue>
+            <valueName>프로젝트 일정/진행 협의</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>현장 대응</controllingFieldValue>
+            <valueName>시운전</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>현장 대응</controllingFieldValue>
+            <valueName>Trouble Shooting</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>현장 대응</controllingFieldValue>
+            <valueName>현장 점검/고객 대응</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>품질 대응</controllingFieldValue>
+            <valueName>고객 불만 대응</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>품질 대응</controllingFieldValue>
+            <valueName>클레임 분석</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>납기/출하 관리</controllingFieldValue>
+            <valueName>출하/납품</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>납기/출하 관리</controllingFieldValue>
+            <valueName>납기 관리</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>납기/출하 관리</controllingFieldValue>
+            <valueName>납기 이슈 협의</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수금/정산</controllingFieldValue>
+            <valueName>수금 협의</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>수금/정산</controllingFieldValue>
+            <valueName>미수금 관리</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>시장 정보</controllingFieldValue>
+            <valueName>경쟁사정보수집</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>시장 정보</controllingFieldValue>
+            <valueName>고객 동향</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>시장 정보</controllingFieldValue>
+            <valueName>시장 동향</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>내부 협의/검토</controllingFieldValue>
+            <controllingFieldValue>Application Team 활동</controllingFieldValue>
+            <valueName>사내 KOM</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>내부 협의/검토</controllingFieldValue>
+            <valueName>내부 유관부서 미팅</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>내부 협의/검토</controllingFieldValue>
+            <valueName>Flowserve 협의</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>내부 협의/검토</controllingFieldValue>
+            <valueName>구매 오더 (PO) 접수 및 검토</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Application Team 활동</controllingFieldValue>
+            <valueName>ER-Job Survey 결재</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Application Team 활동</controllingFieldValue>
+            <valueName>GTEC &amp; ATS 협의 (FLS)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Application Team 활동</controllingFieldValue>
+            <valueName>유관부서 협의/문의(사내)_Technical</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Application Team 활동</controllingFieldValue>
+            <valueName>유관부서 협의/문의(사내)_Commercial</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Application Team 활동</controllingFieldValue>
+            <valueName>고객 문의 대응</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Application Team 활동</controllingFieldValue>
+            <valueName>선정 특이 사항 _ Seal &amp; Plan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Application Team 활동</controllingFieldValue>
+            <valueName>선정 특이 사항 _ Project Spec</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>영업 활동</controllingFieldValue>
+            <valueName>견적</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>영업 활동</controllingFieldValue>
+            <valueName>회사소개</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>영업 활동</controllingFieldValue>
+            <valueName>제안서제출</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>영업 활동</controllingFieldValue>
+            <valueName>수주 조건 협의/협상</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>영업 활동</controllingFieldValue>
+            <valueName>Seal List /신규 장비 정보 확보</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>영업 활동</controllingFieldValue>
+            <valueName>경쟁사 DGS 개조</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>영업 활동</controllingFieldValue>
+            <valueName>경쟁사 Seal 개조</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>영업 활동</controllingFieldValue>
+            <valueName>Upgrade</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>영업 활동</controllingFieldValue>
+            <valueName>신규 시장 개척</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>영업 활동</controllingFieldValue>
+            <valueName>홈페이지/대표전화 문의</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>영업 활동</controllingFieldValue>
+            <valueName>거래처 관계 관리</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>영업 활동</controllingFieldValue>
+            <valueName>경조사 참석</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>END</fullName>
+        <default>false</default>
+        <label>END</label>
+    </customValue>
+    <customValue>
+        <fullName>EPC</fullName>
+        <default>false</default>
+        <label>EPC</label>
+    </customValue>
+    <customValue>
+        <fullName>OEM</fullName>
+        <default>false</default>
+        <label>OEM</label>
+    </customValue>
+    <customValue>
+        <fullName>BRO</fullName>
+        <default>false</default>
+        <label>중간상</label>
+    </customValue>
+    <masterLabel>유통코드(S115)</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

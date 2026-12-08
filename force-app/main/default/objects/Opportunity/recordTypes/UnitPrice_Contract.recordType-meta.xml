@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UnitPrice_Contract</fullName>
+    <active>true</active>
+    <businessProcess>New</businessProcess>
+    <label>단가계약</label>
+    <picklistValues>
+        <picklist>C_Seal_Status__c</picklist>
+        <values>
+            <fullName>경쟁자산 등록</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>다른 기회에서 경쟁자산 등록</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>CloseType__c</picklist>
+        <values>
+            <fullName>EPC 수주실패</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No-Bid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OEM 수주실패</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OEM 전환</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>견적 요청 후 종료</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>수주성공</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>수주실패</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>우회수주</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Competitor_ETC_Detail__c</picklist>
+        <values>
+            <fullName>극동씰테크</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>서울테크</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>세파코리아</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>씰러산업</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>플러스매니저</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>한국필아공업</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Competitor__c</picklist>
+        <values>
+            <fullName>ETC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>이글버그만코리아</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>존크레인코리아</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>중앙씰앤티</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Currency__c</picklist>
+        <values>
+            <fullName>AUD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CAD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CHF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CNY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DEM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EUR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GBP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HKD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>INR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JPY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KRW</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>MYR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SAR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SGD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>THB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TWD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>USD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VND</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Equipment_Type__c</picklist>
+        <values>
+            <fullName>201</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>202</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>204</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>205</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>209</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>210</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>211</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>212</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>213</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>214</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>215</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ForecastCategoryName</picklist>
+        <values>
+            <fullName>Best Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Omitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pipeline</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Forecast_Status__c</picklist>
+        <values>
+            <fullName>미포함</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>포함</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LeadSource</picklist>
+        <values>
+            <fullName>Advertisement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Employee Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>External Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Google AdWords</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchased List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Webinar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Website</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Other_Exception__c</picklist>
+        <values>
+            <fullName>Flowserve 수주 %28FA or Origin Issue%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>고객 미응답</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>프로젝트 취소 %28For First Fit%29</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Project_Stage__c</picklist>
+        <values>
+            <fullName>EPC Bidding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Holding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OEM Bidding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>완료</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>프로젝트조사</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_Fail__c</picklist>
+        <values>
+            <fullName>FLS 보상 거절</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vendor List 미등재</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>가격 경쟁력 부족</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>경쟁사 선점</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>고객내부 정책%2F전략 변경</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>기술 사양 미달</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>납기 경쟁력 부족</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>레퍼런스%2F신뢰도 부족</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>서비스%2F운영 지원평가 열위</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>영업력 부족</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_Success__c</picklist>
+        <values>
+            <fullName>FKSM 지정</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>경쟁사 이슈 %28납기%2F가격%2F품질%2F기술 미충족%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>계약 조건 %28보증%2F지불조건%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>고객 관계%2F대응력</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>기술 경쟁력%2F성능</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>납기%2F공급 안정성</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>브랜드%2F레퍼런스%2F신뢰도</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>서비스%2F유지보수 경쟁력</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>영업 전략 실행 성과</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>외부 환경 영향 %28환율%2F경쟁사 국가리스크%2F공급망 이슈%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>제안%2F솔루션 경쟁력</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>최저가 입찰</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>프로젝트 실행 능력</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>견적작성 불필요</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>견적작성 필요</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

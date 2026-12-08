@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ProjectValidationRule_04</fullName>
+    <active>true</active>
+    <description>프로젝트성격유형이 &apos;수처리&apos; 인 경우, 프로젝트 등록대상 설정이 불가능</description>
+    <errorConditionFormula>AND(
+    TEXT(Project_Type__c) = &quot;수처리&quot;,
+    TEXT(IsErpCode_Yn__c) = &quot;Y&quot;
+)</errorConditionFormula>
+    <errorMessage>프로젝트성격유형이 &apos;수처리&apos; 인 경우, 프로젝트 등록대상 설정이 불가능합니다.</errorMessage>
+</ValidationRule>

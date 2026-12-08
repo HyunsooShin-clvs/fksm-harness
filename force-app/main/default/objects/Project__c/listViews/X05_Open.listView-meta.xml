@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X05_Open</fullName>
+    <columns>NAME</columns>
+    <columns>Project_No__c</columns>
+    <columns>Project_Type__c</columns>
+    <columns>Purpose__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Stage__c</field>
+        <operation>notContain</operation>
+        <value>완료</value>
+    </filters>
+    <label>05. Open 프로젝트</label>
+</ListView>

@@ -1,0 +1,294 @@
+<template>
+  <div class="page-container">
+    <lightning-spinner if:true={isLoading} alternative-text="Loading"></lightning-spinner>
+
+    <!-- 견적 생성 폼 -->
+    <template if:true={showQuoteForm}>
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="slds-text-heading_large">견적 생성</h1>
+      </div>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <lightning-card>
+          <!-- 1. 날짜 정보 섹션 -->
+          <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade section-header">
+              <span class="slds-truncate" title="날짜 정보">&nbsp;날짜 정보</span>
+            </h3>
+            <div class="slds-section__content">
+              <lightning-layout multiple-rows class="slds-m-around_medium section-content">
+                <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                  <lightning-input type="date" label="견적접수일자" value={quoteReceivedDate} onchange={handleQuoteReceivedDateChange}></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                  <lightning-input type="date" label="요청납기일자" value={requestedDueDate} onchange={handleRequestedDueDateChange}></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                  <lightning-input type="date" label="조정납기일자" value={adjustedDueDate} onchange={handleAdjustedDueDateChange}></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small output-field">
+                  <lightning-input type="date" label="명세제출일자" value={specificationSubmissionDate} onchange={handleSpecificationSubmissionDateChange}></lightning-input>
+                </lightning-layout-item>
+              </lightning-layout>
+            </div>
+          </div>
+          <!-- 2. Application 의뢰 정보 섹션 -->
+          <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade section-header">
+              <span class="slds-truncate" title="Application 의뢰 정보">&nbsp;Application 의뢰 정보</span>
+            </h3>
+            <div class="slds-section__content">
+              <lightning-layout multiple-rows class="slds-m-around_medium section-content">
+                <lightning-layout-item size="12" class="slds-p-horizontal_small">
+                  <lightning-input type="checkbox" label="Application 의뢰 여부" checked={appReqYn} onchange={handleAppReqYnChange}> </lightning-input>
+                </lightning-layout-item>
+                <template if:true={appReqYn}>
+                  <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                    <lightning-combobox label="의뢰구분" value={requestType} options={requestTypeOptions} onchange={handleRequestTypeChange} required> </lightning-combobox>
+                  </lightning-layout-item>
+                  <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                    <lightning-combobox
+                      label="어플리케이션 담당자"
+                      value={appManId}
+                      options={applicationTeamOptions}
+                      onchange={handleAppManChange}
+                      placeholder={label.defaultOption}
+                      required
+                    >
+                    </lightning-combobox>
+                  </lightning-layout-item>
+                </template>
+              </lightning-layout>
+            </div>
+          </div>
+
+          <!-- 3. 거래처 및 담당자 섹션 -->
+          <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade section-header">
+              <span class="slds-truncate" title="거래처 및 담당자">&nbsp;거래처 및 담당자</span>
+            </h3>
+            <div class="slds-section__content">
+              <lightning-layout multiple-rows class="slds-m-around_medium section-content">
+                <lightning-layout-item size="6" class="slds-p-horizontal_small output-field">
+                  <lightning-record-picker lwc:ref="accountPicker" label="거래처" object-api-name="Account" value={accountId} onchange={handleAccountChange} disabled>
+                  </lightning-record-picker>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small output-field">
+                  <lightning-record-picker
+                    lwc:ref="ownerPicker"
+                    label="영업담당자"
+                    object-api-name="User"
+                    value={ownerId}
+                    onchange={handleOwnerChange}
+                    placeholder={label.defaultOption}
+                  >
+                  </lightning-record-picker>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                  <lightning-record-picker
+                    lwc:ref="endUserPicker"
+                    label="END USER"
+                    object-api-name="Account"
+                    value={endUser}
+                    onchange={handleEndUserChange}
+                    placeholder={label.defaultOption}
+                  >
+                  </lightning-record-picker>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                  <lightning-record-picker lwc:ref="epcPicker" label="EPC" object-api-name="Account" value={epc} onchange={handleEpcChange} placeholder={label.defaultOption}>
+                  </lightning-record-picker>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small output-field">
+                  <div class="slds-form-element">
+                    <div class="slds-form-element__control">
+                      <div class="slds-grid slds-gutters_small">
+                        <div class="slds-col slds-size_4-of-6">
+                          <lightning-record-picker
+                            lwc:ref="accountContactOwnerPicker"
+                            label="고객담당자"
+                            object-api-name="Contact"
+                            value={accountContactOwner}
+                            filter={contactFilter}
+                            onchange={handleAccountContactOwnerChange}
+                            placeholder={label.defaultOption}
+                          >
+                          </lightning-record-picker>
+                        </div>
+                        <div class="slds-col slds-size_1-of-5">
+                          <lightning-button variant="neutral" label="새 연락처 생성" icon-name="utility:add" onclick={openCreateContactModal} class="slds-m-top_x-small">
+                          </lightning-button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                  <div class="slds-form-element">
+                    <label class="slds-form-element__label" for="end-user-region">사용처 관할지</label>
+                    <div class="slds-form-element__control end-user-region-content">
+                      <lightning-formatted-text id="end-user-region" value={endUserRegionLabel} class="slds-form-element__static"></lightning-formatted-text>
+                    </div>
+                  </div>
+                </lightning-layout-item>
+              </lightning-layout>
+            </div>
+          </div>
+
+          <!-- 4. 프로젝트 정보 섹션 -->
+          <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade section-header">
+              <span class="slds-truncate" title="프로젝트 정보">&nbsp;프로젝트 정보</span>
+            </h3>
+            <div class="slds-section__content">
+              <lightning-layout multiple-rows class="slds-m-around_medium section-content">
+                <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                  <lightning-record-picker
+                    lwc:ref="projectPicker"
+                    label="프로젝트"
+                    object-api-name="Project__c"
+                    value={project}
+                    onchange={handleProjectChange}
+                    placeholder={label.defaultOption}
+                  >
+                  </lightning-record-picker>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                  <lightning-record-picker
+                    lwc:ref="packagePicker"
+                    label="패키지"
+                    object-api-name="Package__c"
+                    value={package}
+                    filter={packageFilter}
+                    onchange={handlePackageChange}
+                    placeholder={label.defaultOption}
+                  >
+                  </lightning-record-picker>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                  <lightning-combobox label="장치구분" value={equipmentType} options={equipmentTypeOptions} onchange={handleEquipmentTypeChange} placeholder={label.defaultOption}>
+                  </lightning-combobox>
+                </lightning-layout-item>
+              </lightning-layout>
+            </div>
+          </div>
+
+          <!-- 5. 견적 정보 섹션 -->
+          <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade section-header">
+              <span class="slds-truncate" title="견적 정보">&nbsp;견적 정보</span>
+            </h3>
+            <div class="slds-section__content">
+              <lightning-layout multiple-rows class="slds-m-around_medium section-content">
+                <lightning-layout-item size="6" class="slds-p-horizontal_small output-field">
+                  <lightning-combobox label="언어" value={language} options={languageOptions} onchange={handleLanguageChange} required> </lightning-combobox>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small output-field">
+                  <lightning-textarea label="견적 요약" value={title} onchange={handleTitleChange}></lightning-textarea>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small output-field">
+                  <lightning-combobox label="화폐단위" value={baseCurrencyUnit} options={currencyOptions} onchange={handleBaseCurrencyUnitChange} required> </lightning-combobox>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small output-field">
+                  <div class="slds-form-element">
+                    <label class="slds-form-element__label"> <abbr class="slds-required" title="required">*</abbr> 견적유효기간 </label>
+                    <div class="slds-form-element__control">
+                      <div class="slds-grid slds-gutters_small">
+                        <div class="slds-col slds-size_1-of-2">
+                          <lightning-input type="number" label="" value={expireTerm} onchange={handleExpireTermChange} placeholder={label.defaultOption}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                          <lightning-combobox
+                            label=""
+                            value={expireTermUnit}
+                            options={expireTermUnitOptions}
+                            onchange={handleExpireTermUnitChange}
+                            placeholder={label.defaultOption}
+                          >
+                          </lightning-combobox>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small output-field">
+                  <lightning-combobox label="결제조건" value={payCondition} options={payConditionOptions} onchange={handlePayConditionChange}> </lightning-combobox>
+                </lightning-layout-item>
+              </lightning-layout>
+            </div>
+          </div>
+
+          <!-- 5. 납품 정보 섹션 -->
+          <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade section-header">
+              <span class="slds-truncate" title="납품 정보">&nbsp;납품 정보</span>
+            </h3>
+            <div class="slds-section__content">
+              <lightning-layout multiple-rows class="slds-m-around_medium section-content">
+                <lightning-layout-item size="6" class="slds-p-horizontal_small output-field">
+                  <div class="slds-form-element">
+                    <label class="slds-form-element__label"> <abbr class="slds-required" title="required">*</abbr> 납품기일 </label>
+                    <div class="slds-form-element__control">
+                      <div class="slds-grid slds-gutters_small">
+                        <div class="slds-col slds-size_1-of-3">
+                          <lightning-combobox label="" value={delivStatus} options={delivStatusOptions} onchange={handleDelivStatusChange} placeholder={label.defaultOption}>
+                          </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3">
+                          <lightning-input type="number" label="" value={delivTerm} onchange={handleDelivTermChange} placeholder={label.defaultOption}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3">
+                          <lightning-combobox label="" value={delivTermUnit} options={delivTermUnitOptions} onchange={handleDelivTermUnitChange} placeholder={label.defaultOption}>
+                          </lightning-combobox>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small output-field">
+                  <lightning-input type="text" label="납품장소(Delivery condition)" value={deliveryAddress} onchange={handleDeliveryAddressChange}></lightning-input>
+                </lightning-layout-item>
+              </lightning-layout>
+            </div>
+          </div>
+
+          <!-- 6. 기타 설정 섹션 -->
+          <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade section-header">
+              <span class="slds-truncate" title="기타 설정">&nbsp;기타 설정</span>
+            </h3>
+            <div class="slds-section__content">
+              <!-- 비고 -->
+              <lightning-layout multiple-rows class="slds-m-around_medium section-content">
+                <lightning-layout-item size="6" class="slds-p-horizontal_small">
+                  <lightning-textarea label="비고(내부)" value={internalRemarks} onchange={handleInternalRemarksChange}></lightning-textarea>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-p-horizontal_small output-field">
+                  <lightning-textarea label="비고(출력)" value={externalRemarks} onchange={handleExternalRemarksChange}></lightning-textarea>
+                </lightning-layout-item>
+              </lightning-layout>
+            </div>
+          </div>
+        </lightning-card>
+      </div>
+
+      <!-- Page Footer -->
+      <div class="page-footer">
+        <div class="button-container">
+          <lightning-button variant="destructive-text" class="slds-m-right_small" name="close" label={label.buttonClose} onclick={handleClose}></lightning-button>
+          <lightning-button variant="brand" name="save" label="견적 생성" onclick={handleSave}></lightning-button>
+        </div>
+      </div>
+    </template>
+
+    <!-- 견적 행아이템 생성 폼 -->
+    <template if:true={showLineItemForm}>
+      <c-create-quote-line-item-v2 quote-id={createdQuoteId} opportunity-id={recordId} onclose={handleLineItemClose} onclosetab={handleCloseTab}> </c-create-quote-line-item-v2>
+    </template>
+
+    <!-- 고객담당자 생성 모달 -->
+    <c-create-contact-modal oncontactcreated={handleContactCreated}> </c-create-contact-modal>
+  </div>
+</template>

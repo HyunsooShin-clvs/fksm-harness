@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>admin</fullName>
+    <columns>NAME</columns>
+    <columns>So_No__c</columns>
+    <columns>So_Seq__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Order__c</columns>
+    <columns>F_Opportunity_RecordType__c</columns>
+    <columns>Bn_Amt_Loc__c</columns>
+    <columns>SOAmt__c</columns>
+    <columns>SOPrice__c</columns>
+    <columns>So_Qty__c</columns>
+    <columns>Currency__c</columns>
+    <columns>SO_Amt_Loc__c</columns>
+    <columns>Project__c</columns>
+    <columns>F_Project_Cd__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Seal_List__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>F_Opty_Type__c</field>
+        <operation>contains</operation>
+        <value>spare</value>
+    </filters>
+    <label>admin 필터용 목록보기</label>
+</ListView>

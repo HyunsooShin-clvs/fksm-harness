@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>직거래</fullName>
+        <default>false</default>
+        <label>직거래</label>
+    </customValue>
+    <customValue>
+        <fullName>OEM</fullName>
+        <default>false</default>
+        <label>OEM</label>
+    </customValue>
+    <masterLabel>유통코드</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

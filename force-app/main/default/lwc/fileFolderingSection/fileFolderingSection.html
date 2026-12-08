@@ -1,0 +1,84 @@
+<template>
+    <lightning-accordion-section name={sectionType} label={sectionLabel}>
+        <!-- 업로드 버튼 -->
+        <div slot="actions">
+            <template lwc:if={isCreatingRecord}>
+                <lightning-spinner alternative-text="준비 중..." size="x-small" variant="base"></lightning-spinner>
+            </template>
+            <template lwc:else>
+                <lightning-button
+                    label="업로드"
+                    icon-name="utility:upload"
+                    variant="brand-outline"
+                    size="small"
+                    onclick={handleUploadClick}
+                    disabled={isUploading}>
+                </lightning-button>
+            </template>
+        </div>
+
+        <!-- 파일 선택 위젯 -->
+        <template lwc:if={fileUploadRecordId}>
+            <div class="upload-area slds-m-bottom_x-small">
+                <template lwc:if={isUploading}>
+                    <div class="slds-align_absolute-center slds-p-vertical_small">
+                        <lightning-spinner alternative-text="업로드 중..." size="small" variant="base"></lightning-spinner>
+                        <span class="slds-m-left_small upload-msg">파일 업로드 중...</span>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <lightning-file-upload
+                        label="파일 선택 (최대 10개)"
+                        name="fileUploader"
+                        record-id={fileUploadRecordId}
+                        multiple
+                        onuploadfinished={handleUploadFinished}>
+                    </lightning-file-upload>
+                    <button
+                        class="cancel-btn slds-button slds-button_neutral slds-m-top_xx-small"
+                        onclick={handleCancelUpload}>
+                        취소
+                    </button>
+                </template>
+            </div>
+        </template>
+
+        <!-- 파일 목록 -->
+        <template lwc:if={hasFiles}>
+            <div class="file-table" style={containerStyle}>
+                <!-- 리사이즈 가능한 헤더 -->
+                <div class="file-table-header">
+                    <div class="th action-col"></div>
+                    <div class="th icon-col"></div>
+                    <div class="th name-col">
+                        파일명
+                        <span class="resize-handle" data-col="name" onmousedown={handleResizeStart}></span>
+                    </div>
+                    <div class="th size-col">
+                        크기
+                        <span class="resize-handle" data-col="size" onmousedown={handleResizeStart}></span>
+                    </div>
+                    <div class="th date-col">
+                        업로드일
+                        <span class="resize-handle" data-col="date" onmousedown={handleResizeStart}></span>
+                    </div>
+                </div>
+                <!-- 파일 행 -->
+                <template for:each={files} for:item="file">
+                    <c-file-foldering-item
+                        key={file.contentDocumentId}
+                        file={file}
+                        ondeleted={handleFileDeleted}>
+                    </c-file-foldering-item>
+                </template>
+            </div>
+        </template>
+        <template lwc:else>
+            <template lwc:if={showEmptyMessage}>
+                <p class="slds-text-color_weak slds-text-align_center slds-p-vertical_small empty-msg">
+                    파일이 없습니다.
+                </p>
+            </template>
+        </template>
+    </lightning-accordion-section>
+</template>

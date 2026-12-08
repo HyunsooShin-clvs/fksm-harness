@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ApprovalProcessQuoteItemValidation</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(
+Quote.F_IsApprovalProcessInProgress__c ,
+$Profile.Name != &quot;시스템 관리자&quot;,
+NOT(ISCHANGED( DWG_No__c )),
+NOT(ISCHANGED( Product_Code__c))
+)</errorConditionFormula>
+    <errorMessage>결재 대기중에서는 견적제품 정보를 수정할 수 없습니다.
+(품목코드, 도면번호 필드만 수정이 가능합니다.)</errorMessage>
+</ValidationRule>

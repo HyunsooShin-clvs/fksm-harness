@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QuoteLineItem_CompactLayout</fullName>
+    <fields>Product2Id</fields>
+    <fields>Product_Code__c</fields>
+    <fields>Unit_Price__c</fields>
+    <fields>Quantity__c</fields>
+    <fields>Total_Price__c</fields>
+    <label>QuoteLineItem CompactLayout</label>
+</CompactLayout>

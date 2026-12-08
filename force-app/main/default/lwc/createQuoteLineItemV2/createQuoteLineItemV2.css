@@ -1,0 +1,1687 @@
+/* REPAIR NO 모달 섹션 구분선 */
+.repair-no-section {
+  border: 1px solid #dddbda;
+  border-radius: 4px;
+  padding: 0.75rem;
+}
+
+.repair-no-section-title {
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  color: #3e3e3c;
+}
+
+/* 고객불만 연결 성공: 미리보기 카드 */
+.repair-case-preview-card {
+  border: 1px solid #4bca81;
+  border-radius: 4px;
+  background-color: #f3faf4;
+  padding: 0.75rem;
+}
+
+.repair-case-preview-badge {
+  display: flex;
+  align-items: center;
+  color: #027e46;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #c9e5d2;
+}
+
+.repair-case-success-icon {
+  --sds-c-icon-color-foreground-default: #027e46;
+}
+
+.repair-case-number-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-weight: 600;
+  color: #0070d2;
+  text-decoration: none;
+  font-size: 0.8125rem;
+}
+
+.repair-case-number-link:hover {
+  text-decoration: underline;
+}
+
+.repair-case-link-icon {
+  --sds-c-icon-color-foreground-default: #0070d2;
+}
+
+.repair-case-preview-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0.5rem 0 0;
+}
+
+.repair-case-preview-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.repair-case-preview-field dt {
+  font-size: 0.7rem;
+  color: #706e6b;
+  font-weight: 500;
+}
+
+.repair-case-preview-field dd {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #3e3e3c;
+  font-weight: 400;
+}
+
+
+/* 필수 필드 표시 스타일 */
+.required-asterisk {
+  color: #c23934;
+  font-weight: bold;
+  margin-left: 2px;
+}
+
+/* shouldShowPriceInfo가 false일 때 should-show-price-info 클래스 숨기기 */
+:host(.hide-price-info) .should-show-price-info {
+  display: none !important;
+}
+
+/* 페이지 컨테이너 스타일 */
+.page-container {
+  padding: 0.4rem;
+  margin: 0;
+  width: 95vw;
+  min-height: 100vh;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* 페이지 콘텐츠 스타일 */
+.page-content {
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+/* 메인 섹션 (상단 견적행아이템 테이블) */
+.main-section {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  background-color: #ffffff;
+  border: 1px solid #d8dde6;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  position: relative;
+  z-index: 1;
+  min-height: 40vh;
+  flex: 1;
+}
+
+/* 상세 섹션 (하단 견적상세 테이블) */
+.detail-section {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  background-color: #ffffff;
+  border: 1px solid #d8dde6;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  min-height: 40vh;
+  flex: 1;
+}
+
+/* 메인 섹션 헤더 스타일 */
+.main-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+.header-title-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 70%;
+  gap: 1rem;
+}
+
+.main-section-header h3 {
+  margin: 0;
+  color: #16325c;
+  font-weight: 600;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.header-info-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.exchange-rate-comparison-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.exchange-rate-info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.4rem 0.5rem;
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+  border: 1px solid #dee2e6;
+  min-width: 240px;
+  transition: all 0.3s ease;
+}
+
+/* 현재 적용된 환율 섹션 강조 */
+.exchange-rate-info-section.exchange-rate-applied {
+  background-color: #e8f5e9;
+  border: 2px solid #4caf50;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+}
+
+.exchange-rate-info-header-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid #dee2e6;
+  margin-bottom: 0.15rem;
+}
+
+.exchange-rate-info-header {
+  font-size: 0.65rem;
+  color: #16325c;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* 현재 적용됨 배지 */
+.applied-badge {
+  font-size: 0.55rem;
+  color: #ffffff;
+  font-weight: 700;
+  background-color: #4caf50;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.2rem;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(76, 175, 80, 0.3);
+}
+
+.apply-exchange-rate-btn {
+  font-size: 0.65rem;
+  color: #ffffff;
+  font-weight: 600;
+  background-color: #0070d2;
+  border: 1px solid #0070d2;
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+  margin-left: 0.5rem;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.apply-exchange-rate-btn:hover {
+  background-color: #005fb2;
+  border-color: #005fb2;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.apply-exchange-rate-btn:active {
+  background-color: #004a91;
+  border-color: #004a91;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  transform: translateY(1px);
+}
+
+.exchange-rate-info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.exchange-rate-info-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.currency-info {
+  font-size: 0.6rem;
+  color: #16325c;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 0.1rem 0.35rem;
+  background-color: #e9ecef;
+  border-radius: 0.15rem;
+}
+
+.exchange-rate {
+  font-size: 0.6rem;
+  color: #16325c;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 0.1rem 0.35rem;
+  background-color: #e9ecef;
+  border-radius: 0.15rem;
+}
+
+.exchange-rate-date {
+  font-size: 0.55rem;
+  color: #6c757d;
+  font-weight: 400;
+  white-space: nowrap;
+  padding: 0.1rem 0.35rem;
+}
+
+.exchange-rate-examples {
+  display: flex;
+  flex-direction: row;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.15rem;
+}
+
+.exchange-rate-example {
+  font-size: 0.55rem;
+  color: #54698d;
+  font-weight: 400;
+  white-space: nowrap;
+  padding: 0.1rem 0.35rem;
+  background-color: #e8f4f8;
+  border-radius: 0.15rem;
+}
+
+.rate-comparison-arrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-left: 0.2rem;
+  margin-right: 0.1rem;
+}
+
+.rate-comparison-arrow.arrow-up {
+  color: #d32f2f;
+}
+
+.rate-comparison-arrow.arrow-down {
+  color: #388e3c;
+}
+
+.rate-comparison-diff {
+  font-size: 0.55rem;
+  color: #6c757d;
+  font-weight: 400;
+  margin-left: 0.1rem;
+}
+
+.summary-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: flex-end;
+  flex: 1;
+  justify-content: flex-end;
+  margin: 0 1rem;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.summary-label {
+  font-size: 0.7rem;
+  color: #54698d;
+}
+
+.summary-value {
+  font-size: 0.7rem;
+  color: #16325c;
+  min-width: 60px;
+  text-align: right;
+}
+
+.main-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.main-actions lightning-button {
+  --slds-c-button-sizing-border: 1px;
+  --slds-c-button-spacing-block-start: 0.2rem;
+  --slds-c-button-spacing-block-end: 0.2rem;
+  --slds-c-button-spacing-inline-start: 0.4rem;
+  --slds-c-button-spacing-inline-end: 0.4rem;
+  --slds-c-button-text-sizing: 0.7rem;
+  --slds-c-button-line-height: 1.1;
+  min-height: 1.5rem;
+  height: 1.5rem;
+}
+
+/* 메인 테이블 컨테이너 */
+.main-table-container {
+  overflow: auto;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-size: 0.75rem;
+  height: 40vh;
+}
+
+.main-table-container table {
+  min-width: 100%;
+  margin: 0;
+  font-size: 0.75rem;
+  table-layout: auto;
+  width: 100%;
+}
+
+.main-table-container th {
+  background-color: #f4f6f9;
+  font-weight: 600;
+  border-bottom: 2px solid #d8dde6;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.25rem;
+  line-height: 1.2;
+}
+
+.th-content {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  min-height: 1.4rem;
+  white-space: nowrap;
+}
+
+.should-show-price-info {
+  background-color: #fffaec98;
+}
+
+/* 테이블 셀 텍스트 오버플로우 처리 */
+.main-table-container td {
+  padding: 0.05rem 0.25rem;
+  vertical-align: middle;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.main-table-container td .slds-input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.1rem 0.25rem;
+  font-size: 0.7rem;
+  line-height: 1.1;
+  min-height: 1.3rem;
+  height: 1.3rem;
+}
+
+.main-table-container td .slds-input:focus {
+  border: 1px solid #1589ee;
+  background: white;
+  box-shadow: 0 0 0 1px #1589ee;
+}
+
+.main-table-container td .slds-combobox {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.main-table-container td .slds-combobox .slds-dropdown {
+  position: absolute;
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.main-table-container td .slds-combobox .slds-input {
+  padding: 0.1rem 0.25rem;
+  font-size: 0.7rem;
+  line-height: 1.1;
+  min-height: 1.3rem;
+  height: 1.3rem;
+}
+
+.main-table-container td .slds-combobox .slds-input__icon {
+  height: 0.75rem;
+  width: 0.75rem;
+}
+
+/* 품목명 컬럼은 텍스트가 길어도 잘리지 않도록 */
+/* shouldShowPriceInfo가 false일 때: 6번째 컬럼 */
+.main-table-container:not([data-price-info="true"]) td:nth-child(6) {
+  white-space: normal;
+  word-wrap: break-word;
+  max-width: 280px;
+}
+
+/* shouldShowPriceInfo가 true일 때: 5번째 컬럼 */
+.main-table-container[data-price-info="true"] td:nth-child(5) {
+  white-space: normal;
+  word-wrap: break-word;
+  max-width: 280px;
+}
+
+/* 다른 컬럼들은 적절한 너비 유지 */
+.main-table-container:not([data-price-info="true"]) td:not(:nth-child(6)) {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: ellipsis;
+}
+
+.main-table-container[data-price-info="true"] td:not(:nth-child(5)) {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: ellipsis;
+}
+
+.main-table-container tr:hover {
+  background-color: #f8f9fa;
+}
+
+.main-table-container tr.selected {
+  background-color: #e3f2fd;
+  border-left: 4px solid #1976d2;
+}
+
+/* 선택된 행 스타일 */
+.main-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.main-row:hover {
+  background-color: #f0f8ff;
+}
+
+.main-row.selected {
+  background-color: #e3f2fd;
+  border-left: 4px solid #1976d2;
+}
+
+/* 단가정보 행도 클릭 가능하도록 설정 */
+.price-info-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.price-info-row:hover {
+  background-color: #f0f8ff;
+}
+
+.price-info-row.selected {
+  background-color: #e3f2fd;
+  border-left: 4px solid #1976d2;
+}
+
+/* 그룹 선택 시 두 행 모두 하이라이트 */
+.main-row.selected + .price-info-row {
+  background-color: #e3f2fd;
+  border-left: 4px solid #1976d2;
+}
+
+.price-info-row.selected {
+  background-color: #e3f2fd;
+  border-left: 4px solid #1976d2;
+}
+
+/* 페이지 푸터 스타일 */
+.page-footer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e5e5;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.list {
+  padding-top: 3px;
+}
+
+.custom-table-container {
+  overflow: visible;
+  margin-bottom: 1rem;
+}
+
+.custom-table-container table {
+  min-width: 100%;
+}
+
+.custom-table-container th,
+.custom-table-container td {
+  white-space: nowrap;
+  padding: 0.05rem 0.25rem;
+  line-height: 1.2;
+}
+
+.custom-table-container .slds-input {
+  border: none;
+  background: transparent;
+  padding: 0.1rem 0.25rem;
+  font-size: 0.7rem;
+  line-height: 1.1;
+  min-height: 1.3rem;
+  height: 1.3rem;
+}
+
+.custom-table-container .slds-input:focus {
+  background: white;
+  border: 1px solid #1589ee;
+}
+
+.custom-table-container tr:hover {
+  background-color: #fafbfc;
+}
+
+/* 버튼 그룹 스타일링 */
+.button-group {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.button-group lightning-button-icon {
+  flex-shrink: 0;
+  color: #c23934;
+}
+
+.button-group lightning-button-icon:hover {
+  color: #a61a14;
+}
+
+/* 필터 그룹 스타일 */
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #54698d;
+  white-space: nowrap;
+}
+
+.filter-group lightning-combobox {
+  min-width: 120px;
+}
+
+/* 상세 섹션 헤더 스타일 */
+
+.detail-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+.detail-section-header h3 {
+  width: 70%;
+  margin: 0;
+  color: #16325c;
+  font-weight: 600;
+  font-size: 0.7rem;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* 단가정보 섹션 */
+.price-info-section {
+  background-color: #f8f9fa;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.price-info-filters {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  margin: 0 1rem;
+}
+
+.price-info-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.price-details {
+  padding-top: 0.5rem;
+  border-top: 1px solid #e5e5e5;
+}
+
+.price-info-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.price-item {
+  white-space: nowrap;
+}
+
+.price-item strong {
+  font-weight: 600;
+  color: #54698d;
+}
+
+/* 상세 테이블 컨테이너 */
+.detail-table-container {
+  overflow-x: auto;
+  overflow-y: auto;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-size: 0.75rem;
+  height: 40vh;
+  max-height: 40vh;
+  flex: 1;
+}
+
+.detail-table-container table {
+  min-width: 100%;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.detail-table-container th {
+  background-color: #f4f6f9;
+  font-weight: 600;
+  border-bottom: 1px solid #d8dde6;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.25rem;
+  line-height: 1.2;
+}
+
+.detail-table-container tr:hover {
+  background-color: #f8f9fa;
+}
+
+.detail-table-container th,
+.detail-table-container td {
+  padding: 0.05rem 0.25rem;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+/* 상세 테이블 컬럼 너비 조정 */
+.detail-table-container th:nth-child(1),  /* 순서 */
+.detail-table-container td:nth-child(1) {
+  width: 40px;
+  min-width: 40px;
+}
+
+.detail-table-container th:nth-child(2),  /* 품목코드 */
+.detail-table-container td:nth-child(2) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.detail-table-container th:nth-child(3),  /* 품목명 */
+.detail-table-container td:nth-child(3) {
+  width: 200px;
+  min-width: 200px;
+}
+
+.detail-table-container th:nth-child(4),  /* 단위 */
+.detail-table-container td:nth-child(4) {
+  width: 60px;
+  min-width: 60px;
+}
+
+.detail-table-container th:nth-child(5),  /* 수량 */
+.detail-table-container td:nth-child(5) {
+  width: 60px;
+  min-width: 60px;
+}
+
+.detail-table-container th:nth-child(6),  /* 단가 */
+.detail-table-container td:nth-child(6) {
+  width: 80px;
+  min-width: 80px;
+}
+
+.detail-table-container th:nth-child(7),  /* 금액 */
+.detail-table-container td:nth-child(7) {
+  width: 80px;
+  min-width: 80px;
+}
+
+.detail-table-container th:nth-child(8),  /* 외화 단가 */
+.detail-table-container td:nth-child(8) {
+  width: 80px;
+  min-width: 80px;
+}
+
+.detail-table-container th:nth-child(9),  /* 외화 금액 */
+.detail-table-container td:nth-child(9) {
+  width: 80px;
+  min-width: 80px;
+}
+
+.detail-table-container th:nth-child(10),  /* 비고 */
+.detail-table-container td:nth-child(10) {
+  width: 200px;
+  min-width: 200px;
+}
+
+.detail-table-container th:nth-child(11),  /* Dwg Ref */
+.detail-table-container td:nth-child(11) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.detail-table-container th:nth-child(12), /* 삭제 */
+.detail-table-container td:nth-child(12) {
+  width: 50px;
+  min-width: 50px;
+}
+
+/* 상세 테이블 품목명 컬럼은 텍스트가 길어도 잘리지 않도록 */
+.detail-table-container td:nth-child(3) {
+  white-space: normal;
+  word-wrap: break-word;
+  max-width: 220px;
+}
+
+/* 상세 테이블 다른 컬럼들은 적절한 너비 유지 */
+.detail-table-container td:not(:nth-child(3)) {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: ellipsis;
+}
+
+/* 인라인 단가정보 행 스타일 */
+.price-info-row {
+  background-color: #f8f9fa;
+  border-top: 2px solid #e5e5e5;
+}
+
+.price-info-cell {
+  padding: 0 !important;
+  border: none !important;
+}
+
+.price-info-container {
+  padding: 0.2rem;
+  background-color: #f8f9fa;
+  border-radius: 0 0 6px 6px;
+}
+
+.price-info-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 0.1rem;
+  padding-bottom: 0.05rem;
+  border-bottom: 1px solid #d8dde6;
+  gap: 0.5rem;
+}
+
+.price-info-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+/* 커스텀 셀렉트 박스 */
+.custom-select {
+  height: 26px;
+  min-height: 26px;
+  padding: 0.2rem 0.3rem;
+  font-size: 0.7rem;
+  line-height: 1;
+  border: 1px solid #d8dde6;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #16325c;
+  min-width: 100px;
+  max-width: 120px;
+  cursor: pointer;
+}
+
+.custom-select:focus {
+  border-color: #1589ee;
+  box-shadow: 0 0 0 1px #1589ee;
+  outline: none;
+}
+
+.custom-select:hover {
+  border-color: #a8b7c7;
+}
+
+/* 커스텀 버튼 - 컴팩트 */
+.custom-btn {
+  height: 28px;
+  min-height: 28px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.7rem;
+  line-height: 1;
+  border: 1px solid #d8dde6;
+  border-radius: 3px;
+  background-color: #ebf8ff;
+  color: #16325c;
+  cursor: pointer;
+  white-space: nowrap;
+  min-width: 45px;
+}
+
+.custom-btn:hover {
+  background-color: #e5e5e5;
+  border-color: #a8b7c7;
+}
+
+.custom-btn:active {
+  background-color: #d8dde6;
+  transform: translateY(1px);
+}
+
+/* 리셋 버튼 스타일 */
+.reset-btn {
+  background-color: #fef7e0;
+  color: #8b4513;
+  border-color: #f39c12;
+  min-width: 50px;
+}
+
+.reset-btn:hover {
+  background-color: #f39c12;
+  color: #ffffff;
+  border-color: #e67e22;
+}
+
+.reset-btn:active {
+  background-color: #e67e22;
+  transform: translateY(1px);
+}
+
+.price-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, auto));
+  gap: 0.3rem;
+  font-size: 0.7rem;
+}
+
+.price-info-item {
+  display: flex;
+  flex-direction: row;
+  padding: 0.3rem;
+  background-color: #ffffff;
+  border-radius: 4px;
+  border: 1px solid #e5e5e5;
+  user-select: text;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+}
+
+.price-info-item label {
+  font-weight: 600;
+  color: #54698d;
+  font-size: 0.7rem;
+  margin-bottom: 0.2rem;
+  white-space: nowrap;
+}
+
+.price-info-item span {
+  color: #16325c;
+  font-size: 0.7rem;
+  margin-left: 0.5rem;
+  word-break: break-word;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  user-select: text;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  cursor: text;
+}
+
+/* 단가 필드 경고 메시지 스타일 */
+.unit-price-container {
+  position: relative;
+}
+
+.unit-price-warning {
+  display: flex;
+  align-items: center;
+  margin-top: 1px;
+  padding: 1px 3px;
+  background-color: #fef7e0;
+  border: 1px solid #f39c12;
+  border-radius: 4px;
+  font-size: 0.6rem;
+}
+
+.warning-icon {
+  margin-right: 4px;
+  color: #f39c12;
+}
+
+.warning-text {
+  color: #8b4513;
+  font-weight: 500;
+  font-size: 0.65rem;
+  line-height: 1.2;
+}
+
+/* totalPrice 필드 스타일 - 빨간색 BOLD */
+.total-price-field {
+  font-weight: bold;
+  color: #d32f2f;
+}
+
+.total-price-field.slds-input {
+  font-weight: bold;
+  color: #d32f2f;
+}
+
+/* 단가정보 입력 섹션 스타일 - 컴팩트 디자인 */
+.price-input-section {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+  padding: 0.2rem;
+}
+
+.price-input-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.1rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.price-input-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #495057;
+  margin: 0;
+}
+
+.price-input-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.price-input-single-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  align-items: center;
+  overflow-x: auto;
+  padding: 0.25rem 0;
+}
+
+.price-input-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 32px;
+  flex-shrink: 0;
+  /* min-width: 160px; */
+}
+
+.price-input-label {
+  font-weight: 600;
+  color: #495057;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  min-width: 40px;
+  flex-shrink: 0;
+}
+
+/* Refurbish Level 라벨에 대한 특별한 너비 설정 */
+.refurbish-label {
+  min-width: 60px;
+}
+
+/* 작은 리셋 버튼 스타일 */
+.small-reset-btn {
+  height: 24px;
+  min-height: 24px;
+  padding: 0.15rem 0.3rem;
+  font-size: 0.65rem;
+  min-width: 40px;
+  background-color: #f8f9fa;
+  color: #6c757d;
+  border-color: #dee2e6;
+}
+
+.small-reset-btn:hover {
+  background-color: #e9ecef;
+  color: #495057;
+  border-color: #adb5bd;
+}
+
+.small-reset-btn:active {
+  background-color: #dee2e6;
+  transform: translateY(1px);
+}
+
+.price-radio-group {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.price-radio-item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.price-radio-item input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.price-radio-text {
+  display: inline-block;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  border: 1px solid #d8dde6;
+  border-radius: 3px;
+  background-color: #ffffff;
+  color: #495057;
+  transition: all 0.2s ease;
+  min-width: 30px;
+  text-align: center;
+}
+
+.price-radio-item:hover .price-radio-text {
+  background-color: #f8f9fa;
+  border-color: #0070d2;
+}
+
+.price-radio-item input[type="radio"]:checked + .price-radio-text {
+  background-color: #0070d2;
+  color: #ffffff;
+  border-color: #0070d2;
+}
+
+.price-input-field {
+  width: 100%;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.7rem;
+  border: 1px solid #d8dde6;
+  border-radius: 3px;
+  background-color: #ffffff;
+  color: #495057;
+  transition: all 0.2s ease;
+  min-width: 50px;
+  max-width: 80px;
+}
+
+/* number input 화살표 제거 */
+.price-input-field[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.price-input-field[type="number"]::-webkit-outer-spin-button,
+.price-input-field[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.price-input-field:focus {
+  outline: none;
+  border-color: #0070d2;
+  box-shadow: 0 0 0 1px rgba(0, 112, 210, 0.1);
+}
+
+.price-input-field:disabled {
+  background-color: #f3f3f3;
+  color: #a8b2ba;
+  cursor: not-allowed;
+  border-color: #d8dde6;
+}
+
+.price-input-field::placeholder {
+  color: #a8b2ba;
+  font-size: 0.7rem;
+}
+
+.price-select-field {
+  width: 100%;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.7rem;
+  border: 1px solid #d8dde6;
+  border-radius: 3px;
+  background-color: #ffffff;
+  color: #495057;
+  transition: all 0.2s ease;
+  min-width: 70px;
+  max-width: 90px;
+  height: 28px;
+}
+
+.price-select-field:focus {
+  outline: none;
+  border-color: #0070d2;
+  box-shadow: 0 0 0 1px rgba(0, 112, 210, 0.1);
+}
+
+/* 리퍼비시 레벨 입력 필드 스타일 - 컴팩트 */
+.refurbish-level-input {
+  width: 120px;
+  margin-right: 0.5rem;
+}
+
+.refurbish-level-input .slds-input {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  border: 1px solid #d8dde6;
+  height: 28px;
+}
+
+.refurbish-level-input .slds-input:focus {
+  border-color: #0070d2;
+  box-shadow: 0 0 0 1px rgba(0, 112, 210, 0.1);
+}
+
+/* 품목코드 조회 필드와 돋보기 버튼 스타일 */
+.product-code-search-container {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.product-code-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-icon-btn {
+  flex-shrink: 0;
+  color: #0070d2;
+  cursor: pointer;
+}
+
+.search-icon-btn:hover {
+  color: #005fb2;
+}
+
+/* 모달 스타일 */
+.slds-modal__container {
+  max-width: 1000px;
+}
+
+.slds-box.slds-theme_shade {
+  background-color: #fafaf9;
+  border: 1px solid #d8dde6;
+  border-radius: 4px;
+}
+
+.sales-total {
+  background-color: #f3faff;
+}
+.direct-total {
+  background-color: #fffbf4;
+}
+.cost-total {
+  background-color: #fff0f5;
+}
+
+.listprice-total {
+  background-color: #faf4ff;
+}
+
+/* 견적제품 테이블 컬럼 너비 설정 */
+.main-table-container th:nth-child(1), /* 선택 */
+.main-table-container td:nth-child(1) {
+  width: 50px;
+  min-width: 50px;
+}
+
+.main-table-container th:nth-child(2), /* 순서 */
+.main-table-container td:nth-child(2) {
+  width: 50px;
+  min-width: 50px;
+}
+
+.main-table-container th:nth-child(3), /* 품목분류 */
+.main-table-container td:nth-child(3) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container th:nth-child(4), /* 품목코드 */
+.main-table-container td:nth-child(4) {
+  width: 150px;
+  min-width: 150px;
+}
+
+.main-table-container th:nth-child(5), /* 참조 BOM */
+.main-table-container td:nth-child(5) {
+  width: 150px;
+  min-width: 150px;
+}
+
+.main-table-container th:nth-child(6), /* 도면번호 */
+.main-table-container td:nth-child(6) {
+  width: 150px;
+  min-width: 150px;
+}
+
+.main-table-container th:nth-child(7), /* 품목명 */
+.main-table-container td:nth-child(7) {
+  width: 250px;
+  min-width: 250px;
+}
+
+.main-table-container th:nth-child(8), /* Equip Item No */
+.main-table-container td:nth-child(8) {
+  width: 250px;
+  min-width: 250px;
+}
+
+.main-table-container th:nth-child(9), /* 고객자재번호 */
+.main-table-container td:nth-child(9) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container th:nth-child(10), /* REPAIR NO */
+.main-table-container td:nth-child(10) {
+  width: 200px;
+  min-width: 200px;
+}
+
+.main-table-container th:nth-child(11), /* 단위 */
+.main-table-container td:nth-child(11) {
+  width: 80px;
+  min-width: 80px;
+}
+
+.main-table-container th:nth-child(12), /* 수량 */
+.main-table-container td:nth-child(12) {
+  width: 80px;
+  min-width: 80px;
+}
+
+.main-table-container th:nth-child(13), /* 단가 */
+.main-table-container td:nth-child(13) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container th:nth-child(14), /* 금액 */
+.main-table-container td:nth-child(14) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container th:nth-child(15), /* 단가(외화) */
+.main-table-container td:nth-child(15) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container th:nth-child(16), /* 금액(외화) */
+.main-table-container td:nth-child(16) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container th:nth-child(17), /* 비고 */
+.main-table-container td:nth-child(17) {
+  width: 180px;
+  min-width: 180px;
+}
+
+.main-table-container th:nth-child(18), /* 도면 REV */
+.main-table-container td:nth-child(18) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container th:nth-child(19), /* 도면 Sheet No */
+.main-table-container td:nth-child(19) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container th:nth-child(20), /* List Price 단가 */
+.main-table-container td:nth-child(20) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container th:nth-child(21), /* List Price 합계 */
+.main-table-container td:nth-child(21) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container th:nth-child(22), /* 직접비 단가 */
+.main-table-container td:nth-child(22) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container th:nth-child(23), /* 직접비 합계 */
+.main-table-container td:nth-child(23) {
+  width: 100px;
+  min-width: 100px;
+}
+
+/* shouldShowPriceInfo가 false일 때 - 할인률 포함 */
+.main-table-container:not([data-price-info="true"]) th:nth-child(24), /* 할인률 */
+.main-table-container:not([data-price-info="true"]) td:nth-child(24) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container:not([data-price-info="true"]) th:nth-child(25), /* 삭제 */
+.main-table-container:not([data-price-info="true"]) td:nth-child(25) {
+  width: 60px;
+  min-width: 60px;
+}
+
+/* shouldShowPriceInfo가 true일 때 - 새로운 컬럼 순서 */
+/* 1. 선택, 2. 순서, 3. Equip Item No, 4. 품목분류, 5. 품목명, 6. 단위, 7. 수량, 8. 단가, 9. 금액, 10. 단가(외화), 11. 금액(외화), 12. 직접비 단가, 13. 직접비 합계, 14. List Price 단가, 15. List Price 합계, 16. 품목코드, 17. 참조 BOM, 18. DE/NDE, 19. 장비타입, 20. 장비수량, 21. 장비명, 22. 유체명, 23. API Plan, 24. 원가, 25. 원가합계, 26. 비고, 27. 도면번호, 28. 도면 Rev, 29. 도면 Sheet No, 30. 고객자재번호, 31. Repair No., 32. 삭제 */
+
+.main-table-container[data-price-info="true"] th:nth-child(1), /* 선택 */
+.main-table-container[data-price-info="true"] td:nth-child(1) {
+  width: 50px;
+  min-width: 50px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(2), /* 순서 */
+.main-table-container[data-price-info="true"] td:nth-child(2) {
+  width: 50px;
+  min-width: 50px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(3), /* Equip Item No */
+.main-table-container[data-price-info="true"] td:nth-child(3) {
+  width: 250px;
+  min-width: 250px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(4), /* 품목분류 */
+.main-table-container[data-price-info="true"] td:nth-child(4) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(5), /* 품목명 */
+.main-table-container[data-price-info="true"] td:nth-child(5) {
+  width: 250px;
+  min-width: 250px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(6), /* 단위 */
+.main-table-container[data-price-info="true"] td:nth-child(6) {
+  width: 80px;
+  min-width: 80px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(7), /* 수량 */
+.main-table-container[data-price-info="true"] td:nth-child(7) {
+  width: 80px;
+  min-width: 80px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(8), /* 단가 */
+.main-table-container[data-price-info="true"] td:nth-child(8) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(9), /* 금액 */
+.main-table-container[data-price-info="true"] td:nth-child(9) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(10), /* 단가(외화) */
+.main-table-container[data-price-info="true"] td:nth-child(10) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(11), /* 금액(외화) */
+.main-table-container[data-price-info="true"] td:nth-child(11) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(12), /* 직접비 단가 */
+.main-table-container[data-price-info="true"] td:nth-child(12) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(13), /* 직접비 합계 */
+.main-table-container[data-price-info="true"] td:nth-child(13) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(14), /* List Price 단가 */
+.main-table-container[data-price-info="true"] td:nth-child(14) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(15), /* List Price 합계 */
+.main-table-container[data-price-info="true"] td:nth-child(15) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(16), /* 품목코드 */
+.main-table-container[data-price-info="true"] td:nth-child(16) {
+  width: 150px;
+  min-width: 150px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(17), /* 참조 BOM */
+.main-table-container[data-price-info="true"] td:nth-child(17) {
+  width: 150px;
+  min-width: 150px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(18), /* DE/NDE */
+.main-table-container[data-price-info="true"] td:nth-child(18) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(19), /* 장비타입 */
+.main-table-container[data-price-info="true"] td:nth-child(19) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(20), /* 장비수량 */
+.main-table-container[data-price-info="true"] td:nth-child(20) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(21), /* 장비명 */
+.main-table-container[data-price-info="true"] td:nth-child(21) {
+  width: 250px;
+  min-width: 250px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(22), /* 유체명 */
+.main-table-container[data-price-info="true"] td:nth-child(22) {
+  width: 250px;
+  min-width: 250px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(23), /* API Plan */
+.main-table-container[data-price-info="true"] td:nth-child(23) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(24), /* 원가 */
+.main-table-container[data-price-info="true"] td:nth-child(24) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(25), /* 원가 합계 */
+.main-table-container[data-price-info="true"] td:nth-child(25) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(26), /* 비고 */
+.main-table-container[data-price-info="true"] td:nth-child(26) {
+  width: 200px;
+  min-width: 200px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(27), /* 도면번호 */
+.main-table-container[data-price-info="true"] td:nth-child(27) {
+  width: 150px;
+  min-width: 150px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(28), /* 도면 Rev */
+.main-table-container[data-price-info="true"] td:nth-child(28) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(29), /* 도면 Sheet No */
+.main-table-container[data-price-info="true"] td:nth-child(29) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(30), /* 고객자재번호 */
+.main-table-container[data-price-info="true"] td:nth-child(30) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(31), /* REPAIR NO */
+.main-table-container[data-price-info="true"] td:nth-child(31) {
+  width: 200px;
+  min-width: 200px;
+}
+
+.main-table-container[data-price-info="true"] th:nth-child(32), /* 삭제 */
+.main-table-container[data-price-info="true"] td:nth-child(32) {
+  width: 60px;
+  min-width: 60px;
+}
+
+/* 금액 관련 필드 오른쪽 정렬 */
+.slds-input[type="number"] {
+  text-align: right;
+}
+
+/* 총합계 표시 영역 오른쪽 정렬 */
+.summary-value {
+  text-align: right;
+  font-weight: bold;
+}
+
+/* 외화 필드 비활성화 스타일 (Currency__c가 'KRW'일 때) */
+.main-table-container lightning-input[disabled] .slds-input,
+.detail-table-container lightning-input[disabled] .slds-input {
+  background-color: #f3f3f3 !important;
+  color: #706e6b !important;
+  cursor: not-allowed;
+}
+
+.main-table-container td lightning-input[disabled],
+.detail-table-container td lightning-input[disabled] {
+  opacity: 0.6;
+}
+
+.main-table-container td lightning-input[disabled] .slds-input,
+.detail-table-container td lightning-input[disabled] .slds-input {
+  background-color: #f3f3f3 !important;
+  color: #706e6b !important;
+  cursor: not-allowed;
+}
+
+.equipment-item-no-container {
+  margin-top: 11px;
+}
+
+.equipment-item-no-not-found {
+  margin-top: 2px;
+  padding: 0px 2px;
+}
+
+.THIS .slds-modal__content {
+  overflow: initial;
+}

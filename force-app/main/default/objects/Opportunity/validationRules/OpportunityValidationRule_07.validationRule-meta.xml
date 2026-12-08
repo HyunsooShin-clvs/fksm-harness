@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OpportunityValidationRule_07</fullName>
+    <active>true</active>
+    <description>올바른 마감유형을 선택하세요.
+EPC Bidding / 프로젝트_예산용 기회의 수주 마감유형은 OEM 전환입니다.</description>
+    <errorConditionFormula>AND(
+ RecordType.DeveloperName = &apos;First_Fit&apos;,
+ OR(
+  ISCHANGED(StageName),
+  TEXT(StageName) == &apos;수주&apos;
+ ),
+ TEXT(Package__r.Type__c) == &apos;EPC Bidding&apos;,
+ OR(
+  TEXT(CloseType__c) == &apos;수주성공&apos;,
+  TEXT(CloseType__c) == &apos;우회수주&apos;
+ )
+)</errorConditionFormula>
+    <errorMessage>올바른 마감유형을 선택하세요.
+EPC Bidding / 프로젝트_예산용 기회의 수주 마감유형은 OEM 전환입니다.</errorMessage>
+</ValidationRule>

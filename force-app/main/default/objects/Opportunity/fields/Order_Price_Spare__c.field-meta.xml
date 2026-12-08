@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Price_Spare__c</fullName>
+    <label>Spare 수주가</label>
+    <summarizedField>OpportunityLineItem.Order_Total_Price__c</summarizedField>
+    <summaryFilterItems>
+        <field>OpportunityLineItem.System_ProductName__c</field>
+        <operation>equals</operation>
+        <value>Spare</value>
+    </summaryFilterItems>
+    <summaryForeignKey>OpportunityLineItem.OpportunityId</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,97 @@
+<template>
+    <div class="slds-card slds-card_boundary">
+
+        <lightning-card icon-name={iconName}>
+            
+            <!-- 헤더: 제목 + 건수 뱃지 -->
+            <div slot="title" class="slds-media slds-media_center">
+                <span class="slds-text-heading_small">{cardTitle}</span>
+            </div>
+    
+            <!-- 우측 액션: 새로 만들기 + 새로 고침 -->
+            <div slot="actions">
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    variant="border-filled"
+                    alternative-text="새로 고침"
+                    title="새로 고침"
+                    onclick={handleRefresh}>
+                </lightning-button-icon>
+                <template lwc:if={showNewButton}>
+                    <lightning-button
+                        label="새로 만들기"
+                        variant="neutral"
+                        icon-name="utility:add"
+                        icon-position="left"
+                        class="slds-m-right_x-small"
+                        style="padding-left: 4px; margin-right: -2px;"
+                        onclick={handleNewRecord}>
+                    </lightning-button>
+                </template>
+            </div>
+    
+            <!-- 본문 -->
+            <div class="slds-card__body" style="margin-bottom: -9px;">
+    
+                <!-- 로딩 스피너 -->
+                <template lwc:if={isLoading}>
+                    <div class="slds-is-relative repCust-spinner-container">
+                        <lightning-spinner alternative-text="로딩 중..." size="small"></lightning-spinner>
+                    </div>
+                </template>
+    
+                <!-- 오류 메시지 -->
+                <template lwc:if={hasError}>
+                    <div class="slds-notify slds-notify_alert slds-alert_error slds-m-around_small" role="alert">
+                        <span class="slds-assistive-text">오류</span>
+                        <lightning-icon
+                            icon-name="utility:error"
+                            alternative-text="오류"
+                            size="x-small"
+                            variant="inverse"
+                            class="slds-m-right_x-small">
+                        </lightning-icon>
+                        <p>{error}</p>
+                    </div>
+                </template>
+    
+                <!-- 레코드 없음 -->
+                <template lwc:if={hasNoRecords}>
+                    <div class="slds-align_absolute-center slds-p-vertical_medium">
+                        <p class="slds-text-body_regular slds-text-color_weak">관련 레코드가 없습니다.</p>
+                    </div>
+                </template>
+    
+                <!-- 데이터 테이블 -->
+                <template lwc:if={hasRecords}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={records}
+                        columns={columns}
+                        show-row-number-column
+                        hide-checkbox-column
+                        sorted-by={sortedBy}
+                        sorted-direction={sortedDirection}
+                        onsort={handleSort}
+                        onrowaction={handleRowAction}>
+                    </lightning-datatable>
+                </template>
+    
+            </div>
+    
+            <!-- 푸터: 모두 보기 -->
+            <div slot="footer">
+                <template lwc:if={showViewAll}>
+                    <a
+                        role="button"
+                        tabindex="0"
+                        class="slds-card__footer-action"
+                        onclick={handleViewAll}>
+                        {viewAllLabel}
+                    </a>
+                </template>
+            </div>
+            
+        </lightning-card>
+    </div>
+</template>
