@@ -1,6 +1,6 @@
 # 권한 · 공유
 
-> 기준 버전 v0.1 (영역 SAL). 권한은 CLVS 표준은 Permission Set / Permission Set Group 중심이고 Profile 에는 최소 권한만 둔다 (CLAUDE.md 플랫폼 기준). 이 프로젝트는 아래 예외를 따른다.
+> 기준 버전 v0.2 (영역 SAL·SVC·INT). 권한은 CLVS 표준은 Permission Set / Permission Set Group 중심이고 Profile 에는 최소 권한만 둔다 (CLAUDE.md 플랫폼 기준). 이 프로젝트는 아래 예외를 따른다.
 > 권한 주체가 원문에 없으면 `잠정` 으로 두고 `README.md` §3 `미결` 로 올린다.
 > **이 프로젝트의 예외**: 현재 Org 는 영업 Profile 4종이 업무 객체 권한을 Profile 로 받는다 (`docs/security/2026-12-08_fksm-harness-prod.md`). PL 결정(README §3 #2, ADR 0002)으로 이 방식을 유지하고, 신규 필드·클래스 권한도 Profile 에 PL 이 직접 준다. 작업 목록은 §5.
 
@@ -8,14 +8,16 @@
 
 이 영역은 OWD 를 바꾸지 않는다. 값은 `docs/org/overview.md` (운영 Org 조회 2026-12-08)와 로컬 `sharingModel` 기준.
 
-| 객체                  | 내부                 | 외부    | Grant Access Using Hierarchies | 변경 여부 | 근거                                                                                   | 출처 REQ                              | 상태 |
-| --------------------- | -------------------- | ------- | ------------------------------ | --------- | -------------------------------------------------------------------------------------- | ------------------------------------- | ---- |
-| `Opportunity`         | Public Read/Write    | Private | 기존                           | 기존      |                                                                                        | REQ-SAL-010, REQ-SAL-011, REQ-SAL-012 | 설계 |
-| `OpportunityLineItem` | Controlled by Parent | —       | —                              | 기존      | `Opportunity` 따름                                                                     | REQ-SAL-011                           | 잠정 |
-| `Quote`               | Public Read/Write    | Private | 기존                           | 기존      | 과거 댓글 조회(`WITH USER_MODE`)가 전체 거래처를 조회해도 결과가 공유 범위로 줄지 않음 | REQ-SAL-009                           | 설계 |
-| `QuoteLineItem`       | Controlled by Parent | —       | —                              | 기존      | `Quote` 따름                                                                           | REQ-SAL-002, REQ-SAL-003              | 설계 |
-| `Package__c`          | Public Read/Write    | Private | 기존                           | 기존      |                                                                                        | REQ-SAL-010, REQ-SAL-012              | 설계 |
-| `OrderProduct__c`     | Public Read/Write    | Private | 기존                           | 기존      |                                                                                        | REQ-SAL-011                           | 잠정 |
+| 객체                  | 내부                       | 외부              | Grant Access Using Hierarchies | 변경 여부 | 근거                                                                                   | 출처 REQ                              | 상태 |
+| --------------------- | -------------------------- | ----------------- | ------------------------------ | --------- | -------------------------------------------------------------------------------------- | ------------------------------------- | ---- |
+| `Opportunity`         | Public Read/Write          | Private           | 기존                           | 기존      |                                                                                        | REQ-SAL-010, REQ-SAL-011, REQ-SAL-012 | 설계 |
+| `OpportunityLineItem` | Controlled by Parent       | —                 | —                              | 기존      | `Opportunity` 따름                                                                     | REQ-SAL-011                           | 잠정 |
+| `Quote`               | Public Read/Write          | Private           | 기존                           | 기존      | 과거 댓글 조회(`WITH USER_MODE`)가 전체 거래처를 조회해도 결과가 공유 범위로 줄지 않음 | REQ-SAL-009                           | 설계 |
+| `QuoteLineItem`       | Controlled by Parent       | —                 | —                              | 기존      | `Quote` 따름                                                                           | REQ-SAL-002, REQ-SAL-003              | 설계 |
+| `Package__c`          | Public Read/Write          | Private           | 기존                           | 기존      |                                                                                        | REQ-SAL-010, REQ-SAL-012              | 설계 |
+| `OrderProduct__c`     | Public Read/Write          | Private           | 기존                           | 기존      |                                                                                        | REQ-SAL-011                           | 잠정 |
+| `Case`                | Public Read/Write/Transfer | Private           | 기존                           | 기존      |                                                                                        | REQ-SVC-001                           | 설계 |
+| `Asset`               | Public Read/Write          | Public Read/Write | 기존                           | 기존      |                                                                                        | REQ-SVC-002                           | 설계 |
 
 > Public Read/Write OWD 는 CLVS 표준의 예외 대상이지만 기존 운영 설정이다. 예외 기록은 `.claude/rules/security.md` "CLVS 표준의 예외" 에서 PL 이 정한다 (이 영역 범위 밖).
 
@@ -59,19 +61,21 @@ PL 이 Setup 에서 직접 설정한다. Claude 는 Profile 메타데이터를 �
 
 "편집" 은 사용자 작업 중 실행되는 코드가 그 필드를 쓰는 경우다. 기능 설계에서 그 처리를 system mode 로 정하면 읽기로 낮춘다 (§7).
 
-| #   | 객체.필드                                    | 영업 Profile 4종 | 시스템 관리자 | 연동 사용자 | 근거                                                                                 | 배포 시점 | 출처 REQ    | 상태 |
-| --- | -------------------------------------------- | ---------------- | ------------- | ----------- | ------------------------------------------------------------------------------------ | --------- | ----------- | ---- |
-| 1   | `QuoteLineItem.Std_Dir_Cost__c`              | 읽기·편집        | 읽기·편집     | —           | 원문 "견적제품을 다루는 사용자 전체 읽기·편집". 저장은 `Ctr_CreateQuote`(API 64.0)   | 1차       | REQ-SAL-002 | 설계 |
-| 2   | `QuoteLineItem.Std_Product_Cost__c`          | 읽기·편집        | 읽기·편집     | —           | 위와 같음                                                                            | 1차       | REQ-SAL-002 | 설계 |
-| 3   | `QuoteLineItem.Std_Cost_Date__c`             | 읽기·편집        | 읽기·편집     | —           | 위와 같음                                                                            | 1차       | REQ-SAL-002 | 설계 |
-| 4   | `QuoteLineItem.Opportunity_Line_Item__c`     | 읽기·편집        | 읽기·편집     | —           | 견적 동기화(`QuoteSyncService`, 신규 API 68.0)가 사용자 작업 중 설정                 | 2차       | REQ-SAL-011 | 잠정 |
-| 5   | `OpportunityLineItem.Is_Deleted__c`          | 읽기·편집        | 읽기·편집     | 읽기·편집   | 위와 같음. 관련 목록 필터 조건                                                       | 2차       | REQ-SAL-011 | 잠정 |
-| 6   | `OpportunityLineItem.Deleted_Date__c`        | 읽기·편집        | 읽기·편집     | 읽기        | 위와 같음                                                                            | 2차       | REQ-SAL-011 | 잠정 |
-| 7   | `OpportunityLineItem.Original_Unit_Price__c` | 읽기·편집        | 읽기·편집     | 읽기        | 위와 같음 (README §3 #3)                                                             | 2차       | REQ-SAL-011 | 잠정 |
-| 8   | `OpportunityLineItem.Active_Order__c`        | 읽기             | 읽기·편집     | 읽기·편집   | ERP 수신(`TriggerHandler_OrderProduct`)이 설정                                       | 2차       | REQ-SAL-011 | 잠정 |
-| 9   | `OrderProduct__c.Is_Deleted__c`              | 읽기             | 읽기·편집     | 읽기·편집   | ERP DELETE 수신이 설정                                                               | 2차       | REQ-SAL-011 | 잠정 |
-| 10  | `Quote.F_Excel_Upload_Blocked__c`            | 읽기             | 읽기          | —           | Formula. Dynamic Actions 조건이라 화면 사용자가 읽을 수 있어야 버튼 조건이 맞게 동작 | 2차       | REQ-SAL-011 | 잠정 |
-| 11  | `Package__c.Source_Package__c`               | 읽기·편집        | 읽기·편집     | —           | OEM 전환(`Ctr_ConvertPackageToOEM`, 신규 API 68.0)이 사용자 작업 중 설정             | 2차       | REQ-SAL-012 | 잠정 |
+| #   | 객체.필드                                    | 영업 Profile 4종 | 시스템 관리자 | 연동 사용자 | 근거                                                                                                            | 배포 시점 | 출처 REQ    | 상태 |
+| --- | -------------------------------------------- | ---------------- | ------------- | ----------- | --------------------------------------------------------------------------------------------------------------- | --------- | ----------- | ---- |
+| 1   | `QuoteLineItem.Std_Dir_Cost__c`              | 읽기·편집        | 읽기·편집     | —           | 원문 "견적제품을 다루는 사용자 전체 읽기·편집". 저장은 `Ctr_CreateQuote`(API 64.0)                              | 1차       | REQ-SAL-002 | 설계 |
+| 2   | `QuoteLineItem.Std_Product_Cost__c`          | 읽기·편집        | 읽기·편집     | —           | 위와 같음                                                                                                       | 1차       | REQ-SAL-002 | 설계 |
+| 3   | `QuoteLineItem.Std_Cost_Date__c`             | 읽기·편집        | 읽기·편집     | —           | 위와 같음                                                                                                       | 1차       | REQ-SAL-002 | 설계 |
+| 4   | `QuoteLineItem.Opportunity_Line_Item__c`     | 읽기·편집        | 읽기·편집     | —           | 견적 동기화(`QuoteSyncService`, 신규 API 68.0)가 사용자 작업 중 설정                                            | 2차       | REQ-SAL-011 | 잠정 |
+| 5   | `OpportunityLineItem.Is_Deleted__c`          | 읽기·편집        | 읽기·편집     | 읽기·편집   | 위와 같음. 관련 목록 필터 조건                                                                                  | 2차       | REQ-SAL-011 | 잠정 |
+| 6   | `OpportunityLineItem.Deleted_Date__c`        | 읽기·편집        | 읽기·편집     | 읽기        | 위와 같음                                                                                                       | 2차       | REQ-SAL-011 | 잠정 |
+| 7   | `OpportunityLineItem.Original_Unit_Price__c` | 읽기·편집        | 읽기·편집     | 읽기        | 위와 같음 (README §3 #3)                                                                                        | 2차       | REQ-SAL-011 | 잠정 |
+| 8   | `OpportunityLineItem.Active_Order__c`        | 읽기             | 읽기·편집     | 읽기·편집   | ERP 수신(`TriggerHandler_OrderProduct`)이 설정                                                                  | 2차       | REQ-SAL-011 | 잠정 |
+| 9   | `OrderProduct__c.Is_Deleted__c`              | 읽기             | 읽기·편집     | 읽기·편집   | ERP DELETE 수신이 설정                                                                                          | 2차       | REQ-SAL-011 | 잠정 |
+| 10  | `Quote.F_Excel_Upload_Blocked__c`            | 읽기             | 읽기          | —           | Formula. Dynamic Actions 조건이라 화면 사용자가 읽을 수 있어야 버튼 조건이 맞게 동작                            | 2차       | REQ-SAL-011 | 잠정 |
+| 11  | `Package__c.Source_Package__c`               | 읽기·편집        | 읽기·편집     | —           | OEM 전환(`Ctr_ConvertPackageToOEM`, 신규 API 68.0)이 사용자 작업 중 설정                                        | 2차       | REQ-SAL-012 | 잠정 |
+| 12  | `Asset.F_Account_BoM__c`                     | 읽기             | 읽기          | —           | Formula. Case 를 만드는 사용자가 picker 에서 봄                                                                 | 1차       | REQ-SVC-002 | 설계 |
+| 13  | `Case.Approval_Step_Action_Dt__c`            | 없음             | 읽기          | —           | 승인 프로세스 필드 업데이트가 쓰고 Trigger 가 읽는다(둘 다 시스템 처리라 사용자 FLS 불필요). 관리자 점검용 읽기 | 1차       | REQ-SVC-001 | 설계 |
 
 ### 5.2 Apex 클래스 접근
 

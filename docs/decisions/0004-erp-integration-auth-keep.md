@@ -1,7 +1,7 @@
 # 0004. 개선요청 범위에서는 기존 ERP 연동 인증 방식을 유지한다
 
 - 일자: 2026-12-08 / 결정자: {PL 이름}
-- 관련: REQ-SAL-002, REQ-SAL-011 · 기준 설계 README §3 #7, `automation.md` §5 (`IF-ERP-001`~`004`)
+- 관련: REQ-SAL-002, REQ-SAL-011, REQ-SVC-001, REQ-INT-001 · 기준 설계 README §3 #7, `automation.md` §5 (`IF-ERP-001`~`005`)
 
 ## 배경
 
@@ -17,5 +17,5 @@ CLAUDE.md 연동 기준은 Named Credential + External Credential(`callout:<이�
 
 ## 영향
 
-- `IF-ERP-001`~`004` 는 `http://` 평문 통신과 코드 상수 엔드포인트를 계속 쓴다. 보안 위험은 그대로 남는다 — 전환 REQ 를 PM 이 고객과 일정 협의한다.
+- `IF-ERP-001`~`005` 는 `http://` 평문 통신과 코드 상수 엔드포인트를 계속 쓴다. 보안 위험은 그대로 남는다 — 전환 REQ 를 PM 이 고객과 일정 협의한다.
 - 수정하는 연동 클래스에 새 하드코딩 엔드포인트를 더하지 않는다.
