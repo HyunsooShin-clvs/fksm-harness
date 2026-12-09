@@ -1,6 +1,6 @@
 # 데이터 모델 (Data Model Master)
 
-> 기준 버전 v0.3 (개선요청 1차, 영역 SAL·SVC·INT). 필드 하나당 한 행. 객체 순서는 `README.md` 객체 목록과 같게 둔다.
+> 기준 버전 v0.4 (개선요청 1차 8건, 영역 SAL·SVC·INT). 필드 하나당 한 행. 객체 순서는 `README.md` 객체 목록과 같게 둔다.
 > 구분: 신규 / 수정 / 기존. 상태: 잠정 / 설계 / 확정 / 변경중 / 폐기 (`README.md` 참고).
 > 모든 Custom Object·Field는 Description(용도, REQ-ID)과 Help Text를 둔다 (`clvs-metadata-naming`).
 > 신규 API Name 은 기존 Org 관례(`Snake_Case__c`, Picklist 값 API 이름 = 한글 Label)를 따른다 (README §3 #1 결정, ADR 0001).
@@ -11,26 +11,19 @@
 ## 견적 (`Quote`)
 
 - 구분: 기존 · OWD: `security.md` §1
-- 용도: 견적. 파일 일괄 다운로드(REQ-SAL-001), PDF 개행(REQ-SAL-006), 품목수정 후 새로고침(REQ-SAL-007), 과거 승인 Comment 조회 대상(REQ-SAL-009), List Price 조회 사용처(REQ-INT-001)
+- 용도: 견적. 품목수정 후 새로고침(REQ-SAL-007), List Price 조회 사용처(REQ-INT-001)
 
 ### 필드
 
-| Label    | API Name             | 유형                             | 길이·정밀도 | 필수 | 기본값 | 고유·External ID | 설명·규칙                                                                                                     | Help Text | 구분 | 출처 REQ    | 상태 |
-| -------- | -------------------- | -------------------------------- | ----------- | ---- | ------ | ---------------- | ------------------------------------------------------------------------------------------------------------- | --------- | ---- | ----------- | ---- |
-| 동기화   | `CustomIsSyncing__c` | Checkbox                         |             |      |        |                  | 과거 댓글 조회 대상 조건                                                                                      |           | 기존 | REQ-SAL-009 | 설계 |
-| 결재상태 | `Approval_Status__c` | Picklist (GVS `Approval_Status`) |             |      |        |                  | 과거 댓글 조회 대상 조건(`승인`)                                                                              |           | 기존 | REQ-SAL-009 | 설계 |
-| 견적번호 | `F_Quote_No__c`      | Text                             |             |      |        |                  | 과거 댓글 팝업 표시                                                                                           |           | 기존 | REQ-SAL-009 | 설계 |
-| 거래처   | `AccountId`          | Lookup(Account)                  |             |      |        |                  | 과거 댓글 팝업 표시(Q#4 회신)                                                                                 |           | 기존 | REQ-SAL-009 | 설계 |
-| 소유자   | `OwnerId`            | Lookup(User)                     |             |      |        |                  | 과거 댓글 팝업 표시(Q#4 회신)                                                                                 |           | 기존 | REQ-SAL-009 | 설계 |
-| 사용처   | `Use_Cust__c`        | Lookup(Account)                  |             |      |        |                  | List Price 조회 요청 `UseCustCd` = `Use_Cust__r.Cust_Cd__c`. assignYn 과 무관하게 항상 전송, 값이 없으면 `""` |           | 기존 | REQ-INT-001 | 설계 |
+| Label  | API Name      | 유형            | 길이·정밀도 | 필수 | 기본값 | 고유·External ID | 설명·규칙                                                                                                     | Help Text | 구분 | 출처 REQ    | 상태 |
+| ------ | ------------- | --------------- | ----------- | ---- | ------ | ---------------- | ------------------------------------------------------------------------------------------------------------- | --------- | ---- | ----------- | ---- |
+| 사용처 | `Use_Cust__c` | Lookup(Account) |             |      |        |                  | List Price 조회 요청 `UseCustCd` = `Use_Cust__r.Cust_Cd__c`. assignYn 과 무관하게 항상 전송, 값이 없으면 `""` |           | 기존 | REQ-INT-001 | 설계 |
 
 ### Record Type · 화면
 
-| Record Type (DeveloperName) | Label | 용도                  | Page Layout / Lightning Page                                                                          | 할당 대상 (Permission Set·Profile) | 출처 REQ    | 상태 |
-| --------------------------- | ----- | --------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------- | ----------- | ---- |
-| (전체)                      |       | 견적 레코드 화면      | `Quote_RecordPage` — 파일 관리 카드 `fileFolderingManager` '전체 다운로드' (LWC 수정, 배치 변경 없음) | 기존                               | REQ-SAL-001 | 설계 |
-| (전체)                      |       | 품목수정 Quick Action | `quickActionItemSearch` 저장 후 레코드 새로고침 (LWC 수정)                                            | 기존                               | REQ-SAL-007 | 설계 |
-| (전체)                      |       | 견적 PDF              | `MakeQuotePdf` (Visualforce) — 품명/규격 개행, 컬럼 너비 합계 100%                                    | 기존                               | REQ-SAL-006 | 설계 |
+| Record Type (DeveloperName) | Label | 용도                  | Page Layout / Lightning Page                               | 할당 대상 (Permission Set·Profile) | 출처 REQ    | 상태 |
+| --------------------------- | ----- | --------------------- | ---------------------------------------------------------- | ---------------------------------- | ----------- | ---- |
+| (전체)                      |       | 품목수정 Quick Action | `quickActionItemSearch` 저장 후 레코드 새로고침 (LWC 수정) | 기존                               | REQ-SAL-007 | 설계 |
 
 ### Validation Rule
 
@@ -43,40 +36,27 @@
 
 ### 필드
 
-| Label           | API Name               | 유형                        | 길이·정밀도                                                       | 필수 | 기본값 | 고유·External ID | 설명·규칙                                                                                             | Help Text                      | 구분 | 출처 REQ                 | 상태 |
-| --------------- | ---------------------- | --------------------------- | ----------------------------------------------------------------- | ---- | ------ | ---------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------ | ---- | ------------------------ | ---- |
-| 표준직접비      | `Std_Dir_Cost__c`      | Currency                    | (16,2) — ERP 응답 정밀도는 인터페이스 정의서 IF-ERP-001 에서 확인 |      |        |                  | ERP List Price 응답 `StdDirCost`. 견적 복제 시 복제                                                   | ERP 표준원가 기준 표준직접비   | 신규 | REQ-SAL-002              | 설계 |
-| 표준제조원가    | `Std_Product_Cost__c`  | Currency                    | (16,2) — 위와 같음                                                |      |        |                  | ERP List Price 응답 `StdProductCost`. 견적 복제 시 복제                                               | ERP 표준원가 기준 표준제조원가 | 신규 | REQ-SAL-002              | 설계 |
-| 표준원가 기준일 | `Std_Cost_Date__c`     | Date                        |                                                                   |      |        |                  | ERP 응답 `StdCostDate`(`YYYY-MM-DD`). 견적 복제 시 복제                                               | 표준원가를 산정한 기준일       | 신규 | REQ-SAL-002              | 설계 |
-| Refurbish Level | `Ref_Level__c`         | Picklist                    |                                                                   |      |        |                  | Price Type = New 이면 저장 시 비움 (잠긴 견적은 `QuoteLineItemValidationRule_01` 에 따라 비우지 않음) |                                | 기존 | REQ-SAL-003              | 설계 |
-| Price Type      | `Price_Type__c`        | Picklist (GVS `Price_Type`) |                                                                   |      |        |                  | New → Refurbish Level 비활성, Repair 기회 → New 비활성                                                |                                | 기존 | REQ-SAL-003              | 설계 |
-| 품목코드        | `Product_Code__c`      | Text                        |                                                                   |      |        |                  | AS No 적용 시 Case `Item_Cd__c` 로 덮어씀. 과거 댓글 조회 연결 키                                     |                                | 기존 | REQ-SAL-004, REQ-SAL-009 | 설계 |
-| 품목명(상세)    | `Product_Name__c`      | Long Text Area              |                                                                   |      |        |                  | PDF 개행 대상                                                                                         |                                | 기존 | REQ-SAL-006              | 설계 |
-| Equip Item No   | `Equipment_Item_No__c` | Lookup(Asset)               |                                                                   |      |        |                  | AS No 적용 시 Case `AssetId` 로 덮어씀                                                                |                                | 기존 | REQ-SAL-004              | 설계 |
-| 정렬순서        | `SortOrder`            | Number (표준)               |                                                                   |      |        |                  | ▲/▼ 순서 변경 저장, 과거 댓글 팝업 정렬                                                               |                                | 기존 | REQ-SAL-005, REQ-SAL-009 | 설계 |
+| Label           | API Name               | 유형                        | 길이·정밀도                                                       | 필수 | 기본값 | 고유·External ID | 설명·규칙                                                                                             | Help Text                      | 구분 | 출처 REQ    | 상태 |
+| --------------- | ---------------------- | --------------------------- | ----------------------------------------------------------------- | ---- | ------ | ---------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------ | ---- | ----------- | ---- |
+| 표준직접비      | `Std_Dir_Cost__c`      | Currency                    | (16,2) — ERP 응답 정밀도는 인터페이스 정의서 IF-ERP-001 에서 확인 |      |        |                  | ERP List Price 응답 `StdDirCost`. 견적 복제 시 복제                                                   | ERP 표준원가 기준 표준직접비   | 신규 | REQ-SAL-002 | 설계 |
+| 표준제조원가    | `Std_Product_Cost__c`  | Currency                    | (16,2) — 위와 같음                                                |      |        |                  | ERP List Price 응답 `StdProductCost`. 견적 복제 시 복제                                               | ERP 표준원가 기준 표준제조원가 | 신규 | REQ-SAL-002 | 설계 |
+| 표준원가 기준일 | `Std_Cost_Date__c`     | Date                        |                                                                   |      |        |                  | ERP 응답 `StdCostDate`(`YYYY-MM-DD`). 견적 복제 시 복제                                               | 표준원가를 산정한 기준일       | 신규 | REQ-SAL-002 | 설계 |
+| Refurbish Level | `Ref_Level__c`         | Picklist                    |                                                                   |      |        |                  | Price Type = New 이면 저장 시 비움 (잠긴 견적은 `QuoteLineItemValidationRule_01` 에 따라 비우지 않음) |                                | 기존 | REQ-SAL-003 | 설계 |
+| Price Type      | `Price_Type__c`        | Picklist (GVS `Price_Type`) |                                                                   |      |        |                  | New → Refurbish Level 비활성, Repair 기회 → New 비활성                                                |                                | 기존 | REQ-SAL-003 | 설계 |
+| 품목코드        | `Product_Code__c`      | Text                        |                                                                   |      |        |                  | AS No 적용 시 Case `Item_Cd__c` 로 덮어씀                                                             |                                | 기존 | REQ-SAL-004 | 설계 |
+| Equip Item No   | `Equipment_Item_No__c` | Lookup(Asset)               |                                                                   |      |        |                  | AS No 적용 시 Case `AssetId` 로 덮어씀                                                                |                                | 기존 | REQ-SAL-004 | 설계 |
 
 ### Record Type · 화면
 
-| Record Type (DeveloperName) | Label | 용도                   | Page Layout / Lightning Page                                                                                                                                                           | 할당 대상 (Permission Set·Profile) | 출처 REQ                                                        | 상태 |
-| --------------------------- | ----- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------- | ---- |
-| (없음)                      |       | 견적제품관리 편집 화면 | LWC `createQuoteLineItemV2` 수정 — 표준원가 3항목('종전Level' 다음), Price Type·Refurbish Level 제어, AS No 적용(품목코드·Equip Item No·수량), 행 순서 ▲/▼, 단가 조회 `UseCustCd` 전달 | 기존                               | REQ-SAL-002, REQ-SAL-003, REQ-SAL-004, REQ-SAL-005, REQ-INT-001 | 설계 |
+| Record Type (DeveloperName) | Label | 용도                   | Page Layout / Lightning Page                                                                                                                                              | 할당 대상 (Permission Set·Profile) | 출처 REQ                                           | 상태 |
+| --------------------------- | ----- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | -------------------------------------------------- | ---- |
+| (없음)                      |       | 견적제품관리 편집 화면 | LWC `createQuoteLineItemV2` 수정 — 표준원가 3항목('종전Level' 다음), Price Type·Refurbish Level 제어, AS No 적용(품목코드·Equip Item No·수량), 단가 조회 `UseCustCd` 전달 | 기존                               | REQ-SAL-002, REQ-SAL-003, REQ-SAL-004, REQ-INT-001 | 설계 |
 
 ### Validation Rule
 
 | 이름                                               | 조건 요약                                                                            | 오류 메시지 (Custom Label) | 오류 위치 | 출처 REQ    | 상태 |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------- | --------- | ----------- | ---- |
 | `QuoteLineItemValidationRule_01` (기존, 변경 없음) | 견적 마감·고객 제출완료 + 결재 승인이면 `Ref_Level__c` 변경 차단(시스템 관리자 제외) | 기존                       | 기존      | REQ-SAL-003 | 설계 |
-
-## 견적제품상세 (`QuoteLineDetail__c`)
-
-- 구분: 기존 · OWD: Public Read/Write (로컬 `sharingModel`)
-- 용도: 견적제품 상세 행. 부모 `QuoteLineItem__c` (Lookup)
-
-### 필드
-
-| Label | API Name        | 유형   | 길이·정밀도 | 필수 | 기본값 | 고유·External ID | 설명·규칙                                            | Help Text | 구분 | 출처 REQ    | 상태 |
-| ----- | --------------- | ------ | ----------- | ---- | ------ | ---------------- | ---------------------------------------------------- | --------- | ---- | ----------- | ---- |
-| 순서  | `Sort_Order__c` | Number |             |      |        |                  | ▲/▼ 순서 변경 저장, 조회 정렬(`Ctr_QuoteLineDetail`) |           | 기존 | REQ-SAL-005 | 설계 |
 
 ## Repair/AS (`Case`)
 
@@ -92,7 +72,7 @@
 | 영업팀장의견       | `Sales_Mgr_Comment__c`       | Long Text Area |             |      |        |                  | 최종 승인 때 이번 차수 팀장 Step Comment(팀장 단계 없으면 제출자 Comment)로 덮어씀                                                         |                                       | 기존 | REQ-SVC-001 | 설계 |
 | 의견등록자         | `Sales_Mgr__c`               | Lookup(User)   |             |      |        |                  | 최종 승인 때 그 Step 의 `ActorId` 로 덮어씀                                                                                                |                                       | 기존 | REQ-SVC-001 | 설계 |
 | 의견등록일         | `Sales_Mgr_Comment_Dt__c`    | Date           |             |      |        |                  | 최종 승인일로 덮어씀                                                                                                                       |                                       | 기존 | REQ-SVC-001 | 설계 |
-| 결재 상태          | `Approval_Status__c`         | Picklist       |             |      |        |                  | 값 `Submitted`(결재 상신)·`Approved`(결재 완료)·`Rejected`(반려). 회수 액션 `ActionFieldUpdate_Cancel` 이 넣는 값은 Org 확인(README §3 #5) |                                       | 기존 | REQ-SVC-001 | 설계 |
+| 결재 상태          | `Approval_Status__c`         | Picklist       |             |      |        |                  | 값 `Submitted`(결재 상신)·`Approved`(결재 완료)·`Rejected`(반려). 회수 액션 `ActionFieldUpdate_Cancel` 이 넣는 값은 Org 확인(README §3 #4) |                                       | 기존 | REQ-SVC-001 | 설계 |
 | 품목코드           | `Item_Cd__c`                 | Text           |             |      |        |                  | → 견적제품 품목코드                                                                                                                        |                                       | 기존 | REQ-SAL-004 | 설계 |
 | 수량               | `Req_Qty__c`                 | Number         |             |      |        |                  | → 견적제품 수량                                                                                                                            |                                       | 기존 | REQ-SAL-004 | 설계 |
 | Seal List          | `AssetId`                    | Lookup(Asset)  |             |      |        |                  | → 견적제품 Equip Item No                                                                                                                   |                                       | 기존 | REQ-SAL-004 | 설계 |
@@ -125,20 +105,6 @@
 | Label          | API Name     | 유형 | 설명·규칙                                                                                                                                                                | 구분 | 출처 REQ                 | 상태 |
 | -------------- | ------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---- | ------------------------ | ---- |
 | ERP 거래처코드 | `Cust_Cd__c` | Text | 거래처 검색 picker 4곳 표시·검색 (`create_Opportunity`, `createQuote`, `create_Package`, `createContactModal`). 견적 사용처의 코드로 List Price 조회 `UseCustCd` 에 전송 | 기존 | REQ-SAL-008, REQ-INT-001 | 설계 |
-
-## 파일 폴더 (`FileUpload__c`)
-
-- 구분: 기존 · OWD: Public Read/Write (로컬 `sharingModel`)
-- 용도: 견적 '파일 관리' 카드의 파일 묶음. 부모는 Lookup 이 아니라 `Parent_Record_Id__c`(Text, 상위 레코드 Id). 일괄 다운로드 대상(REQ-SAL-001)
-
-## 승인 (`ProcessInstanceWorkitem` · `ProcessInstanceStep`)
-
-- 구분: 기존 (표준). 과거 댓글 조회 버튼 배치 화면(REQ-SAL-009)
-
-| Lightning Page                   | 대상                                  | 변경                                                          | 출처 REQ    | 상태 |
-| -------------------------------- | ------------------------------------- | ------------------------------------------------------------- | ----------- | ---- |
-| `Approval_Request_Record_Page`   | 승인 대기 (`ProcessInstanceWorkitem`) | LWC `pastApprovalComment` 배치                                | REQ-SAL-009 | 설계 |
-| 승인 완료 페이지 (이름 Org 확인) | 승인 완료 (`ProcessInstanceStep`)     | LWC `pastApprovalComment` 배치. 로컬 소스 없음 — README §3 #4 | REQ-SAL-009 | 잠정 |
 
 ## Picklist 값 집합
 

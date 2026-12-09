@@ -1,6 +1,6 @@
 # 권한 · 공유
 
-> 기준 버전 v0.3 (개선요청 1차, 영역 SAL·SVC·INT). 권한은 CLVS 표준은 Permission Set / Permission Set Group 중심이고 Profile 에는 최소 권한만 둔다 (CLAUDE.md 플랫폼 기준). 이 프로젝트는 아래 예외를 따른다.
+> 기준 버전 v0.4 (개선요청 1차 8건, 영역 SAL·SVC·INT). 권한은 CLVS 표준은 Permission Set / Permission Set Group 중심이고 Profile 에는 최소 권한만 둔다 (CLAUDE.md 플랫폼 기준). 이 프로젝트는 아래 예외를 따른다.
 > 권한 주체가 원문에 없으면 `잠정` 으로 두고 `README.md` §3 `미결` 로 올린다.
 > **이 프로젝트의 예외**: 현재 Org 는 영업 Profile 4종이 업무 객체 권한을 Profile 로 받는다 (`docs/security/2026-12-08_fksm-harness-prod.md`). PL 결정(README §3 #2, ADR 0002)으로 이 방식을 유지하고, 신규 필드·클래스 권한도 Profile 에 PL 이 직접 준다. 작업 목록은 §5.
 
@@ -8,12 +8,12 @@
 
 1차는 OWD 를 바꾸지 않는다. 값은 `docs/org/overview.md` (운영 Org 조회 2026-12-08)와 로컬 `sharingModel` 기준.
 
-| 객체            | 내부                       | 외부              | Grant Access Using Hierarchies | 변경 여부 | 근거                                                                                   | 출처 REQ                 | 상태 |
-| --------------- | -------------------------- | ----------------- | ------------------------------ | --------- | -------------------------------------------------------------------------------------- | ------------------------ | ---- |
-| `Quote`         | Public Read/Write          | Private           | 기존                           | 기존      | 과거 댓글 조회(`WITH USER_MODE`)가 전체 거래처를 조회해도 결과가 공유 범위로 줄지 않음 | REQ-SAL-009              | 설계 |
-| `QuoteLineItem` | Controlled by Parent       | —                 | —                              | 기존      | `Quote` 따름                                                                           | REQ-SAL-002, REQ-SAL-003 | 설계 |
-| `Case`          | Public Read/Write/Transfer | Private           | 기존                           | 기존      |                                                                                        | REQ-SVC-001              | 설계 |
-| `Asset`         | Public Read/Write          | Public Read/Write | 기존                           | 기존      |                                                                                        | REQ-SVC-002              | 설계 |
+| 객체            | 내부                       | 외부              | Grant Access Using Hierarchies | 변경 여부 | 근거                                  | 출처 REQ                 | 상태 |
+| --------------- | -------------------------- | ----------------- | ------------------------------ | --------- | ------------------------------------- | ------------------------ | ---- |
+| `Quote`         | Public Read/Write          | Private           | 기존                           | 기존      | 견적제품(`QuoteLineItem`) 접근의 부모 | REQ-SAL-002, REQ-SAL-003 | 설계 |
+| `QuoteLineItem` | Controlled by Parent       | —                 | —                              | 기존      | `Quote` 따름                          | REQ-SAL-002, REQ-SAL-003 | 설계 |
+| `Case`          | Public Read/Write/Transfer | Private           | 기존                           | 기존      |                                       | REQ-SVC-001              | 설계 |
+| `Asset`         | Public Read/Write          | Public Read/Write | 기존                           | 기존      |                                       | REQ-SVC-002              | 설계 |
 
 > Public Read/Write OWD 는 CLVS 표준의 예외 대상이지만 기존 운영 설정이다. 예외 기록은 `.claude/rules/security.md` "CLVS 표준의 예외" 에서 PL 이 정한다 (이 범위 밖).
 
@@ -27,7 +27,7 @@
 
 ## 4. Profile 권한 대상
 
-객체 권한(CRUD)은 바꾸지 않는다. 1차에서 PL 이 Profile 에 추가하는 것은 신규 필드 FLS(§5.1)와 신규 Apex 클래스 접근(§5.2)뿐이다.
+객체 권한(CRUD)은 바꾸지 않는다. 1차에서 PL 이 Profile 에 추가하는 것은 신규 필드 FLS(§5.1)뿐이다. 신규 Apex 클래스는 없다(§5.2).
 
 | Profile (운영 Org 이름)      | 활성 사용자 (2026-12-08) | 대상             | 비고                                                                  |
 | ---------------------------- | ------------------------ | ---------------- | --------------------------------------------------------------------- |
@@ -58,15 +58,10 @@ PL 이 Setup 에서 직접 설정한다. Claude 는 Profile 메타데이터를 �
 
 ### 5.2 Apex 클래스 접근
 
-화면(LWC)이 직접 부르는 신규 클래스만 적는다.
-
-| #   | Apex 클래스               | 대상 Profile                                                                                                                                                    | 근거                | 출처 REQ    | 상태 |
-| --- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ----------- | ---- |
-| 1   | `Lwc_PastApprovalComment` | 승인 화면을 여는 Profile — 최소 `FKSM 사용자(팀장)`·`(부서장/본부장)`·`(대표)`, 승인 완료 화면을 영업사원도 보면 `FKSM 사용자` 포함 (PL 판단) + `시스템 관리자` | 과거 댓글 조회 버튼 | REQ-SAL-009 | 설계 |
+1차에 화면(LWC)이 직접 부르는 신규 Apex 클래스는 없다. 수정하는 기존 클래스(`Ctr_CreateQuote`, `Ctr_DuplicateRecord`, `Ctr_RepairSearch`, `Ctr_GetListPrice`)는 기존 Profile 접근 권한을 그대로 쓴다. 영업 Profile 4종에 접근이 있는지는 기능 설계에서 Org 로 확인한다.
 
 ### 5.3 그 밖에 확인할 것
 
-- 승인 완료 Lightning Page(README §3 #4)를 retrieve 할 때 Profile 별 페이지 할당이 있는지 본다. 새 페이지를 만들지 않으므로 할당 변경은 없다.
 - 이 표의 설정을 Org 에서 retrieve 해 Profile 메타데이터로 커밋하려면 PL 이 직접 한다 (Claude 는 Profile 파일을 고치지 않는다).
 
 ## 6. Sharing Rule · Team · 수동 공유
@@ -75,9 +70,8 @@ PL 이 Setup 에서 직접 설정한다. Claude 는 Profile 메타데이터를 �
 
 ## 7. System mode 사용 범위
 
-1차에서 수정하는 기존 클래스는 모두 API 61.0~66.0 이다 (API 67.0 미만 — 기존 실행 방식 유지, apiVersion 상향은 기능 변경과 다른 커밋). 신규 클래스는 API 68.0 user mode 가 기본이다.
+1차에서 수정하는 기존 클래스는 모두 API 64.0~66.0 이다 (API 67.0 미만 — 기존 실행 방식 유지, apiVersion 상향은 기능 변경과 다른 커밋). 1차에 신규 Apex 클래스는 없다.
 
-| 클래스·처리                                    | 방식                    | 사유                                                                                                                                                                         | 출처 REQ    | 상태 |
-| ---------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ---- |
-| `Lwc_PastApprovalComment`                      | 없음 (`WITH USER_MODE`) | 사용자 공유 범위 그대로 조회. Quote OWD Public Read/Write 라 영향 적음. 일반 사용자 권한으로 `ProcessInstanceStep` 조회 가능 여부는 기능 설계에서 확인 (REQ-SVC-001 과 같이) | REQ-SAL-009 | 설계 |
-| `TriggerHandler_Case.handleApprovalComments()` | 기존 system mode        | 기존 Handler(API 66.0) 안의 처리. 승인 Step·노드 조회는 사용자 권한과 무관하게 필요                                                                                          | REQ-SVC-001 | 설계 |
+| 클래스·처리                                    | 방식             | 사유                                                                                | 출처 REQ    | 상태 |
+| ---------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------- | ----------- | ---- |
+| `TriggerHandler_Case.handleApprovalComments()` | 기존 system mode | 기존 Handler(API 66.0) 안의 처리. 승인 Step·노드 조회는 사용자 권한과 무관하게 필요 | REQ-SVC-001 | 설계 |
