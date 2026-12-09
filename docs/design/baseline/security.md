@@ -1,6 +1,6 @@
 # 권한 · 공유
 
-> 기준 버전 v0.4 (개선요청 1차 8건, 영역 SAL·SVC·INT). 권한은 CLVS 표준은 Permission Set / Permission Set Group 중심이고 Profile 에는 최소 권한만 둔다 (CLAUDE.md 플랫폼 기준). 이 프로젝트는 아래 예외를 따른다.
+> 기준 버전 v1.0 (개선요청 1차 8건, 영역 SAL·SVC·INT). 권한은 CLVS 표준은 Permission Set / Permission Set Group 중심이고 Profile 에는 최소 권한만 둔다 (CLAUDE.md 플랫폼 기준). 이 프로젝트는 아래 예외를 따른다.
 > 권한 주체가 원문에 없으면 `잠정` 으로 두고 `README.md` §3 `미결` 로 올린다.
 > **이 프로젝트의 예외**: 현재 Org 는 영업 Profile 4종이 업무 객체 권한을 Profile 로 받는다 (`docs/security/2026-12-08_fksm-harness-prod.md`). PL 결정(README §3 #2, ADR 0002)으로 이 방식을 유지하고, 신규 필드·클래스 권한도 Profile 에 PL 이 직접 준다. 작업 목록은 §5.
 
@@ -10,10 +10,10 @@
 
 | 객체            | 내부                       | 외부              | Grant Access Using Hierarchies | 변경 여부 | 근거                                  | 출처 REQ                 | 상태 |
 | --------------- | -------------------------- | ----------------- | ------------------------------ | --------- | ------------------------------------- | ------------------------ | ---- |
-| `Quote`         | Public Read/Write          | Private           | 기존                           | 기존      | 견적제품(`QuoteLineItem`) 접근의 부모 | REQ-SAL-002, REQ-SAL-003 | 설계 |
-| `QuoteLineItem` | Controlled by Parent       | —                 | —                              | 기존      | `Quote` 따름                          | REQ-SAL-002, REQ-SAL-003 | 설계 |
-| `Case`          | Public Read/Write/Transfer | Private           | 기존                           | 기존      |                                       | REQ-SVC-001              | 설계 |
-| `Asset`         | Public Read/Write          | Public Read/Write | 기존                           | 기존      |                                       | REQ-SVC-002              | 설계 |
+| `Quote`         | Public Read/Write          | Private           | 기존                           | 기존      | 견적제품(`QuoteLineItem`) 접근의 부모 | REQ-SAL-002, REQ-SAL-003 | 확정 |
+| `QuoteLineItem` | Controlled by Parent       | —                 | —                              | 기존      | `Quote` 따름                          | REQ-SAL-002, REQ-SAL-003 | 확정 |
+| `Case`          | Public Read/Write/Transfer | Private           | 기존                           | 기존      |                                       | REQ-SVC-001              | 확정 |
+| `Asset`         | Public Read/Write          | Public Read/Write | 기존                           | 기존      |                                       | REQ-SVC-002              | 확정 |
 
 > Public Read/Write OWD 는 CLVS 표준의 예외 대상이지만 기존 운영 설정이다. 예외 기록은 `.claude/rules/security.md` "CLVS 표준의 예외" 에서 PL 이 정한다 (이 범위 밖).
 
@@ -50,11 +50,11 @@ PL 이 Setup 에서 직접 설정한다. Claude 는 Profile 메타데이터를 �
 
 | #   | 객체.필드                           | 영업 Profile 4종 | 시스템 관리자 | 근거                                                                                                            | 출처 REQ    | 상태 |
 | --- | ----------------------------------- | ---------------- | ------------- | --------------------------------------------------------------------------------------------------------------- | ----------- | ---- |
-| 1   | `QuoteLineItem.Std_Dir_Cost__c`     | 읽기·편집        | 읽기·편집     | 원문 "견적제품을 다루는 사용자 전체 읽기·편집". 저장은 `Ctr_CreateQuote`(API 64.0)                              | REQ-SAL-002 | 설계 |
-| 2   | `QuoteLineItem.Std_Product_Cost__c` | 읽기·편집        | 읽기·편집     | 위와 같음                                                                                                       | REQ-SAL-002 | 설계 |
-| 3   | `QuoteLineItem.Std_Cost_Date__c`    | 읽기·편집        | 읽기·편집     | 위와 같음                                                                                                       | REQ-SAL-002 | 설계 |
-| 4   | `Asset.F_Account_BoM__c`            | 읽기             | 읽기          | Formula. Case 를 만드는 사용자가 picker 에서 봄                                                                 | REQ-SVC-002 | 설계 |
-| 5   | `Case.Approval_Step_Action_Dt__c`   | 없음             | 읽기          | 승인 프로세스 필드 업데이트가 쓰고 Trigger 가 읽는다(둘 다 시스템 처리라 사용자 FLS 불필요). 관리자 점검용 읽기 | REQ-SVC-001 | 설계 |
+| 1   | `QuoteLineItem.Std_Dir_Cost__c`     | 읽기·편집        | 읽기·편집     | 원문 "견적제품을 다루는 사용자 전체 읽기·편집". 저장은 `Ctr_CreateQuote`(API 64.0)                              | REQ-SAL-002 | 확정 |
+| 2   | `QuoteLineItem.Std_Product_Cost__c` | 읽기·편집        | 읽기·편집     | 위와 같음                                                                                                       | REQ-SAL-002 | 확정 |
+| 3   | `QuoteLineItem.Std_Cost_Date__c`    | 읽기·편집        | 읽기·편집     | 위와 같음                                                                                                       | REQ-SAL-002 | 확정 |
+| 4   | `Asset.F_Account_BoM__c`            | 읽기             | 읽기          | Formula. Case 를 만드는 사용자가 picker 에서 봄                                                                 | REQ-SVC-002 | 확정 |
+| 5   | `Case.Approval_Step_Action_Dt__c`   | 없음             | 읽기          | 승인 프로세스 필드 업데이트가 쓰고 Trigger 가 읽는다(둘 다 시스템 처리라 사용자 FLS 불필요). 관리자 점검용 읽기 | REQ-SVC-001 | 확정 |
 
 ### 5.2 Apex 클래스 접근
 
@@ -74,4 +74,4 @@ PL 이 Setup 에서 직접 설정한다. Claude 는 Profile 메타데이터를 �
 
 | 클래스·처리                                    | 방식             | 사유                                                                                | 출처 REQ    | 상태 |
 | ---------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------- | ----------- | ---- |
-| `TriggerHandler_Case.handleApprovalComments()` | 기존 system mode | 기존 Handler(API 66.0) 안의 처리. 승인 Step·노드 조회는 사용자 권한과 무관하게 필요 | REQ-SVC-001 | 설계 |
+| `TriggerHandler_Case.handleApprovalComments()` | 기존 system mode | 기존 Handler(API 66.0) 안의 처리. 승인 Step·노드 조회는 사용자 권한과 무관하게 필요 | REQ-SVC-001 | 확정 |

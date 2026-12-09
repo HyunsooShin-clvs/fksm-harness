@@ -1,6 +1,6 @@
 # REQ 추적표
 
-> 기준 버전 v0.4 (개선요청 1차 8건, 영역 SAL·SVC·INT). REQ × 구성요소 한 행. `/clvs-salesforce:design-doc 기준` 이 다시 만들고, 기능 설계(`design-doc REQ-...`)가 "기능 설계서" 열과 추가 행을 채운다.
+> 기준 버전 v1.0 (개선요청 1차 8건, 영역 SAL·SVC·INT). REQ × 구성요소 한 행. `/clvs-salesforce:design-doc 기준` 이 다시 만들고, 기능 설계(`design-doc REQ-...`)가 "기능 설계서" 열과 추가 행을 채운다.
 > 영향 범위는 `/clvs-salesforce:design-doc 추적 <REQ-ID | API Name>` 으로 본다. REQ 상태는 `docs/requirements/README.md` 가 원장이라 여기 적지 않는다.
 > 출처: `docs/requirements/2026-12-08_개선요청_작업계획.md` §2 구성요소 후보 (1차 REQ 8건 — REQ-INT-001, REQ-SAL-002·003·004·007·008, REQ-SVC-001·002). 기능 설계서는 아직 없다.
 
@@ -66,10 +66,10 @@
 
 | 구성요소                | 유형        | REQ 수 | REQ                                                                            | 기준 상태 |
 | ----------------------- | ----------- | ------ | ------------------------------------------------------------------------------ | --------- |
-| `createQuoteLineItemV2` | UI          | 4      | REQ-INT-001 (수정), REQ-SAL-002 (수정), REQ-SAL-003 (수정), REQ-SAL-004 (수정) | 설계      |
-| `Account.Cust_Cd__c`    | Field       | 2      | REQ-INT-001 (참조), REQ-SAL-008 (참조)                                         | 설계      |
-| `Ctr_CreateQuote`       | Automation  | 2      | REQ-SAL-002 (수정), REQ-SAL-003 (수정)                                         | 설계      |
-| `IF-ERP-001`            | Integration | 2      | REQ-INT-001 (수정), REQ-SAL-002 (참조)                                         | 설계      |
+| `createQuoteLineItemV2` | UI          | 4      | REQ-INT-001 (수정), REQ-SAL-002 (수정), REQ-SAL-003 (수정), REQ-SAL-004 (수정) | 확정      |
+| `Account.Cust_Cd__c`    | Field       | 2      | REQ-INT-001 (참조), REQ-SAL-008 (참조)                                         | 확정      |
+| `Ctr_CreateQuote`       | Automation  | 2      | REQ-SAL-002 (수정), REQ-SAL-003 (수정)                                         | 확정      |
+| `IF-ERP-001`            | Integration | 2      | REQ-INT-001 (수정), REQ-SAL-002 (참조)                                         | 확정      |
 
 > `createQuoteLineItemV2`·`Ctr_CreateQuote`·`Ctr_DuplicateRecord` 는 2차(REQ-SAL-011)도 같은 파일을 바꾼다. 2차는 1차 머지 후 시작한다 (원문).
 > 1차에서 빠진 REQ-SAL-005(견적제품 순서 변경)도 `createQuoteLineItemV2` 를 바꾸는 REQ 다. 차수를 정해 다시 넣을 때 이 표에 다시 올린다.
