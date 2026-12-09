@@ -12,7 +12,7 @@ import sys
 from openpyxl import load_workbook
 
 REVIEW_COLS = ["검토 결과", "검토 의견", "검토자", "PL 결정", "결정 메모"]
-KEY_COLS = ["객체", "API Name", "대상", "인터페이스 ID", "#", "이름 (API)", "구분"]
+KEY_COLS = ["행 구분", "구분", "객체", "API Name", "대상", "#"]
 
 
 def main(path, show_all):
@@ -28,7 +28,8 @@ def main(path, show_all):
             continue
         idx = {h: i for i, h in enumerate(header)}
         for r in rows[hi + 1:]:
-            if not r or not r[0]:
+            # 구역 머리 행(ID 없음)과 다른 REQ 구역의 참조 행('↳ R-001')은 건너뛴다
+            if not r or not r[0] or not r[1] or str(r[0]).startswith("↳"):
                 continue
             review = {c: r[idx[c]] for c in REVIEW_COLS if c in idx and r[idx[c]] not in (None, "")}
             if not review or (not show_all and "PL 결정" not in review):
