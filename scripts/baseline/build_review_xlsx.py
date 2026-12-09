@@ -39,7 +39,7 @@ BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 REVIEW_COLS = ["검토 결과", "검토 의견", "검토자", "PL 결정", "결정 메모"]
 REVIEW_WIDTHS = [12, 40, 10, 12, 30]
 RESULT_LIST = '"동의,수정 필요,질문"'
-DECISION_LIST = '"반영,원안 유지,보류"'
+DECISION_LIST = '"반영,원안 유지,보류,기능 설계로"'
 
 STATUS_COLORS = {
     "확정": "C6EFCE",
@@ -495,9 +495,10 @@ def build(out_path):
     r += 2
     ws.cell(row=r, column=1, value="검토 방법").font = Font(name=FONT, size=12, bold=True)
     guide = [
+        ("범위", "이 검토서는 기준 설계(구조) 검토다 — 객체·필드 속성, 자동화 진입점, 권한·공유, 연동 목록, REQ 사이 충돌을 본다. '요구사항별 검토' 시트도 기준 설계 행을 REQ 별로 다시 보여주는 것이고 기능 설계서가 아니다. 동작·예외·화면 문구·테스트(예: 'Comment 가 없으면 어떤 메시지를 보여주나', '회수는 어떻게 처리하나')에 대한 의견은 원장에 반영하지 않고, 해당 REQ 의 기능 설계서 '확인 필요' 로 넘겨 기능 설계 리뷰(G3 기능 설계서)에서 정한다."),
         ("1.", "노란 칸만 적는다: 검토 결과(목록: 동의 / 수정 필요 / 질문), 검토 의견, 검토자. 다른 칸은 원장에서 만든 값이라 고치지 않는다 — 고칠 내용은 '검토 의견' 에 적는다."),
         ("2.", "예) 객체·필드 시트 Std_Dir_Cost__c 행 → 검토 결과 '수정 필요', 검토 의견 'ERP 응답이 소수 없는 원 단위라 Currency(18,0) 으로', 검토자 '홍길동'."),
-        ("3.", "PL 이 협의 후 'PL 결정'(목록: 반영 / 원안 유지 / 보류)과 '결정 메모' 를 적는다. 미결·결정 시트의 미결 항목은 선택한 안과 근거를 '결정 메모' 에 적는다."),
+        ("3.", "PL 이 협의 후 'PL 결정'(목록: 반영 / 원안 유지 / 보류 / 기능 설계로)과 '결정 메모' 를 적는다. '기능 설계로' 는 동작·예외 의견을 해당 REQ 기능 설계서 '확인 필요' 로 넘기는 것이다. 미결·결정 시트의 미결 항목은 선택한 안과 근거를 '결정 메모' 에 적는다."),
         ("4.", "반영: 파일을 저장하고 Claude 에게 '기준 설계 검토 의견 반영해줘 <파일 경로>' 라고 하면, 'PL 결정 = 반영' 인 행을 원장(md)에 고치고 README §4 이력에 남긴 뒤 다음 버전 검토서를 다시 만든다."),
         ("5.", "행 ID(I-001, F-001, R-001, P-001)는 이 버전 안에서만 쓰는 번호다. 의견을 말로 주고받을 때 ID 와 API Name 을 함께 쓴다. 요구사항별 검토 시트에서 여러 REQ 가 함께 쓰는 행은 처음 나온 REQ 에만 검토 칸이 있고, 다른 REQ 구역에는 회색 '↳ R-nnn' 행으로 다시 보인다 — 의견은 원래 행에 적는다."),
         ("6.", "상태 색: 설계(파랑) — PL 확정 대기 / 잠정(주황) — 근거 REQ 미확정·미결 / 확정·결정(초록) / 폐기(회색)."),
@@ -509,7 +510,7 @@ def build(out_path):
         c.font = Font(name=FONT, size=10)
         c.alignment = Alignment(wrap_text=True, vertical="top")
         ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=6)
-        ws.row_dimensions[r].height = 30
+        ws.row_dimensions[r].height = 30 if len(v) <= 120 else 58
         r += 1
     for row in ws.iter_rows(min_row=3, max_row=10):
         for cell in row:
