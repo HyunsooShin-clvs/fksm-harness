@@ -16,7 +16,7 @@
 | 고객사                | FKSM                                                                                                       |
 | 기간                  | {YYYY-MM-DD ~ YYYY-MM-DD}                                                                                  |
 | 범위                  | Sales Cloud (거래처·기회·견적·프로젝트), Service Cloud (Repair/AS), ERP 연동, 리멤버 명함 연동 — 확정 필요 |
-| PM / PL / 배포 담당자 | {이름} / {이름} / {이름}                                                                                   |
+| PM / PL / 배포 담당자 | HS / HS / HS                                                                                               |
 | 역할·승인 기준        | docs/roles.md                                                                                              |
 | 요구사항 목록         | docs/requirements/README.md                                                                                |
 | 기준 설계             | docs/design/baseline/                                                                                      |
@@ -63,7 +63,7 @@ Salesforce 공식 권장 사항 중 이 프로젝트가 따르는 값이다. 고
 
 | 항목             | 이 프로젝트 기준                                                                                                                                                                                                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| sourceApiVersion | {67.0} — 새 클래스·메타데이터는 이 버전. 기존 클래스 apiVersion 상향은 기능 변경과 다른 커밋으로                                                                                                                                                                                     |
+| sourceApiVersion | 68.0 — 새 클래스·메타데이터는 이 버전. 기존 클래스 apiVersion 상향은 기능 변경과 다른 커밋으로                                                                                                                                                                                       |
 | Apex 실행 모드   | API 67.0+ 는 SOQL/DML 기본이 user mode. 사용자 데이터는 `WITH USER_MODE`/`as user` 를 명시하고, 시스템 권한이 필요한 처리만 `WITH SYSTEM_MODE`/`AccessLevel.SYSTEM_MODE` + 사유 주석. `WITH SECURITY_ENFORCED` 는 쓰지 않는다                                                        |
 | 권한 모델        | 기능 단위 Permission Set + 직무 단위 Permission Set Group. Profile 에는 최소 권한만 (`clvs-security-standards`, 저장 직후 `check-metadata-edit` hook 이 점검). 고객사 정책·예외는 `.claude/rules/security.md`, 관리자용 PS는 `.claude/clvs.json` `security.privilegedPermissionSets` |
 | 자동화 진입점    | 객체당 하나. 같은 객체에서 Flow 와 Apex Trigger 를 섞지 않는다 (예외는 ADR). Workflow Rule·Process Builder 신규 금지 (2025-12-31 지원 종료)                                                                                                                                          |
@@ -75,10 +75,10 @@ Salesforce 공식 권장 사항 중 이 프로젝트가 따르는 값이다. 고
 ## 자주 쓰는 명령
 
 ```bash
-sf project retrieve start --manifest manifest/package.xml --target-org {acme-dev}
-sf project deploy start --source-dir force-app --target-org {acme-dev}
-sf project deploy start --dry-run --manifest manifest/package.xml --test-level RunLocalTests --target-org {acme-qa}   # 저장 없이 검증
-sf apex run test --test-level RunLocalTests --code-coverage --result-format human --async --target-org {acme-dev}   # → sf apex get test --test-run-id <Id> --code-coverage
+sf project retrieve start --manifest manifest/package.xml --target-org fksm-harness-dev
+sf project deploy start --source-dir force-app --target-org fksm-harness-dev
+sf project deploy start --dry-run --manifest manifest/package.xml --test-level RunLocalTests --target-org fksm-harness-dev   # 저장 없이 검증
+sf apex run test --test-level RunLocalTests --code-coverage --result-format human --async --target-org fksm-harness-dev   # → sf apex get test --test-run-id <Id> --code-coverage
 sf code-analyzer run --workspace . --target force-app --rule-selector Recommended
 sf code-analyzer run --workspace . --target force-app/main/default/flows --rule-selector flow
 npm run lint && npm run test:unit && npm run prettier:verify
