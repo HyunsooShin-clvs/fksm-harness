@@ -1,0 +1,290 @@
+# 사용자 교육자료 구성 — Repair/AS (docs/training/service/outline.yaml)
+# - 이 파일이 교육자료의 원본이다. PPT는 build_deck.py 로 다시 만든다 (PPT를 직접 고치면 다음 생성 때 사라진다).
+# - 기존 구축분(하네스 도입 전) 기준. 근거는 docs/as-is/ 산출물·docs/org/overview.md·force-app/ Label 만 사용했다.
+#   요구사항(REQ)이 없으므로 req 는 비워 둔다.
+# - 기본 사용법(로그인·MFA·앱·목록보기·검색)은 영업 덱(docs/training/sales/outline.yaml 01 섹션)과 같다.
+#   같은 캡쳐를 쓰려면 shots 파일을 ../sales/shots/ 에서 가리킨다.
+# - 캡쳐는 역할별 교육용 사용자 대신 fksm-harness-dev 에 연결된 현재 계정 하나로 한다 (capture.role: 현재계정,
+#   세션 reports/training-auth/현재계정.json). 관리자 계정이면 일반 사용자에게 없는 탭·버튼이 화면에 보일 수 있다.
+
+deck:
+  client: "FKSM"
+  project: "Salesforce Repair/AS 관리 (기존 구축분)"
+  title: 사용자 교육자료 — Repair/AS
+  version: v0.1
+  date: 2026-12-10
+  logo: ../assets/client-logo.png
+  output: "FKSM_사용자교육자료_RepairAS_v0.1.pptx"
+  roles: [영업담당, 결재자] # 확인 필요: Profile·PSG 가 소스에 없어 업무 역할로 임시 구분 (분석·생산 담당은 ERP 사용으로 보임)
+  basis:
+    requirements: 없음 (기존 구축분 — 요구사항 정의서 없음)
+    baseline: docs/as-is/README.md (AS-IS v0.1, 2026-12-09, 운영 소스 커밋 28db868) — 01 객체·03 자동화·04 권한 정의서
+    org: docs/org/overview.md (조사일 2026-12-08)
+    labels: force-app/main/default (lwc createCase·quickActions·standardValueSets CaseStatus)
+    release: 없음
+
+sections:
+  - title: 세일즈포스 기본 사용법
+    slides:
+      - id: 01-01
+        type: step
+        title: "[공통] 로그인과 MFA"
+        roles: []
+        req: []
+        shots:
+          - file: ../sales/shots/01-01_login.png
+            desc: Sandbox 로그인 화면 (영업 덱과 같은 캡쳐)
+            manual: true
+        panel:
+          heading: 로그인
+          steps:
+            - text: "**로그인 URL** 접속"
+              sub:
+                [
+                  "운영: https://fksm.my.salesforce.com",
+                  "교육(Sandbox): 확인 필요"
+                ]
+            - "사용자 이름과 비밀번호 입력 후 [로그인] 클릭"
+            - "**Salesforce Authenticator** 앱으로 MFA 인증 완료"
+          note: "*운영환경과 Sandbox는 각각 MFA 인증이 필요합니다."
+
+      - id: 01-02
+        type: step
+        title: "[공통] 앱·목록보기·검색"
+        roles: []
+        req: []
+        shots:
+          - file: shots/01-02_case-list.png
+            desc: Repair/AS 목록보기
+            capture:
+              role: 현재계정
+              path: /lightning/o/Case/list?filterName=Recent
+              highlight:
+                - { target: { role: button, name: 검색 }, n: 2 }
+        panel:
+          heading: 화면 이동
+          steps:
+            - "**앱 런처**에서 앱 선택 후 **Repair/AS** 탭 클릭"
+            - "위쪽 **검색**창에 요청번호·거래처명 입력"
+            - "목록보기 ▼ 에서 원하는 **목록보기** 선택"
+        notes: "확인 필요: Repair/AS 사용자가 쓰는 앱 이름"
+
+  - title: Repair/AS 접수와 처리
+    slides:
+      - id: 02-00
+        type: overview
+        title: "Repair/AS 프로세스 개요"
+        description: "요청을 접수하면 ERP 로 전송되고, AS 요청은 결재를 거쳐 분석·협의·완료로 진행합니다."
+        flow:
+          - { name: 접수, role: 영업담당 }
+          - { name: 결재 (AS 요청만), role: 결재자 }
+          - { name: 분석, role: 영업담당 }
+          - { name: 협의, role: 영업담당 }
+          - { name: 완료, role: 영업담당 }
+        req: []
+        notes: "근거: standardValueSet CaseStatus (접수·결재·분석·협의·완료), Case_ApprovalProcess4, TriggerHandler_Case"
+
+      - id: 02-01
+        type: step
+        title: "[Repair/AS] 요청 접수 — 기본 정보"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/02-01_case-list.png
+            desc: Repair/AS 목록보기
+            capture:
+              role: 현재계정
+              path: /lightning/o/Case/list?filterName=Recent
+              highlight:
+                - { target: { role: button, name: 새로 만들기 }, n: 1 }
+          - file: shots/02-01_case-new.png
+            desc: 새 Repair/AS 요청 화면 상단 (요청 기본 정보)
+            place: { x: 0.40, y: 0.25, w: 0.60 }
+            capture:
+              role: 현재계정
+              path: /lightning/o/Case/list?filterName=Recent
+              steps:
+                - click: { role: button, name: 새로 만들기 }
+              clip: modal
+              highlight:
+                - { target: { label: 요청구분 }, n: 2 }
+                - { target: { label: 거래처 }, n: 3 }
+        panel:
+          heading: 요청 접수
+          steps:
+            - "**Repair/AS** 탭에서 [새로 만들기] 클릭"
+            - text: "**요청구분** 선택"
+              sub:
+                [
+                  "일반: 일반 수리 — 저장하면 바로 '분석' 단계",
+                  "AS: 고객불만 AS — 결재 후 '분석' 단계"
+                ]
+            - "**거래처**, **영업담당**, **요청일**, 납기 일정 입력"
+        notes: "근거: Case New override Aura_CreateCase → lwc createCase '요청 기본 정보'·'납기 일정' 섹션, Case before insert (일반 → 분석). 확인 필요: 화면이 모달인지 전체 페이지인지 (clip 조정)"
+
+      - id: 02-02
+        type: step
+        title: "[Repair/AS] 요청 접수 — 품목·처리 정보"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/02-02_case-item.png
+            desc: 새 Repair/AS 요청 화면 중단 (고객 / 사용처 / 품목 정보, 품목코드 [조회])
+            manual: true
+        marks:
+          - { box: [0.05, 0.20, 0.90, 0.30], n: 1 }
+          - { box: [0.05, 0.55, 0.90, 0.30], n: 3 }
+        panel:
+          heading: 품목·처리 정보
+          steps:
+            - "**고객 / 사용처 / 품목 정보**에서 사용처·Seal List Item No 입력"
+            - "**품목코드** 입력 후 [조회] → [적용] 클릭"
+            - "**처리 정보**(Report 여부, Repair 반납, 사진필요여부 등) 입력"
+            - "필요하면 **MSDS 파일첨부** (최대 10개)"
+          note: "*기수주번호를 입력하면 기수주 정보와 Warranty 대상여부가 자동으로 채워집니다."
+        notes: "근거: lwc createCase Label, Case before update (기수주 연결 시 보증 플래그). 자동 캡쳐는 스크롤 위치가 필요해 수동으로 둠"
+
+      - id: 02-03
+        type: step
+        title: "[Repair/AS] 요청 접수 — 불만·출장·고객 정보와 저장"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/02-03_case-claim.png
+            desc: 새 Repair/AS 요청 화면 하단 (불만내용, 비용정산, 고객정보, Remark, [저장])
+            manual: true
+        marks:
+          - { box: [0.05, 0.15, 0.90, 0.25], n: 1 }
+          - { box: [0.05, 0.45, 0.90, 0.20], n: 2 }
+          - { box: [0.05, 0.70, 0.90, 0.15], n: 3 }
+          - { box: [0.85, 0.92, 0.12, 0.05], n: 4 }
+        panel:
+          heading: 불만·출장·고객 정보
+          steps:
+            - "AS 요청이면 **불만내용**, 불만내용구분, 불만심각도 입력"
+            - "출장이 필요하면 **AS 출장 요구 여부**와 **비용정산** 입력"
+            - "**고객정보**, **영업담당 의견**, **Remark** 입력"
+            - "[저장] 클릭"
+          note: "*저장하면 요청이 ERP 로 자동 전송되고 **수리요청번호**가 채워집니다."
+        notes: "근거: lwc createCase Label, Case after insert (IF-ERP-005). 확인 필요: 수리요청번호 필드 Label, 필수 항목"
+
+      - id: 02-04
+        type: step
+        title: "[Repair/AS] 결재 요청과 결재 (AS 요청)"
+        roles: [영업담당, 결재자]
+        req: []
+        shots:
+          - file: shots/02-04_case-approval.png
+            desc: AS 요청 상세 — 상태 경로(결재)와 [승인 요청] 버튼 (테스트 AS 요청 준비)
+            manual: true
+        marks:
+          - { box: [0.02, 0.18, 0.96, 0.06], n: 1 }
+          - { box: [0.70, 0.10, 0.28, 0.05], n: 2 }
+        panel:
+          heading: AS 결재
+          steps:
+            - "**요청구분**이 AS 인 요청 상세에서 상태 확인"
+            - "[승인 요청] 클릭 (영업담당)"
+            - "결재자는 **알림** 또는 **승인할 항목**에서 [승인] / [거부] 클릭"
+          note: "*결재는 팀장 → 부서장 순서이며, 승인되면 상태가 '분석'으로 바뀝니다."
+        notes: "근거: Case_ApprovalProcess4 (진입: 요청구분 AS AND AS 종결 배정 N, 승인 시 Status 분석). 확인 필요: 승인 요청 버튼 이름, 결재 시작 단계(사용자별 결재 시작 단계 설정)"
+
+      - id: 02-05
+        type: step
+        title: "[Repair/AS] 진행 중 작업 — 품목 수정·재연동·복제"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/02-05_case-actions.png
+            desc: Repair/AS 상세 — [품목 수정] [재연동] [요청서 복제] 버튼
+            manual: true
+        marks:
+          - { box: [0.55, 0.10, 0.43, 0.05], n: 1 }
+        panel:
+          heading: 진행 중 작업
+          steps:
+            - "[품목 수정]: 품목을 다시 조회해 바꿈"
+            - "[재연동]: ERP 전송에 실패한 요청을 다시 전송"
+            - "[요청서 복제]: 같은 내용으로 새 요청 작성"
+          note: "*수리 진행 상태와 일정은 ERP 에서 받아 자동으로 반영됩니다."
+        notes: "근거: Case_RecordPage actions (editCaseItem·retry_sync·duplicate_case), IF-ERP-008 Inbound. 확인 필요: 재연동이 필요한 상황을 사용자가 어떻게 알 수 있는지 (연동 상태 필드 Label)"
+
+      - id: 02-06
+        type: step
+        title: "[Repair/AS] Remark 등록"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/02-06_case-remark.png
+            desc: Repair/AS 상세 관련 목록 — Repair/AS Remark
+            manual: true
+        marks:
+          - { box: [0.05, 0.40, 0.55, 0.30], n: 1 }
+        panel:
+          heading: Remark
+          steps:
+            - "요청 상세 **Repair/AS Remark** 관련 목록에서 [새로 만들기] 클릭"
+            - "내용 입력 후 저장 (입력부서는 자동으로 채워짐)"
+          note: "*Remark 는 ERP 로 자동 전송됩니다. 생산(W) 구분 Remark 는 ERP 에서 받은 것이라 삭제할 수 없습니다."
+        notes: "근거: Case_Remark__c Trigger (IF-ERP-007·009). 확인 필요: Remark 구분 값 Label"
+
+      - id: 02-07
+        type: step
+        title: "[Repair/AS] 완료"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/02-07_case-complete.png
+            desc: 완료 상태 Repair/AS 상세 — 상태 경로 '완료'
+            manual: true
+        marks:
+          - { box: [0.02, 0.18, 0.96, 0.06], n: 1 }
+        panel:
+          heading: 완료
+          steps:
+            - "완료 조건이 충족되면 상태가 **완료**로 자동 변경"
+            - "폐기로 끝내는 경우 **폐기종결 사유** 입력 (필수)"
+          note: "*수주가 연결되었거나 완료·AS 승인된 요청은 삭제할 수 없습니다."
+        notes: "근거: TriggerHandler_Case autoCompleteStatus·handleDisuseCompletion·beforeDelete. 확인 필요: 완료 조건을 사용자 말로 정리 (필드 Label)"
+
+  - title: 자주 묻는 질문
+    slides:
+      - id: 09-01
+        type: text
+        title: 자주 묻는 질문
+        roles: []
+        req: []
+        panel:
+          heading: 자주 묻는 질문
+          steps:
+            - text: "**Q. 요청을 삭제할 수 없습니다.**"
+              numbered: false
+              sub:
+                [
+                  "수주가 연결되었거나, 완료되었거나, AS 승인된 요청은 삭제할 수 없습니다."
+                ]
+            - text: "**Q. 수리요청번호가 비어 있습니다.**"
+              numbered: false
+              sub:
+                [
+                  "ERP 전송이 실패했을 수 있습니다. 요청 상세에서 [재연동]을 누르세요."
+                ]
+            - text: "**Q. 요청을 삭제했는데 다시 살아났습니다.**"
+              numbered: false
+              sub:
+                [
+                  "ERP 삭제 전송이 실패하면 요청이 복원되고 소유자에게 [Repair/AS 알림]이 갑니다. 관리자에게 문의하세요."
+                ]
+        notes: "근거: TriggerHandler_Case beforeDelete, Que_CaseErpSync 삭제 실패 복원·알림. 확인 필요: 오류 메시지 실제 문구"
+
+history:
+  - {
+      version: v0.1,
+      date: 2026-12-10,
+      change: "최초 구성 — 기존 구축분 AS-IS 산출물(docs/as-is v0.1) 기준"
+    }
+  - {
+      version: v0.1,
+      date: 2026-12-10,
+      change: "캡쳐 계정을 역할별 사용자에서 현재 연결 계정 하나(현재계정)로 변경"
+    }
