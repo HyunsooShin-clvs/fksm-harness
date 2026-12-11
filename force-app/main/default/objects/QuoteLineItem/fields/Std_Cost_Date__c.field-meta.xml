@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Std_Cost_Date__c</fullName>
+    <description
+  >ERP List Price 응답 StdCostDate (YYYY-MM-DD, IF-ERP-001). 견적제품관리 화면 조회 결과를 저장 시 기록, 견적 복제 시 복제. REQ-SAL-002</description>
+    <inlineHelpText>표준원가를 산정한 기준일</inlineHelpText>
+    <label>표준원가 기준일</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

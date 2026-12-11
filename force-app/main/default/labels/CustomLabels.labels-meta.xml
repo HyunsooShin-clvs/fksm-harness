@@ -78,6 +78,39 @@
         <value>옵션을 선택하세요</value>
     </labels>
     <labels>
+        <fullName>QuoteLineItem_StdCostDate</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription
+    >견적제품 단가정보 - 표준원가 기준일 (REQ-SAL-002)</shortDescription>
+        <value>표준원가 기준일</value>
+    </labels>
+    <labels>
+        <fullName>QuoteLineItem_StdCostInvalid</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription
+    >견적제품 단가정보 - 표준원가 형식 오류 경고 (REQ-SAL-002)</shortDescription>
+        <value
+    >ERP 표준원가 값의 형식이 올바르지 않아 표준원가를 표시하지 않았습니다.</value>
+    </labels>
+    <labels>
+        <fullName>QuoteLineItem_StdDirCost</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription
+    >견적제품 단가정보 - 표준직접비 (REQ-SAL-002)</shortDescription>
+        <value>표준직접비</value>
+    </labels>
+    <labels>
+        <fullName>QuoteLineItem_StdProductCost</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription
+    >견적제품 단가정보 - 표준제조원가 (REQ-SAL-002)</shortDescription>
+        <value>표준제조원가</value>
+    </labels>
+    <labels>
         <fullName>Quote_Title</fullName>
         <language>ko</language>
         <protected>false</protected>

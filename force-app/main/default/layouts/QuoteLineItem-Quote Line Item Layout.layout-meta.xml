@@ -217,6 +217,14 @@
                 <field>Base_Cost__c</field>
             </layoutItems>
             <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Std_Dir_Cost__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Std_Product_Cost__c</field>
+            </layoutItems>
+            <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Sales_Price__c</field>
             </layoutItems>
@@ -265,6 +273,10 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Reference_Level__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Std_Cost_Date__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>

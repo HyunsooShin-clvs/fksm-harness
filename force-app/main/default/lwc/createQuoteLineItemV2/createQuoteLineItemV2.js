@@ -22,6 +22,11 @@ import buttonClose from "@salesforce/label/c.Button_Close";
 import buttonSave from "@salesforce/label/c.Button_Save";
 import buttonNext from "@salesforce/label/c.Button_Next";
 import buttonPrevious from "@salesforce/label/c.Button_Previous";
+// REQ-SAL-002: ERP 표준원가
+import stdDirCost from "@salesforce/label/c.QuoteLineItem_StdDirCost";
+import stdProductCost from "@salesforce/label/c.QuoteLineItem_StdProductCost";
+import stdCostDate from "@salesforce/label/c.QuoteLineItem_StdCostDate";
+import stdCostInvalid from "@salesforce/label/c.QuoteLineItem_StdCostInvalid";
 
 /**
  * 견적 행아이템 생성 컴포넌트
@@ -37,7 +42,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
     buttonClose,
     buttonSave,
     buttonNext,
-    buttonPrevious
+    buttonPrevious,
+    stdDirCost,
+    stdProductCost,
+    stdCostDate,
+    stdCostInvalid
   };
 
   @api quoteId; // 부모 컴포넌트로부터 받은 견적 ID (createQuote에서 사용)
@@ -121,6 +130,45 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
     return Math.floor(numValue).toLocaleString("ko-KR");
   }
 
+  /**
+   * REQ-SAL-002: ERP 표준원가 금액 정리 — 쉼표·공백을 지운 숫자 문자열
+   * @param {String|Number} raw - ERP 응답 값
+   * @returns {{value: String, invalid: Boolean}} - 값이 없으면 "", 숫자가 아니면 "" + invalid
+   */
+  normalizeStdCost(raw) {
+    if (raw === undefined || raw === null) return { value: "", invalid: false };
+    const text = String(raw).replace(/[,\s]/g, "");
+    if (text === "") return { value: "", invalid: false };
+    if (!/^-?\d+(\.\d+)?$/.test(text)) return { value: "", invalid: true };
+    return { value: text, invalid: false };
+  }
+
+  /**
+   * REQ-SAL-002: ERP 표준원가 기준일 정리 — YYYY-MM-DD 만 받는다
+   * @param {String} raw - ERP 응답 값
+   * @returns {{value: String, invalid: Boolean}} - 값이 없으면 "", 형식·날짜가 틀리면 "" + invalid
+   */
+  normalizeStdCostDate(raw) {
+    if (raw === undefined || raw === null) return { value: "", invalid: false };
+    const text = String(raw).trim();
+    if (text === "") return { value: "", invalid: false };
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+    if (!match) return { value: "", invalid: true };
+    const [year, month, day] = [
+      Number(match[1]),
+      Number(match[2]),
+      Number(match[3])
+    ];
+    const date = new Date(Date.UTC(year, month - 1, day));
+    const isValid =
+      date.getUTCFullYear() === year &&
+      date.getUTCMonth() === month - 1 &&
+      date.getUTCDate() === day;
+    return isValid
+      ? { value: text, invalid: false }
+      : { value: "", invalid: true };
+  }
+
   // 데이터 getter
   get processedData() {
     return this.data.map((row) => {
@@ -181,6 +229,13 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
       );
       formattedPriceInfo.Base_Cost__c_Formatted = this.formatPrice(
         formattedPriceInfo.Base_Cost__c
+      );
+      // REQ-SAL-002: 표준원가 금액은 기본비용과 같은 표시 (천 단위 쉼표)
+      formattedPriceInfo.Std_Dir_Cost__c_Formatted = this.formatPrice(
+        formattedPriceInfo.Std_Dir_Cost__c
+      );
+      formattedPriceInfo.Std_Product_Cost__c_Formatted = this.formatPrice(
+        formattedPriceInfo.Std_Product_Cost__c
       );
 
       // 할인률 포맷팅 (값이 있으면 % 기호 추가)
@@ -1373,7 +1428,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
           Lead_Time__c: "", // LeadTime
           Ref_Level__c: "", // Refurbish Level
           Reference_Flag__c: "", // Reference 유무
-          Reference_Level__c: "" // 종전Level
+          Reference_Level__c: "", // 종전Level
+          Std_Dir_Cost__c: "", // 표준직접비 (REQ-SAL-002)
+          Std_Product_Cost__c: "", // 표준제조원가
+          Std_Cost_Date__c: "" // 표준원가 기준일
         },
         // 새로운 입력 필드들
         refurbishLevel: "", // Refurbish Level 입력
@@ -1496,7 +1554,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
         Lead_Time__c: "", // LeadTime
         Ref_Level__c: "", // Refurbish Level
         Reference_Flag__c: "", // Reference 유무
-        Reference_Level__c: "" // 종전Level
+        Reference_Level__c: "", // 종전Level
+        Std_Dir_Cost__c: "", // 표준직접비 (REQ-SAL-002)
+        Std_Product_Cost__c: "", // 표준제조원가
+        Std_Cost_Date__c: "" // 표준원가 기준일
       },
       // 새로운 입력 필드들
       refurbishLevel: "", // Refurbish Level 입력
@@ -1831,7 +1892,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
             Base_Date__c: "",
             EXP_Delivery__c: "",
             Lead_Time__c: "",
-            Reference_Level__c: ""
+            Reference_Level__c: "",
+            Std_Dir_Cost__c: "", // REQ-SAL-002
+            Std_Product_Cost__c: "",
+            Std_Cost_Date__c: ""
           };
 
           // PriceType이나 Reference Flag가 변경된 경우 Surcharge 필드 상태 업데이트
@@ -2135,7 +2199,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
               Base_Date__c: "",
               EXP_Delivery__c: "",
               Lead_Time__c: "",
-              Reference_Level__c: ""
+              Reference_Level__c: "",
+              Std_Dir_Cost__c: "", // REQ-SAL-002
+              Std_Product_Cost__c: "",
+              Std_Cost_Date__c: ""
             }
           };
         }
@@ -2275,6 +2342,25 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
               ? "Level" + response.RefLevel
               : ""
         };
+
+        // REQ-SAL-002: ERP 표준원가 3개 값. 키가 없으면 빈 값, 형식 오류 항목만 빈 값 + 경고 1회
+        const stdDirCostValue = this.normalizeStdCost(response.StdDirCost);
+        const stdProductCostValue = this.normalizeStdCost(
+          response.StdProductCost
+        );
+        const stdCostDateValue = this.normalizeStdCostDate(
+          response.StdCostDate
+        );
+        priceInfo.Std_Dir_Cost__c = stdDirCostValue.value;
+        priceInfo.Std_Product_Cost__c = stdProductCostValue.value;
+        priceInfo.Std_Cost_Date__c = stdCostDateValue.value;
+        if (
+          stdDirCostValue.invalid ||
+          stdProductCostValue.invalid ||
+          stdCostDateValue.invalid
+        ) {
+          this.showToast("경고", this.label.stdCostInvalid, "warning");
+        }
 
         // 해당 행의 단가정보 업데이트
         this.data = this.data.map((dataRow) => {

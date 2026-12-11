@@ -735,6 +735,21 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
+            <field>Std_Dir_Cost__c</field>
+            <table>Case.QuoteLineItem__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Std_Product_Cost__c</field>
+            <table>Case.QuoteLineItem__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Std_Cost_Date__c</field>
+            <table>Case.QuoteLineItem__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
             <field>Sales_Price__c</field>
             <table>Case.QuoteLineItem__r</table>
         </columns>

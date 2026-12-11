@@ -1351,6 +1351,21 @@
                           <label>종전Level:</label>
                           <span>{row.priceInfo.Reference_Level__c}</span>
                         </div>
+                        <!-- REQ-SAL-002: ERP 표준원가 -->
+                        <div class="price-info-item">
+                          <label>{label.stdDirCost}:</label>
+                          <span>{row.priceInfo.Std_Dir_Cost__c_Formatted}</span>
+                        </div>
+                        <div class="price-info-item">
+                          <label>{label.stdProductCost}:</label>
+                          <span
+                            >{row.priceInfo.Std_Product_Cost__c_Formatted}</span
+                          >
+                        </div>
+                        <div class="price-info-item">
+                          <label>{label.stdCostDate}:</label>
+                          <span>{row.priceInfo.Std_Cost_Date__c}</span>
+                        </div>
                       </div>
                     </div>
                   </td>

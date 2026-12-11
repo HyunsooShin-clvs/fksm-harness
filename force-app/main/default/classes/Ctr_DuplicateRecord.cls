@@ -137,6 +137,9 @@ public with sharing class Ctr_DuplicateRecord {
               Total_Price_Foreign__c,
               Base_Cost__c,
               Base_Date__c,
+              Std_Dir_Cost__c, // REQ-SAL-002: 표준원가 복제
+              Std_Product_Cost__c,
+              Std_Cost_Date__c,
               Unit_Price__c,
               Unit_Price_Foreign__c,
               Price_Ku__c,
@@ -380,9 +383,13 @@ public with sharing class Ctr_DuplicateRecord {
 
       insert newQte;
 
-      /* 견적제품 복제 */
-      List<QuoteLineItem> liNewQli = new List<QuoteLineItem>();
+      /* 견적제품 복제 — 하위 쿼리 결과는 for 문으로 옮겨 쓴다 (200건 이상이면 직접 인덱스 접근 시 QueryException) */
+      List<QuoteLineItem> liSrcQli = new List<QuoteLineItem>();
       for (QuoteLineItem qli : qte.QuoteLineItems) {
+        liSrcQli.add(qli);
+      }
+      List<QuoteLineItem> liNewQli = new List<QuoteLineItem>();
+      for (QuoteLineItem qli : liSrcQli) {
         QuoteLineItem newQli = qli.clone(false, false, false, false);
         newQli.QuoteId = newQte.Id;
         liNewQli.add(newQli);
@@ -390,13 +397,13 @@ public with sharing class Ctr_DuplicateRecord {
       insert liNewQli;
 
       Map<Id, Id> mQteId = new Map<Id, Id>();
-      for (Integer i = 0; i < qte.QuoteLineItems.size(); i++) {
-        mQteId.put(qte.QuoteLineItems[i].Id, liNewQli[i].Id);
+      for (Integer i = 0; i < liSrcQli.size(); i++) {
+        mQteId.put(liSrcQli[i].Id, liNewQli[i].Id);
       }
 
       /* 견적제품상세 복제 */
       List<QuoteLineDetail__c> liNewQld = new List<QuoteLineDetail__c>();
-      for (QuoteLineItem qli : qte.QuoteLineItems) {
+      for (QuoteLineItem qli : liSrcQli) {
         Id newQliId = mQteId.get(qli.Id);
 
         for (QuoteLineDetail__c qld : qli.QuoteLineDetail__r) {
@@ -528,6 +535,9 @@ public with sharing class Ctr_DuplicateRecord {
               Total_Price_Foreign__c,
               Base_Cost__c,
               Base_Date__c,
+              Std_Dir_Cost__c, // REQ-SAL-002: 표준원가 복제
+              Std_Product_Cost__c,
+              Std_Cost_Date__c,
               Unit_Price__c,
               Unit_Price_Foreign__c,
               Price_Ku__c,
@@ -619,9 +629,13 @@ public with sharing class Ctr_DuplicateRecord {
       newQte.Review_Remarks__c = null;
       insert newQte;
 
-      /* 견적제품 복제 */
-      List<QuoteLineItem> liNewQli = new List<QuoteLineItem>();
+      /* 견적제품 복제 — 하위 쿼리 결과는 for 문으로 옮겨 쓴다 (200건 이상이면 직접 인덱스 접근 시 QueryException) */
+      List<QuoteLineItem> liSrcQli = new List<QuoteLineItem>();
       for (QuoteLineItem qli : qte.QuoteLineItems) {
+        liSrcQli.add(qli);
+      }
+      List<QuoteLineItem> liNewQli = new List<QuoteLineItem>();
+      for (QuoteLineItem qli : liSrcQli) {
         QuoteLineItem newQli = qli.clone(false, false, false, false);
         newQli.QuoteId = newQte.Id;
         liNewQli.add(newQli);
@@ -629,13 +643,13 @@ public with sharing class Ctr_DuplicateRecord {
       insert liNewQli;
 
       Map<Id, Id> mQteId = new Map<Id, Id>();
-      for (Integer i = 0; i < qte.QuoteLineItems.size(); i++) {
-        mQteId.put(qte.QuoteLineItems[i].Id, liNewQli[i].Id);
+      for (Integer i = 0; i < liSrcQli.size(); i++) {
+        mQteId.put(liSrcQli[i].Id, liNewQli[i].Id);
       }
 
       /* 견적항목 복제 */
       List<QuoteLineDetail__c> liNewQld = new List<QuoteLineDetail__c>();
-      for (QuoteLineItem qli : qte.QuoteLineItems) {
+      for (QuoteLineItem qli : liSrcQli) {
         Id newQliId = mQteId.get(qli.Id);
 
         for (QuoteLineDetail__c qld : qli.QuoteLineDetail__r) {
