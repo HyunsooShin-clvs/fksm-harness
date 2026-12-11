@@ -818,4 +818,27 @@ public with sharing class TestDataFactory {
     }
     insert liCampaignMember;
   }
+
+  //^ 13. Create Test User By Profile (REQ-INT-001)
+  // 지정한 Profile 의 테스트 사용자 1명을 만들어 반환한다. 권한 시나리오(System.runAs)용
+  public static User createUserByProfile(
+    String profileName,
+    String usernamePrefix
+  ) {
+    Profile pf = [SELECT Id FROM Profile WHERE Name = :profileName LIMIT 1];
+    User u = new User();
+    u.FirstName = 'Test';
+    u.LastName = usernamePrefix;
+    u.Email = usernamePrefix + '@testclvs.co.kr';
+    u.Username = usernamePrefix + '@testclvs.co.kr';
+    u.EmailEncodingKey = 'ks_c_5601-1987';
+    u.Alias = usernamePrefix.left(8);
+    u.TimeZoneSidKey = 'Asia/Seoul';
+    u.LocaleSidKey = 'ko';
+    u.LanguageLocaleKey = 'ko';
+    u.ProfileId = pf.Id;
+    u.IsActive = true;
+    insert u;
+    return u;
+  }
 }
