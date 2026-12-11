@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPageRegions>
         <itemInstances>
@@ -174,7 +174,8 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Accumulated_Performance_Amount__c</fieldItem>
-                <identifier>RecordAccumulated_Performance_Amount_cField</identifier>
+                <identifier
+        >RecordAccumulated_Performance_Amount_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>

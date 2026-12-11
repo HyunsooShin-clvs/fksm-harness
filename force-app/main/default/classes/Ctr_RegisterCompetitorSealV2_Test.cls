@@ -317,7 +317,10 @@ private class Ctr_RegisterCompetitorSealV2_Test {
       Ctr_RegisterCompetitorSealV2.getOppItems(o1.Id);
       Assert.fail('AuraHandledException이 발생해야 합니다.');
     } catch (AuraHandledException e) {
-      Assert.areEqual('기회에 경쟁사상세 정보가 없습니다. 경쟁사가 ETC인 경우에는 경쟁사상세 정보를 입력해주세요.', e.getMessage());
+      Assert.areEqual(
+        '기회에 경쟁사상세 정보가 없습니다. 경쟁사가 ETC인 경우에는 경쟁사상세 정보를 입력해주세요.',
+        e.getMessage()
+      );
     }
     Test.stopTest();
   }
@@ -407,7 +410,9 @@ private class Ctr_RegisterCompetitorSealV2_Test {
       Ctr_RegisterCompetitorSealV2.saveCompetitorSeal(o3.Id);
       Assert.fail('AuraHandledException이 발생해야 합니다.');
     } catch (AuraHandledException e) {
-      Assert.isTrue(e.getMessage().contains('품목에 Equipment Item No가 없습니다.'));
+      Assert.isTrue(
+        e.getMessage().contains('품목에 Equipment Item No가 없습니다.')
+      );
     }
     Test.stopTest();
   }

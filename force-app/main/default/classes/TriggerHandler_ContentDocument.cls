@@ -24,7 +24,6 @@
  ***********************************************************************/
 
 public with sharing class TriggerHandler_ContentDocument extends TriggerHandler {
-
   private List<ContentDocument> oldList;
 
   public TriggerHandler_ContentDocument() {
@@ -35,7 +34,9 @@ public with sharing class TriggerHandler_ContentDocument extends TriggerHandler 
     scheduleRebuildForMsdsCases(this.oldList);
   }
 
-  private static void scheduleRebuildForMsdsCases(List<ContentDocument> deletedDocs) {
+  private static void scheduleRebuildForMsdsCases(
+    List<ContentDocument> deletedDocs
+  ) {
     Set<Id> docIds = new Set<Id>();
     for (ContentDocument cd : deletedDocs) {
       docIds.add(cd.Id);
@@ -46,11 +47,12 @@ public with sharing class TriggerHandler_ContentDocument extends TriggerHandler 
     for (ContentVersion cv : [
       SELECT FirstPublishLocationId
       FROM ContentVersion
-      WHERE ContentDocumentId IN :docIds
-      AND FirstPublishLocationId != null
+      WHERE ContentDocumentId IN :docIds AND FirstPublishLocationId != NULL
       WITH USER_MODE
     ]) {
-      if (cv.FirstPublishLocationId.getSObjectType() == FileUpload__c.SObjectType) {
+      if (
+        cv.FirstPublishLocationId.getSObjectType() == FileUpload__c.SObjectType
+      ) {
         fuIds.add(cv.FirstPublishLocationId);
       }
     }
@@ -65,10 +67,11 @@ public with sharing class TriggerHandler_ContentDocument extends TriggerHandler 
     for (FileUpload__c fu : [
       SELECT Parent_Record_Id__c
       FROM FileUpload__c
-      WHERE Id IN :fuIds
-      AND Object__c = 'Case'
-      AND Type__c = 'MSDS'
-      AND Parent_Record_Id__c != null
+      WHERE
+        Id IN :fuIds
+        AND Object__c = 'Case'
+        AND Type__c = 'MSDS'
+        AND Parent_Record_Id__c != NULL
       WITH USER_MODE
     ]) {
       caseIdStrings.add(fu.Parent_Record_Id__c);

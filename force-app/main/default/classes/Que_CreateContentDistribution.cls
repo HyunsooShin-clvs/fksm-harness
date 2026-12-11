@@ -23,13 +23,12 @@
  ***********************************************************************/
 
 public class Que_CreateContentDistribution implements Queueable {
-  
   private List<Id> contentVersionIds;
-  
+
   public Que_CreateContentDistribution(List<Id> contentVersionIds) {
     this.contentVersionIds = contentVersionIds;
   }
-  
+
   public void execute(QueueableContext context) {
     List<ContentVersion> versions = [
       SELECT Id, Title, ContentDocumentId, FirstPublishLocationId
@@ -37,26 +36,28 @@ public class Que_CreateContentDistribution implements Queueable {
       WHERE Id IN :contentVersionIds
       WITH USER_MODE
     ];
-    
+
     if (versions.isEmpty()) {
       return;
     }
-    
+
     // FirstPublishLocationId가 FileUpload__c인 버전만 처리
     List<ContentVersion> fuVersions = new List<ContentVersion>();
     Set<Id> fileUploadIds = new Set<Id>();
     for (ContentVersion cv : versions) {
-      if (cv.FirstPublishLocationId != null
-      && cv.FirstPublishLocationId.getSObjectType() == FileUpload__c.SObjectType) {
+      if (
+        cv.FirstPublishLocationId != null &&
+        cv.FirstPublishLocationId.getSObjectType() == FileUpload__c.SObjectType
+      ) {
         fuVersions.add(cv);
         fileUploadIds.add(cv.FirstPublishLocationId);
       }
     }
-    
+
     if (fuVersions.isEmpty()) {
       return;
     }
-    
+
     // 이미 공개 링크가 존재하는 ContentVersion은 건너뜀 (중복 방지)
     Set<Id> alreadyLinkedIds = new Set<Id>();
     for (ContentDistribution existing : [
@@ -67,7 +68,7 @@ public class Que_CreateContentDistribution implements Queueable {
     ]) {
       alreadyLinkedIds.add(existing.ContentVersionId);
     }
-    
+
     List<ContentDistribution> toInsert = new List<ContentDistribution>();
     for (ContentVersion cv : fuVersions) {
       if (alreadyLinkedIds.contains(cv.Id)) {
@@ -83,15 +84,15 @@ public class Que_CreateContentDistribution implements Queueable {
       cd.PreferencesAllowOriginalDownload = true;
       toInsert.add(cd);
     }
-    
+
     if (!toInsert.isEmpty()) {
       Database.insert(toInsert, AccessLevel.USER_MODE);
     }
-    
+
     // Object__c = 'Case', Type__c = 'MSDS'인 경우 Case.MSDS__c 업데이트
     updateCaseMsds(fileUploadIds);
   }
-  
+
   /**
    * 트리거된 FileUpload__c의 Parent_Record_Id__c(Case ID)를 기준으로,
    * 동일한 Case에 연결된 모든 MSDS 타입 FileUpload__c 레코드의 공개 링크를 집계하여
@@ -104,32 +105,34 @@ public class Que_CreateContentDistribution implements Queueable {
     List<FileUpload__c> triggeringUploads = [
       SELECT Id, Parent_Record_Id__c
       FROM FileUpload__c
-      WHERE Id IN :fileUploadIds
-      AND Object__c = 'Case'
-      AND Type__c = 'MSDS'
-      AND Parent_Record_Id__c != null
+      WHERE
+        Id IN :fileUploadIds
+        AND Object__c = 'Case'
+        AND Type__c = 'MSDS'
+        AND Parent_Record_Id__c != NULL
       WITH USER_MODE
     ];
-    
+
     if (triggeringUploads.isEmpty()) {
       return;
     }
-    
+
     // 영향받는 Case ID(문자열) 수집
     Set<String> caseIdStrings = new Set<String>();
     for (FileUpload__c fu : triggeringUploads) {
       caseIdStrings.add(fu.Parent_Record_Id__c);
     }
-    
+
     // 동일한 Parent_Record_Id__c를 가진 모든 MSDS FileUpload__c 레코드 조회
     // (현재 업로드 건뿐 아니라 기존에 존재하는 것도 포함)
     Map<Id, Id> fuToCaseId = new Map<Id, Id>();
     for (FileUpload__c fu : [
       SELECT Id, Parent_Record_Id__c
       FROM FileUpload__c
-      WHERE Parent_Record_Id__c IN :caseIdStrings
-      AND Object__c = 'Case'
-      AND Type__c = 'MSDS'
+      WHERE
+        Parent_Record_Id__c IN :caseIdStrings
+        AND Object__c = 'Case'
+        AND Type__c = 'MSDS'
       WITH USER_MODE
     ]) {
       try {
@@ -138,11 +141,11 @@ public class Que_CreateContentDistribution implements Queueable {
         // Parent_Record_Id__c가 유효하지 않은 ID 형식이면 건너뜀
       }
     }
-    
+
     if (fuToCaseId.isEmpty()) {
       return;
     }
-    
+
     // 모든 대상 FileUpload__c에 업로드된 ContentVersion의 ContentDocumentId 수집
     Map<Id, Id> docIdToCaseId = new Map<Id, Id>();
     for (ContentVersion cv : [
@@ -154,11 +157,11 @@ public class Que_CreateContentDistribution implements Queueable {
       Id caseId = fuToCaseId.get(cv.FirstPublishLocationId);
       docIdToCaseId.put(cv.ContentDocumentId, caseId);
     }
-    
+
     if (docIdToCaseId.isEmpty()) {
       return;
     }
-    
+
     // ContentDocument별 공개 링크 수집 → Case별 URL 목록 구성
     Map<Id, List<String>> caseUrlMap = new Map<Id, List<String>>();
     for (ContentDistribution dist : [
@@ -179,19 +182,21 @@ public class Que_CreateContentDistribution implements Queueable {
       }
       caseUrlMap.get(caseId).add(dist.DistributionPublicUrl);
     }
-    
+
     if (caseUrlMap.isEmpty()) {
       return;
     }
-    
+
     List<Case> casesToUpdate = new List<Case>();
     for (Id caseId : caseUrlMap.keySet()) {
-      casesToUpdate.add(new Case(
-        Id = caseId,
-      MSDS__c = String.join(caseUrlMap.get(caseId), ', ')
-        ));
+      casesToUpdate.add(
+        new Case(
+          Id = caseId,
+          MSDS__c = String.join(caseUrlMap.get(caseId), ', ')
+        )
+      );
     }
-    
+
     Database.update(casesToUpdate, AccessLevel.USER_MODE);
   }
 }

@@ -19,7 +19,12 @@ public with sharing class Ctr_QuoteLineDetail_Test {
     String quoteId = Ctr_CreateQuote.createQuote(quoteData);
 
     // PricebookEntry 준비
-    PricebookEntry pbe = [SELECT Id FROM PricebookEntry WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE LIMIT 1];
+    PricebookEntry pbe = [
+      SELECT Id
+      FROM PricebookEntry
+      WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE
+      LIMIT 1
+    ];
 
     // QLI 생성
     List<Object> itemsToCreate = new List<Object>();
@@ -33,10 +38,23 @@ public with sharing class Ctr_QuoteLineDetail_Test {
     item.put('productCategory', pbe.Id);
     itemsToCreate.add(item);
 
-    Ctr_CreateQuote.saveQuoteLineItems(quoteId, itemsToCreate, null, null, null, null, null);
+    Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      itemsToCreate,
+      null,
+      null,
+      null,
+      null,
+      null
+    );
 
     // 생성된 QLI 조회
-    QuoteLineItem qli = [SELECT Id FROM QuoteLineItem WHERE QuoteId = :quoteId LIMIT 1];
+    QuoteLineItem qli = [
+      SELECT Id
+      FROM QuoteLineItem
+      WHERE QuoteId = :quoteId
+      LIMIT 1
+    ];
     return qli.Id;
   }
 
@@ -44,7 +62,9 @@ public with sharing class Ctr_QuoteLineDetail_Test {
   static void testGetQuoteLineDetailsEmpty() {
     Id qliId = createQuoteAndOneQLI();
     Test.startTest();
-    List<Map<String, Object>> result = Ctr_QuoteLineDetail.getQuoteLineDetails(qliId);
+    List<Map<String, Object>> result = Ctr_QuoteLineDetail.getQuoteLineDetails(
+      qliId
+    );
     Test.stopTest();
   }
 
@@ -68,7 +88,9 @@ public with sharing class Ctr_QuoteLineDetail_Test {
     insert detail;
 
     Test.startTest();
-    List<Map<String, Object>> result = Ctr_QuoteLineDetail.getQuoteLineDetails(qliId);
+    List<Map<String, Object>> result = Ctr_QuoteLineDetail.getQuoteLineDetails(
+      qliId
+    );
     Test.stopTest();
   }
 
@@ -91,11 +113,21 @@ public with sharing class Ctr_QuoteLineDetail_Test {
     detailsToCreate.add(d1);
 
     Test.startTest();
-    String createRes = Ctr_QuoteLineDetail.saveQuoteLineDetails(qliId, detailsToCreate, null, null);
+    String createRes = Ctr_QuoteLineDetail.saveQuoteLineDetails(
+      qliId,
+      detailsToCreate,
+      null,
+      null
+    );
     // Test.stopTest();
 
     // 생성된 상세 조회
-    List<QuoteLineDetail__c> created = [SELECT Id FROM QuoteLineDetail__c WHERE QuoteLineItem__c = :qliId LIMIT 1];
+    List<QuoteLineDetail__c> created = [
+      SELECT Id
+      FROM QuoteLineDetail__c
+      WHERE QuoteLineItem__c = :qliId
+      LIMIT 1
+    ];
     if (!created.isEmpty()) {
       // 업데이트 데이터
       List<Object> detailsToUpdate = new List<Object>();
@@ -113,7 +145,12 @@ public with sharing class Ctr_QuoteLineDetail_Test {
       detailsToUpdate.add(upd);
 
       // Test.startTest();
-      String updateRes = Ctr_QuoteLineDetail.saveQuoteLineDetails(qliId, null, detailsToUpdate, null);
+      String updateRes = Ctr_QuoteLineDetail.saveQuoteLineDetails(
+        qliId,
+        null,
+        detailsToUpdate,
+        null
+      );
       // Test.stopTest();
 
       // 삭제 데이터
@@ -121,7 +158,12 @@ public with sharing class Ctr_QuoteLineDetail_Test {
       detailsToDelete.add(created[0].Id);
 
       // Test.startTest();
-      String deleteRes = Ctr_QuoteLineDetail.saveQuoteLineDetails(qliId, null, null, detailsToDelete);
+      String deleteRes = Ctr_QuoteLineDetail.saveQuoteLineDetails(
+        qliId,
+        null,
+        null,
+        detailsToDelete
+      );
       Test.stopTest();
     }
   }
@@ -166,7 +208,9 @@ public with sharing class Ctr_QuoteLineDetail_Test {
     ];
 
     Id updateTargetId = existingDetails[0].Id;
-    Id deleteTargetId = existingDetails.size() > 1 ? existingDetails[1].Id : existingDetails[0].Id;
+    Id deleteTargetId = existingDetails.size() > 1
+      ? existingDetails[1].Id
+      : existingDetails[0].Id;
 
     // 생성 데이터
     List<Object> detailsToCreate = new List<Object>();
@@ -222,7 +266,12 @@ public with sharing class Ctr_QuoteLineDetail_Test {
 
     // 해당 QLI의 부모 Quote 조회 후 통화 커스텀 필드(KRW) 설정
     Quote q = [
-      SELECT Id, Currency__c, Last_Applied_Exchange_Rate__c, Last_Applied_Currency_Type__c, Last_Exchange_Rate_Date__c
+      SELECT
+        Id,
+        Currency__c,
+        Last_Applied_Exchange_Rate__c,
+        Last_Applied_Currency_Type__c,
+        Last_Exchange_Rate_Date__c
       FROM Quote
       WHERE Id IN (SELECT QuoteId FROM QuoteLineItem WHERE Id = :qliId)
       LIMIT 1
@@ -236,7 +285,10 @@ public with sharing class Ctr_QuoteLineDetail_Test {
 
     // 어서션: KRW이면 환율 1, 타입 KRW, 날짜 설정
     Quote qAfter = [
-      SELECT Last_Applied_Exchange_Rate__c, Last_Applied_Currency_Type__c, Last_Exchange_Rate_Date__c
+      SELECT
+        Last_Applied_Exchange_Rate__c,
+        Last_Applied_Currency_Type__c,
+        Last_Exchange_Rate_Date__c
       FROM Quote
       WHERE Id = :q.Id
     ];
@@ -252,7 +304,12 @@ public with sharing class Ctr_QuoteLineDetail_Test {
     // 환율 비교를 위해 CurrencyType에서 USD ConversionRate 조회
     Decimal usdRate;
     try {
-      CurrencyType usd = [SELECT IsoCode, ConversionRate FROM CurrencyType WHERE IsoCode = 'USD' LIMIT 1];
+      CurrencyType usd = [
+        SELECT IsoCode, ConversionRate
+        FROM CurrencyType
+        WHERE IsoCode = 'USD'
+        LIMIT 1
+      ];
       usdRate = usd.ConversionRate;
     } catch (Exception e) {
       // 만약 환경에 USD가 없다면 테스트를 안전하게 스킵하도록 기본값 설정
@@ -261,7 +318,12 @@ public with sharing class Ctr_QuoteLineDetail_Test {
     }
 
     // Quote 통화코드를 USD로 설정
-    Quote q = [SELECT Id, Currency__c FROM Quote WHERE Id IN (SELECT QuoteId FROM QuoteLineItem WHERE Id = :qliId) LIMIT 1];
+    Quote q = [
+      SELECT Id, Currency__c
+      FROM Quote
+      WHERE Id IN (SELECT QuoteId FROM QuoteLineItem WHERE Id = :qliId)
+      LIMIT 1
+    ];
     q.Currency__c = 'USD';
     update q;
 
@@ -270,7 +332,10 @@ public with sharing class Ctr_QuoteLineDetail_Test {
     Test.stopTest();
 
     Quote qAfter = [
-      SELECT Last_Applied_Exchange_Rate__c, Last_Applied_Currency_Type__c, Last_Exchange_Rate_Date__c
+      SELECT
+        Last_Applied_Exchange_Rate__c,
+        Last_Applied_Currency_Type__c,
+        Last_Exchange_Rate_Date__c
       FROM Quote
       WHERE Id = :q.Id
     ];

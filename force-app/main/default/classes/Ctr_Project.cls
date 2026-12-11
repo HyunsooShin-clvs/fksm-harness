@@ -27,57 +27,72 @@
 *수정사항: 
 ***********************************************************************/
 public with sharing class Ctr_Project {
-    
-    // 프로젝트 단계 변경 - 투자취소
-    @AuraEnabled
-    public static void changeProjectStage(String recordId){
-        System.debug('=== Change Project Stage Start ===');
-        System.debug('recordId === ' + recordId);
+  // 프로젝트 단계 변경 - 투자취소
+  @AuraEnabled
+  public static void changeProjectStage(String recordId) {
+    System.debug('=== Change Project Stage Start ===');
+    System.debug('recordId === ' + recordId);
 
-        String opptyFirstFitRecordTypeId = Schema.Opportunity.SObjectType.getDescribe().getRecordTypeInfosByDeveloperName().get('First_Fit').getRecordTypeId();
-        String opptyAmMarketRecordTypeId = Schema.Opportunity.SObjectType.getDescribe().getRecordTypeInfosByDeveloperName().get('AM_Market').getRecordTypeId();
-        String opptyUnitPriceContractRecordTypeId = Schema.Opportunity.SObjectType.getDescribe().getRecordTypeInfosByDeveloperName().get('UnitPrice_Contract').getRecordTypeId();
-        
-        
-        
-        try {
+    String opptyFirstFitRecordTypeId = Schema.Opportunity.SObjectType.getDescribe()
+      .getRecordTypeInfosByDeveloperName()
+      .get('First_Fit')
+      .getRecordTypeId();
+    String opptyAmMarketRecordTypeId = Schema.Opportunity.SObjectType.getDescribe()
+      .getRecordTypeInfosByDeveloperName()
+      .get('AM_Market')
+      .getRecordTypeId();
+    String opptyUnitPriceContractRecordTypeId = Schema.Opportunity.SObjectType.getDescribe()
+      .getRecordTypeInfosByDeveloperName()
+      .get('UnitPrice_Contract')
+      .getRecordTypeId();
 
-            // 프로젝트 단계변경 -> 투자취소
-            Project__c updatePrj = [SELECT Id, Is_Project_Investment_Cancel__c, Stage__c FROM Project__c WHERE Id =: recordId];
-            updatePrj.Is_Project_Investment_Cancel__c = true;
-            updatePrj.Stage__c = '완료';
-            update updatePrj;
+    try {
+      // 프로젝트 단계변경 -> 투자취소
+      Project__c updatePrj = [
+        SELECT Id, Is_Project_Investment_Cancel__c, Stage__c
+        FROM Project__c
+        WHERE Id = :recordId
+      ];
+      updatePrj.Is_Project_Investment_Cancel__c = true;
+      updatePrj.Stage__c = '완료';
+      update updatePrj;
 
-            // 패키지 단계변경 -> 수주실패
-            Map<Id, Package__c> mPkg = new Map<Id, Package__c>([SELECT Id, Stage__c FROM Package__c WHERE Project__c =: recordId]);
-            List<Package__c> liUpdatePkg = new List<Package__c>();
-            for (String key : mPkg.keySet()) {
-                Package__c pkg = mPkg.get(key);
-                pkg.Stage__c = '수주실패';
-                liUpdatePkg.add(pkg);
-            }
-            update liUpdatePkg;
+      // 패키지 단계변경 -> 수주실패
+      Map<Id, Package__c> mPkg = new Map<Id, Package__c>(
+        [SELECT Id, Stage__c FROM Package__c WHERE Project__c = :recordId]
+      );
+      List<Package__c> liUpdatePkg = new List<Package__c>();
+      for (String key : mPkg.keySet()) {
+        Package__c pkg = mPkg.get(key);
+        pkg.Stage__c = '수주실패';
+        liUpdatePkg.add(pkg);
+      }
+      update liUpdatePkg;
 
-            // 기회 단계 및 마감유형 변경 -> 수주실패 / 투자취소
-            Map<Id, Opportunity> mOppty = new Map<Id, Opportunity>([SELECT Id, StageName, CloseType__c, Other_Exception__c, RecordTypeId FROM Opportunity WHERE Package__c IN: mPkg.keySet()]);
-            List<Opportunity> liUpdateOppty = new List<Opportunity>();
-            for (String key : mOppty.keySet()) {
-                Opportunity opp = mOppty.get(key);
-                
-                opp.StageName = '수주실패';
-                opp.CloseType__c = '기타예외';
-                if(opp.RecordTypeId == opptyFirstFitRecordTypeId){
-                    opp.Other_Exception__c = '프로젝트 취소';
-                } 
-                
-                
-                liUpdateOppty.add(opp);
-                System.debug(JSON.serializePretty(opp));
-            }
-            update liUpdateOppty;
+      // 기회 단계 및 마감유형 변경 -> 수주실패 / 투자취소
+      Map<Id, Opportunity> mOppty = new Map<Id, Opportunity>(
+        [
+          SELECT Id, StageName, CloseType__c, Other_Exception__c, RecordTypeId
+          FROM Opportunity
+          WHERE Package__c IN :mPkg.keySet()
+        ]
+      );
+      List<Opportunity> liUpdateOppty = new List<Opportunity>();
+      for (String key : mOppty.keySet()) {
+        Opportunity opp = mOppty.get(key);
 
-        } catch (Exception e) {
-            throw new AuraHandledException(e.getMessage());
+        opp.StageName = '수주실패';
+        opp.CloseType__c = '기타예외';
+        if (opp.RecordTypeId == opptyFirstFitRecordTypeId) {
+          opp.Other_Exception__c = '프로젝트 취소';
         }
+
+        liUpdateOppty.add(opp);
+        System.debug(JSON.serializePretty(opp));
+      }
+      update liUpdateOppty;
+    } catch (Exception e) {
+      throw new AuraHandledException(e.getMessage());
     }
+  }
 }

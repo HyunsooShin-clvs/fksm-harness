@@ -7,7 +7,11 @@ private class Ctr_QuotePdfInfo_Test {
     // Quote에 필요한 커스텀 필드 업데이트
     List<Quote> quotes = [SELECT Id, AccountId FROM Quote];
     Integer contactLimit = quotes.size();
-    List<Contact> contacts = [SELECT Id, AccountId FROM Contact LIMIT :contactLimit];
+    List<Contact> contacts = [
+      SELECT Id, AccountId
+      FROM Contact
+      LIMIT :contactLimit
+    ];
 
     for (Integer i = 0; i < quotes.size(); i++) {
       Quote q = quotes[i];
@@ -34,7 +38,10 @@ private class Ctr_QuotePdfInfo_Test {
     update quotes;
 
     // QuoteLineItem에 필요한 커스텀 필드 업데이트
-    List<QuoteLineItem> quoteLineItems = [SELECT Id, Quantity__c, Unit_Price__c, Total_Price__c FROM QuoteLineItem];
+    List<QuoteLineItem> quoteLineItems = [
+      SELECT Id, Quantity__c, Unit_Price__c, Total_Price__c
+      FROM QuoteLineItem
+    ];
     for (Integer i = 0; i < quoteLineItems.size(); i++) {
       QuoteLineItem qli = quoteLineItems[i];
       qli.Product_Name__c = 'Test Product Name ' + i;
@@ -52,7 +59,10 @@ private class Ctr_QuotePdfInfo_Test {
     update quoteLineItems;
 
     // QuoteLineDetail__c에 필요한 필드 업데이트
-    List<QuoteLineDetail__c> quoteLineDetails = [SELECT Id FROM QuoteLineDetail__c];
+    List<QuoteLineDetail__c> quoteLineDetails = [
+      SELECT Id
+      FROM QuoteLineDetail__c
+    ];
     for (Integer i = 0; i < quoteLineDetails.size(); i++) {
       QuoteLineDetail__c qld = quoteLineDetails[i];
       qld.Sort_Order__c = i;
@@ -126,7 +136,9 @@ private class Ctr_QuotePdfInfo_Test {
 
     Test.startTest();
     ApexPages.currentPage().getParameters().put('id', String.valueOf(qte.Id));
-    ApexPages.currentPage().getParameters().put('productNameOption', 'productNameWithDetails');
+    ApexPages.currentPage()
+      .getParameters()
+      .put('productNameOption', 'productNameWithDetails');
     Ctr_QuotePdfInfo ctr = new Ctr_QuotePdfInfo();
     Boolean showProductNameDetails = ctr.getShowProductNameDetails();
     Test.stopTest();
@@ -138,7 +150,9 @@ private class Ctr_QuotePdfInfo_Test {
 
     Test.startTest();
     ApexPages.currentPage().getParameters().put('id', String.valueOf(qte.Id));
-    ApexPages.currentPage().getParameters().put('productNameOption', 'productNameOnly');
+    ApexPages.currentPage()
+      .getParameters()
+      .put('productNameOption', 'productNameOnly');
     Ctr_QuotePdfInfo ctr = new Ctr_QuotePdfInfo();
     Boolean showProductNameDetails = ctr.getShowProductNameDetails();
     Test.stopTest();
@@ -224,7 +238,9 @@ private class Ctr_QuotePdfInfo_Test {
     Test.startTest();
     ApexPages.currentPage().getParameters().put('id', String.valueOf(qte.Id));
     ApexPages.currentPage().getParameters().put('option', 'option1');
-    ApexPages.currentPage().getParameters().put('productNameOption', 'productNameWithDetails');
+    ApexPages.currentPage()
+      .getParameters()
+      .put('productNameOption', 'productNameWithDetails');
     Ctr_QuotePdfInfo ctr = new Ctr_QuotePdfInfo();
     Test.stopTest();
   }
@@ -232,7 +248,12 @@ private class Ctr_QuotePdfInfo_Test {
   @isTest
   static void testConstructorWithVariousPicklistValues() {
     List<Quote> quotes = [
-      SELECT Id, Deliv_Status__c, Deliv_Term_Unit__c, Expire_Term_Unit__c, Pay_Con__c
+      SELECT
+        Id,
+        Deliv_Status__c,
+        Deliv_Term_Unit__c,
+        Expire_Term_Unit__c,
+        Pay_Con__c
       FROM Quote
       LIMIT 5
     ];

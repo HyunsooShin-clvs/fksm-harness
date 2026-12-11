@@ -1,8 +1,7 @@
 <aura:component
-    implements="lightning:actionOverride,flexipage:availableForAllPageTypes"
-    access="global">
-
-    <lightning:overlayLibrary aura:id="overlayLib"/>
-    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
-
+  implements="lightning:actionOverride,flexipage:availableForAllPageTypes"
+  access="global"
+>
+  <lightning:overlayLibrary aura:id="overlayLib" />
+  <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
 </aura:component>

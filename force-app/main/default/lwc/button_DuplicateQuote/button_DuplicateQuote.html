@@ -1,129 +1,163 @@
 <template>
-    <template if:true={isMain}>
-        <div>
-            
-            <!-- Modal Header -->
-            <header class="slds-modal__header">
-                <h2 class="slds-modal__title slds-hyphenate slds-text-heading_medium">견적 복제</h2>
-            </header>
-            
-            <!-- Modal Content -->
-            <div class="slds-p-around_small custom-content">
-                <lightning-spinner if:true={isLoading} size="small" alternative-text="로딩중"></lightning-spinner>
-    
-                <div class="slds-section slds-is-open">
-                    <h3 class="slds-section__title slds-truncate slds-p-around_x-small slds-theme_shade">견적 정보</h3>
-                    <div class="slds-section__content">
-                        <lightning-layout multiple-rows>
-    
-                            <!-- Column 1 -->
-                            <lightning-layout-item size="6" padding="horizontal-medium">
-                                <!-- 필드 : 견적이름 -->
-                                <div class="slds-col slds-align_absolute-center">
-                                    <lightning-input
-                                        label="현재 견적이름"
-                                        name="Name"
-                                        variant="label-inline"
-                                        value={quoteName}
-                                        onchange={handleChange}
-                                        disabled
-                                        required>
-                                    </lightning-input>
-                                </div>
+  <template if:true={isMain}>
+    <div>
+      <!-- Modal Header -->
+      <header class="slds-modal__header">
+        <h2 class="slds-modal__title slds-hyphenate slds-text-heading_medium">
+          견적 복제
+        </h2>
+      </header>
 
-                                <!-- 필드 : 견적접수일자 -->
-                                <lightning-input
-                                    label={quoteReceivedDateLabel}
-                                    name="Quote_Received_Date__c"
-                                    variant="label-inline"
-                                    type="date"
-                                    value={quoteReceivedDate}
-                                    onchange={handleChange}>
-                                </lightning-input>
+      <!-- Modal Content -->
+      <div class="slds-p-around_small custom-content">
+        <lightning-spinner
+          if:true={isLoading}
+          size="small"
+          alternative-text="로딩중"
+        ></lightning-spinner>
 
-                                <!-- 필드 : 조정납기 -->
-                                <lightning-input
-                                    label={adjDelivDtLabel}
-                                    name="Adj_Deliv_Dt__c"
-                                    variant="label-inline"
-                                    type="date"
-                                    value={adjDelivDt}
-                                    onchange={handleChange}>
-                                </lightning-input>
-
-                                <!-- 필드 : 요청납기 -->
-                                <lightning-input
-                                    label={reqDelivDtLabel}
-                                    name="Req_Deliv_Dt__c"
-                                    variant="label-inline"
-                                    type="date"
-                                    value={reqDelivDt}
-                                    onchange={handleChange}>
-                                </lightning-input>
-                            </lightning-layout-item>
-
-                            <!-- Column 2 -->
-                            <lightning-layout-item size="6" padding="horizontal-medium">
-                                <div class="slds-col slds-align_absolute-center">
-                                    <ol class="slds-list_ordered">
-                                        <li class="list">복제할 견적의 정보를 변경하세요</li>
-                                        <ol class="slds-list_dotted">
-                                            <li>견적서 이름</li>
-                                            <li>견적접수일자</li>
-                                            <li>조정납기</li>
-                                            <li>요청납기</li>
-                                        </ol>
-                                        <li class="list">아래의 정보가 복제됩니다</li>
-                                        <ol class="slds-list_dotted">
-                                            <li>견적</li>
-                                            <li>견적제품</li>
-                                            <li>견적제품상세</li>
-                                        </ol>
-                                    </ol>
-                                </div>
-                            </lightning-layout-item>
-                        </lightning-layout>
-                    </div>
+        <div class="slds-section slds-is-open">
+          <h3
+            class="slds-section__title slds-truncate slds-p-around_x-small slds-theme_shade"
+          >
+            견적 정보
+          </h3>
+          <div class="slds-section__content">
+            <lightning-layout multiple-rows>
+              <!-- Column 1 -->
+              <lightning-layout-item size="6" padding="horizontal-medium">
+                <!-- 필드 : 견적이름 -->
+                <div class="slds-col slds-align_absolute-center">
+                  <lightning-input
+                    label="현재 견적이름"
+                    name="Name"
+                    variant="label-inline"
+                    value={quoteName}
+                    onchange={handleChange}
+                    disabled
+                    required
+                  >
+                  </lightning-input>
                 </div>
-    
-            </div>
-    
-            <!-- Modal Footer -->
-            <footer class="slds-modal__footer">
-                <div class="slds-m-top_medium slds-text-align_right">
-                    <lightning-button variant="destructive-text" label={label.buttonCancel} onclick={handleClose}></lightning-button> 
-                    <lightning-button class="slds-m-left_small" variant="brand" label={label.buttonSave} name="save" onclick={handleSave}></lightning-button>
-                </div>
-            </footer>
-        </div>
-    </template>
 
-    <template if:true={isSuccess}>
-        <div>
-            
-            <!-- Modal Header -->
-            <header class="slds-modal__header">
-                <h2 class="slds-modal__title slds-hyphenate slds-text-heading_medium">견적 복제</h2>
-            </header>
+                <!-- 필드 : 견적접수일자 -->
+                <lightning-input
+                  label={quoteReceivedDateLabel}
+                  name="Quote_Received_Date__c"
+                  variant="label-inline"
+                  type="date"
+                  value={quoteReceivedDate}
+                  onchange={handleChange}
+                >
+                </lightning-input>
 
-            <!-- Modal Content -->
-            <div class="slds-col slds-m-vertical_xx-large">
-                <div class="slds-align_absolute-center" style="padding-bottom: 5px;">
-                    <h2 class="slds-text-heading_small">견적이 복제되었습니다.</h2><br/>
-                </div>
-                <div class="slds-align_absolute-center">
+                <!-- 필드 : 조정납기 -->
+                <lightning-input
+                  label={adjDelivDtLabel}
+                  name="Adj_Deliv_Dt__c"
+                  variant="label-inline"
+                  type="date"
+                  value={adjDelivDt}
+                  onchange={handleChange}
+                >
+                </lightning-input>
+
+                <!-- 필드 : 요청납기 -->
+                <lightning-input
+                  label={reqDelivDtLabel}
+                  name="Req_Deliv_Dt__c"
+                  variant="label-inline"
+                  type="date"
+                  value={reqDelivDt}
+                  onchange={handleChange}
+                >
+                </lightning-input>
+              </lightning-layout-item>
+
+              <!-- Column 2 -->
+              <lightning-layout-item size="6" padding="horizontal-medium">
+                <div class="slds-col slds-align_absolute-center">
+                  <ol class="slds-list_ordered">
+                    <li class="list">복제할 견적의 정보를 변경하세요</li>
                     <ol class="slds-list_dotted">
-                        <li><a href="javascript:void(0)" name="Quote" onclick={navigateToRecord}>새 견적으로 이동</a></li>
+                      <li>견적서 이름</li>
+                      <li>견적접수일자</li>
+                      <li>조정납기</li>
+                      <li>요청납기</li>
                     </ol>
+                    <li class="list">아래의 정보가 복제됩니다</li>
+                    <ol class="slds-list_dotted">
+                      <li>견적</li>
+                      <li>견적제품</li>
+                      <li>견적제품상세</li>
+                    </ol>
+                  </ol>
                 </div>
-            </div>
-
-            <!-- Modal Footer -->
-            <footer class="slds-modal__footer">
-                <div class="slds-m-top_medium slds-text-align_right">
-                    <lightning-button variant="brand" label={label.buttonClose} onclick={handleClose}></lightning-button> 
-                </div>
-            </footer>
+              </lightning-layout-item>
+            </lightning-layout>
+          </div>
         </div>
-    </template>
+      </div>
+
+      <!-- Modal Footer -->
+      <footer class="slds-modal__footer">
+        <div class="slds-m-top_medium slds-text-align_right">
+          <lightning-button
+            variant="destructive-text"
+            label={label.buttonCancel}
+            onclick={handleClose}
+          ></lightning-button>
+          <lightning-button
+            class="slds-m-left_small"
+            variant="brand"
+            label={label.buttonSave}
+            name="save"
+            onclick={handleSave}
+          ></lightning-button>
+        </div>
+      </footer>
+    </div>
+  </template>
+
+  <template if:true={isSuccess}>
+    <div>
+      <!-- Modal Header -->
+      <header class="slds-modal__header">
+        <h2 class="slds-modal__title slds-hyphenate slds-text-heading_medium">
+          견적 복제
+        </h2>
+      </header>
+
+      <!-- Modal Content -->
+      <div class="slds-col slds-m-vertical_xx-large">
+        <div class="slds-align_absolute-center" style="padding-bottom: 5px">
+          <h2 class="slds-text-heading_small">견적이 복제되었습니다.</h2>
+          <br />
+        </div>
+        <div class="slds-align_absolute-center">
+          <ol class="slds-list_dotted">
+            <li>
+              <a
+                href="javascript:void(0)"
+                name="Quote"
+                onclick={navigateToRecord}
+                >새 견적으로 이동</a
+              >
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <footer class="slds-modal__footer">
+        <div class="slds-m-top_medium slds-text-align_right">
+          <lightning-button
+            variant="brand"
+            label={label.buttonClose}
+            onclick={handleClose}
+          ></lightning-button>
+        </div>
+      </footer>
+    </div>
+  </template>
 </template>

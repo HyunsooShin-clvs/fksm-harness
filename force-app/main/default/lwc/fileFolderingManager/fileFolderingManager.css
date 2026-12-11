@@ -1,14 +1,14 @@
 :host {
-    display: block;
-    border: 1px solid #dddbda;
-    padding: 5px;
-    border-radius: 10px;
-    overflow: hidden;
-    background-color: #fff;
+  display: block;
+  border: 1px solid #dddbda;
+  padding: 5px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fff;
 }
 
 .error-msg {
-    font-size: 0.75rem;
-    color: var(--lwc-colorTextError);
-    vertical-align: middle;
+  font-size: 0.75rem;
+  color: var(--lwc-colorTextError);
+  vertical-align: middle;
 }

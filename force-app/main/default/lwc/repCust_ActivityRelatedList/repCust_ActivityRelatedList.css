@@ -1,11 +1,11 @@
 :host {
-    display: block;
+  display: block;
 }
 
 .activityRL-spinner-container {
-    height: 5rem;
+  height: 5rem;
 }
 
 .activityRL-new-btn {
-    margin-left: 4px;
+  margin-left: 4px;
 }

@@ -28,7 +28,10 @@
 global with sharing class Ctr_UpdateSeal {
   public static Datetime requestTime;
   public static Datetime responseTime;
-  public static String recordTypeId = Clvs_Util.getRecordTypeLabelValueMap('Log__c').get('InboundAPI');
+  public static String recordTypeId = Clvs_Util.getRecordTypeLabelValueMap(
+      'Log__c'
+    )
+    .get('InboundAPI');
   public static final String CLASSNAME = 'Ctr_UpdateSeal';
 
   @HttpPost
@@ -45,7 +48,10 @@ global with sharing class Ctr_UpdateSeal {
     List<Asset> liUpsertAsset = new List<Asset>();
 
     try {
-      List<SealDTO> liSealDTO = (List<SealDTO>) JSON.deserialize(req.requestBody.toString(), List<SealDTO>.class);
+      List<SealDTO> liSealDTO = (List<SealDTO>) JSON.deserialize(
+        req.requestBody.toString(),
+        List<SealDTO>.class
+      );
       Set<String> sCustCd = new Set<String>();
       Set<String> sBOM = new Set<String>();
       for (SealDTO dto : liSealDTO) {
@@ -61,13 +67,21 @@ global with sharing class Ctr_UpdateSeal {
 
       /* 거래처정보 쿼리 */
       Map<String, Id> mExistingAccount = new Map<String, Id>();
-      for (Account a : [SELECT Id, Cust_Cd__c FROM Account WHERE Cust_Cd__c IN :sCustCd]) {
+      for (Account a : [
+        SELECT Id, Cust_Cd__c
+        FROM Account
+        WHERE Cust_Cd__c IN :sCustCd
+      ]) {
         mExistingAccount.put(a.Cust_Cd__c, a.Id);
       }
 
       /* 품목 쿼리 */
       Map<String, Id> mExistingProduct = new Map<String, Id>();
-      for (Product2 prd : [SELECT Id, Product_Code__c FROM Product2 WHERE Product_Code__c IN :sBOM]) {
+      for (Product2 prd : [
+        SELECT Id, Product_Code__c
+        FROM Product2
+        WHERE Product_Code__c IN :sBOM
+      ]) {
         mExistingProduct.put(prd.Product_Code__c, prd.Id);
       }
 
@@ -76,8 +90,10 @@ global with sharing class Ctr_UpdateSeal {
       for (SealDTO dto : liSealDTO) {
         /* Validation */
         if (
-          (String.isNotEmpty(dto.CustCd) && String.isEmpty(mExistingAccount.get(dto.CustCd))) ||
-          (String.isNotEmpty(dto.UseCust) && String.isEmpty(mExistingAccount.get(dto.UseCust))) ||
+          (String.isNotEmpty(dto.CustCd) &&
+          String.isEmpty(mExistingAccount.get(dto.CustCd))) ||
+          (String.isNotEmpty(dto.UseCust) &&
+          String.isEmpty(mExistingAccount.get(dto.UseCust))) ||
           String.isEmpty(dto.CoCd) ||
           String.isEmpty(dto.ItemNo) ||
           String.isEmpty(dto.DwgNo) ||
@@ -91,10 +107,24 @@ global with sharing class Ctr_UpdateSeal {
           fail.Company = dto.Company;
           fail.success = false;
           fail.errors = new List<String>();
-          if (String.isNotEmpty(dto.CustCd) && String.isEmpty(mExistingAccount.get(dto.CustCd)))
-            fail.errors.add('Foreign key external ID: ' + dto.CustCd + ' not found for field Cust_Cd__c(CustCd) in entity Account');
-          if (String.isNotEmpty(dto.UseCust) && String.isEmpty(mExistingAccount.get(dto.UseCust)))
-            fail.errors.add('Foreign key external ID: ' + dto.UseCust + ' not found for field Cust_Cd__c(UseCustCd) in entity Account');
+          if (
+            String.isNotEmpty(dto.CustCd) &&
+            String.isEmpty(mExistingAccount.get(dto.CustCd))
+          )
+            fail.errors.add(
+              'Foreign key external ID: ' +
+                dto.CustCd +
+                ' not found for field Cust_Cd__c(CustCd) in entity Account'
+            );
+          if (
+            String.isNotEmpty(dto.UseCust) &&
+            String.isEmpty(mExistingAccount.get(dto.UseCust))
+          )
+            fail.errors.add(
+              'Foreign key external ID: ' +
+                dto.UseCust +
+                ' not found for field Cust_Cd__c(UseCustCd) in entity Account'
+            );
           if (String.isEmpty(dto.CoCd))
             fail.errors.add('Required Field: CoCd is Not Null');
           if (String.isEmpty(dto.ItemNo))
@@ -168,7 +198,7 @@ global with sharing class Ctr_UpdateSeal {
         ast.ER_Job_Seq__c = dto.ERJobSeq;
         ast.AccountId = mExistingAccount.get(dto.UseCust);
         ast.Related_Cust__c = mExistingAccount.get(dto.CustCd);
-        // Use_Cust_Qrc_Div__c > F_Use_Cust_Qrc_Div__c로 변경으로 인해 사용X (26.05.14) 
+        // Use_Cust_Qrc_Div__c > F_Use_Cust_Qrc_Div__c로 변경으로 인해 사용X (26.05.14)
         // ast.Use_Cust_Qrc_Div__c = dto.UseCustQrcDiv;
         ast.So_No__c = dto.SoNo;
         ast.So_Seq__c = dto.SoSeq;
@@ -179,7 +209,12 @@ global with sharing class Ctr_UpdateSeal {
         ast.Competitor__c = dto.Competitor;
         ast.Competitor_ETC_Detail__c = dto.CompetitorEtcDetail;
 
-        String PK = dto.ItemNo.replace('\n', ' ') + dto.DwgNo.replace('\n', ' ') + dto.UseCust + dto.BOM + dto.Company;
+        String PK =
+          dto.ItemNo.replace('\n', ' ') +
+          dto.DwgNo.replace('\n', ' ') +
+          dto.UseCust +
+          dto.BOM +
+          dto.Company;
         ast.PK__c = PK.deleteWhitespace();
         liUpsertAsset.add(ast);
         liFilterDTO.add(dto);
@@ -188,7 +223,11 @@ global with sharing class Ctr_UpdateSeal {
 
       /* Seal Upsert */
       if (!liUpsertAsset.isEmpty()) {
-        List<Database.UpsertResult> liUpsertResult = Database.upsert(liUpsertAsset, Asset.PK__c, false);
+        List<Database.UpsertResult> liUpsertResult = Database.upsert(
+          liUpsertAsset,
+          Asset.PK__c,
+          false
+        );
         List<Asset> liUpdateStatus = new List<Asset>();
         for (Integer i = 0; i < liUpsertResult.size(); i++) {
           Database.UpsertResult dur = liUpsertResult[i];
@@ -335,8 +374,8 @@ global with sharing class Ctr_UpdateSeal {
     public Integer ERJobSeq;
     public String CustCd;
     public String UseCust;
-    //Use_Cust_Qrc_Div__c > F_Use_Cust_Qrc_Div__c로 변경으로 인해 사용X (26.05.14) 
-    // public String UseCustQrcDiv; 
+    //Use_Cust_Qrc_Div__c > F_Use_Cust_Qrc_Div__c로 변경으로 인해 사용X (26.05.14)
+    // public String UseCustQrcDiv;
     public String SoNo;
     public Integer SoSeq;
     public String EquipType;

@@ -1,8 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>ProjectValidationRule_01</fullName>
     <active>true</active>
-    <description>프로젝트 코드 등록 대상이고, 용도가 수주용이면서 국가코드가 국내인 경우
+    <description
+  >프로젝트 코드 등록 대상이고, 용도가 수주용이면서 국가코드가 국내인 경우
 Project 약어명, 용도, 상업운전일자, 결재승인여부, 2yr Spare 예상금액, Spare 발생예상일, 수익성 여부 필드를 입력해야 합니다.</description>
     <errorConditionFormula>AND(
   TEXT(IsErpCode_Yn__c) = &apos;Y&apos;,

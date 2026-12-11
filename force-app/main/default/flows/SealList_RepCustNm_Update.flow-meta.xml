@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>66.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
@@ -25,7 +25,8 @@
         </rules>
     </decisions>
     <environments>Default</environments>
-    <interviewLabel>SealList_대표거래처명_업데이트 {!$Flow.CurrentDateTime}</interviewLabel>
+    <interviewLabel
+  >SealList_대표거래처명_업데이트 {!$Flow.CurrentDateTime}</interviewLabel>
     <label>SealList_대표거래처명_업데이트</label>
     <processMetadataValues>
         <name>BuilderType</name>
@@ -52,7 +53,8 @@
         <label>대표거래처_레코드_가져오기</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Rep_Cust_Cd_Yn</targetReference>
         </connector>
@@ -61,7 +63,8 @@
             <field>Cust_Cd__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>$Record.Account.Rep_Cust_Cd__c</elementReference>
+                <elementReference
+        >$Record.Account.Rep_Cust_Cd__c</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>

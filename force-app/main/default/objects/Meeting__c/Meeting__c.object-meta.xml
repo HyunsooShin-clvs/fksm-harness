@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionOverrides>
         <actionName>Accept</actionName>
@@ -128,7 +128,8 @@
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
-        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <comment
+    >Action override created by Lightning App Builder during activation.</comment>
         <content>Meeting_Record_Page</content>
         <formFactor>Small</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
@@ -136,7 +137,8 @@
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
-        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <comment
+    >Action override created by Lightning App Builder during activation.</comment>
         <content>Meeting_Record_Page</content>
         <formFactor>Large</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
@@ -169,12 +171,17 @@
     </nameField>
     <pluralLabel>미팅</pluralLabel>
     <searchLayouts>
-        <searchResultsAdditionalFields>l_Account__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >l_Account__c</searchResultsAdditionalFields>
         <searchResultsAdditionalFields>Field1__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>MajorAgenda__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>MeetingDate__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>CREATEDBY_USER</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>CREATED_DATE</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >MajorAgenda__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >MeetingDate__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >CREATEDBY_USER</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >CREATED_DATE</searchResultsAdditionalFields>
     </searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>

@@ -3,15 +3,30 @@ public with sharing class Ctr_CopyQuoteToOpportunity {
   public static Map<String, String> checkSyncing(Id quoteId) {
     try {
       System.debug('quoteId=' + quoteId);
-      Quote quote = [SELECT Id, OpportunityId FROM Quote WHERE Id = :quoteId LIMIT 1];
+      Quote quote = [
+        SELECT Id, OpportunityId
+        FROM Quote
+        WHERE Id = :quoteId
+        LIMIT 1
+      ];
       System.debug('quote=' + quote);
-      Opportunity opp = [SELECT Id, SyncedQuote__c FROM Opportunity WHERE Id = :quote.OpportunityId LIMIT 1];
+      Opportunity opp = [
+        SELECT Id, SyncedQuote__c
+        FROM Opportunity
+        WHERE Id = :quote.OpportunityId
+        LIMIT 1
+      ];
       System.debug('opp=' + opp);
       if (opp.SyncedQuote__c != null) {
         if (opp.SyncedQuote__c == quoteId) {
           return null;
         } else {
-          Quote qt = [SELECT Id, Name FROM Quote WHERE Id = :opp.SyncedQuote__c LIMIT 1];
+          Quote qt = [
+            SELECT Id, Name
+            FROM Quote
+            WHERE Id = :opp.SyncedQuote__c
+            LIMIT 1
+          ];
           Map<String, String> result = new Map<String, String>();
           result.put('id', opp.SyncedQuote__c);
           result.put('name', qt.Name);
@@ -23,17 +38,36 @@ public with sharing class Ctr_CopyQuoteToOpportunity {
     } catch (Exception e) {
       System.debug('동기화된 견적 확인 중 오류: ' + e.getMessage());
       System.debug('동기화된 견적 확인 중 오류: ' + e.getStackTraceString());
-      throw new AuraHandledException('동기화된 견적 확인 중 오류가 발생했습니다: ' + e.getMessage());
+      throw new AuraHandledException(
+        '동기화된 견적 확인 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 
   @AuraEnabled
   public static Boolean copyToOpp(Id quoteId) {
     try {
-      Quote quote = [SELECT Id, Last_Applied_Exchange_Rate__c, OpportunityId, Quote_Received_Date__c, Est_Reg_Dt__c, Currency__c FROM Quote WHERE Id = :quoteId LIMIT 1];
+      Quote quote = [
+        SELECT
+          Id,
+          Last_Applied_Exchange_Rate__c,
+          OpportunityId,
+          Quote_Received_Date__c,
+          Est_Reg_Dt__c,
+          Currency__c
+        FROM Quote
+        WHERE Id = :quoteId
+        LIMIT 1
+      ];
 
       Opportunity opp = [
-        SELECT Id, Name, SyncedQuote__c, Pricebook2Id, Quotation_Request_Date__c, Quotation_Submission_Date__c
+        SELECT
+          Id,
+          Name,
+          SyncedQuote__c,
+          Pricebook2Id,
+          Quotation_Request_Date__c,
+          Quotation_Submission_Date__c
         FROM Opportunity
         WHERE Id = :quote.OpportunityId
         LIMIT 1
@@ -41,7 +75,12 @@ public with sharing class Ctr_CopyQuoteToOpportunity {
 
       // 기회에 가격 목록이 없다면 할당해주기
       if (opp.Pricebook2Id == null) {
-        Pricebook2 pb2 = [SELECT Id FROM Pricebook2 WHERE IsStandard = TRUE LIMIT 1];
+        Pricebook2 pb2 = [
+          SELECT Id
+          FROM Pricebook2
+          WHERE IsStandard = TRUE
+          LIMIT 1
+        ];
         opp.Pricebook2Id = pb2.Id;
       }
 
@@ -73,7 +112,12 @@ public with sharing class Ctr_CopyQuoteToOpportunity {
 
       // 이전 견적서의 동기화 필드 체크 해제
       if (opp.SyncedQuote__c != null) {
-        Quote oldQuote = [SELECT Id, CustomIsSyncing__c FROM Quote WHERE Id = :opp.SyncedQuote__c LIMIT 1];
+        Quote oldQuote = [
+          SELECT Id, CustomIsSyncing__c
+          FROM Quote
+          WHERE Id = :opp.SyncedQuote__c
+          LIMIT 1
+        ];
         oldQuote.CustomIsSyncing__c = false;
         update oldQuote;
       }
@@ -87,7 +131,11 @@ public with sharing class Ctr_CopyQuoteToOpportunity {
       update opp;
 
       // 존재하는 기회제품 및 기회제품상세 삭제
-      List<OpportunityLineItem> existingOliList = [SELECT Id FROM OpportunityLineItem WHERE OpportunityId = :opp.Id];
+      List<OpportunityLineItem> existingOliList = [
+        SELECT Id
+        FROM OpportunityLineItem
+        WHERE OpportunityId = :opp.Id
+      ];
       if (!existingOliList.isEmpty()) {
         List<OpportunityLineDetail__c> existingOldList = [
           SELECT Id
@@ -163,7 +211,11 @@ public with sharing class Ctr_CopyQuoteToOpportunity {
       }
 
       Map<Id, String> productName = new Map<Id, String>();
-      for (Product2 p : [SELECT Id, Name FROM Product2 WHERE Id IN :productIds]) {
+      for (Product2 p : [
+        SELECT Id, Name
+        FROM Product2
+        WHERE Id IN :productIds
+      ]) {
         productName.put(p.Id, p.Name);
       }
 
@@ -288,11 +340,12 @@ public with sharing class Ctr_CopyQuoteToOpportunity {
     } catch (DmlException de) {
       System.debug('!!!Catch DmlException');
       throw new AuraHandledException(de.getDmlMessage(0));
-
     } catch (Exception e) {
       System.debug('기회에 견적 정보 복사 중 오류: ' + e.getMessage());
       System.debug('기회에 견적 정보 복사 중 오류: ' + e.getStackTraceString());
-      throw new AuraHandledException('기회에 견적 정보 복사 중 오류가 발생했습니다: ' + e.getMessage());
+      throw new AuraHandledException(
+        '기회에 견적 정보 복사 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 }

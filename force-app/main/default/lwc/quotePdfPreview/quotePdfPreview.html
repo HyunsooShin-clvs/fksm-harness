@@ -1,7 +1,10 @@
 <template>
   <!-- 모달 컨테이너 -->
   <div class="slds-modal__container custom-modal">
-    <lightning-spinner if:true={isLoading} alternative-text="PDF 생성 중..."></lightning-spinner>
+    <lightning-spinner
+      if:true={isLoading}
+      alternative-text="PDF 생성 중..."
+    ></lightning-spinner>
 
     <!-- 모달 헤더 -->
     <header class="slds-modal__header">
@@ -45,9 +48,23 @@
       </div>
 
       <footer class="slds-modal__footer">
-        <div class="slds-m-top_small slds-m-bottom_medium" style="text-align: center">
-          <lightning-button class="slds-m-left_x-small" variant="destructive-text" label={label.buttonClose} onclick={handleClose}></lightning-button>
-          <lightning-button class="slds-m-left_x-small" variant="brand" label={label.buttonNext} onclick={handleNext} disabled={isLoading}></lightning-button>
+        <div
+          class="slds-m-top_small slds-m-bottom_medium"
+          style="text-align: center"
+        >
+          <lightning-button
+            class="slds-m-left_x-small"
+            variant="destructive-text"
+            label={label.buttonClose}
+            onclick={handleClose}
+          ></lightning-button>
+          <lightning-button
+            class="slds-m-left_x-small"
+            variant="brand"
+            label={label.buttonNext}
+            onclick={handleNext}
+            disabled={isLoading}
+          ></lightning-button>
         </div>
       </footer>
     </template>
@@ -55,15 +72,46 @@
     <!-- PDF 미리보기 화면 -->
     <template if:true={showPdf}>
       <div class="pdf-container">
-        <iframe src={pdfUrl} width="100%" height="600px" frameborder="0" class="pdf-iframe"> </iframe>
+        <iframe
+          src={pdfUrl}
+          width="100%"
+          height="600px"
+          frameborder="0"
+          class="pdf-iframe"
+        >
+        </iframe>
       </div>
 
       <footer class="slds-modal__footer">
-        <div class="slds-m-top_small slds-m-bottom_medium" style="text-align: center">
-          <lightning-button class="slds-m-left_x-small" variant="default" label={label.buttonPrevious} onclick={handlePrevious}></lightning-button>
-          <lightning-button class="slds-m-left_x-small" variant="destructive-text" label={label.buttonClose} onclick={handleClose}></lightning-button>
-          <lightning-button class="slds-m-left_x-small" variant="brand" label="PDF 저장" onclick={handleDownload} disabled={isLoading}></lightning-button>
-          <lightning-button class="slds-m-left_x-small" variant="brand" label="새 탭에서 열기" onclick={handleSave}></lightning-button>
+        <div
+          class="slds-m-top_small slds-m-bottom_medium"
+          style="text-align: center"
+        >
+          <lightning-button
+            class="slds-m-left_x-small"
+            variant="default"
+            label={label.buttonPrevious}
+            onclick={handlePrevious}
+          ></lightning-button>
+          <lightning-button
+            class="slds-m-left_x-small"
+            variant="destructive-text"
+            label={label.buttonClose}
+            onclick={handleClose}
+          ></lightning-button>
+          <lightning-button
+            class="slds-m-left_x-small"
+            variant="brand"
+            label="PDF 저장"
+            onclick={handleDownload}
+            disabled={isLoading}
+          ></lightning-button>
+          <lightning-button
+            class="slds-m-left_x-small"
+            variant="brand"
+            label="새 탭에서 열기"
+            onclick={handleSave}
+          ></lightning-button>
         </div>
       </footer>
     </template>

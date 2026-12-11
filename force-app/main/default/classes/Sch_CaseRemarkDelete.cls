@@ -24,8 +24,7 @@
 *수정사항:
 ***********************************************************************/
 global with sharing class Sch_CaseRemarkDelete implements Schedulable {
-
-    global void execute(SchedulableContext sc) {
-        Database.executeBatch(new Batch_CaseRemarkDelete(), 200);
-    }
+  global void execute(SchedulableContext sc) {
+    Database.executeBatch(new Batch_CaseRemarkDelete(), 200);
+  }
 }

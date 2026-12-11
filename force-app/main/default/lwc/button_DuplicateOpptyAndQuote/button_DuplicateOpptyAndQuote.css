@@ -1,11 +1,11 @@
 .custom-modal {
-    display: flex;
-    flex-direction: column;
-    height: 70vh;
+  display: flex;
+  flex-direction: column;
+  height: 70vh;
 }
 
 .custom-content {
-    flex: 1;
-    overflow-y: auto;
-    padding: 1rem;
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
 }
