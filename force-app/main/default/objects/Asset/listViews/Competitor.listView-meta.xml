@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Competitor</fullName>
     <columns>ASSET.NAME</columns>
@@ -22,7 +22,8 @@
     <filters>
         <field>Competitor__c</field>
         <operation>contains</operation>
-        <value>존크레인코리아,이글버그만코리아,중앙씰앤티,코리아씰라인,ETC</value>
+        <value
+    >존크레인코리아,이글버그만코리아,중앙씰앤티,코리아씰라인,ETC</value>
     </filters>
     <label>02. 경쟁사 Seal List</label>
 </ListView>

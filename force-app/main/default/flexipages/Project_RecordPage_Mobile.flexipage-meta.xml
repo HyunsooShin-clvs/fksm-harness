@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPageRegions>
         <itemInstances>
@@ -78,7 +78,8 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Is_Project_Investment_Cancel__c</fieldItem>
-                <identifier>RecordIs_Project_Investment_Cancel__cField</identifier>
+                <identifier
+        >RecordIs_Project_Investment_Cancel__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -199,8 +200,10 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Target_Manufacturing_Cost_Recovery__c</fieldItem>
-                <identifier>RecordTarget_Manufacturing_Cost_Recovery__cField</identifier>
+                <fieldItem
+        >Record.Target_Manufacturing_Cost_Recovery__c</fieldItem>
+                <identifier
+        >RecordTarget_Manufacturing_Cost_Recovery__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -577,7 +580,8 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Flowserve_Compensation_Amount__c</fieldItem>
-                <identifier>RecordFlowserve_Compensation_Amount__cField</identifier>
+                <identifier
+        >RecordFlowserve_Compensation_Amount__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-6b8927cb-1d3a-4377-8536-aa2f60a9a6a7</name>
@@ -1013,7 +1017,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>Type__c|NOT_EQUAL|[&quot;OEM Bidding&quot;]</value>
+                            <value
+              >Type__c|NOT_EQUAL|[&quot;OEM Bidding&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -1088,7 +1093,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>OPPORTUNITY.TYPE|EQUALS|[&quot;프로젝트_예산용&quot;]</value>
+                            <value
+              >OPPORTUNITY.TYPE|EQUALS|[&quot;프로젝트_예산용&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -1236,7 +1242,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>Type__c|EQUALS|[&quot;OEM Bidding&quot;]</value>
+                            <value
+              >Type__c|EQUALS|[&quot;OEM Bidding&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -1311,7 +1318,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>OPPORTUNITY.TYPE|EQUALS|[&quot;프로젝트_구매용&quot;]</value>
+                            <value
+              >OPPORTUNITY.TYPE|EQUALS|[&quot;프로젝트_구매용&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -1456,7 +1464,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>OPPORTUNITY.RECORDTYPE|EQUALS|[&quot;AM_Market&quot;]</value>
+                            <value
+              >OPPORTUNITY.RECORDTYPE|EQUALS|[&quot;AM_Market&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -1525,7 +1534,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>F_Opportunity_RecordType__c|EQUALS|AM_Market</value>
+                            <value
+              >F_Opportunity_RecordType__c|EQUALS|AM_Market</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -1598,7 +1608,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>OPPORTUNITY.TYPE|EQUALS|[&quot;FA&quot;]</value>
+                            <value
+              >OPPORTUNITY.TYPE|EQUALS|[&quot;FA&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -1740,7 +1751,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>OPPORTUNITY.TYPE|EQUALS|[&quot;일반&quot;]</value>
+                            <value
+              >OPPORTUNITY.TYPE|EQUALS|[&quot;일반&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -2237,8 +2249,10 @@
                     <name>variant</name>
                     <value>linear</value>
                 </componentInstanceProperties>
-                <componentName>runtime_sales_pathassistant:pathAssistant</componentName>
-                <identifier>runtime_sales_pathassistant_pathAssistant</identifier>
+                <componentName
+        >runtime_sales_pathassistant:pathAssistant</componentName>
+                <identifier
+        >runtime_sales_pathassistant_pathAssistant</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -2249,13 +2263,15 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>richTextValue</name>
-                    <value>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 24px; color: rgb(254, 3, 3);&quot;&gt;[프로젝트 투자취소]&lt;/strong&gt;&lt;/p&gt;</value>
+                    <value
+          >&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 24px; color: rgb(254, 3, 3);&quot;&gt;[프로젝트 투자취소]&lt;/strong&gt;&lt;/p&gt;</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:richText</componentName>
                 <identifier>flexipage_richText</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.Is_Project_Investment_Cancel__c}</leftValue>
+                        <leftValue
+            >{!Record.Is_Project_Investment_Cancel__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>true</rightValue>
                     </criteria>

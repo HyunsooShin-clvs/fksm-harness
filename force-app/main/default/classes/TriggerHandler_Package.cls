@@ -24,96 +24,145 @@
 *수정사항: 
 ***********************************************************************/
 public with sharing class TriggerHandler_Package extends TriggerHandler {
-    
-    public static Boolean isPackageTriggerRunning = false;
-    public static final String FIRSTFIT = Clvs_Util.getRecordTypeLabelValueMap('Opportunity').get('First_Fit');
+  public static Boolean isPackageTriggerRunning = false;
+  public static final String FIRSTFIT = Clvs_Util.getRecordTypeLabelValueMap(
+      'Opportunity'
+    )
+    .get('First_Fit');
 
-    private List<Package__c> newList;
-    private Map<Id, Package__c> oldMap;
-    
-    public TriggerHandler_Package() {
-        this.newList = (List<Package__c>) Trigger.new;
-        this.oldMap = (Map<Id, Package__c>) Trigger.oldMap;
-    }
+  private List<Package__c> newList;
+  private Map<Id, Package__c> oldMap;
 
-    public override void afterUpdate() {
-    
-        if(isPackageTriggerRunning) return;
-        isPackageTriggerRunning = true;
+  public TriggerHandler_Package() {
+    this.newList = (List<Package__c>) Trigger.new;
+    this.oldMap = (Map<Id, Package__c>) Trigger.oldMap;
+  }
 
-        List<Opportunity> liUpdateOpportunity = new List<Opportunity>();
+  public override void afterUpdate() {
+    if (isPackageTriggerRunning)
+      return;
+    isPackageTriggerRunning = true;
 
-        try {
+    List<Opportunity> liUpdateOpportunity = new List<Opportunity>();
 
-            for (Package__c pkg : newList) {
-    
-                Package__c oldPkg = oldMap.get(pkg.Id);
-    
-                if (pkg.Type__c == 'EPC Bidding') {
-                    if (pkg.Stage__c == '수주성공' && oldPkg.Stage__c != '수주성공') {
-                        for (Opportunity opp : [SELECT Id, StageName, CloseType__c, Other_Exception__c, Reason_Fail__c FROM Opportunity WHERE Package__c =: pkg.Id And Type = '프로젝트_예산용' And RecordTYpeId = :FIRSTFIT]) {
-        
-                            if (opp.StageName != '수주') {
-                                opp.StageName = '수주';
-                                opp.CloseType__c = 'OEM 전환';
-                                opp.Other_Exception__c = '';
-                                opp.Reason_Fail__c = '';
-                                liUpdateOpportunity.add(opp);
-                            }
-                        }
-                    } else if (pkg.Stage__c == '수주실패' && oldPkg.Stage__c != '수주실패') {
-                        for (Opportunity opp : [SELECT Id, StageName, CloseType__c, Other_Exception__c, Reason_Success__c FROM Opportunity WHERE Package__c =: pkg.Id And Type = '프로젝트_예산용' And RecordTYpeId = :FIRSTFIT]) {
-        
-                            if (opp.StageName != '수주실패') {
-                                opp.StageName = '수주실패';
-                                opp.CloseType__c = 'EPC 수주실패';
-                                opp.Other_Exception__c = '';
-                                opp.Reason_Success__c = '';
-                                liUpdateOpportunity.add(opp);
-                            }
-                        }
-                    }
-    
-                } else if (pkg.Type__c == 'OEM Bidding') {
-                    if (pkg.Stage__c == '수주성공' && oldPkg.Stage__c != '수주성공') {
-                        for (Opportunity opp : [SELECT Id, StageName, CloseType__c, Other_Exception__c, Reason_Fail__c FROM Opportunity WHERE Package__c =: pkg.Id And Type = '프로젝트_구매용' And RecordTYpeId = :FIRSTFIT]) {
-        
-                            if (opp.StageName != '수주') {
-                                opp.StageName = '수주';
-                                opp.CloseType__c = '우회수주';
-                                opp.Other_Exception__c = '';
-                                opp.Reason_Fail__c = '';
-                                liUpdateOpportunity.add(opp);
-                            }
-                        }
-                    } else if (pkg.Stage__c == '수주실패' && oldPkg.Stage__c != '수주실패') {
-                        for (Opportunity opp : [SELECT Id, StageName, CloseType__c, Other_Exception__c, Reason_Success__c FROM Opportunity WHERE Package__c =: pkg.Id And Type = '프로젝트_구매용' And RecordTYpeId = :FIRSTFIT]) {
-        
-                            if (opp.StageName != '수주실패') {
-                                opp.StageName = '수주실패';
-                                opp.CloseType__c = 'OEM 수주실패';
-                                opp.Other_Exception__c = '';
-                                opp.Reason_Success__c = '';
-                                liUpdateOpportunity.add(opp);
-                            }
-                        }
-                    }
-                }
+    try {
+      for (Package__c pkg : newList) {
+        Package__c oldPkg = oldMap.get(pkg.Id);
+
+        if (pkg.Type__c == 'EPC Bidding') {
+          if (pkg.Stage__c == '수주성공' && oldPkg.Stage__c != '수주성공') {
+            for (Opportunity opp : [
+              SELECT
+                Id,
+                StageName,
+                CloseType__c,
+                Other_Exception__c,
+                Reason_Fail__c
+              FROM Opportunity
+              WHERE
+                Package__c = :pkg.Id
+                AND Type = '프로젝트_예산용'
+                AND RecordTYpeId = :FIRSTFIT
+            ]) {
+              if (opp.StageName != '수주') {
+                opp.StageName = '수주';
+                opp.CloseType__c = 'OEM 전환';
+                opp.Other_Exception__c = '';
+                opp.Reason_Fail__c = '';
+                liUpdateOpportunity.add(opp);
+              }
             }
-    
-            if(!liUpdateOpportunity.isEmpty()) update liUpdateOpportunity;
-            isPackageTriggerRunning = false;
-
-        } catch (DmlException de) {
-            System.debug('!!!Catch DmlException');
-            for (Package__c pkg : newList) {
-                pkg.addError(de.getDmlMessage(0));
+          } else if (
+            pkg.Stage__c == '수주실패' &&
+            oldPkg.Stage__c != '수주실패'
+          ) {
+            for (Opportunity opp : [
+              SELECT
+                Id,
+                StageName,
+                CloseType__c,
+                Other_Exception__c,
+                Reason_Success__c
+              FROM Opportunity
+              WHERE
+                Package__c = :pkg.Id
+                AND Type = '프로젝트_예산용'
+                AND RecordTYpeId = :FIRSTFIT
+            ]) {
+              if (opp.StageName != '수주실패') {
+                opp.StageName = '수주실패';
+                opp.CloseType__c = 'EPC 수주실패';
+                opp.Other_Exception__c = '';
+                opp.Reason_Success__c = '';
+                liUpdateOpportunity.add(opp);
+              }
             }
-        } catch (Exception e) {
-            System.debug('!!!Catch Exception');
-            for (Package__c pkg : newList) {
-                pkg.addError(e.getMessage());
+          }
+        } else if (pkg.Type__c == 'OEM Bidding') {
+          if (pkg.Stage__c == '수주성공' && oldPkg.Stage__c != '수주성공') {
+            for (Opportunity opp : [
+              SELECT
+                Id,
+                StageName,
+                CloseType__c,
+                Other_Exception__c,
+                Reason_Fail__c
+              FROM Opportunity
+              WHERE
+                Package__c = :pkg.Id
+                AND Type = '프로젝트_구매용'
+                AND RecordTYpeId = :FIRSTFIT
+            ]) {
+              if (opp.StageName != '수주') {
+                opp.StageName = '수주';
+                opp.CloseType__c = '우회수주';
+                opp.Other_Exception__c = '';
+                opp.Reason_Fail__c = '';
+                liUpdateOpportunity.add(opp);
+              }
             }
+          } else if (
+            pkg.Stage__c == '수주실패' &&
+            oldPkg.Stage__c != '수주실패'
+          ) {
+            for (Opportunity opp : [
+              SELECT
+                Id,
+                StageName,
+                CloseType__c,
+                Other_Exception__c,
+                Reason_Success__c
+              FROM Opportunity
+              WHERE
+                Package__c = :pkg.Id
+                AND Type = '프로젝트_구매용'
+                AND RecordTYpeId = :FIRSTFIT
+            ]) {
+              if (opp.StageName != '수주실패') {
+                opp.StageName = '수주실패';
+                opp.CloseType__c = 'OEM 수주실패';
+                opp.Other_Exception__c = '';
+                opp.Reason_Success__c = '';
+                liUpdateOpportunity.add(opp);
+              }
+            }
+          }
         }
+      }
+
+      if (!liUpdateOpportunity.isEmpty())
+        update liUpdateOpportunity;
+      isPackageTriggerRunning = false;
+    } catch (DmlException de) {
+      System.debug('!!!Catch DmlException');
+      for (Package__c pkg : newList) {
+        pkg.addError(de.getDmlMessage(0));
+      }
+    } catch (Exception e) {
+      System.debug('!!!Catch Exception');
+      for (Package__c pkg : newList) {
+        pkg.addError(e.getMessage());
+      }
     }
+  }
 }

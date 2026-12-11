@@ -23,6 +23,14 @@
  *수정자 :
  *수정사항:
  ***********************************************************************/
-trigger Tri_Case on Case (before insert, before update, before delete, after insert, after update, after delete, after undelete) {
-    new TriggerHandler_Case().run();
+trigger Tri_Case on Case(
+  before insert,
+  before update,
+  before delete,
+  after insert,
+  after update,
+  after delete,
+  after undelete
+) {
+  new TriggerHandler_Case().run();
 }

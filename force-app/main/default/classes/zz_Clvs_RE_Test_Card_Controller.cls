@@ -15,79 +15,78 @@
 
 @isTest
 private class zz_Clvs_RE_Test_Card_Controller {
-    
-    @isTest
-    static void testRememberCalloutConvert_Lead() {
+  @isTest
+  static void testRememberCalloutConvert_Lead() {
+    Lead testLead = new Lead(
+      LastName = 'Test Lead',
+      Company = 'Test Company',
+      RE_CardFront__c = null,
+      RE_CardBack__c = null
+      /* RE_StackID__c   = '123' */
+    );
+    insert testLead;
 
-        Lead testLead = new Lead(
-            LastName        = 'Test Lead',
-            Company         = 'Test Company',
-            RE_CardFront__c = null,
-            RE_CardBack__c  = null
-            /* RE_StackID__c   = '123' */
-        );
-        insert testLead;
+    // 설정된 HTTP Mock 사용
+    Test.setMock(
+      HttpCalloutMock.class,
+      new zz_Clvs_RE_Test_Response_Card_Controller()
+    );
 
-        // 설정된 HTTP Mock 사용
-        Test.setMock(HttpCalloutMock.class, new zz_Clvs_RE_Test_Response_Card_Controller());
+    //테스트 데이터를 준비
+    RememberAccessInfo__c customSetting = new RememberAccessInfo__c(
+      ClientKey__c = 'TestClientKey',
+      SecretKey__c = 'TestSecretKey',
+      EndPointUrl__c = 'https://open-api-teambook.rememberapp.co.kr/stacks.json',
+      ConvertTargetObject__c = 'Lead'
+    );
+    insert customSetting;
 
-        //테스트 데이터를 준비
-        RememberAccessInfo__c customSetting = new RememberAccessInfo__c(
-            ClientKey__c = 'TestClientKey',
-            SecretKey__c = 'TestSecretKey',
-            EndPointUrl__c = 'https://open-api-teambook.rememberapp.co.kr/stacks.json',
-            ConvertTargetObject__c = 'Lead'
-        );
-        insert customSetting;
+    // 테스트 시작
+    Test.startTest();
 
-        // 테스트 시작
-        Test.startTest();
+    zz_Clvs_RE_Card_Controller.rememberCalloutConvert(
+      '2024-11-01T00:00:00.110+09:00',
+      '2024-11-30T00:00:00.110+09:00',
+      'Lead',
+      1
+    );
 
-            zz_Clvs_RE_Card_Controller.rememberCalloutConvert(
-                '2024-11-01T00:00:00.110+09:00',
-                '2024-11-30T00:00:00.110+09:00',
-                'Lead',
-                1
-            );
+    Test.stopTest();
+  }
 
-        Test.stopTest();
+  @isTest
+  static void testRememberCalloutConvert_Contact() {
+    Contact testContact = new Contact(
+      LastName = 'Test Lead',
+      RE_CardFront__c = null,
+      RE_CardBack__c = null
+      /* RE_StackID__c = '123' */
+    );
+    insert testContact;
 
-    }
+    Test.setMock(
+      HttpCalloutMock.class,
+      new zz_Clvs_RE_Test_Response_Card_Controller()
+    );
 
-    @isTest
-    static void testRememberCalloutConvert_Contact() {
-        
-        Contact testContact = new Contact(
-            LastName = 'Test Lead',
-            RE_CardFront__c = null,
-            RE_CardBack__c = null
-            /* RE_StackID__c = '123' */
-        );
-        insert testContact;
+    RememberAccessInfo__c customSetting = new RememberAccessInfo__c(
+      ClientKey__c = 'TestClientKey',
+      SecretKey__c = 'TestSecretKey',
+      EndPointUrl__c = 'https://open-api-teambook.rememberapp.co.kr/stacks.json',
+      ConvertTargetObject__c = 'Contact'
+    );
+    insert customSetting;
 
-        Test.setMock(HttpCalloutMock.class, new zz_Clvs_RE_Test_Response_Card_Controller());
+    // 테스트 시작
+    Test.startTest();
 
-        RememberAccessInfo__c customSetting = new RememberAccessInfo__c(
-            ClientKey__c    = 'TestClientKey',
-            SecretKey__c    = 'TestSecretKey',
-            EndPointUrl__c  = 'https://open-api-teambook.rememberapp.co.kr/stacks.json',
-            ConvertTargetObject__c = 'Contact'
-        );
-        insert customSetting;
+    zz_Clvs_RE_Card_Controller.rememberCalloutConvert(
+      '2024-11-12T00:00:00.110+09:00',
+      '2024-11-13T00:00:00.110+09:00',
+      'Contact',
+      1
+    );
 
-        // 테스트 시작
-        Test.startTest();
-
-            zz_Clvs_RE_Card_Controller.rememberCalloutConvert(
-                '2024-11-12T00:00:00.110+09:00',
-                '2024-11-13T00:00:00.110+09:00',
-                'Contact',
-                1
-            );
-
-        Test.stopTest();
-
-    }
-
-
+    Test.stopTest();
+  }
 }

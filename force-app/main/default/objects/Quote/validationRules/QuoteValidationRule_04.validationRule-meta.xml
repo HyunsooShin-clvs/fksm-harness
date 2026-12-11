@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>QuoteValidationRule_04</fullName>
     <active>true</active>
@@ -24,5 +24,6 @@
     TEXT($User.Department__c) != &apos;FK150143&apos;
 
 )</errorConditionFormula>
-    <errorMessage>진행중인 견적의뢰의 상태변경은 Application 팀만 가능합니다.</errorMessage>
+    <errorMessage
+  >진행중인 견적의뢰의 상태변경은 Application 팀만 가능합니다.</errorMessage>
 </ValidationRule>

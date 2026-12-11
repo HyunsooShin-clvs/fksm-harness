@@ -1,11 +1,12 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>64.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <customProperties>
         <name>ScreenProgressIndicator</name>
         <value>
-            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
+            <stringValue
+      >{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
         </value>
     </customProperties>
     <description>QR JOB 전송 예시 화면</description>
@@ -43,7 +44,8 @@
         <backButtonLabel>취소</backButtonLabel>
         <fields>
             <name>QR_JOB2</name>
-            <fieldText>&lt;p&gt;QR Job을 ERP로 전송하시겠습니까?&lt;/p&gt;</fieldText>
+            <fieldText
+      >&lt;p&gt;QR Job을 ERP로 전송하시겠습니까?&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <styleProperties>
                 <verticalAlignment>

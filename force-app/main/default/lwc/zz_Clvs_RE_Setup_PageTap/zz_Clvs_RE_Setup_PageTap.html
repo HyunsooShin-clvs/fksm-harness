@@ -12,150 +12,227 @@
  무단 사용/배포/수정을 금지합니다.
 =======================================================================
  -->
- 
+
 <template>
-    <div style="background-color: white;">
+  <div style="background-color: white">
     <div class="slds-text-heading_large slds-m-bottom_medium">RE Setup</div>
 
     <lightning-tabset active-tab-value="tab1">
-
-
-        <lightning-tab label="API 연동 설정" value="tab1">
-            <div class="slds-grid slds-wrap">
-
-                <div class="slds-col slds-size_3-of-4 slds-var-p-around_medium">
-
-                         <!-- Open API 사용 정보 -->
-                         <section class="slds-box slds-theme_default slds-var-m-bottom_large">
-                            <div class="slds-text-title_caps slds-border_bottom slds-var-m-bottom_small">Open API 사용 정보</div>
-                            <div class="slds-grid slds-wrap slds-gutters">
-                                <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
-                                    <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
-                                        Open API 사용자 인증을 위한 Client Id
-                                    </div>
-                                    <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_small">
-                                        <lightning-input type="text" label="ClientKey" value={ClientKey} onchange={handleInputChange}></lightning-input>
-                                    </div>
-                                </div>
-
-                                <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
-                                    <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
-                                        Open API 사용자 인증을 위한 Client Secret
-                                    </div>
-                                    <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_small">
-                                        <lightning-input type="text" label="ClientSecret" value={ClientSecret} onchange={handleInputChange}></lightning-input>
-                                    </div>
-                                </div>
-
-                                <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
-                                    <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_small">
-                                        Open API 요청 URL
-                                    </div>
-                                    <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_small">
-                                        <lightning-input type="text" label="RequestURL" value={RequestURL} onchange={handleInputChange}></lightning-input>
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
-                    
-                        <!-- Schedule Job -->
-                        <section class="slds-box slds-theme_default slds-var-m-bottom_large">
-                            <div class="slds-text-title_caps slds-border_bottom slds-var-m-bottom_small">Schedule Job</div>
-                            
-                            <div class="slds-grid slds-wrap slds-gutters">
-                                <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
-                                    <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_small">
-                                        명함정보 자동조회
-                                    </div>
-                                    <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_small">
-                                        <lightning-input type="toggle" label="isScheduleEnabled" checked={isScheduleEnabled} onchange={handleToggleChange} ></lightning-input> 
-                                    </div>
-                                </div>
-                            </div>
-
-
-                            <template if:true={isScheduleEnabled}>
-                                <div class="slds-grid slds-wrap slds-gutters">
-
-                                    <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
-                                        <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_small">
-                                            명함정보를 저장할 세일즈포스 개체 선택
-                                        </div>
-                                        <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_small">
-                                            <lightning-combobox placeholder="선택해 주세요" options={convertObjOption} value={ConvertObject}  label="ConvertObject" onchange={handleInputChange}></lightning-combobox>
-                                        </div>
-                                    </div>
-
-                                    <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
-                                        <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_small">
-                                            명함정보를 조회해 올 시간 간격
-                                        </div>
-                                        <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_small">
-                                            <lightning-combobox placeholder="선택해 주세요" options={calloutTimeOption} value={CalloutTime} label="CalloutTime" onchange={handleInputChange}></lightning-combobox>
-                                        </div>
-                                    </div>
-
-                                    <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
-                                        <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_small">
-                                            기본 설정 시작 시간
-                                        </div>
-                                        <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_small">
-                                            <lightning-combobox placeholder="선택해 주세요" options={calloutStandardOption} value={CalloutStandard} label="CalloutStandard" onchange={handleInputChange}></lightning-combobox>
-                                        </div>
-                                    </div>
-                                </div>
-                           </template>
-                        </section>
-                    
+      <lightning-tab label="API 연동 설정" value="tab1">
+        <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_3-of-4 slds-var-p-around_medium">
+            <!-- Open API 사용 정보 -->
+            <section
+              class="slds-box slds-theme_default slds-var-m-bottom_large"
+            >
+              <div
+                class="slds-text-title_caps slds-border_bottom slds-var-m-bottom_small"
+              >
+                Open API 사용 정보
+              </div>
+              <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
+                  <div
+                    class="slds-col slds-size_1-of-2 slds-var-p-around_small"
+                  >
+                    Open API 사용자 인증을 위한 Client Id
+                  </div>
+                  <div
+                    class="slds-col slds-size_1-of-2 slds-var-p-bottom_small"
+                  >
+                    <lightning-input
+                      type="text"
+                      label="ClientKey"
+                      value={ClientKey}
+                      onchange={handleInputChange}
+                    ></lightning-input>
+                  </div>
                 </div>
 
-                <template if:true={isChanged}>
-                    <div class="slds-align_absolute-center slds-var-p-top_large">
-                        <lightning-button label="취소" onclick={handleCancel}></lightning-button>
-                        <lightning-button label="저장" variant="brand" onclick={handleSave}></lightning-button>
+                <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
+                  <div
+                    class="slds-col slds-size_1-of-2 slds-var-p-around_small"
+                  >
+                    Open API 사용자 인증을 위한 Client Secret
+                  </div>
+                  <div
+                    class="slds-col slds-size_1-of-2 slds-var-p-bottom_small"
+                  >
+                    <lightning-input
+                      type="text"
+                      label="ClientSecret"
+                      value={ClientSecret}
+                      onchange={handleInputChange}
+                    ></lightning-input>
+                  </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
+                  <div
+                    class="slds-col slds-size_1-of-2 slds-var-p-bottom_small"
+                  >
+                    Open API 요청 URL
+                  </div>
+                  <div
+                    class="slds-col slds-size_1-of-2 slds-var-p-bottom_small"
+                  >
+                    <lightning-input
+                      type="text"
+                      label="RequestURL"
+                      value={RequestURL}
+                      onchange={handleInputChange}
+                    ></lightning-input>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Schedule Job -->
+            <section
+              class="slds-box slds-theme_default slds-var-m-bottom_large"
+            >
+              <div
+                class="slds-text-title_caps slds-border_bottom slds-var-m-bottom_small"
+              >
+                Schedule Job
+              </div>
+
+              <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
+                  <div
+                    class="slds-col slds-size_1-of-2 slds-var-p-bottom_small"
+                  >
+                    명함정보 자동조회
+                  </div>
+                  <div
+                    class="slds-col slds-size_1-of-2 slds-var-p-bottom_small"
+                  >
+                    <lightning-input
+                      type="toggle"
+                      label="isScheduleEnabled"
+                      checked={isScheduleEnabled}
+                      onchange={handleToggleChange}
+                    ></lightning-input>
+                  </div>
+                </div>
+              </div>
+
+              <template if:true={isScheduleEnabled}>
+                <div class="slds-grid slds-wrap slds-gutters">
+                  <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
+                    <div
+                      class="slds-col slds-size_1-of-2 slds-var-p-bottom_small"
+                    >
+                      명함정보를 저장할 세일즈포스 개체 선택
                     </div>
-                </template>
-                
-            </div>
-        </lightning-tab>
+                    <div
+                      class="slds-col slds-size_1-of-2 slds-var-p-bottom_small"
+                    >
+                      <lightning-combobox
+                        placeholder="선택해 주세요"
+                        options={convertObjOption}
+                        value={ConvertObject}
+                        label="ConvertObject"
+                        onchange={handleInputChange}
+                      ></lightning-combobox>
+                    </div>
+                  </div>
 
-        <!-- 2번째 탭 -->
-        <lightning-tab label="User 매핑" value="tab2">
+                  <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
+                    <div
+                      class="slds-col slds-size_1-of-2 slds-var-p-bottom_small"
+                    >
+                      명함정보를 조회해 올 시간 간격
+                    </div>
+                    <div
+                      class="slds-col slds-size_1-of-2 slds-var-p-bottom_small"
+                    >
+                      <lightning-combobox
+                        placeholder="선택해 주세요"
+                        options={calloutTimeOption}
+                        value={CalloutTime}
+                        label="CalloutTime"
+                        onchange={handleInputChange}
+                      ></lightning-combobox>
+                    </div>
+                  </div>
 
-            <div class="slds-grid slds-wrap">
-
-                <div class="slds-col slds-size_1-of-1 slds-var-p-around_medium">
-
-                        <!-- Open API 사용 정보 -->
-                        <section class="slds-box slds-theme_default slds-var-m-bottom_large">
-                            <div class="slds-text-title_caps slds-border_bottom slds-var-m-bottom_small">리멤버 정보 매핑</div>
-                            <div class="slds-grid slds-wrap slds-gutters">
-
-                                <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
-                                    <div class="slds-col slds-size_1-of-1 slds-var-p-bottom_small" style="overflow-y: auto; ">
-                                        <lightning-datatable 
-                                            key-field="Id"
-                                            data={uesrInfo}
-                                            columns={mainColumns}
-                                            column-widths-mode="auto"
-                                            sorted-by={sortBy}
-                                            sorted-direction={sortDirection}
-                                            onsort={handleSortData}
-                                            onsave={handleUserSave}
-                                        >
-                                        </lightning-datatable>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </section>
-
+                  <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
+                    <div
+                      class="slds-col slds-size_1-of-2 slds-var-p-bottom_small"
+                    >
+                      기본 설정 시작 시간
+                    </div>
+                    <div
+                      class="slds-col slds-size_1-of-2 slds-var-p-bottom_small"
+                    >
+                      <lightning-combobox
+                        placeholder="선택해 주세요"
+                        options={calloutStandardOption}
+                        value={CalloutStandard}
+                        label="CalloutStandard"
+                        onchange={handleInputChange}
+                      ></lightning-combobox>
+                    </div>
+                  </div>
                 </div>
+              </template>
+            </section>
+          </div>
+
+          <template if:true={isChanged}>
+            <div class="slds-align_absolute-center slds-var-p-top_large">
+              <lightning-button
+                label="취소"
+                onclick={handleCancel}
+              ></lightning-button>
+              <lightning-button
+                label="저장"
+                variant="brand"
+                onclick={handleSave}
+              ></lightning-button>
             </div>
-        </lightning-tab>
+          </template>
+        </div>
+      </lightning-tab>
 
-
+      <!-- 2번째 탭 -->
+      <lightning-tab label="User 매핑" value="tab2">
+        <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_1-of-1 slds-var-p-around_medium">
+            <!-- Open API 사용 정보 -->
+            <section
+              class="slds-box slds-theme_default slds-var-m-bottom_large"
+            >
+              <div
+                class="slds-text-title_caps slds-border_bottom slds-var-m-bottom_small"
+              >
+                리멤버 정보 매핑
+              </div>
+              <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters">
+                  <div
+                    class="slds-col slds-size_1-of-1 slds-var-p-bottom_small"
+                    style="overflow-y: auto"
+                  >
+                    <lightning-datatable
+                      key-field="Id"
+                      data={uesrInfo}
+                      columns={mainColumns}
+                      column-widths-mode="auto"
+                      sorted-by={sortBy}
+                      sorted-direction={sortDirection}
+                      onsort={handleSortData}
+                      onsave={handleUserSave}
+                    >
+                    </lightning-datatable>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </lightning-tab>
     </lightning-tabset>
-
-</div>
+  </div>
 </template>

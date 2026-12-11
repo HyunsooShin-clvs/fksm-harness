@@ -14,6 +14,7 @@
 사용: python scripts/asis/build_asis_docs.py
 """
 
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -27,7 +28,115 @@ NS = "{http://soap.sforce.com/2006/04/metadata}"
 
 BASIS = "기준: 운영 Org 소스 retrieve (2026-12-08, 커밋 28db868). `scripts/asis/build_asis_docs.py` 로 생성 — 직접 고치지 말고 스크립트를 다시 실행한다."
 
-# 표준 객체 Label. overview.md 에 Label 변경이 확인된 것은 그 값을, 나머지는 Salesforce 한국어 기본 Label.
+# 표준 객체·필드의 Label·유형·길이. 소스 XML 에 없어서 비운영 Org describe 결과(fetch_std_fields.py)로 채운다.
+STD_FIELDS_FILE = Path(__file__).resolve().parent / "std_fields.json"
+STD = json.loads(STD_FIELDS_FILE.read_text(encoding="utf-8")) if STD_FIELDS_FILE.exists() else {"objects": {}}
+STD_BASIS = f"표준 객체·필드 Label·유형·길이: {STD.get('org', '')} describe ({STD.get('date', '')}, `scripts/asis/std_fields.json`)" if STD["objects"] else ""
+# describe 를 다른 객체로 대신한 것 (fetch_std_fields.py DESCRIBE_AS). 객체 Label 은 아래 값을 쓴다.
+STD_OBJECT_LABEL_KEEP = {"Activity"}
+
+DESCRIBE_TYPES = {
+    "string": "Text",
+    "textarea": "Text Area",
+    "picklist": "Picklist",
+    "multipicklist": "MultiselectPicklist",
+    "combobox": "Picklist (Combobox)",
+    "reference": "Lookup",
+    "boolean": "Checkbox",
+    "currency": "Currency",
+    "double": "Number",
+    "int": "Number",
+    "long": "Number",
+    "percent": "Percent",
+    "date": "Date",
+    "datetime": "DateTime",
+    "time": "Time",
+    "phone": "Phone",
+    "email": "Email",
+    "url": "Url",
+    "address": "Address",
+    "location": "Location",
+    "id": "Id",
+    "encryptedstring": "Text (Encrypted)",
+    "base64": "Base64",
+}
+
+
+# Tooling FieldDefinition DataType(한국어 화면 표기) → 영문 유형
+TOOLING_TYPES = {
+    "텍스트": "Text",
+    "텍스트 영역": "Text Area",
+    "긴 텍스트 영역": "Long Text Area",
+    "선택 목록": "Picklist",
+    "선택 목록(다중 선택)": "MultiselectPicklist",
+    "확인란": "Checkbox",
+    "전화": "Phone",
+    "이메일": "Email",
+    "날짜": "Date",
+    "날짜/시간": "DateTime",
+    "통화": "Currency",
+    "숫자": "Number",
+    "백분율": "Percent",
+    "주소": "Address",
+    "URL": "Url",
+    "조회": "Lookup",
+}
+# Lookup 대상 객체 Label → API Name (Tooling DataType 에는 Label 만 나온다)
+TOOLING_REFERENCES = {
+    "위치": "Location",
+    "업무 시간": "BusinessHours",
+    "캠페인": "Campaign",
+    "IDE 작업 영역": "IDEWorkspace",
+    "소셜 게시물": "SocialPost",
+    "Chat 기록": "LiveChatTranscript",
+    "이메일 메시지": "EmailMessage",
+    "메시징 세션": "MessagingSession",
+}
+
+
+def std_field(obj, name):
+    return STD["objects"].get(obj, {}).get("fields", {}).get(name)
+
+
+def apply_std(obj, f):
+    """표준 필드의 빈 Label·유형·길이를 describe 결과로 채운다. 소스에 값이 있으면 소스를 따른다."""
+    s = std_field(obj, f["name"])
+    if s is None:
+        return
+    if not f["label"]:
+        f["label"] = s["label"]
+    if "datatype" in s:
+        # Tooling FieldDefinition 으로 받은 필드: DataType 이 조회 사용자 언어의 화면 표기("텍스트(40)")다.
+        # 다른 행과 같게 영문 유형 + 길이 칸으로 나눈다.
+        m = re.fullmatch(r"(.+?)(?:\((.*)\))?", s["datatype"])
+        kind, arg = m.group(1).strip(), (m.group(2) or "").strip()
+        ty = TOOLING_TYPES.get(kind, kind)
+        if not f["type"]:
+            f["type"] = ty
+        if ty == "Lookup" and not f["reference_to"]:
+            f["std_reference_to"] = ", ".join(TOOLING_REFERENCES.get(x.strip(), x.strip()) for x in arg.split(","))
+        if ty != "Lookup" and arg and not (f["length"] or f["precision"]):
+            if "," in arg:
+                f["precision"], f["scale"] = (x.strip() for x in arg.split(",", 1))
+            else:
+                f["length"] = arg
+        return
+    if not f["type"]:
+        ty = DESCRIBE_TYPES.get(s["type"], s["type"])
+        if s["type"] == "textarea" and s["length"] > 255:
+            ty = "Long Text Area"
+        f["type"] = ty
+    if s["type"] == "reference" and not f["reference_to"]:
+        # 필드정의서 유형 칸에만 쓴다. 객체정의서 "주요 관계"는 소스에 대상이 적힌 관계만 둔다 (OwnerId·WhatId 같은 표준 관계 제외).
+        f["std_reference_to"] = ", ".join(s["referenceTo"])
+    if not (f["length"] or f["precision"]):
+        if s["type"] in ("currency", "double", "percent") and s["precision"]:
+            f["precision"], f["scale"] = str(s["precision"]), str(s["scale"])
+        elif s["type"] in ("string", "textarea", "picklist", "multipicklist", "combobox", "phone", "email", "url", "encryptedstring") and s["length"]:
+            f["length"] = str(s["length"])
+
+
+# 표준 객체 Label. std_fields.json 이 있으면 Org describe 값을 쓰고, 없을 때만 아래 값(Salesforce 한국어 기본 Label)을 쓴다.
 STD_OBJECT_LABELS = {
     "Account": "거래처",
     "Case": "Repair/AS",
@@ -166,7 +275,8 @@ def read_objects():
             continue
         name = d.name
         root = load(d / f"{name}.object-meta.xml") if (d / f"{name}.object-meta.xml").exists() else None
-        label = t(root, "label") or STD_OBJECT_LABELS.get(name, "")
+        std_label = "" if name in STD_OBJECT_LABEL_KEEP else STD["objects"].get(name, {}).get("label", "")
+        label = t(root, "label") or std_label or STD_OBJECT_LABELS.get(name, "")
         o = {
             "name": name,
             "label": label,
@@ -187,7 +297,10 @@ def read_objects():
         for f in sorted((d / "fields").glob("*.field-meta.xml")) if (d / "fields").exists() else []:
             r = load(f)
             if r is not None:
-                o["fields"].append(read_field(r))
+                fld = read_field(r)
+                if not is_custom(fld["name"]):
+                    apply_std(name, fld)
+                o["fields"].append(fld)
         for f in sorted((d / "recordTypes").glob("*.recordType-meta.xml")) if (d / "recordTypes").exists() else []:
             r = load(f)
             if r is not None:
@@ -279,8 +392,9 @@ def field_type(f):
     ty = f["type"]
     if f["formula"]:
         return f"Formula ({ty})" if ty else "Formula"
-    if ty in ("Lookup", "MasterDetail", "Hierarchy") and f["reference_to"]:
-        return f"{ty} ({f['reference_to']})"
+    ref = f["reference_to"] or f.get("std_reference_to", "")
+    if ty in ("Lookup", "MasterDetail", "Hierarchy") and ref:
+        return f"{ty} ({ref})"
     if ty == "Hierarchy":
         return "Hierarchy (User)"
     if ty == "Summary":
@@ -332,7 +446,8 @@ def build_objects(objs):
         "",
         f"> {BASIS}",
         "> 양식: 하네스 기준 설계 `README.md` §1 객체 목록·ERD. 구분은 표준/커스텀, `출처 REQ` 는 AS-IS, `상태` 는 운영이다.",
-        "> 소스에 있는 객체만 나온다 (retrieve 범위 밖의 표준 객체·패키지 객체 제외). 표준 객체 Label 은 Org 에서 바꾼 것(거래처·Repair/AS·Seal List)을 빼면 Salesforce 기본 Label 이다.",
+        "> 소스에 있는 객체만 나온다 (retrieve 범위 밖의 표준 객체·패키지 객체 제외). "
+        + (f"표준 객체 Label 은 Org 에 설정된 값이다 — {STD_BASIS}. `Activity` 는 describe 할 수 없어 기본 Label(활동)을 쓴다." if STD_BASIS else "표준 객체 Label 은 Org 에서 바꾼 것(거래처·Repair/AS·Seal List)을 빼면 Salesforce 기본 Label 이다."),
         "",
         "## 1. 객체 목록",
         "",
@@ -454,7 +569,8 @@ def build_fields(objs, layouts, flexipages, gvs, svs):
         "",
         f"> {BASIS}",
         "> 양식: 하네스 기준 설계 `data-model.md` (Data Model Master). `구분` 은 표준/커스텀, `출처 REQ` 는 AS-IS, `상태` 는 운영(Validation Rule·Record Type 이 꺼져 있으면 비활성)이다.",
-        "> 소스에 retrieve 된 필드만 나온다. 표준 필드는 소스에 Label 이 없어 `Label` 을 \"(표준)\" 으로 두었다 — 필요하면 Org 에서 `sf sobject describe` 로 채운다.",
+        f"> {STD_BASIS}." if STD_BASIS else "",
+        "> 소스에 retrieve 된 필드만 나온다. 표준 필드의 Label·유형·길이는 소스에 없어 위 describe 로 채웠다. describe 조회 사용자에게 필드 권한이 없어 받지 못한 표준 필드는 `Label` 을 \"(표준 · 확인 필요)\" 로 두었다.",
         "> 필수: 필드 정의의 필수(Required) 또는 Master-Detail. Page Layout 에서만 필수인 필드는 포함하지 않는다.",
         "",
         "## 목차",
@@ -487,7 +603,7 @@ def build_fields(objs, layouts, flexipages, gvs, svs):
                 uq.append("External ID")
             rows.append(
                 (
-                    f["label"] or "(표준)",
+                    f["label"] or "(표준 · 확인 필요)",
                     code(f["name"]),
                     field_type(f),
                     field_size(f),

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>UnitPrice_Contract</fullName>
     <active>true</active>
@@ -391,7 +391,8 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>경쟁사 이슈 %28납기%2F가격%2F품질%2F기술 미충족%29</fullName>
+            <fullName
+      >경쟁사 이슈 %28납기%2F가격%2F품질%2F기술 미충족%29</fullName>
             <default>false</default>
         </values>
         <values>
@@ -423,7 +424,8 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>외부 환경 영향 %28환율%2F경쟁사 국가리스크%2F공급망 이슈%29</fullName>
+            <fullName
+      >외부 환경 영향 %28환율%2F경쟁사 국가리스크%2F공급망 이슈%29</fullName>
             <default>false</default>
         </values>
         <values>

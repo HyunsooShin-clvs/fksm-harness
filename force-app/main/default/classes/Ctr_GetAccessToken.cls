@@ -29,9 +29,17 @@ public with sharing class Ctr_GetAccessToken implements Queueable, Database.Allo
   public static void getAccessToken() {
     try {
       //client_id, client_secret, endpoint 가져오기
-      List<FKSM_API_KEY__c> API_KEY = [SELECT Id, client_id__c, client_secret__c, endpoint__c FROM FKSM_API_KEY__c LIMIT 1];
+      List<FKSM_API_KEY__c> API_KEY = [
+        SELECT Id, client_id__c, client_secret__c, endpoint__c
+        FROM FKSM_API_KEY__c
+        LIMIT 1
+      ];
       //기존 ACCESS TOKEN 가져오기
-      List<FKSM_ACCESS_TOKEN__c> LI_ACCESS_TOKEN = [SELECT Id, access_token__c FROM FKSM_ACCESS_TOKEN__c LIMIT 1];
+      List<FKSM_ACCESS_TOKEN__c> LI_ACCESS_TOKEN = [
+        SELECT Id, access_token__c
+        FROM FKSM_ACCESS_TOKEN__c
+        LIMIT 1
+      ];
       String accessToken = LI_ACCESS_TOKEN[0].access_token__c;
 
       System.debug('기존 AccessToken 정보 === ' + LI_ACCESS_TOKEN);
@@ -41,7 +49,11 @@ public with sharing class Ctr_GetAccessToken implements Queueable, Database.Allo
         String clientId = API_KEY[0].client_id__c;
         String clientSecret = API_KEY[0].client_secret__c;
         String endpoint = API_KEY[0].endpoint__c + '/auth/token';
-        String requestBody = 'grant_type=client_credentials&client_id=' + clientId + '&client_secret=' + clientSecret;
+        String requestBody =
+          'grant_type=client_credentials&client_id=' +
+          clientId +
+          '&client_secret=' +
+          clientSecret;
 
         //HTTP Request 생성
         HttpRequest req = new HttpRequest();
@@ -61,7 +73,12 @@ public with sharing class Ctr_GetAccessToken implements Queueable, Database.Allo
 
         // API 호출 로그 생성
         Log.LogWrapper apiLog = new Log.LogWrapper();
-        apiLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+        apiLog.recordTypeId = Schema.getGlobalDescribe()
+          .get('Log__c')
+          .getDescribe()
+          .getRecordTypeInfosByName()
+          .get('Outbound API')
+          .getRecordTypeId();
         apiLog.method = 'POST';
         apiLog.endpoint = endpoint;
         apiLog.requestBody = requestBody;
@@ -74,7 +91,9 @@ public with sharing class Ctr_GetAccessToken implements Queueable, Database.Allo
         System.debug(res.getBody());
 
         if (res.getStatusCode() == 200) {
-          Map<String, Object> mResBody = (Map<String, Object>) JSON.deserializeUntyped(res.getBody());
+          Map<String, Object> mResBody = (Map<String, Object>) JSON.deserializeUntyped(
+            res.getBody()
+          );
           System.debug('mResBody === ' + mResBody);
           // 새로운 access token 추출
           String newAccessToken = (String) mResBody.get('access_token');
@@ -90,13 +109,19 @@ public with sharing class Ctr_GetAccessToken implements Queueable, Database.Allo
         } else {
           // API 호출 실패 로그
           apiLog.status = 'Error';
-          apiLog.errorMessage = 'API 호출 실패: Status Code ' + res.getStatusCode();
+          apiLog.errorMessage =
+            'API 호출 실패: Status Code ' + res.getStatusCode();
           Log.createLog(apiLog);
         }
       } else {
         // API 키 없음 로그
         Log.LogWrapper errorLog = new Log.LogWrapper();
-        errorLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+        errorLog.recordTypeId = Schema.getGlobalDescribe()
+          .get('Log__c')
+          .getDescribe()
+          .getRecordTypeInfosByName()
+          .get('Outbound API')
+          .getRecordTypeId();
         errorLog.className = 'Ctr_GetAccessToken';
         errorLog.status = 'Error';
         errorLog.errorMessage = 'client_id, client_secret, endpoint is null';
@@ -106,7 +131,12 @@ public with sharing class Ctr_GetAccessToken implements Queueable, Database.Allo
     } catch (Exception e) {
       // 예외 발생 로그
       Log.LogWrapper exceptionLog = new Log.LogWrapper();
-      exceptionLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+      exceptionLog.recordTypeId = Schema.getGlobalDescribe()
+        .get('Log__c')
+        .getDescribe()
+        .getRecordTypeInfosByName()
+        .get('Outbound API')
+        .getRecordTypeId();
       exceptionLog.className = 'Ctr_GetAccessToken';
       exceptionLog.status = 'Error';
       exceptionLog.exceptionMessage = e.getMessage();
@@ -123,9 +153,17 @@ public with sharing class Ctr_GetAccessToken implements Queueable, Database.Allo
   public void execute(QueueableContext context) {
     try {
       //client_id, client_secret, endpoint 가져오기
-      List<FKSM_API_KEY__c> API_KEY = [SELECT Id, client_id__c, client_secret__c, endpoint__c FROM FKSM_API_KEY__c LIMIT 1];
+      List<FKSM_API_KEY__c> API_KEY = [
+        SELECT Id, client_id__c, client_secret__c, endpoint__c
+        FROM FKSM_API_KEY__c
+        LIMIT 1
+      ];
       //기존 ACCESS TOKEN 가져오기
-      List<FKSM_ACCESS_TOKEN__c> LI_ACCESS_TOKEN = [SELECT Id, access_token__c FROM FKSM_ACCESS_TOKEN__c LIMIT 1];
+      List<FKSM_ACCESS_TOKEN__c> LI_ACCESS_TOKEN = [
+        SELECT Id, access_token__c
+        FROM FKSM_ACCESS_TOKEN__c
+        LIMIT 1
+      ];
       String accessToken = LI_ACCESS_TOKEN[0].access_token__c;
 
       System.debug('기존 AccessToken 정보 === ' + LI_ACCESS_TOKEN);
@@ -135,7 +173,11 @@ public with sharing class Ctr_GetAccessToken implements Queueable, Database.Allo
         String clientId = API_KEY[0].client_id__c;
         String clientSecret = API_KEY[0].client_secret__c;
         String endpoint = API_KEY[0].endpoint__c + '/auth/token';
-        String requestBody = 'grant_type=client_credentials&client_id=' + clientId + '&client_secret=' + clientSecret;
+        String requestBody =
+          'grant_type=client_credentials&client_id=' +
+          clientId +
+          '&client_secret=' +
+          clientSecret;
 
         //HTTP Request 생성
         HttpRequest req = new HttpRequest();
@@ -155,7 +197,12 @@ public with sharing class Ctr_GetAccessToken implements Queueable, Database.Allo
 
         // API 호출 로그 생성
         Log.LogWrapper apiLog = new Log.LogWrapper();
-        apiLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+        apiLog.recordTypeId = Schema.getGlobalDescribe()
+          .get('Log__c')
+          .getDescribe()
+          .getRecordTypeInfosByName()
+          .get('Outbound API')
+          .getRecordTypeId();
         apiLog.method = 'POST';
         apiLog.endpoint = endpoint;
         apiLog.requestBody = requestBody;
@@ -168,7 +215,9 @@ public with sharing class Ctr_GetAccessToken implements Queueable, Database.Allo
         System.debug(res.getBody());
 
         if (res.getStatusCode() == 200) {
-          Map<String, Object> mResBody = (Map<String, Object>) JSON.deserializeUntyped(res.getBody());
+          Map<String, Object> mResBody = (Map<String, Object>) JSON.deserializeUntyped(
+            res.getBody()
+          );
           System.debug('mResBody === ' + mResBody);
           // 새로운 access token 추출
           String newAccessToken = (String) mResBody.get('access_token');
@@ -184,13 +233,19 @@ public with sharing class Ctr_GetAccessToken implements Queueable, Database.Allo
         } else {
           // API 호출 실패 로그
           apiLog.status = 'Error';
-          apiLog.errorMessage = 'API 호출 실패: Status Code ' + res.getStatusCode();
+          apiLog.errorMessage =
+            'API 호출 실패: Status Code ' + res.getStatusCode();
           Log.createLog(apiLog);
         }
       } else {
         // API 키 없음 로그
         Log.LogWrapper errorLog = new Log.LogWrapper();
-        errorLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+        errorLog.recordTypeId = Schema.getGlobalDescribe()
+          .get('Log__c')
+          .getDescribe()
+          .getRecordTypeInfosByName()
+          .get('Outbound API')
+          .getRecordTypeId();
         errorLog.className = 'Ctr_GetAccessToken';
         errorLog.status = 'Error';
         errorLog.errorMessage = 'client_id, client_secret, endpoint is null';
@@ -200,7 +255,12 @@ public with sharing class Ctr_GetAccessToken implements Queueable, Database.Allo
     } catch (Exception e) {
       // 예외 발생 로그
       Log.LogWrapper exceptionLog = new Log.LogWrapper();
-      exceptionLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+      exceptionLog.recordTypeId = Schema.getGlobalDescribe()
+        .get('Log__c')
+        .getDescribe()
+        .getRecordTypeInfosByName()
+        .get('Outbound API')
+        .getRecordTypeId();
       exceptionLog.className = 'Ctr_GetAccessToken';
       exceptionLog.status = 'Error';
       exceptionLog.exceptionMessage = e.getMessage();

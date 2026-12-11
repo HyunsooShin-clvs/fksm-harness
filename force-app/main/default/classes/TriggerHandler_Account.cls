@@ -85,7 +85,8 @@ public with sharing class TriggerHandler_Account extends TriggerHandler {
     Set<Id> userIds = new Set<Id>();
     for (Account a : this.newList) {
       userIds.add(a.CreatedById);
-      if (a.OwnerId != null) userIds.add(a.OwnerId);
+      if (a.OwnerId != null)
+        userIds.add(a.OwnerId);
     }
     Map<Id, User> userMap = new Map<Id, User>(
       [SELECT Id, Profile.Name, Emp_No__c FROM User WHERE Id IN :userIds]
@@ -150,14 +151,21 @@ public with sharing class TriggerHandler_Account extends TriggerHandler {
 
       // 1. API Only Integrations 사용자에 의한 업데이트인 경우 API 호출 제외
       User creator = userMap.get(newAccount.CreatedById);
-      if (creator != null && creator.Profile.Name == 'Minimum Access - API Only Integrations') {
-        System.debug('API Only Integrations 사용자에 의한 Insert - API 호출 제외: ' + accountId);
+      if (
+        creator != null &&
+        creator.Profile.Name == 'Minimum Access - API Only Integrations'
+      ) {
+        System.debug(
+          'API Only Integrations 사용자에 의한 Insert - API 호출 제외: ' +
+          accountId
+        );
         continue;
       }
 
       // 2. Account 데이터 (벌크 조회 결과 사용)
       Account account = accountMap.get(accountId);
-      if (account == null) continue;
+      if (account == null)
+        continue;
 
       // 3. API 호출을 위한 JSON 데이터 생성
       Map<String, Object> accountData = new Map<String, Object>();
@@ -185,7 +193,10 @@ public with sharing class TriggerHandler_Account extends TriggerHandler {
       accountData.put('PayUnit', account.Pay_Unit__c);
       accountData.put('PayCondCd', account.Pay_Cond_Cd__c);
       accountData.put('AssignYn', account.Assign_Yn__c);
-      accountData.put('BnMainCustYn', account.Bn_Main_Cust_Yn__c != null ? account.Bn_Main_Cust_Yn__c : 'N');
+      accountData.put(
+        'BnMainCustYn',
+        account.Bn_Main_Cust_Yn__c != null ? account.Bn_Main_Cust_Yn__c : 'N'
+      );
 
       // 영업담당자 사번 (벌크 조회한 userMap 사용)
       if (account.OwnerId != null) {
@@ -222,7 +233,9 @@ public with sharing class TriggerHandler_Account extends TriggerHandler {
       }
 
       // 4. SFDC API 호출 (단건)
-      Ctr_InsertAccountQueueable insertQueueable = new Ctr_InsertAccountQueueable(accountData);
+      Ctr_InsertAccountQueueable insertQueueable = new Ctr_InsertAccountQueueable(
+        accountData
+      );
       System.enqueueJob(insertQueueable);
 
       // System.debug('Account Insert Data for API: ' + JSON.serializePretty(accountData));
@@ -237,7 +250,8 @@ public with sharing class TriggerHandler_Account extends TriggerHandler {
     Set<Id> userIds = new Set<Id>();
     for (Account a : this.newList) {
       userIds.add(a.LastModifiedById);
-      if (a.OwnerId != null) userIds.add(a.OwnerId);
+      if (a.OwnerId != null)
+        userIds.add(a.OwnerId);
     }
     Map<Id, User> userMap = new Map<Id, User>(
       [SELECT Id, Profile.Name, Emp_No__c FROM User WHERE Id IN :userIds]
@@ -303,14 +317,22 @@ public with sharing class TriggerHandler_Account extends TriggerHandler {
 
       // 1. API Only Integrations 사용자에 의한 업데이트인 경우 API 호출 제외
       User modifier = userMap.get(newAccount.LastModifiedById);
-      if (modifier != null && modifier.Profile.Name == 'Minimum Access - API Only Integrations') {
-        System.debug('API Only Integrations 사용자에 의한 업데이트 - API 호출 제외: ' + accountId);
+      if (
+        modifier != null &&
+        modifier.Profile.Name == 'Minimum Access - API Only Integrations'
+      ) {
+        System.debug(
+          'API Only Integrations 사용자에 의한 업데이트 - API 호출 제외: ' +
+          accountId
+        );
         continue;
       }
 
       // 2. API 응답으로 인한 업데이트인 경우 API 호출 제외 (플래그 체크)
       if (isUpdatingFromAPI) {
-        System.debug('API 응답으로 인한 업데이트 - API 호출 제외: ' + accountId);
+        System.debug(
+          'API 응답으로 인한 업데이트 - API 호출 제외: ' + accountId
+        );
         continue;
       }
 
@@ -321,7 +343,8 @@ public with sharing class TriggerHandler_Account extends TriggerHandler {
 
       // 4. Account 데이터 (벌크 조회 결과 사용)
       Account account = accountMap.get(accountId);
-      if (account == null) continue;
+      if (account == null)
+        continue;
 
       // 5. API 호출을 위한 JSON 데이터 생성
       Map<String, Object> accountData = new Map<String, Object>();
@@ -349,7 +372,10 @@ public with sharing class TriggerHandler_Account extends TriggerHandler {
       accountData.put('PayUnit', account.Pay_Unit__c);
       accountData.put('PayCondCd', account.Pay_Cond_Cd__c);
       accountData.put('AssignYn', account.Assign_Yn__c);
-      accountData.put('BnMainCustYn', account.Bn_Main_Cust_Yn__c != null ? account.Bn_Main_Cust_Yn__c : 'N');
+      accountData.put(
+        'BnMainCustYn',
+        account.Bn_Main_Cust_Yn__c != null ? account.Bn_Main_Cust_Yn__c : 'N'
+      );
 
       // 영업담당자 사번 (벌크 조회한 userMap 사용)
       if (account.OwnerId != null) {
@@ -386,9 +412,13 @@ public with sharing class TriggerHandler_Account extends TriggerHandler {
       }
 
       // 6. SFDC API 호출 (단건)
-      Ctr_UpdateAccountQueueable updateQueueable = new Ctr_UpdateAccountQueueable(accountData);
+      Ctr_UpdateAccountQueueable updateQueueable = new Ctr_UpdateAccountQueueable(
+        accountData
+      );
       System.enqueueJob(updateQueueable);
-      System.debug('Account Update Data for API: ' + JSON.serializePretty(accountData));
+      System.debug(
+        'Account Update Data for API: ' + JSON.serializePretty(accountData)
+      );
     }
   }
 }

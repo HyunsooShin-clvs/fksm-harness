@@ -4,14 +4,18 @@ public with sharing class Ctr_QuoteLineDetail {
    * 특정 견적 행아이템의 상세 정보들을 조회
    */
   @AuraEnabled
-  public static List<Map<String, Object>> getQuoteLineDetails(Id quoteLineItemId) {
+  public static List<Map<String, Object>> getQuoteLineDetails(
+    Id quoteLineItemId
+  ) {
     try {
       System.debug('getQuoteLineDetails 실행');
       System.debug('quoteLineItemId: ' + quoteLineItemId);
 
       // CRUD 권한 검증
       if (!Schema.sObjectType.QuoteLineDetail__c.isAccessible()) {
-        throw new AuraHandledException('견적 행아이템 상세 조회 권한이 없습니다.');
+        throw new AuraHandledException(
+          '견적 행아이템 상세 조회 권한이 없습니다.'
+        );
       }
 
       // 견적 행아이템 상세 조회
@@ -45,13 +49,19 @@ public with sharing class Ctr_QuoteLineDetail {
         result.add(detailData);
       }
 
-      System.debug('변환된 견적 행아이템 상세 데이터: ' + JSON.serializePretty(result));
+      System.debug(
+        '변환된 견적 행아이템 상세 데이터: ' + JSON.serializePretty(result)
+      );
 
       return result;
     } catch (Exception e) {
       System.debug('견적 행아이템 상세 조회 중 오류: ' + e.getMessage());
-      System.debug('견적 행아이템 상세 조회 중 오류: ' + e.getStackTraceString());
-      throw new AuraHandledException('견적 행아이템 상세 조회 중 오류가 발생했습니다: ' + e.getMessage());
+      System.debug(
+        '견적 행아이템 상세 조회 중 오류: ' + e.getStackTraceString()
+      );
+      throw new AuraHandledException(
+        '견적 행아이템 상세 조회 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 
@@ -60,7 +70,12 @@ public with sharing class Ctr_QuoteLineDetail {
    * 생성, 수정, 삭제 작업을 한번에 처리
    */
   @AuraEnabled
-  public static String saveQuoteLineDetails(Id quoteLineItemId, List<Object> detailsToCreate, List<Object> detailsToUpdate, List<String> detailsToDelete) {
+  public static String saveQuoteLineDetails(
+    Id quoteLineItemId,
+    List<Object> detailsToCreate,
+    List<Object> detailsToUpdate,
+    List<String> detailsToDelete
+  ) {
     try {
       System.debug('saveQuoteLineDetails 실행');
       System.debug('quoteLineItemId: ' + quoteLineItemId);
@@ -78,7 +93,9 @@ public with sharing class Ctr_QuoteLineDetail {
 
         if (!detailsToDeleteList.isEmpty()) {
           delete detailsToDeleteList;
-          System.debug('삭제된 견적 행아이템 상세: ' + detailsToDeleteList.size() + '개');
+          System.debug(
+            '삭제된 견적 행아이템 상세: ' + detailsToDeleteList.size() + '개'
+          );
         }
       }
 
@@ -87,13 +104,18 @@ public with sharing class Ctr_QuoteLineDetail {
         List<QuoteLineDetail__c> createList = new List<QuoteLineDetail__c>();
 
         for (Object detailData : detailsToCreate) {
-          QuoteLineDetail__c detail = createQuoteLineDetailFromData(quoteLineItemId, detailData);
+          QuoteLineDetail__c detail = createQuoteLineDetailFromData(
+            quoteLineItemId,
+            detailData
+          );
           createList.add(detail);
         }
 
         if (!createList.isEmpty()) {
           insert createList;
-          System.debug('생성된 견적 행아이템 상세: ' + createList.size() + '개');
+          System.debug(
+            '생성된 견적 행아이템 상세: ' + createList.size() + '개'
+          );
         }
       }
 
@@ -102,45 +124,90 @@ public with sharing class Ctr_QuoteLineDetail {
         List<QuoteLineDetail__c> updateList = new List<QuoteLineDetail__c>();
 
         for (Object detailData : detailsToUpdate) {
-          QuoteLineDetail__c detail = createQuoteLineDetailFromData(quoteLineItemId, detailData);
+          QuoteLineDetail__c detail = createQuoteLineDetailFromData(
+            quoteLineItemId,
+            detailData
+          );
           updateList.add(detail);
         }
 
         if (!updateList.isEmpty()) {
           update updateList;
-          System.debug('업데이트된 견적 행아이템 상세: ' + updateList.size() + '개');
+          System.debug(
+            '업데이트된 견적 행아이템 상세: ' + updateList.size() + '개'
+          );
         }
       }
 
       return 'SUCCESS';
     } catch (Exception e) {
       System.debug('견적 행아이템 상세 저장 중 오류: ' + e.getMessage());
-      System.debug('견적 행아이템 상세 저장 중 오류: ' + e.getStackTraceString());
-      throw new AuraHandledException('견적 행아이템 상세 저장 중 오류가 발생했습니다: ' + e.getMessage());
+      System.debug(
+        '견적 행아이템 상세 저장 중 오류: ' + e.getStackTraceString()
+      );
+      throw new AuraHandledException(
+        '견적 행아이템 상세 저장 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 
   /**
    * QuoteLineDetail__c를 Map으로 변환하는 헬퍼 메서드
    */
-  private static Map<String, Object> convertQuoteLineDetailToMap(QuoteLineDetail__c detail) {
+  private static Map<String, Object> convertQuoteLineDetailToMap(
+    QuoteLineDetail__c detail
+  ) {
     Map<String, Object> detailData = new Map<String, Object>();
 
     // 기본 필드들 매핑
     detailData.put('Id', detail.Id);
     detailData.put('salesforceId', detail.Id);
     detailData.put('quoteLineItemId', detail.QuoteLineItem__c);
-    detailData.put('order', detail.Sort_Order__c != null ? detail.Sort_Order__c : 1);
-    detailData.put('dwgRef', detail.Dwg_Ref__c != null ? detail.Dwg_Ref__c : '');
-    detailData.put('productCode', detail.Detail_Product_Code__c != null ? detail.Detail_Product_Code__c : '');
-    detailData.put('productName', detail.Detail_Name__c != null ? detail.Detail_Name__c : '');
+    detailData.put(
+      'order',
+      detail.Sort_Order__c != null ? detail.Sort_Order__c : 1
+    );
+    detailData.put(
+      'dwgRef',
+      detail.Dwg_Ref__c != null ? detail.Dwg_Ref__c : ''
+    );
+    detailData.put(
+      'productCode',
+      detail.Detail_Product_Code__c != null ? detail.Detail_Product_Code__c : ''
+    );
+    detailData.put(
+      'productName',
+      detail.Detail_Name__c != null ? detail.Detail_Name__c : ''
+    );
     detailData.put('unit', detail.Unit__c != null ? detail.Unit__c : '');
-    detailData.put('quantity', detail.Quantity__c != null ? detail.Quantity__c.toString() : '');
-    detailData.put('unitPrice', detail.Unit_Price__c != null ? detail.Unit_Price__c.toString() : '');
-    detailData.put('unitPriceForeign', detail.Unit_Price_Foreign__c != null ? detail.Unit_Price_Foreign__c.toString() : '');
-    detailData.put('totalPrice', detail.Total_Price__c != null ? detail.Total_Price__c.toString() : '');
-    detailData.put('totalPriceForeign', detail.Total_Price_Foreign__c != null ? detail.Total_Price_Foreign__c.toString() : '');
-    detailData.put('remarks', detail.Remarks__c != null ? detail.Remarks__c : '');
+    detailData.put(
+      'quantity',
+      detail.Quantity__c != null ? detail.Quantity__c.toString() : ''
+    );
+    detailData.put(
+      'unitPrice',
+      detail.Unit_Price__c != null ? detail.Unit_Price__c.toString() : ''
+    );
+    detailData.put(
+      'unitPriceForeign',
+      detail.Unit_Price_Foreign__c != null
+        ? detail.Unit_Price_Foreign__c.toString()
+        : ''
+    );
+    detailData.put(
+      'totalPrice',
+      detail.Total_Price__c != null ? detail.Total_Price__c.toString() : ''
+    );
+    detailData.put(
+      'totalPriceForeign',
+      detail.Total_Price_Foreign__c != null
+        ? detail.Total_Price_Foreign__c.toString()
+        : ''
+    );
+    detailData.put(
+      'remarks',
+      detail.Remarks__c != null ? detail.Remarks__c : ''
+    );
 
     return detailData;
   }
@@ -148,10 +215,15 @@ public with sharing class Ctr_QuoteLineDetail {
   /**
    * 데이터로부터 QuoteLineDetail__c 객체를 생성하는 헬퍼 메서드
    */
-  private static QuoteLineDetail__c createQuoteLineDetailFromData(Id quoteLineItemId, Object detailData) {
+  private static QuoteLineDetail__c createQuoteLineDetailFromData(
+    Id quoteLineItemId,
+    Object detailData
+  ) {
     // 안전한 타입 변환을 위해 JSON을 사용
     String jsonString = JSON.serialize(detailData);
-    Map<String, Object> detail = (Map<String, Object>) JSON.deserializeUntyped(jsonString);
+    Map<String, Object> detail = (Map<String, Object>) JSON.deserializeUntyped(
+      jsonString
+    );
 
     // 견적 행아이템 상세 생성
     QuoteLineDetail__c qld = new QuoteLineDetail__c();
@@ -168,8 +240,15 @@ public with sharing class Ctr_QuoteLineDetail {
   /**
    * QuoteLineDetail__c ID 설정 헬퍼 메서드
    */
-  private static void setQuoteLineDetailId(QuoteLineDetail__c qld, Map<String, Object> detail, Id quoteLineItemId) {
-    if (detail.get('salesforceId') != null && String.isNotBlank((String) detail.get('salesforceId'))) {
+  private static void setQuoteLineDetailId(
+    QuoteLineDetail__c qld,
+    Map<String, Object> detail,
+    Id quoteLineItemId
+  ) {
+    if (
+      detail.get('salesforceId') != null &&
+      String.isNotBlank((String) detail.get('salesforceId'))
+    ) {
       qld.Id = (String) detail.get('salesforceId');
     } else {
       qld.QuoteLineItem__c = quoteLineItemId;
@@ -179,9 +258,15 @@ public with sharing class Ctr_QuoteLineDetail {
   /**
    * QuoteLineDetail__c 필드 설정 헬퍼 메서드
    */
-  private static void setQuoteLineDetailFields(QuoteLineDetail__c qld, Map<String, Object> detail) {
+  private static void setQuoteLineDetailFields(
+    QuoteLineDetail__c qld,
+    Map<String, Object> detail
+  ) {
     // 기본 필드들 매핑
-    System.debug('견적 행아이템 상세 필드 설정 시작 - 입력 데이터: ' + JSON.serializePretty(detail));
+    System.debug(
+      '견적 행아이템 상세 필드 설정 시작 - 입력 데이터: ' +
+      JSON.serializePretty(detail)
+    );
 
     if (detail.get('order') != null) {
       qld.Sort_Order__c = (Decimal) detail.get('order');
@@ -195,7 +280,9 @@ public with sharing class Ctr_QuoteLineDetail {
 
     if (detail.get('productCode') != null) {
       qld.Detail_Product_Code__c = (String) detail.get('productCode');
-      System.debug('Detail_Product_Code__c 설정: ' + qld.Detail_Product_Code__c);
+      System.debug(
+        'Detail_Product_Code__c 설정: ' + qld.Detail_Product_Code__c
+      );
     }
 
     if (detail.get('productName') != null) {
@@ -209,7 +296,10 @@ public with sharing class Ctr_QuoteLineDetail {
     }
 
     // Quantity 필드 처리
-    if (detail.get('quantity') != null && String.isNotBlank((String) detail.get('quantity'))) {
+    if (
+      detail.get('quantity') != null &&
+      String.isNotBlank((String) detail.get('quantity'))
+    ) {
       qld.Quantity__c = Decimal.valueOf((String) detail.get('quantity'));
       System.debug('Quantity__c 설정: ' + qld.Quantity__c);
     } else {
@@ -218,8 +308,13 @@ public with sharing class Ctr_QuoteLineDetail {
     }
 
     // Unit_Price__c 필드 처리
-    if (detail.get('unitPrice') != null && String.isNotBlank((String) detail.get('unitPrice'))) {
-      qld.Unit_Price__c = Decimal.valueOf(((String) detail.get('unitPrice')).replaceAll(',', ''));
+    if (
+      detail.get('unitPrice') != null &&
+      String.isNotBlank((String) detail.get('unitPrice'))
+    ) {
+      qld.Unit_Price__c = Decimal.valueOf(
+        ((String) detail.get('unitPrice')).replaceAll(',', '')
+      );
       System.debug('Unit_Price__c 설정: ' + qld.Unit_Price__c);
     } else {
       qld.Unit_Price__c = 0; // 기본값 0
@@ -227,8 +322,13 @@ public with sharing class Ctr_QuoteLineDetail {
     }
 
     // Total_Price__c 필드 처리 (화면에서 계산된 값을 사용)
-    if (detail.get('totalPrice') != null && String.isNotBlank((String) detail.get('totalPrice'))) {
-      qld.Total_Price__c = Decimal.valueOf(((String) detail.get('totalPrice')).replaceAll(',', ''));
+    if (
+      detail.get('totalPrice') != null &&
+      String.isNotBlank((String) detail.get('totalPrice'))
+    ) {
+      qld.Total_Price__c = Decimal.valueOf(
+        ((String) detail.get('totalPrice')).replaceAll(',', '')
+      );
       System.debug('Total_Price__c 화면에서 받은 값: ' + qld.Total_Price__c);
     } else {
       qld.Total_Price__c = 0;
@@ -236,21 +336,37 @@ public with sharing class Ctr_QuoteLineDetail {
     }
 
     // Unit_Price_Foreign__c 필드 처리
-    if (detail.get('unitPriceForeign') != null && String.isNotBlank((String) detail.get('unitPriceForeign'))) {
-      qld.Unit_Price_Foreign__c = Decimal.valueOf(((String) detail.get('unitPriceForeign')).replaceAll(',', ''));
+    if (
+      detail.get('unitPriceForeign') != null &&
+      String.isNotBlank((String) detail.get('unitPriceForeign'))
+    ) {
+      qld.Unit_Price_Foreign__c = Decimal.valueOf(
+        ((String) detail.get('unitPriceForeign')).replaceAll(',', '')
+      );
       System.debug('Unit_Price_Foreign__c 설정: ' + qld.Unit_Price_Foreign__c);
     } else {
       qld.Unit_Price_Foreign__c = 0; // 기본값 0
-      System.debug('Unit_Price_Foreign__c 기본값 설정: ' + qld.Unit_Price_Foreign__c);
+      System.debug(
+        'Unit_Price_Foreign__c 기본값 설정: ' + qld.Unit_Price_Foreign__c
+      );
     }
 
     // Total_Price_Foreign__c 필드 처리 (화면에서 계산된 값을 사용)
-    if (detail.get('totalPriceForeign') != null && String.isNotBlank((String) detail.get('totalPriceForeign'))) {
-      qld.Total_Price_Foreign__c = Decimal.valueOf(((String) detail.get('totalPriceForeign')).replaceAll(',', ''));
-      System.debug('Total_Price_Foreign__c 화면에서 받은 값: ' + qld.Total_Price_Foreign__c);
+    if (
+      detail.get('totalPriceForeign') != null &&
+      String.isNotBlank((String) detail.get('totalPriceForeign'))
+    ) {
+      qld.Total_Price_Foreign__c = Decimal.valueOf(
+        ((String) detail.get('totalPriceForeign')).replaceAll(',', '')
+      );
+      System.debug(
+        'Total_Price_Foreign__c 화면에서 받은 값: ' + qld.Total_Price_Foreign__c
+      );
     } else {
       qld.Total_Price_Foreign__c = 0;
-      System.debug('Total_Price_Foreign__c 기본값 설정: ' + qld.Total_Price_Foreign__c);
+      System.debug(
+        'Total_Price_Foreign__c 기본값 설정: ' + qld.Total_Price_Foreign__c
+      );
     }
 
     if (detail.get('remarks') != null) {
@@ -258,7 +374,10 @@ public with sharing class Ctr_QuoteLineDetail {
       System.debug('Remarks__c 설정: ' + qld.Remarks__c);
     }
 
-    System.debug('견적 행아이템 상세 필드 설정 완료 - 최종 객체: ' + JSON.serializePretty(qld));
+    System.debug(
+      '견적 행아이템 상세 필드 설정 완료 - 최종 객체: ' +
+      JSON.serializePretty(qld)
+    );
   }
 
   /**
@@ -266,29 +385,52 @@ public with sharing class Ctr_QuoteLineDetail {
    * 여러 견적 행아이템의 상세 정보를 한번에 저장
    */
   @AuraEnabled
-  public static String saveAllQuoteLineDetails(Map<String, Object> allDetailsData) {
+  public static String saveAllQuoteLineDetails(
+    Map<String, Object> allDetailsData
+  ) {
     try {
       System.debug('saveAllQuoteLineDetails 실행');
       System.debug('allDetailsData: ' + JSON.serializePretty(allDetailsData));
 
       // 각 견적 행아이템별로 상세 정보 저장
       for (String quoteLineItemId : allDetailsData.keySet()) {
-        Map<String, Object> detailData = (Map<String, Object>) allDetailsData.get(quoteLineItemId);
+        Map<String, Object> detailData = (Map<String, Object>) allDetailsData.get(
+          quoteLineItemId
+        );
 
-        List<Object> detailsToCreate = (List<Object>) detailData.get('detailsToCreate');
-        List<Object> detailsToUpdate = (List<Object>) detailData.get('detailsToUpdate');
-        List<String> detailsToDelete = (List<String>) detailData.get('detailsToDelete');
+        List<Object> detailsToCreate = (List<Object>) detailData.get(
+          'detailsToCreate'
+        );
+        List<Object> detailsToUpdate = (List<Object>) detailData.get(
+          'detailsToUpdate'
+        );
+        List<String> detailsToDelete = (List<String>) detailData.get(
+          'detailsToDelete'
+        );
 
-        if (detailsToCreate != null || detailsToUpdate != null || detailsToDelete != null) {
-          saveQuoteLineDetails((Id) quoteLineItemId, detailsToCreate, detailsToUpdate, detailsToDelete);
+        if (
+          detailsToCreate != null ||
+          detailsToUpdate != null ||
+          detailsToDelete != null
+        ) {
+          saveQuoteLineDetails(
+            (Id) quoteLineItemId,
+            detailsToCreate,
+            detailsToUpdate,
+            detailsToDelete
+          );
         }
       }
 
       return 'SUCCESS';
     } catch (Exception e) {
       System.debug('견적 행아이템 상세 일괄 저장 중 오류: ' + e.getMessage());
-      System.debug('견적 행아이템 상세 일괄 저장 중 오류: ' + e.getStackTraceString());
-      throw new AuraHandledException('견적 행아이템 상세 일괄 저장 중 오류가 발생했습니다: ' + e.getMessage());
+      System.debug(
+        '견적 행아이템 상세 일괄 저장 중 오류: ' + e.getStackTraceString()
+      );
+      throw new AuraHandledException(
+        '견적 행아이템 상세 일괄 저장 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 
@@ -298,7 +440,10 @@ public with sharing class Ctr_QuoteLineDetail {
    */
   public static void updateQuoteExchangeRateFields(Id quoteLineItemId) {
     try {
-      System.debug('updateQuoteExchangeRateFields 실행 - quoteLineItemId: ' + quoteLineItemId);
+      System.debug(
+        'updateQuoteExchangeRateFields 실행 - quoteLineItemId: ' +
+        quoteLineItemId
+      );
 
       // QuoteLineItem을 통해 QuoteId 조회
       List<QuoteLineItem> qliList = [
@@ -365,7 +510,14 @@ public with sharing class Ctr_QuoteLineDetail {
 
         update quoteToUpdate;
 
-        System.debug('환율 정보 업데이트 완료: ExchangeRate=' + exchangeRate + ', CurrencyType=' + currencyType + ', Date=' + exchangeRateDate);
+        System.debug(
+          '환율 정보 업데이트 완료: ExchangeRate=' +
+            exchangeRate +
+            ', CurrencyType=' +
+            currencyType +
+            ', Date=' +
+            exchangeRateDate
+        );
       } else {
         System.debug('환율 정보가 설정되지 않아 업데이트를 건너뜁니다.');
       }

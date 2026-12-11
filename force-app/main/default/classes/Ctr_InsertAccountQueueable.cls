@@ -23,7 +23,10 @@ public with sharing class Ctr_InsertAccountQueueable implements Queueable, Datab
    * @param accountData 단일 Account 데이터
    * @param retryCount 재시도 횟수
    */
-  public Ctr_InsertAccountQueueable(Map<String, Object> accountData, Integer retryCount) {
+  public Ctr_InsertAccountQueueable(
+    Map<String, Object> accountData,
+    Integer retryCount
+  ) {
     this.accountData = accountData;
     this.retryCount = retryCount;
   }
@@ -35,10 +38,19 @@ public with sharing class Ctr_InsertAccountQueueable implements Queueable, Datab
   public void execute(QueueableContext context) {
     try {
       // API KEY와 ENDPOINT 가져오기
-      List<FKSM_API_KEY__c> apiKeyList = [SELECT Id, endpoint__c FROM FKSM_API_KEY__c LIMIT 1];
+      List<FKSM_API_KEY__c> apiKeyList = [
+        SELECT Id, endpoint__c
+        FROM FKSM_API_KEY__c
+        LIMIT 1
+      ];
       if (apiKeyList.size() == 0) {
         Log.LogWrapper errorLog = new Log.LogWrapper();
-        errorLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+        errorLog.recordTypeId = Schema.getGlobalDescribe()
+          .get('Log__c')
+          .getDescribe()
+          .getRecordTypeInfosByName()
+          .get('Outbound API')
+          .getRecordTypeId();
         errorLog.className = 'Ctr_InsertAccountQueueable';
         errorLog.status = 'Error';
         errorLog.errorMessage = 'Endpoint를 찾을 수 없습니다.';
@@ -50,7 +62,11 @@ public with sharing class Ctr_InsertAccountQueueable implements Queueable, Datab
       this.endpoint = apiKeyList[0].endpoint__c + '/api/account';
 
       // Access Token 가져오기
-      List<FKSM_ACCESS_TOKEN__c> accessTokenList = [SELECT Id, access_token__c FROM FKSM_ACCESS_TOKEN__c LIMIT 1];
+      List<FKSM_ACCESS_TOKEN__c> accessTokenList = [
+        SELECT Id, access_token__c
+        FROM FKSM_ACCESS_TOKEN__c
+        LIMIT 1
+      ];
       String accessToken = null;
       if (accessTokenList.size() > 0) {
         accessToken = accessTokenList[0].access_token__c;
@@ -58,7 +74,12 @@ public with sharing class Ctr_InsertAccountQueueable implements Queueable, Datab
 
       if (accessToken == null) {
         Log.LogWrapper errorLog = new Log.LogWrapper();
-        errorLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+        errorLog.recordTypeId = Schema.getGlobalDescribe()
+          .get('Log__c')
+          .getDescribe()
+          .getRecordTypeInfosByName()
+          .get('Outbound API')
+          .getRecordTypeId();
         errorLog.className = 'Ctr_InsertAccountQueueable';
         errorLog.status = 'Error';
         errorLog.errorMessage = 'Access Token을 가져올 수 없습니다.';
@@ -82,7 +103,12 @@ public with sharing class Ctr_InsertAccountQueueable implements Queueable, Datab
 
       // API 호출 로그 생성
       Log.LogWrapper apiLog = new Log.LogWrapper();
-      apiLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+      apiLog.recordTypeId = Schema.getGlobalDescribe()
+        .get('Log__c')
+        .getDescribe()
+        .getRecordTypeInfosByName()
+        .get('Outbound API')
+        .getRecordTypeId();
       apiLog.method = 'POST';
       apiLog.endpoint = endpoint;
       apiLog.requestBody = JSON.serialize(accountData);
@@ -98,7 +124,9 @@ public with sharing class Ctr_InsertAccountQueueable implements Queueable, Datab
 
       //errorMessage
       String errorMessage = '';
-      Map<String, Object> responseMap = (Map<String, Object>) JSON.deserializeUntyped(res.getBody());
+      Map<String, Object> responseMap = (Map<String, Object>) JSON.deserializeUntyped(
+        res.getBody()
+      );
       if (responseMap != null && responseMap.containsKey('message')) {
         errorMessage = (String) responseMap.get('message');
       }
@@ -124,7 +152,12 @@ public with sharing class Ctr_InsertAccountQueueable implements Queueable, Datab
               accountToUpdate.Cust_Cd__c = erpAccountId;
 
               update accountToUpdate;
-              System.debug('Account INSERT 후 ERP Account Id 업데이트 완료: ' + accountId + ', ERP Account ID: ' + erpAccountId);
+              System.debug(
+                'Account INSERT 후 ERP Account Id 업데이트 완료: ' +
+                  accountId +
+                  ', ERP Account ID: ' +
+                  erpAccountId
+              );
             } finally {
               // 플래그 리셋
               TriggerHandler_Account.setUpdatingFromAPI(false);
@@ -132,7 +165,12 @@ public with sharing class Ctr_InsertAccountQueueable implements Queueable, Datab
           }
         } catch (Exception updateException) {
           Log.LogWrapper updateErrorLog = new Log.LogWrapper();
-          updateErrorLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+          updateErrorLog.recordTypeId = Schema.getGlobalDescribe()
+            .get('Log__c')
+            .getDescribe()
+            .getRecordTypeInfosByName()
+            .get('Outbound API')
+            .getRecordTypeId();
           updateErrorLog.status = 'Error';
           updateErrorLog.exceptionMessage = updateException.getMessage();
           updateErrorLog.startTime = Datetime.now();
@@ -147,17 +185,26 @@ public with sharing class Ctr_InsertAccountQueueable implements Queueable, Datab
           Ctr_GetAccessToken.getAccessToken();
 
           // 재시도용 Queueable 생성 및 실행
-          Ctr_InsertAccountQueueable retryQueueable = new Ctr_InsertAccountQueueable(accountData, retryCount + 1);
+          Ctr_InsertAccountQueueable retryQueueable = new Ctr_InsertAccountQueueable(
+            accountData,
+            retryCount + 1
+          );
           System.enqueueJob(retryQueueable, 1);
           // 로그에 재시도 정보 기록
           apiLog.status = 'In Progress';
-          apiLog.errorMessage = '401 Unauthorized - Access Token 갱신 후 재시도 (시도 횟수: ' + (retryCount + 1) + ')';
+          apiLog.errorMessage =
+            '401 Unauthorized - Access Token 갱신 후 재시도 (시도 횟수: ' +
+            (retryCount + 1) +
+            ')';
           Log.createLog(apiLog);
           System.debug('재시도 예약 완료 - 시도 횟수: ' + (retryCount + 1));
         } else {
           // 최대 재시도 횟수 초과
           apiLog.status = 'Error';
-          apiLog.errorMessage = '401 Unauthorized - 최대 재시도 횟수 초과 (' + MAX_RETRY_COUNT + '회)';
+          apiLog.errorMessage =
+            '401 Unauthorized - 최대 재시도 횟수 초과 (' +
+            MAX_RETRY_COUNT +
+            '회)';
           Log.createLog(apiLog);
           System.debug('최대 재시도 횟수 초과: ' + MAX_RETRY_COUNT + '회');
         }
@@ -179,7 +226,12 @@ public with sharing class Ctr_InsertAccountQueueable implements Queueable, Datab
       }
     } catch (Exception e) {
       Log.LogWrapper exceptionLog = new Log.LogWrapper();
-      exceptionLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+      exceptionLog.recordTypeId = Schema.getGlobalDescribe()
+        .get('Log__c')
+        .getDescribe()
+        .getRecordTypeInfosByName()
+        .get('Outbound API')
+        .getRecordTypeId();
       exceptionLog.status = 'Error';
       exceptionLog.exceptionMessage = e.getMessage();
       exceptionLog.startTime = Datetime.now();
