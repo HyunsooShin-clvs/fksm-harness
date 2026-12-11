@@ -23,6 +23,10 @@
  *수정자 :
  *수정사항:
  ***********************************************************************/
-trigger Tri_QuoteLineItem on QuoteLineItem (after insert, after update, after delete) {
-    new TriggerHandler_QuoteLineItem().run();
+trigger Tri_QuoteLineItem on QuoteLineItem(
+  after insert,
+  after update,
+  after delete
+) {
+  new TriggerHandler_QuoteLineItem().run();
 }

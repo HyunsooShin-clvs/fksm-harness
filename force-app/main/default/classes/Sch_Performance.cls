@@ -23,8 +23,8 @@
 *수정사항: 
 ***********************************************************************/
 
-global with sharing class Sch_Performance implements Schedulable{
-    global void execute(SchedulableContext sc) {
-        Database.executeBatch(new Batch_Performance(),100);
-    }
+global with sharing class Sch_Performance implements Schedulable {
+  global void execute(SchedulableContext sc) {
+    Database.executeBatch(new Batch_Performance(), 100);
+  }
 }

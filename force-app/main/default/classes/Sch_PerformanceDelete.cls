@@ -22,9 +22,8 @@
 *수정자 :
 *수정사항: 
 ***********************************************************************/
-global with sharing class Sch_PerformanceDelete implements Schedulable{
-    
-    global void execute(SchedulableContext sc) {
-        Database.executeBatch(new Batch_PerformanceDelete(),100);
-    }
+global with sharing class Sch_PerformanceDelete implements Schedulable {
+  global void execute(SchedulableContext sc) {
+    Database.executeBatch(new Batch_PerformanceDelete(), 100);
+  }
 }

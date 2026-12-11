@@ -1,9 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>66.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <decisions>
-        <description>get 해온 거래처가 없거나, 대표거래처코드가 비어있으면 : ERP거래처코드로 치환
+        <description
+    >get 해온 거래처가 없거나, 대표거래처코드가 비어있으면 : ERP거래처코드로 치환
 아닐경우 : 그대로</description>
         <name>IF_Exists_Account</name>
         <label>IF_Exists_Account</label>
@@ -33,10 +34,12 @@
             <label>NOT_EXISTS</label>
         </rules>
     </decisions>
-    <description>거래처 저장 후 대표거래처 값 CRM에 없는 거래처이거나 빈 값일 경우
+    <description
+  >거래처 저장 후 대표거래처 값 CRM에 없는 거래처이거나 빈 값일 경우
 ERP 거래처코드와 동일하게 UPDATE</description>
     <environments>Default</environments>
-    <interviewLabel>거래처_저장후_대표거래처값_보정 {!$Flow.CurrentDateTime}</interviewLabel>
+    <interviewLabel
+  >거래처_저장후_대표거래처값_보정 {!$Flow.CurrentDateTime}</interviewLabel>
     <label>거래처_저장후_대표거래처값_보정</label>
     <processMetadataValues>
         <name>BuilderType</name>
@@ -58,12 +61,14 @@ ERP 거래처코드와 동일하게 UPDATE</description>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
-        <description>입력한 &apos;대표거래처코드&apos; 가 &apos;ERP거래처코드&apos; 로 등록된 데이터 찾아오기</description>
+        <description
+    >입력한 &apos;대표거래처코드&apos; 가 &apos;ERP거래처코드&apos; 로 등록된 데이터 찾아오기</description>
         <name>GET_Account</name>
         <label>GET_Account</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>IF_Exists_Account</targetReference>
         </connector>
@@ -80,7 +85,8 @@ ERP 거래처코드와 동일하게 UPDATE</description>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
-        <description>get 해온 거래처가 없거나, 대표거래처코드가 비어있으면 : ERP거래처코드로 치환</description>
+        <description
+    >get 해온 거래처가 없거나, 대표거래처코드가 비어있으면 : ERP거래처코드로 치환</description>
         <name>UPDATE_RepCustCd</name>
         <label>UPDATE_RepCustCd</label>
         <locationX>0</locationX>

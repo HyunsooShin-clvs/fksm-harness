@@ -12,78 +12,92 @@
  무단 사용/배포/수정을 금지합니다.
 =======================================================================
  -->
- 
+
 <template>
+  <section
+    role="dialog"
+    tabindex="-1"
+    aria-modal="true"
+    aria-labelledby="modal-heading-01"
+    class="slds-modal slds-fade-in-open slds-modal_small"
+  >
+    <div class="slds-modal__container">
+      <lightning-button-icon
+        icon-name="utility:close"
+        onclick={fnCloseModal}
+        alternative-text="close"
+        variant="bare-inverse"
+        class="slds-modal__close"
+      ></lightning-button-icon>
 
+      <div class="modal-body datatable-container">
+        <lightning-card
+          title="명함 조회 날짜 및 시간 설정"
+          icon-name="action:preview"
+        >
+          <div class="slds-p-around_medium">
+            <div class="slds-grid slds-wrap slds-gutters">
+              <!-- 시작 날짜 -->
+              <div class="slds-col slds-size_1-of-2 slds-p-around_medium">
+                <lightning-input
+                  type="date"
+                  label="시작 날짜"
+                  name="startDate"
+                  onchange={handleStartDateChange}
+                  value={startDate}
+                  required
+                >
+                </lightning-input>
+              </div>
 
-    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_small">
-        <div class="slds-modal__container">
-    
-        <lightning-button-icon icon-name="utility:close" onclick={fnCloseModal} alternative-text="close" variant="bare-inverse" class="slds-modal__close" ></lightning-button-icon>
-    
-        
-        <div class="modal-body datatable-container">
-            <lightning-card title="명함 조회 날짜 및 시간 설정" icon-name="action:preview">
-                <div class="slds-p-around_medium">
-                    <div class="slds-grid slds-wrap slds-gutters">
-                        <!-- 시작 날짜 -->
-                        <div class="slds-col slds-size_1-of-2 slds-p-around_medium">
-                            <lightning-input
-                                type="date"
-                                label="시작 날짜"
-                                name="startDate"
-                                onchange={handleStartDateChange}
-                                value={startDate}
-                                required>
-                            </lightning-input>
-                        </div>
-                        
-                        <!-- 시작 시간 (오전 12시 자동 설정, 화면에 표시하지 않음) -->
-                            <lightning-input
-                                type="time"
-                                label="시작 시간"
-                                name="startTime"
-                                value="00:00"
-                                style="display: none;">
-                            </lightning-input>
-                        
-                        <!-- 종료 날짜 -->
-                        <div class="slds-col slds-size_1-of-2 slds-p-around_medium">
-                            <lightning-input
-                                type="date"
-                                label="종료 날짜"
-                                name="endDate"
-                                onchange={handleEndDateChange}
-                                value={endDate}
-                                required>
-                            </lightning-input>
-                        </div>
-                        
-                        <!-- 종료 시간 (오전 12시 자동 설정, 화면에 표시하지 않음) -->
-                            <lightning-input
-                                type="time"
-                                label="종료 시간"
-                                name="endTime"
-                                value="00:00"
-                                style="display: none;">
-                            </lightning-input>
-                        
-                    </div>
-                    
-                    <!-- 조회하기 버튼 -->
-                    <div class="slds-align_absolute-center slds-m-top_medium">
-                        <lightning-button label="조회하기" variant="brand" onclick={handleLookup}></lightning-button>
-                    </div>
-                </div>
-            </lightning-card>
-        </div>
-            
-    
-    
-    </div><!--modal container-->
-    </section>
-    
-    
-    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+              <!-- 시작 시간 (오전 12시 자동 설정, 화면에 표시하지 않음) -->
+              <lightning-input
+                type="time"
+                label="시작 시간"
+                name="startTime"
+                value="00:00"
+                style="display: none"
+              >
+              </lightning-input>
 
+              <!-- 종료 날짜 -->
+              <div class="slds-col slds-size_1-of-2 slds-p-around_medium">
+                <lightning-input
+                  type="date"
+                  label="종료 날짜"
+                  name="endDate"
+                  onchange={handleEndDateChange}
+                  value={endDate}
+                  required
+                >
+                </lightning-input>
+              </div>
+
+              <!-- 종료 시간 (오전 12시 자동 설정, 화면에 표시하지 않음) -->
+              <lightning-input
+                type="time"
+                label="종료 시간"
+                name="endTime"
+                value="00:00"
+                style="display: none"
+              >
+              </lightning-input>
+            </div>
+
+            <!-- 조회하기 버튼 -->
+            <div class="slds-align_absolute-center slds-m-top_medium">
+              <lightning-button
+                label="조회하기"
+                variant="brand"
+                onclick={handleLookup}
+              ></lightning-button>
+            </div>
+          </div>
+        </lightning-card>
+      </div>
+    </div>
+    <!--modal container-->
+  </section>
+
+  <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
 </template>

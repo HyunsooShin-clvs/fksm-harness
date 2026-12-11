@@ -1,8 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Case_Change_Req_Type_G</fullName>
     <active>true</active>
-    <description>요청구분을 일반으로 변경할때는 필수값을 입력해야 합니다.</description>
+    <description
+  >요청구분을 일반으로 변경할때는 필수값을 입력해야 합니다.</description>
     <errorConditionFormula>/*요청구분이 일반으로 변경될 경우*/
   AND(
     AND(
@@ -29,5 +30,6 @@
       ISBLANK(AccountId)
     )
   )</errorConditionFormula>
-    <errorMessage>요청구분을 일반으로 변경할때는 필수값을 입력해야 합니다.</errorMessage>
+    <errorMessage
+  >요청구분을 일반으로 변경할때는 필수값을 입력해야 합니다.</errorMessage>
 </ValidationRule>

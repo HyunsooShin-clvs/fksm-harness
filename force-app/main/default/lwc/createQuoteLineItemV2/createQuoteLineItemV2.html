@@ -1,6 +1,9 @@
 <template>
   <div class="page-container">
-    <lightning-spinner if:true={isLoading} alternative-text="Loading"></lightning-spinner>
+    <lightning-spinner
+      if:true={isLoading}
+      alternative-text="Loading"
+    ></lightning-spinner>
     <!-- Page Content -->
     <div class="page-content">
       <!-- 상단: 견적행아이템 목록 테이블 (고정 높이) -->
@@ -12,7 +15,9 @@
               <template if:true={showExchangeRateComparison}>
                 <div class="exchange-rate-comparison-container">
                   <template if:true={lastExchangeRateInfo}>
-                    <div class="exchange-rate-info-section {lastExchangeRateInfo.isApplied ? 'exchange-rate-applied' : ''}">
+                    <div
+                      class="exchange-rate-info-section {lastExchangeRateInfo.isApplied ? 'exchange-rate-applied' : ''}"
+                    >
                       <div class="exchange-rate-info-header-container">
                         <div class="exchange-rate-info-header">
                           최종 적용 환율 ({lastExchangeRateInfo.date})
@@ -20,27 +25,43 @@
                             <span class="applied-badge">현재 적용됨</span>
                           </template>
                         </div>
-                        <button type="button" onclick={applyLastExchangeRate} class="apply-exchange-rate-btn">이전환율 적용하기</button>
+                        <button
+                          type="button"
+                          onclick={applyLastExchangeRate}
+                          class="apply-exchange-rate-btn"
+                        >
+                          이전환율 적용하기
+                        </button>
                       </div>
                       <div class="exchange-rate-info-content">
                         <div class="exchange-rate-info-row">
-                          <span class="currency-info">화폐: {lastExchangeRateInfo.currency}</span>
-                          <span class="exchange-rate">환율: {lastExchangeRateInfo.rate}</span>
+                          <span class="currency-info"
+                            >화폐: {lastExchangeRateInfo.currency}</span
+                          >
+                          <span class="exchange-rate"
+                            >환율: {lastExchangeRateInfo.rate}</span
+                          >
                           <template if:true={lastExchangeRateInfo.date}>
                             <span class="exchange-rate-date"></span>
                           </template>
                         </div>
                         <template if:true={lastExchangeRateInfo.example1}>
                           <div class="exchange-rate-examples">
-                            <span class="exchange-rate-example">{lastExchangeRateInfo.example1}</span>
-                            <span class="exchange-rate-example">{lastExchangeRateInfo.example2}</span>
+                            <span class="exchange-rate-example"
+                              >{lastExchangeRateInfo.example1}</span
+                            >
+                            <span class="exchange-rate-example"
+                              >{lastExchangeRateInfo.example2}</span
+                            >
                           </div>
                         </template>
                       </div>
                     </div>
                   </template>
                   <template if:true={currentExchangeRateInfo}>
-                    <div class="exchange-rate-info-section {currentExchangeRateInfo.isApplied ? 'exchange-rate-applied' : ''}">
+                    <div
+                      class="exchange-rate-info-section {currentExchangeRateInfo.isApplied ? 'exchange-rate-applied' : ''}"
+                    >
                       <div class="exchange-rate-info-header-container">
                         <div class="exchange-rate-info-header">
                           현재 환율 ({currentExchangeRateInfo.date})
@@ -48,23 +69,43 @@
                             <span class="applied-badge">현재 적용됨</span>
                           </template>
                         </div>
-                        <button type="button" onclick={applyCurrentExchangeRate} class="apply-exchange-rate-btn">현재환율 적용하기</button>
+                        <button
+                          type="button"
+                          onclick={applyCurrentExchangeRate}
+                          class="apply-exchange-rate-btn"
+                        >
+                          현재환율 적용하기
+                        </button>
                       </div>
                       <div class="exchange-rate-info-content">
                         <div class="exchange-rate-info-row">
-                          <span class="currency-info">화폐: {currentExchangeRateInfo.currency}</span>
+                          <span class="currency-info"
+                            >화폐: {currentExchangeRateInfo.currency}</span
+                          >
                           <span class="exchange-rate">
                             환율: {currentExchangeRateInfo.rate}
-                            <template if:true={currentExchangeRateInfo.rateComparison}>
-                              <span class="rate-comparison-arrow {currentExchangeRateInfo.rateComparisonClass}"> {currentExchangeRateInfo.rateComparison.arrow} </span>
-                              <span class="rate-comparison-diff">({currentExchangeRateInfo.rateComparison.diff})</span>
+                            <template
+                              if:true={currentExchangeRateInfo.rateComparison}
+                            >
+                              <span
+                                class="rate-comparison-arrow {currentExchangeRateInfo.rateComparisonClass}"
+                              >
+                                {currentExchangeRateInfo.rateComparison.arrow}
+                              </span>
+                              <span class="rate-comparison-diff"
+                                >({currentExchangeRateInfo.rateComparison.diff})</span
+                              >
                             </template>
                           </span>
                         </div>
                         <template if:true={currentExchangeRateInfo.example1}>
                           <div class="exchange-rate-examples">
-                            <span class="exchange-rate-example">{currentExchangeRateInfo.example1}</span>
-                            <span class="exchange-rate-example">{currentExchangeRateInfo.example2}</span>
+                            <span class="exchange-rate-example"
+                              >{currentExchangeRateInfo.example1}</span
+                            >
+                            <span class="exchange-rate-example"
+                              >{currentExchangeRateInfo.example2}</span
+                            >
                           </div>
                         </template>
                       </div>
@@ -97,8 +138,12 @@
                 <span class="summary-value">{summaryTotals.salesTotal}</span>
               </div>
               <div class="summary-item">
-                <span class="summary-label listprice-total">List Price 총합계:</span>
-                <span class="summary-value">{summaryTotals.listPriceTotal}</span>
+                <span class="summary-label listprice-total"
+                  >List Price 총합계:</span
+                >
+                <span class="summary-value"
+                  >{summaryTotals.listPriceTotal}</span
+                >
               </div>
               <div class="summary-item">
                 <span class="summary-label direct-total">직접비 총합계:</span>
@@ -107,7 +152,13 @@
             </template>
           </div>
           <div class="main-actions">
-            <lightning-button variant="neutral" label="행 추가" icon-name="utility:add" onclick={addRow}> </lightning-button>
+            <lightning-button
+              variant="neutral"
+              label="행 추가"
+              icon-name="utility:add"
+              onclick={addRow}
+            >
+            </lightning-button>
           </div>
         </div>
         <div class="main-table-container" data-price-info={shouldShowPriceInfo}>
@@ -118,56 +169,80 @@
                 <tr class="slds-line-height_reset">
                   <th class="slds-text-title_caps">선택</th>
                   <th class="slds-text-title_caps">순서</th>
-                  <th class="slds-text-title_caps">품목분류 <span class="required-asterisk">*</span></th>
+                  <th class="slds-text-title_caps">
+                    품목분류 <span class="required-asterisk">*</span>
+                  </th>
                   <th class="slds-text-title_caps">품목코드</th>
                   <th class="slds-text-title_caps">
                     <div class="th-content">
                       <span>참조 BOM</span>
-                      <lightning-helptext content="품목코드가 TBD이거나 빈값인 경우, 이 값을 참조하여 List Price 단가를 조회합니다."></lightning-helptext>
+                      <lightning-helptext
+                        content="품목코드가 TBD이거나 빈값인 경우, 이 값을 참조하여 List Price 단가를 조회합니다."
+                      ></lightning-helptext>
                     </div>
                   </th>
                   <th class="slds-text-title_caps">도면번호</th>
-                  <th class="slds-text-title_caps">품목명 <span class="required-asterisk">*</span></th>
+                  <th class="slds-text-title_caps">
+                    품목명 <span class="required-asterisk">*</span>
+                  </th>
                   <th class="slds-text-title_caps">Equip Item No</th>
                   <th class="slds-text-title_caps">고객자재번호</th>
                   <th class="slds-text-title_caps">REPAIR NO</th>
-                  <th class="slds-text-title_caps">단위 <span class="required-asterisk">*</span></th>
-                  <th class="slds-text-title_caps">수량 <span class="required-asterisk">*</span></th>
-                  <th class="slds-text-title_caps">단가 <span class="required-asterisk">*</span></th>
+                  <th class="slds-text-title_caps">
+                    단위 <span class="required-asterisk">*</span>
+                  </th>
+                  <th class="slds-text-title_caps">
+                    수량 <span class="required-asterisk">*</span>
+                  </th>
+                  <th class="slds-text-title_caps">
+                    단가 <span class="required-asterisk">*</span>
+                  </th>
                   <th class="slds-text-title_caps">
                     <div class="th-content">
                       <span>금액</span>
-                      <lightning-helptext content="수량 * 단가 or 견적제품상세 금액 총합"> </lightning-helptext>
+                      <lightning-helptext
+                        content="수량 * 단가 or 견적제품상세 금액 총합"
+                      >
+                      </lightning-helptext>
                     </div>
                   </th>
                   <th class="slds-text-title_caps">
                     <div class="th-content">
                       <span>단가(외화)</span>
-                      <lightning-helptext content={foreignCurrencyHelpText}> </lightning-helptext>
+                      <lightning-helptext content={foreignCurrencyHelpText}>
+                      </lightning-helptext>
                     </div>
                   </th>
                   <th class="slds-text-title_caps">금액(외화)</th>
                   <th class="slds-text-title_caps">비고</th>
                   <th class="slds-text-title_caps">도면 REV</th>
                   <th class="slds-text-title_caps">도면 Sheet No</th>
-                  <th class="slds-text-title_caps">List Price 단가 <span class="required-asterisk">*</span></th>
+                  <th class="slds-text-title_caps">
+                    List Price 단가 <span class="required-asterisk">*</span>
+                  </th>
                   <th class="slds-text-title_caps">
                     <div class="th-content">
                       <span>List Price 합계</span>
-                      <lightning-helptext content="수량 * List Price 단가"></lightning-helptext>
+                      <lightning-helptext
+                        content="수량 * List Price 단가"
+                      ></lightning-helptext>
                     </div>
                   </th>
                   <th class="slds-text-title_caps">직접비 단가</th>
                   <th class="slds-text-title_caps">
                     <div class="th-content">
                       <span>직접비 합계</span>
-                      <lightning-helptext content="수량 * 직접비 단가"></lightning-helptext>
+                      <lightning-helptext
+                        content="수량 * 직접비 단가"
+                      ></lightning-helptext>
                     </div>
                   </th>
                   <th class="slds-text-title_caps">
                     <div class="th-content">
                       <span>할인률</span>
-                      <lightning-helptext content="(100 - (판매가 / List Price × 100))"></lightning-helptext>
+                      <lightning-helptext
+                        content="(100 - (판매가 / List Price × 100))"
+                      ></lightning-helptext>
                     </div>
                   </th>
                   <th class="slds-text-title_caps">삭제</th>
@@ -179,43 +254,65 @@
                   <th class="slds-text-title_caps">선택</th>
                   <th class="slds-text-title_caps">순서</th>
                   <th class="slds-text-title_caps">Equip Item No</th>
-                  <th class="slds-text-title_caps">품목분류 <span class="required-asterisk">*</span></th>
-                  <th class="slds-text-title_caps">품목명 <span class="required-asterisk">*</span></th>
-                  <th class="slds-text-title_caps">단위 <span class="required-asterisk">*</span></th>
-                  <th class="slds-text-title_caps">수량 <span class="required-asterisk">*</span></th>
-                  <th class="slds-text-title_caps">단가 <span class="required-asterisk">*</span></th>
+                  <th class="slds-text-title_caps">
+                    품목분류 <span class="required-asterisk">*</span>
+                  </th>
+                  <th class="slds-text-title_caps">
+                    품목명 <span class="required-asterisk">*</span>
+                  </th>
+                  <th class="slds-text-title_caps">
+                    단위 <span class="required-asterisk">*</span>
+                  </th>
+                  <th class="slds-text-title_caps">
+                    수량 <span class="required-asterisk">*</span>
+                  </th>
+                  <th class="slds-text-title_caps">
+                    단가 <span class="required-asterisk">*</span>
+                  </th>
                   <th class="slds-text-title_caps">
                     <div class="th-content">
                       <span>금액</span>
-                      <lightning-helptext content="수량 * 단가 or 견적제품상세 금액 총합"> </lightning-helptext>
+                      <lightning-helptext
+                        content="수량 * 단가 or 견적제품상세 금액 총합"
+                      >
+                      </lightning-helptext>
                     </div>
                   </th>
                   <th class="slds-text-title_caps">
                     <div class="th-content">
                       <span>단가(외화)</span>
-                      <lightning-helptext content={foreignCurrencyHelpText}> </lightning-helptext>
+                      <lightning-helptext content={foreignCurrencyHelpText}>
+                      </lightning-helptext>
                     </div>
                   </th>
                   <th class="slds-text-title_caps">금액(외화)</th>
-                  <th class="slds-text-title_caps">직접비 단가 <span class="required-asterisk">*</span></th>
+                  <th class="slds-text-title_caps">
+                    직접비 단가 <span class="required-asterisk">*</span>
+                  </th>
                   <th class="slds-text-title_caps">
                     <div class="th-content">
                       <span>직접비 합계</span>
-                      <lightning-helptext content="수량 * 직접비 단가"></lightning-helptext>
+                      <lightning-helptext
+                        content="수량 * 직접비 단가"
+                      ></lightning-helptext>
                     </div>
                   </th>
                   <th class="slds-text-title_caps">List Price 단가</th>
                   <th class="slds-text-title_caps">
                     <div class="th-content">
                       <span>List Price 합계</span>
-                      <lightning-helptext content="수량 * List Price 단가"></lightning-helptext>
+                      <lightning-helptext
+                        content="수량 * List Price 단가"
+                      ></lightning-helptext>
                     </div>
                   </th>
                   <th class="slds-text-title_caps">품목코드</th>
                   <th class="slds-text-title_caps">
                     <div class="th-content">
                       <span>참조 BOM</span>
-                      <lightning-helptext content="품목코드가 TBD이거나 빈값인 경우, 이 값을 참조하여 List Price 단가를 조회합니다."></lightning-helptext>
+                      <lightning-helptext
+                        content="품목코드가 TBD이거나 빈값인 경우, 이 값을 참조하여 List Price 단가를 조회합니다."
+                      ></lightning-helptext>
                     </div>
                   </th>
                   <th class="slds-text-title_caps">DE/NDE</th>
@@ -227,13 +324,17 @@
                   <th class="slds-text-title_caps">
                     <div class="th-content">
                       <span>원가</span>
-                      <lightning-helptext content="* Seal/Spare: 직접비 × 1.35 | * Inboard/Outboard/Quench Plan: 직접비 × 1.05"></lightning-helptext>
+                      <lightning-helptext
+                        content="* Seal/Spare: 직접비 × 1.35 | * Inboard/Outboard/Quench Plan: 직접비 × 1.05"
+                      ></lightning-helptext>
                     </div>
                   </th>
                   <th class="slds-text-title_caps">
                     <div class="th-content">
                       <span>원가 합계</span>
-                      <lightning-helptext content="수량 * 원가"></lightning-helptext>
+                      <lightning-helptext
+                        content="수량 * 원가"
+                      ></lightning-helptext>
                     </div>
                   </th>
                   <th class="slds-text-title_caps">비고</th>
@@ -247,13 +348,29 @@
               </template>
             </thead>
             <tbody>
-              <template for:each={processedData} for:item="row" for:index="index">
+              <template
+                for:each={processedData}
+                for:item="row"
+                for:index="index"
+              >
                 <!-- shouldShowPriceInfo가 false일 때 기존 순서 -->
                 <template if:false={shouldShowPriceInfo}>
                   <!-- 메인 행 -->
-                  <tr key={row.Id} class="main-row" data-row-id={row.Id} onclick={selectRow}>
+                  <tr
+                    key={row.Id}
+                    class="main-row"
+                    data-row-id={row.Id}
+                    onclick={selectRow}
+                  >
                     <td class="slds-cell-wrap">
-                      <lightning-input type="radio" name="selectedRow" value={row.Id} checked={row.isSelected} onchange={handleRowSelection} data-row-id={row.Id}>
+                      <lightning-input
+                        type="radio"
+                        name="selectedRow"
+                        value={row.Id}
+                        checked={row.isSelected}
+                        onchange={handleRowSelection}
+                        data-row-id={row.Id}
+                      >
                       </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">{row.order}</td>
@@ -271,7 +388,14 @@
                     </td>
                     <td class="slds-cell-wrap">
                       <div class="product-code-search-container">
-                        <lightning-input type="text" value={row.productCode} data-field="productCode" data-row-id={row.Id} disabled="true" class="product-code-input">
+                        <lightning-input
+                          type="text"
+                          value={row.productCode}
+                          data-field="productCode"
+                          data-row-id={row.Id}
+                          disabled="true"
+                          class="product-code-input"
+                        >
                         </lightning-input>
                         <lightning-button-icon
                           icon-name="utility:search"
@@ -286,11 +410,25 @@
                       </div>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.refBOM} onchange={handleFieldChange} data-field="refBOM" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="text"
+                        value={row.refBOM}
+                        onchange={handleFieldChange}
+                        data-field="refBOM"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
                       <div class="product-code-search-container">
-                        <lightning-input type="text" value={row.drawingNo} data-field="drawingNo" data-row-id={row.Id} disabled="true" class="product-code-input">
+                        <lightning-input
+                          type="text"
+                          value={row.drawingNo}
+                          data-field="drawingNo"
+                          data-row-id={row.Id}
+                          disabled="true"
+                          class="product-code-input"
+                        >
                         </lightning-input>
                         <lightning-button-icon
                           icon-name="utility:search"
@@ -305,7 +443,14 @@
                       </div>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-textarea value={row.productName} onchange={handleFieldChange} data-field="productName" data-row-id={row.Id} maxlength="500"> </lightning-textarea>
+                      <lightning-textarea
+                        value={row.productName}
+                        onchange={handleFieldChange}
+                        data-field="productName"
+                        data-row-id={row.Id}
+                        maxlength="500"
+                      >
+                      </lightning-textarea>
                     </td>
                     <td class="slds-cell-wrap">
                       <div class="equipment-item-no-container">
@@ -327,13 +472,25 @@
                         </lightning-record-picker>
                         <template if:true={row.equipmentItemNoNotFound}>
                           <div class="equipment-item-no-not-found">
-                            <span class="slds-text-color_error slds-text-body_small"> Equip Item No ({row.equipmentItemNoNotFound})를 Seal List에 등록해주세요. </span>
+                            <span
+                              class="slds-text-color_error slds-text-body_small"
+                            >
+                              Equip Item No ({row.equipmentItemNoNotFound})를
+                              Seal List에 등록해주세요.
+                            </span>
                           </div>
                         </template>
                       </div>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.custItemNo} onchange={handleFieldChange} data-field="custItemNo" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="text"
+                        value={row.custItemNo}
+                        onchange={handleFieldChange}
+                        data-field="custItemNo"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
                       <div class="product-code-search-container">
@@ -349,7 +506,15 @@
                           </lightning-record-picker>
                         </template>
                         <template if:false={row.repairNoLookupId}>
-                          <lightning-input type="text" value={row.repairNo} data-field="repairNo" data-row-id={row.Id} disabled="true" class="product-code-input"> </lightning-input>
+                          <lightning-input
+                            type="text"
+                            value={row.repairNo}
+                            data-field="repairNo"
+                            data-row-id={row.Id}
+                            disabled="true"
+                            class="product-code-input"
+                          >
+                          </lightning-input>
                         </template>
                         <lightning-button-icon
                           icon-name="utility:search"
@@ -364,11 +529,25 @@
                       </div>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-combobox value={row.unit} onchange={handleFieldChange} data-field="unit" data-row-id={row.Id} options={unitOptions} placeholder="단위 선택">
+                      <lightning-combobox
+                        value={row.unit}
+                        onchange={handleFieldChange}
+                        data-field="unit"
+                        data-row-id={row.Id}
+                        options={unitOptions}
+                        placeholder="단위 선택"
+                      >
                       </lightning-combobox>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="number" value={row.quantity} onchange={handleFieldChange} data-field="quantity" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="number"
+                        value={row.quantity}
+                        onchange={handleFieldChange}
+                        data-field="quantity"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
                       <div class="unit-price-container">
@@ -383,7 +562,11 @@
                         </lightning-input>
                         <template if:true={row.showUnitPriceWarning}>
                           <div class="unit-price-warning">
-                            <lightning-icon icon-name="utility:warning" size="x-small" class="warning-icon"></lightning-icon>
+                            <lightning-icon
+                              icon-name="utility:warning"
+                              size="x-small"
+                              class="warning-icon"
+                            ></lightning-icon>
                             <span class="warning-text"
                               >상세 항목들의 총합과 <br />
                               제품 단가 입력값이 상이합니다. <br />
@@ -419,7 +602,11 @@
                       </lightning-input>
                       <template if:true={row.showUnitPriceForeignWarning}>
                         <div class="unit-price-warning">
-                          <lightning-icon icon-name="utility:warning" size="x-small" class="warning-icon"></lightning-icon>
+                          <lightning-icon
+                            icon-name="utility:warning"
+                            size="x-small"
+                            class="warning-icon"
+                          ></lightning-icon>
                           <span class="warning-text"
                             >상세 항목들의 총합과 <br />
                             제품 외화 단가 입력값이 상이합니다. <br />
@@ -442,32 +629,95 @@
                       </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-textarea value={row.note} onchange={handleFieldChange} data-field="note" data-row-id={row.Id} maxlength="500"> </lightning-textarea>
+                      <lightning-textarea
+                        value={row.note}
+                        onchange={handleFieldChange}
+                        data-field="note"
+                        data-row-id={row.Id}
+                        maxlength="500"
+                      >
+                      </lightning-textarea>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.dwgRev} onchange={handleFieldChange} data-field="dwgRev" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="text"
+                        value={row.dwgRev}
+                        onchange={handleFieldChange}
+                        data-field="dwgRev"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.dwgSheetNo} onchange={handleFieldChange} data-field="dwgSheetNo" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="text"
+                        value={row.dwgSheetNo}
+                        onchange={handleFieldChange}
+                        data-field="dwgSheetNo"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="number" value={row.listPrice} onchange={handleFieldChange} data-field="listPrice" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="number"
+                        value={row.listPrice}
+                        onchange={handleFieldChange}
+                        data-field="listPrice"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap listprice-total">
-                      <lightning-input type="number" value={row.listPriceTotal} data-field="listPriceTotal" data-row-id={row.Id} read-only="true"> </lightning-input>
+                      <lightning-input
+                        type="number"
+                        value={row.listPriceTotal}
+                        data-field="listPriceTotal"
+                        data-row-id={row.Id}
+                        read-only="true"
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="number" value={row.directPrice} onchange={handleFieldChange} data-field="directPrice" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="number"
+                        value={row.directPrice}
+                        onchange={handleFieldChange}
+                        data-field="directPrice"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap direct-total">
-                      <lightning-input type="number" value={row.directTotalPrice} data-field="directTotalPrice" data-row-id={row.Id} read-only="true"> </lightning-input>
+                      <lightning-input
+                        type="number"
+                        value={row.directTotalPrice}
+                        data-field="directTotalPrice"
+                        data-row-id={row.Id}
+                        read-only="true"
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.formattedDiscountRate} data-field="discountRate" data-row-id={row.Id} read-only="true"> </lightning-input>
+                      <lightning-input
+                        type="text"
+                        value={row.formattedDiscountRate}
+                        data-field="discountRate"
+                        data-row-id={row.Id}
+                        read-only="true"
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
                       <div class="button-group">
-                        <lightning-button-icon icon-name="utility:delete" onclick={deleteRow} data-row-id={row.Id} size="large" title="삭제" variant="bare">
+                        <lightning-button-icon
+                          icon-name="utility:delete"
+                          onclick={deleteRow}
+                          data-row-id={row.Id}
+                          size="large"
+                          title="삭제"
+                          variant="bare"
+                        >
                         </lightning-button-icon>
                       </div>
                     </td>
@@ -476,14 +726,32 @@
                 <!-- shouldShowPriceInfo가 true일 때 새로운 순서 -->
                 <template if:true={shouldShowPriceInfo}>
                   <!-- 메인 행 -->
-                  <tr key={row.Id} class="main-row" data-row-id={row.Id} onclick={selectRow}>
+                  <tr
+                    key={row.Id}
+                    class="main-row"
+                    data-row-id={row.Id}
+                    onclick={selectRow}
+                  >
                     <td class="slds-cell-wrap">
-                      <lightning-input type="radio" name="selectedRow" value={row.Id} checked={row.isSelected} onchange={handleRowSelection} data-row-id={row.Id}>
+                      <lightning-input
+                        type="radio"
+                        name="selectedRow"
+                        value={row.Id}
+                        checked={row.isSelected}
+                        onchange={handleRowSelection}
+                        data-row-id={row.Id}
+                      >
                       </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">{row.order}</td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.equipmentItemNoText} onchange={handleFieldChange} data-field="equipmentItemNoText" data-row-id={row.Id}>
+                      <lightning-input
+                        type="text"
+                        value={row.equipmentItemNoText}
+                        onchange={handleFieldChange}
+                        data-field="equipmentItemNoText"
+                        data-row-id={row.Id}
+                      >
                       </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
@@ -499,14 +767,35 @@
                       </lightning-combobox>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-textarea value={row.productName} onchange={handleFieldChange} data-field="productName" data-row-id={row.Id} maxlength="500"> </lightning-textarea>
+                      <lightning-textarea
+                        value={row.productName}
+                        onchange={handleFieldChange}
+                        data-field="productName"
+                        data-row-id={row.Id}
+                        maxlength="500"
+                      >
+                      </lightning-textarea>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-combobox value={row.unit} onchange={handleFieldChange} data-field="unit" data-row-id={row.Id} options={unitOptions} placeholder="단위 선택">
+                      <lightning-combobox
+                        value={row.unit}
+                        onchange={handleFieldChange}
+                        data-field="unit"
+                        data-row-id={row.Id}
+                        options={unitOptions}
+                        placeholder="단위 선택"
+                      >
                       </lightning-combobox>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="number" value={row.quantity} onchange={handleFieldChange} data-field="quantity" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="number"
+                        value={row.quantity}
+                        onchange={handleFieldChange}
+                        data-field="quantity"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap sales-total">
                       <div class="unit-price-container">
@@ -521,7 +810,11 @@
                         </lightning-input>
                         <template if:true={row.showUnitPriceWarning}>
                           <div class="unit-price-warning">
-                            <lightning-icon icon-name="utility:warning" size="x-small" class="warning-icon"></lightning-icon>
+                            <lightning-icon
+                              icon-name="utility:warning"
+                              size="x-small"
+                              class="warning-icon"
+                            ></lightning-icon>
                             <span class="warning-text"
                               >상세 항목들의 총합과 <br />
                               제품 단가 입력값이 상이합니다. <br />
@@ -557,7 +850,11 @@
                       </lightning-input>
                       <template if:true={row.showUnitPriceForeignWarning}>
                         <div class="unit-price-warning">
-                          <lightning-icon icon-name="utility:warning" size="x-small" class="warning-icon"></lightning-icon>
+                          <lightning-icon
+                            icon-name="utility:warning"
+                            size="x-small"
+                            class="warning-icon"
+                          ></lightning-icon>
                           <span class="warning-text"
                             >상세 항목들의 총합과 <br />
                             제품 외화 단가 입력값이 상이합니다. <br />
@@ -580,20 +877,55 @@
                       </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="number" value={row.directPrice} onchange={handleFieldChange} data-field="directPrice" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="number"
+                        value={row.directPrice}
+                        onchange={handleFieldChange}
+                        data-field="directPrice"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap direct-total">
-                      <lightning-input type="number" value={row.directTotalPrice} data-field="directTotalPrice" data-row-id={row.Id} read-only="true"> </lightning-input>
+                      <lightning-input
+                        type="number"
+                        value={row.directTotalPrice}
+                        data-field="directTotalPrice"
+                        data-row-id={row.Id}
+                        read-only="true"
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="number" value={row.listPrice} onchange={handleFieldChange} data-field="listPrice" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="number"
+                        value={row.listPrice}
+                        onchange={handleFieldChange}
+                        data-field="listPrice"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap listprice-total">
-                      <lightning-input type="number" value={row.listPriceTotal} data-field="listPriceTotal" data-row-id={row.Id} read-only="true"> </lightning-input>
+                      <lightning-input
+                        type="number"
+                        value={row.listPriceTotal}
+                        data-field="listPriceTotal"
+                        data-row-id={row.Id}
+                        read-only="true"
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
                       <div class="product-code-search-container">
-                        <lightning-input type="text" value={row.productCode} data-field="productCode" data-row-id={row.Id} disabled="true" class="product-code-input">
+                        <lightning-input
+                          type="text"
+                          value={row.productCode}
+                          data-field="productCode"
+                          data-row-id={row.Id}
+                          disabled="true"
+                          class="product-code-input"
+                        >
                         </lightning-input>
                         <lightning-button-icon
                           icon-name="utility:search"
@@ -608,39 +940,115 @@
                       </div>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.refBOM} onchange={handleFieldChange} data-field="refBOM" data-row-id={row.Id}> </lightning-input>
-                    </td>
-                    <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.deNde} onchange={handleFieldChange} data-field="deNde" data-row-id={row.Id}> </lightning-input>
-                    </td>
-                    <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.equipmentType} onchange={handleFieldChange} data-field="equipmentType" data-row-id={row.Id}> </lightning-input>
-                    </td>
-                    <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.equipmentQuantity} onchange={handleFieldChange} data-field="equipmentQuantity" data-row-id={row.Id}>
+                      <lightning-input
+                        type="text"
+                        value={row.refBOM}
+                        onchange={handleFieldChange}
+                        data-field="refBOM"
+                        data-row-id={row.Id}
+                      >
                       </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.service} onchange={handleFieldChange} data-field="service" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="text"
+                        value={row.deNde}
+                        onchange={handleFieldChange}
+                        data-field="deNde"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-textarea value={row.product} onchange={handleFieldChange} data-field="product" data-row-id={row.Id} maxlength="500"> </lightning-textarea>
+                      <lightning-input
+                        type="text"
+                        value={row.equipmentType}
+                        onchange={handleFieldChange}
+                        data-field="equipmentType"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.apiPlan} onchange={handleFieldChange} data-field="apiPlan" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="text"
+                        value={row.equipmentQuantity}
+                        onchange={handleFieldChange}
+                        data-field="equipmentQuantity"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="number" value={row.cost2} data-field="cost2" data-row-id={row.Id} read-only="true"> </lightning-input>
+                      <lightning-input
+                        type="text"
+                        value={row.service}
+                        onchange={handleFieldChange}
+                        data-field="service"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
+                    </td>
+                    <td class="slds-cell-wrap">
+                      <lightning-textarea
+                        value={row.product}
+                        onchange={handleFieldChange}
+                        data-field="product"
+                        data-row-id={row.Id}
+                        maxlength="500"
+                      >
+                      </lightning-textarea>
+                    </td>
+                    <td class="slds-cell-wrap">
+                      <lightning-input
+                        type="text"
+                        value={row.apiPlan}
+                        onchange={handleFieldChange}
+                        data-field="apiPlan"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
+                    </td>
+                    <td class="slds-cell-wrap">
+                      <lightning-input
+                        type="number"
+                        value={row.cost2}
+                        data-field="cost2"
+                        data-row-id={row.Id}
+                        read-only="true"
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap cost-total">
-                      <lightning-input type="number" value={row.costTotalPrice} data-field="costTotalPrice" data-row-id={row.Id} read-only="true"> </lightning-input>
+                      <lightning-input
+                        type="number"
+                        value={row.costTotalPrice}
+                        data-field="costTotalPrice"
+                        data-row-id={row.Id}
+                        read-only="true"
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-textarea value={row.note} onchange={handleFieldChange} data-field="note" data-row-id={row.Id} maxlength="500"> </lightning-textarea>
+                      <lightning-textarea
+                        value={row.note}
+                        onchange={handleFieldChange}
+                        data-field="note"
+                        data-row-id={row.Id}
+                        maxlength="500"
+                      >
+                      </lightning-textarea>
                     </td>
                     <td class="slds-cell-wrap">
                       <div class="product-code-search-container">
-                        <lightning-input type="text" value={row.drawingNo} data-field="drawingNo" data-row-id={row.Id} disabled="true" class="product-code-input">
+                        <lightning-input
+                          type="text"
+                          value={row.drawingNo}
+                          data-field="drawingNo"
+                          data-row-id={row.Id}
+                          disabled="true"
+                          class="product-code-input"
+                        >
                         </lightning-input>
                         <lightning-button-icon
                           icon-name="utility:search"
@@ -655,13 +1063,34 @@
                       </div>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.dwgRev} onchange={handleFieldChange} data-field="dwgRev" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="text"
+                        value={row.dwgRev}
+                        onchange={handleFieldChange}
+                        data-field="dwgRev"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.dwgSheetNo} onchange={handleFieldChange} data-field="dwgSheetNo" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="text"
+                        value={row.dwgSheetNo}
+                        onchange={handleFieldChange}
+                        data-field="dwgSheetNo"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={row.custItemNo} onchange={handleFieldChange} data-field="custItemNo" data-row-id={row.Id}> </lightning-input>
+                      <lightning-input
+                        type="text"
+                        value={row.custItemNo}
+                        onchange={handleFieldChange}
+                        data-field="custItemNo"
+                        data-row-id={row.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
                       <div class="product-code-search-container">
@@ -677,7 +1106,15 @@
                           </lightning-record-picker>
                         </template>
                         <template if:false={row.repairNoLookupId}>
-                          <lightning-input type="text" value={row.repairNo} data-field="repairNo" data-row-id={row.Id} disabled="true" class="product-code-input"> </lightning-input>
+                          <lightning-input
+                            type="text"
+                            value={row.repairNo}
+                            data-field="repairNo"
+                            data-row-id={row.Id}
+                            disabled="true"
+                            class="product-code-input"
+                          >
+                          </lightning-input>
                         </template>
                         <lightning-button-icon
                           icon-name="utility:search"
@@ -693,7 +1130,14 @@
                     </td>
                     <td class="slds-cell-wrap">
                       <div class="button-group">
-                        <lightning-button-icon icon-name="utility:delete" onclick={deleteRow} data-row-id={row.Id} size="large" title="삭제" variant="bare">
+                        <lightning-button-icon
+                          icon-name="utility:delete"
+                          onclick={deleteRow}
+                          data-row-id={row.Id}
+                          size="large"
+                          title="삭제"
+                          variant="bare"
+                        >
                         </lightning-button-icon>
                       </div>
                     </td>
@@ -701,7 +1145,12 @@
                 </template>
 
                 <!-- 단가정보 행 (조건부 표시) -->
-                <tr key={row.priceRowId} class="price-info-row" data-row-id={row.Id} onclick={selectRow}>
+                <tr
+                  key={row.priceRowId}
+                  class="price-info-row"
+                  data-row-id={row.Id}
+                  onclick={selectRow}
+                >
                   <td colspan="32" class="price-info-cell">
                     <div class="price-info-container">
                       <!-- 단가정보 입력 섹션 - 모든 필터를 한 줄에 배치 -->
@@ -711,24 +1160,56 @@
                             <h4 class="price-input-title">단가정보 조회</h4>
                           </div>
                           <div class="price-input-item">
-                            <button class="custom-btn reset-btn small-reset-btn" onclick={resetPriceInputs} data-row-id={row.Id}>필터 초기화</button>
+                            <button
+                              class="custom-btn reset-btn small-reset-btn"
+                              onclick={resetPriceInputs}
+                              data-row-id={row.Id}
+                            >
+                              필터 초기화
+                            </button>
                           </div>
                           <div class="price-input-item">
                             <span class="price-input-label">Price Type:</span>
                             <div class="price-radio-group">
                               <label class="price-radio-item">
-                                <input type="radio" name={row.priceTypeGroupName} value="New" onchange={handlePriceInputChange} data-field="priceType" data-row-id={row.Id} />
+                                <input
+                                  type="radio"
+                                  name={row.priceTypeGroupName}
+                                  value="New"
+                                  onchange={handlePriceInputChange}
+                                  data-field="priceType"
+                                  data-row-id={row.Id}
+                                />
                                 <span class="price-radio-text">New</span>
                               </label>
                               <label class="price-radio-item">
-                                <input type="radio" name={row.priceTypeGroupName} value="Refurbish" onchange={handlePriceInputChange} data-field="priceType" data-row-id={row.Id} />
+                                <input
+                                  type="radio"
+                                  name={row.priceTypeGroupName}
+                                  value="Refurbish"
+                                  onchange={handlePriceInputChange}
+                                  data-field="priceType"
+                                  data-row-id={row.Id}
+                                />
                                 <span class="price-radio-text">Refurbish</span>
                               </label>
                             </div>
                           </div>
                           <div class="price-input-item">
-                            <span class="price-input-label refurbish-label">Refurbish Lev: <template if:true={isRepairOpportunity}><span class="required-asterisk">*</span></template></span>
-                            <select class="price-select-field" onchange={handlePriceInputChange} data-field="refurbishLevel" data-row-id={row.Id}>
+                            <span class="price-input-label refurbish-label"
+                              >Refurbish Lev:
+                              <template if:true={isRepairOpportunity}
+                                ><span class="required-asterisk"
+                                  >*</span
+                                ></template
+                              ></span
+                            >
+                            <select
+                              class="price-select-field"
+                              onchange={handlePriceInputChange}
+                              data-field="refurbishLevel"
+                              data-row-id={row.Id}
+                            >
                               <option value="">없음</option>
                               <option value="Level1">Level1</option>
                               <option value="Level2">Level2</option>
@@ -738,20 +1219,38 @@
                             </select>
                           </div>
                           <div class="price-input-item">
-                            <span class="price-input-label">Refernce 여부:</span>
+                            <span class="price-input-label"
+                              >Refernce 여부:</span
+                            >
                             <div class="price-radio-group">
                               <label class="price-radio-item">
-                                <input type="radio" name={row.referenceFlagGroupName} value="Y" onchange={handlePriceInputChange} data-field="referenceFlag" data-row-id={row.Id} />
+                                <input
+                                  type="radio"
+                                  name={row.referenceFlagGroupName}
+                                  value="Y"
+                                  onchange={handlePriceInputChange}
+                                  data-field="referenceFlag"
+                                  data-row-id={row.Id}
+                                />
                                 <span class="price-radio-text">Y</span>
                               </label>
                               <label class="price-radio-item">
-                                <input type="radio" name={row.referenceFlagGroupName} value="N" onchange={handlePriceInputChange} data-field="referenceFlag" data-row-id={row.Id} />
+                                <input
+                                  type="radio"
+                                  name={row.referenceFlagGroupName}
+                                  value="N"
+                                  onchange={handlePriceInputChange}
+                                  data-field="referenceFlag"
+                                  data-row-id={row.Id}
+                                />
                                 <span class="price-radio-text">N</span>
                               </label>
                             </div>
                           </div>
                           <div class="price-input-item">
-                            <span class="price-input-label">Surcharge Face:</span>
+                            <span class="price-input-label"
+                              >Surcharge Face:</span
+                            >
                             <input
                               type="number"
                               class="price-input-field"
@@ -766,7 +1265,9 @@
                             />
                           </div>
                           <div class="price-input-item">
-                            <span class="price-input-label">Surcharge Metal:</span>
+                            <span class="price-input-label"
+                              >Surcharge Metal:</span
+                            >
                             <input
                               type="number"
                               class="price-input-field"
@@ -781,7 +1282,9 @@
                             />
                           </div>
                           <div class="price-input-item">
-                            <span class="price-input-label">Surcharge Oring:</span>
+                            <span class="price-input-label"
+                              >Surcharge Oring:</span
+                            >
                             <input
                               type="number"
                               class="price-input-field"
@@ -796,7 +1299,13 @@
                             />
                           </div>
                           <div class="price-input-item">
-                            <button class="custom-btn" onclick={searchPrice} data-row-id={row.Id}>조회</button>
+                            <button
+                              class="custom-btn"
+                              onclick={searchPrice}
+                              data-row-id={row.Id}
+                            >
+                              조회
+                            </button>
                           </div>
                         </div>
                       </div>
@@ -807,7 +1316,9 @@
                         </div>
                         <div class="price-info-item">
                           <label>List Price (조회용):</label>
-                          <span>{row.priceInfo.List_Price_API__c_Formatted}</span>
+                          <span
+                            >{row.priceInfo.List_Price_API__c_Formatted}</span
+                          >
                         </div>
                         <div class="price-info-item">
                           <label>판매가격:</label>
@@ -815,7 +1326,9 @@
                         </div>
                         <div class="price-info-item">
                           <label>종전가격:</label>
-                          <span>{row.priceInfo.Previous_Price__c_Formatted}</span>
+                          <span
+                            >{row.priceInfo.Previous_Price__c_Formatted}</span
+                          >
                         </div>
                         <div class="price-info-item">
                           <label>기본비용:</label>
@@ -853,7 +1366,13 @@
         <div class="detail-section-header">
           <h3>견적제품상세 - {selectedRowTitle}</h3>
           <div class="detail-actions">
-            <lightning-button variant="neutral" label="견적상세 행 추가" icon-name="utility:add" onclick={addDetailRow}> </lightning-button>
+            <lightning-button
+              variant="neutral"
+              label="견적상세 행 추가"
+              icon-name="utility:add"
+              onclick={addDetailRow}
+            >
+            </lightning-button>
           </div>
         </div>
 
@@ -900,7 +1419,8 @@
                 <th class="slds-text-title_caps">
                   <div class="th-content">
                     <span>단가(외화)</span>
-                    <lightning-helptext content={foreignCurrencyHelpText}> </lightning-helptext>
+                    <lightning-helptext content={foreignCurrencyHelpText}>
+                    </lightning-helptext>
                   </div>
                 </th>
                 <th class="slds-text-title_caps">
@@ -931,7 +1451,13 @@
                   <tr key={detailRow.Id} class="slds-hint-parent">
                     <td class="slds-cell-wrap">{detailRow.order}</td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={detailRow.productCode} onchange={handleDetailFieldChange} data-field="productCode" data-row-id={detailRow.Id}>
+                      <lightning-input
+                        type="text"
+                        value={detailRow.productCode}
+                        onchange={handleDetailFieldChange}
+                        data-field="productCode"
+                        data-row-id={detailRow.Id}
+                      >
                       </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
@@ -958,7 +1484,13 @@
                       </lightning-combobox>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="number" value={detailRow.quantity} onchange={handleDetailFieldChange} data-field="quantity" data-row-id={detailRow.Id}>
+                      <lightning-input
+                        type="number"
+                        value={detailRow.quantity}
+                        onchange={handleDetailFieldChange}
+                        data-field="quantity"
+                        data-row-id={detailRow.Id}
+                      >
                       </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
@@ -1011,15 +1543,35 @@
                       </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-textarea value={detailRow.remarks} onchange={handleDetailFieldChange} data-field="remarks" data-row-id={detailRow.Id} maxlength="500">
+                      <lightning-textarea
+                        value={detailRow.remarks}
+                        onchange={handleDetailFieldChange}
+                        data-field="remarks"
+                        data-row-id={detailRow.Id}
+                        maxlength="500"
+                      >
                       </lightning-textarea>
                     </td>
                     <td class="slds-cell-wrap">
-                      <lightning-input type="text" value={detailRow.dwgRef} onchange={handleDetailFieldChange} data-field="dwgRef" data-row-id={detailRow.Id}> </lightning-input>
+                      <lightning-input
+                        type="text"
+                        value={detailRow.dwgRef}
+                        onchange={handleDetailFieldChange}
+                        data-field="dwgRef"
+                        data-row-id={detailRow.Id}
+                      >
+                      </lightning-input>
                     </td>
                     <td class="slds-cell-wrap">
                       <div class="button-group">
-                        <lightning-button-icon icon-name="utility:delete" onclick={deleteDetailRow} data-row-id={detailRow.Id} size="large" title="삭제" variant="bare">
+                        <lightning-button-icon
+                          icon-name="utility:delete"
+                          onclick={deleteDetailRow}
+                          data-row-id={detailRow.Id}
+                          size="large"
+                          title="삭제"
+                          variant="bare"
+                        >
                         </lightning-button-icon>
                       </div>
                     </td>
@@ -1028,8 +1580,13 @@
               </template>
               <template if:false={selectedRow}>
                 <tr>
-                  <td colspan="12" class="slds-text-align_center slds-p-vertical_large">
-                    <p class="slds-text-color_weak">상단에서 견적행아이템을 선택하세요</p>
+                  <td
+                    colspan="12"
+                    class="slds-text-align_center slds-p-vertical_large"
+                  >
+                    <p class="slds-text-color_weak">
+                      상단에서 견적행아이템을 선택하세요
+                    </p>
                   </td>
                 </tr>
               </template>
@@ -1042,8 +1599,19 @@
     <!-- Page Footer -->
     <div class="page-footer">
       <div class="button-container">
-        <lightning-button variant="destructive-text" class="slds-m-right_small" name="close" label={label.buttonClose} onclick={handleClose}></lightning-button>
-        <lightning-button variant="brand" name="save" label={label.buttonSave} onclick={handleSave}></lightning-button>
+        <lightning-button
+          variant="destructive-text"
+          class="slds-m-right_small"
+          name="close"
+          label={label.buttonClose}
+          onclick={handleClose}
+        ></lightning-button>
+        <lightning-button
+          variant="brand"
+          name="save"
+          label={label.buttonSave}
+          onclick={handleSave}
+        ></lightning-button>
       </div>
     </div>
   </div>
@@ -1053,22 +1621,47 @@
     <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
       <div class="slds-modal__container">
         <header class="slds-modal__header">
-          <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="닫기" onclick={closeProductCodeModal}>
-            <lightning-icon icon-name="utility:close" alternative-text="닫기" size="small"></lightning-icon>
+          <button
+            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+            title="닫기"
+            onclick={closeProductCodeModal}
+          >
+            <lightning-icon
+              icon-name="utility:close"
+              alternative-text="닫기"
+              size="small"
+            ></lightning-icon>
             <span class="slds-assistive-text">닫기</span>
           </button>
-          <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">품목코드 조회</h2>
+          <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">
+            품목코드 조회
+          </h2>
         </header>
-        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+        <div
+          class="slds-modal__content slds-p-around_medium"
+          id="modal-content-id-1"
+        >
           <div class="slds-grid slds-gutters">
             <div class="slds-col slds-size_1-of-1">
-              <lightning-input label="품목코드" value={modalProductCode} onchange={handleModalProductCodeChange} placeholder="품목코드를 입력하세요" class="slds-m-bottom_small">
+              <lightning-input
+                label="품목코드"
+                value={modalProductCode}
+                onchange={handleModalProductCodeChange}
+                placeholder="품목코드를 입력하세요"
+                class="slds-m-bottom_small"
+              >
               </lightning-input>
             </div>
           </div>
           <div class="slds-grid slds-gutters">
             <div class="slds-col slds-size_1-of-1">
-              <lightning-button label="조회" onclick={searchProductCode} variant="brand" class="slds-m-bottom_small"> </lightning-button>
+              <lightning-button
+                label="조회"
+                onclick={searchProductCode}
+                variant="brand"
+                class="slds-m-bottom_small"
+              >
+              </lightning-button>
             </div>
           </div>
 
@@ -1076,9 +1669,16 @@
           <template if:true={hasProductCodeSearchResult}>
             <div class="slds-m-top_medium">
               <template if:true={productCodeIsValid}>
-                <div class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_medium" role="alert">
+                <div
+                  class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_medium"
+                  role="alert"
+                >
                   <span class="slds-assistive-text">성공</span>
-                  <lightning-icon icon-name="utility:success" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                  <lightning-icon
+                    icon-name="utility:success"
+                    size="x-small"
+                    class="slds-m-right_x-small"
+                  ></lightning-icon>
                   조회된 건수 : {productCodeSearchCount}개
                 </div>
                 <!-- 품목 정보 데이터테이블 -->
@@ -1096,9 +1696,16 @@
               </template>
 
               <template if:false={productCodeIsValid}>
-                <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                <div
+                  class="slds-notify slds-notify_alert slds-theme_error"
+                  role="alert"
+                >
                   <span class="slds-assistive-text">오류</span>
-                  <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                  <lightning-icon
+                    icon-name="utility:error"
+                    size="x-small"
+                    class="slds-m-right_x-small"
+                  ></lightning-icon>
                   유효하지 않은 품목코드입니다
                 </div>
               </template>
@@ -1106,8 +1713,20 @@
           </template>
         </div>
         <footer class="slds-modal__footer">
-          <lightning-button variant="neutral" label={label.buttonCancel} onclick={closeProductCodeModal} class="slds-m-right_x-small"> </lightning-button>
-          <lightning-button variant="brand" label="적용" onclick={applyProductCode} disabled={productCodeIsNotValid}> </lightning-button>
+          <lightning-button
+            variant="neutral"
+            label={label.buttonCancel}
+            onclick={closeProductCodeModal}
+            class="slds-m-right_x-small"
+          >
+          </lightning-button>
+          <lightning-button
+            variant="brand"
+            label="적용"
+            onclick={applyProductCode}
+            disabled={productCodeIsNotValid}
+          >
+          </lightning-button>
         </footer>
       </div>
     </section>
@@ -1119,22 +1738,47 @@
     <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
       <div class="slds-modal__container">
         <header class="slds-modal__header">
-          <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="닫기" onclick={closeDrawingNoModal}>
-            <lightning-icon icon-name="utility:close" alternative-text="닫기" size="small"></lightning-icon>
+          <button
+            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+            title="닫기"
+            onclick={closeDrawingNoModal}
+          >
+            <lightning-icon
+              icon-name="utility:close"
+              alternative-text="닫기"
+              size="small"
+            ></lightning-icon>
             <span class="slds-assistive-text">닫기</span>
           </button>
-          <h2 id="modal-heading-02" class="slds-modal__title slds-hyphenate">도면번호 조회</h2>
+          <h2 id="modal-heading-02" class="slds-modal__title slds-hyphenate">
+            도면번호 조회
+          </h2>
         </header>
-        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+        <div
+          class="slds-modal__content slds-p-around_medium"
+          id="modal-content-id-2"
+        >
           <div class="slds-grid slds-gutters">
             <div class="slds-col slds-size_1-of-1">
-              <lightning-input label="도면번호" value={modalDrawingNo} onchange={handleModalDrawingNoChange} placeholder="도면번호를 입력하세요" class="slds-m-bottom_small">
+              <lightning-input
+                label="도면번호"
+                value={modalDrawingNo}
+                onchange={handleModalDrawingNoChange}
+                placeholder="도면번호를 입력하세요"
+                class="slds-m-bottom_small"
+              >
               </lightning-input>
             </div>
           </div>
           <div class="slds-grid slds-gutters">
             <div class="slds-col slds-size_1-of-1">
-              <lightning-button label="조회" onclick={searchDrawingNo} variant="brand" class="slds-m-bottom_small"> </lightning-button>
+              <lightning-button
+                label="조회"
+                onclick={searchDrawingNo}
+                variant="brand"
+                class="slds-m-bottom_small"
+              >
+              </lightning-button>
             </div>
           </div>
 
@@ -1142,9 +1786,16 @@
           <template if:true={hasDrawingNoSearchResult}>
             <div class="slds-m-top_medium">
               <template if:true={drawingNoIsValid}>
-                <div class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_medium" role="alert">
+                <div
+                  class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_medium"
+                  role="alert"
+                >
                   <span class="slds-assistive-text">성공</span>
-                  <lightning-icon icon-name="utility:success" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                  <lightning-icon
+                    icon-name="utility:success"
+                    size="x-small"
+                    class="slds-m-right_x-small"
+                  ></lightning-icon>
                   조회된 건수 : {drawingNoSearchCount}개
                 </div>
                 <!-- 품목 정보 데이터테이블 -->
@@ -1162,9 +1813,16 @@
               </template>
 
               <template if:false={drawingNoIsValid}>
-                <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                <div
+                  class="slds-notify slds-notify_alert slds-theme_error"
+                  role="alert"
+                >
                   <span class="slds-assistive-text">오류</span>
-                  <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                  <lightning-icon
+                    icon-name="utility:error"
+                    size="x-small"
+                    class="slds-m-right_x-small"
+                  ></lightning-icon>
                   유효하지 않은 도면번호입니다
                 </div>
               </template>
@@ -1172,8 +1830,20 @@
           </template>
         </div>
         <footer class="slds-modal__footer">
-          <lightning-button variant="neutral" label={label.buttonCancel} onclick={closeDrawingNoModal} class="slds-m-right_x-small"> </lightning-button>
-          <lightning-button variant="brand" label="적용" onclick={applyDrawingNo} disabled={drawingNoIsNotValid}> </lightning-button>
+          <lightning-button
+            variant="neutral"
+            label={label.buttonCancel}
+            onclick={closeDrawingNoModal}
+            class="slds-m-right_x-small"
+          >
+          </lightning-button>
+          <lightning-button
+            variant="brand"
+            label="적용"
+            onclick={applyDrawingNo}
+            disabled={drawingNoIsNotValid}
+          >
+          </lightning-button>
         </footer>
       </div>
     </section>
@@ -1185,17 +1855,33 @@
     <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
       <div class="slds-modal__container">
         <header class="slds-modal__header">
-          <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="닫기" onclick={closeRepairNoModal}>
-            <lightning-icon icon-name="utility:close" alternative-text="닫기" size="small"></lightning-icon>
+          <button
+            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+            title="닫기"
+            onclick={closeRepairNoModal}
+          >
+            <lightning-icon
+              icon-name="utility:close"
+              alternative-text="닫기"
+              size="small"
+            ></lightning-icon>
             <span class="slds-assistive-text">닫기</span>
           </button>
-          <h2 id="modal-heading-03" class="slds-modal__title slds-hyphenate">REPAIR NO 조회</h2>
+          <h2 id="modal-heading-03" class="slds-modal__title slds-hyphenate">
+            REPAIR NO 조회
+          </h2>
         </header>
-        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-3">
+        <div
+          class="slds-modal__content slds-p-around_medium"
+          id="modal-content-id-3"
+        >
           <!-- 로딩 중 Spinner -->
           <template if:true={isLoading}>
             <div class="slds-align_absolute-center slds-m-vertical_large">
-              <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+              <lightning-spinner
+                alternative-text="Loading"
+                size="medium"
+              ></lightning-spinner>
             </div>
           </template>
 
@@ -1203,34 +1889,60 @@
             <!-- 입력 + 조회 버튼 -->
             <div class="slds-grid slds-gutters">
               <div class="slds-col slds-size_1-of-1">
-                <lightning-input label="REPAIR NO" value={modalRepairNo} onchange={handleModalRepairNoChange} placeholder="REPAIR NO를 입력하세요" class="slds-m-bottom_small">
+                <lightning-input
+                  label="REPAIR NO"
+                  value={modalRepairNo}
+                  onchange={handleModalRepairNoChange}
+                  placeholder="REPAIR NO를 입력하세요"
+                  class="slds-m-bottom_small"
+                >
                 </lightning-input>
               </div>
             </div>
             <div class="slds-grid slds-gutters slds-m-bottom_medium">
               <div class="slds-col slds-size_1-of-1">
-                <lightning-button label="조회" onclick={searchRepairNo} variant="brand"> </lightning-button>
+                <lightning-button
+                  label="조회"
+                  onclick={searchRepairNo}
+                  variant="brand"
+                >
+                </lightning-button>
               </div>
             </div>
 
             <!-- 조회 결과 영역: 조회 시도 후에만 표시 -->
             <template if:true={hasAttemptedRepairNoSearch}>
-
               <!-- Section 1: 고객불만 연결 상태 -->
               <div class="repair-no-section slds-m-bottom_medium">
                 <div class="repair-no-section-title slds-m-bottom_x-small">
-                  <lightning-icon icon-name="standard:case" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                  <lightning-icon
+                    icon-name="standard:case"
+                    size="x-small"
+                    class="slds-m-right_x-small"
+                  ></lightning-icon>
                   <strong>Repair/AS 연결</strong>
                 </div>
                 <template if:true={repairNoCaseFound}>
                   <!-- 연결 성공: 미리보기 카드 -->
                   <div class="repair-case-preview-card">
                     <div class="repair-case-preview-badge">
-                      <lightning-icon icon-name="utility:success" size="x-small" class="slds-m-right_x-small repair-case-success-icon"></lightning-icon>
+                      <lightning-icon
+                        icon-name="utility:success"
+                        size="x-small"
+                        class="slds-m-right_x-small repair-case-success-icon"
+                      ></lightning-icon>
                       <span>레코드 연결됨</span>
-                      <a href={repairNoCaseUrl} target="_blank" class="repair-case-number-link slds-m-left_x-small">
+                      <a
+                        href={repairNoCaseUrl}
+                        target="_blank"
+                        class="repair-case-number-link slds-m-left_x-small"
+                      >
                         #{repairNoCaseNumber}
-                        <lightning-icon icon-name="utility:new_window" size="xx-small" class="repair-case-link-icon"></lightning-icon>
+                        <lightning-icon
+                          icon-name="utility:new_window"
+                          size="xx-small"
+                          class="repair-case-link-icon"
+                        ></lightning-icon>
                       </a>
                     </div>
                     <dl class="repair-case-preview-fields">
@@ -1262,10 +1974,18 @@
                   </div>
                 </template>
                 <template if:false={repairNoCaseFound}>
-                  <div class="slds-notify slds-notify_alert slds-theme_warning" role="alert">
+                  <div
+                    class="slds-notify slds-notify_alert slds-theme_warning"
+                    role="alert"
+                  >
                     <span class="slds-assistive-text">경고</span>
-                    <lightning-icon icon-name="utility:warning" size="x-small" class="slds-m-right_x-small"></lightning-icon>
-                    등록된 Repair/AS를 찾을 수 없습니다. REPAIR NO는 텍스트로만 저장됩니다.
+                    <lightning-icon
+                      icon-name="utility:warning"
+                      size="x-small"
+                      class="slds-m-right_x-small"
+                    ></lightning-icon>
+                    등록된 Repair/AS를 찾을 수 없습니다. REPAIR NO는 텍스트로만
+                    저장됩니다.
                   </div>
                 </template>
               </div>
@@ -1273,14 +1993,26 @@
               <!-- Section 2: API 부품목록 -->
               <div class="repair-no-section">
                 <div class="repair-no-section-title slds-m-bottom_x-small">
-                  <lightning-icon icon-name="standard:product" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                  <lightning-icon
+                    icon-name="standard:product"
+                    size="x-small"
+                    class="slds-m-right_x-small"
+                  ></lightning-icon>
                   <strong>부품목록</strong>
                 </div>
                 <template if:true={hasRepairNoSearchResult}>
-                  <div class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_small" role="alert">
+                  <div
+                    class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_small"
+                    role="alert"
+                  >
                     <span class="slds-assistive-text">성공</span>
-                    <lightning-icon icon-name="utility:success" size="x-small" class="slds-m-right_x-small"></lightning-icon>
-                    {repairNoSearchCount}개 항목 조회됨 — 선택한 항목이 견적상세에 추가됩니다.
+                    <lightning-icon
+                      icon-name="utility:success"
+                      size="x-small"
+                      class="slds-m-right_x-small"
+                    ></lightning-icon>
+                    {repairNoSearchCount}개 항목 조회됨 — 선택한 항목이
+                    견적상세에 추가됩니다.
                   </div>
                   <div class="slds-m-bottom_medium">
                     <lightning-datatable
@@ -1294,23 +2026,42 @@
                   </div>
                 </template>
                 <template if:false={hasRepairNoSearchResult}>
-                  <div class="slds-notify slds-notify_alert slds-theme_warning" role="alert">
+                  <div
+                    class="slds-notify slds-notify_alert slds-theme_warning"
+                    role="alert"
+                  >
                     <span class="slds-assistive-text">경고</span>
-                    <lightning-icon icon-name="utility:warning" size="x-small" class="slds-m-right_x-small"></lightning-icon>
-                    부품목록을 찾을 수 없습니다. 견적상세에 항목이 추가되지 않습니다.
+                    <lightning-icon
+                      icon-name="utility:warning"
+                      size="x-small"
+                      class="slds-m-right_x-small"
+                    ></lightning-icon>
+                    부품목록을 찾을 수 없습니다. 견적상세에 항목이 추가되지
+                    않습니다.
                     <template if:true={repairNoErrorMessage}>
                       &nbsp;({repairNoErrorMessage})
                     </template>
                   </div>
                 </template>
               </div>
-
             </template>
           </template>
         </div>
         <footer class="slds-modal__footer">
-          <lightning-button variant="neutral" label={label.buttonCancel} onclick={closeRepairNoModal} class="slds-m-right_x-small"> </lightning-button>
-          <lightning-button variant="brand" label="적용" onclick={applyRepairNo} disabled={repairNoIsNotValid}> </lightning-button>
+          <lightning-button
+            variant="neutral"
+            label={label.buttonCancel}
+            onclick={closeRepairNoModal}
+            class="slds-m-right_x-small"
+          >
+          </lightning-button>
+          <lightning-button
+            variant="brand"
+            label="적용"
+            onclick={applyRepairNo}
+            disabled={repairNoIsNotValid}
+          >
+          </lightning-button>
         </footer>
       </div>
     </section>

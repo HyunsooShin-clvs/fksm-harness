@@ -15,16 +15,24 @@ public with sharing class Ctr_RepairSearch {
    * Repair_Req_No__c 기준으로 고객불만(Case) 조회
    */
   @AuraEnabled(cacheable=false)
-  public static Map<String, Object> searchCaseByRepairReqNo(String repairReqNo) {
+  public static Map<String, Object> searchCaseByRepairReqNo(
+    String repairReqNo
+  ) {
     try {
       if (String.isBlank(repairReqNo)) {
         return new Map<String, Object>{ 'found' => false };
       }
       List<Case> cases = [
-        SELECT Id, CaseNumber, Repair_Req_No__c,
-               Account.Name, Use_Cust__r.Name,
-               Owner.Name, toLabel(Dept_Cd__c),
-               toLabel(Sale_Status__c), toLabel(Repair_Status__c)
+        SELECT
+          Id,
+          CaseNumber,
+          Repair_Req_No__c,
+          Account.Name,
+          Use_Cust__r.Name,
+          Owner.Name,
+          toLabel(Dept_Cd__c),
+          toLabel(Sale_Status__c),
+          toLabel(Repair_Status__c)
         FROM Case
         WHERE Repair_Req_No__c = :repairReqNo
         WITH USER_MODE
@@ -46,7 +54,9 @@ public with sharing class Ctr_RepairSearch {
       }
       return new Map<String, Object>{ 'found' => false };
     } catch (Exception e) {
-      throw new AuraHandledException('고객불만 조회 중 오류가 발생했습니다: ' + e.getMessage());
+      throw new AuraHandledException(
+        '고객불만 조회 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 
@@ -54,13 +64,25 @@ public with sharing class Ctr_RepairSearch {
    * Repair No 조회 메서드 (배열 반환)
    */
   @AuraEnabled(cacheable=false)
-  public static Map<String, Object> getRepairSearch(String coCd, String repairReqNo) {
+  public static Map<String, Object> getRepairSearch(
+    String coCd,
+    String repairReqNo
+  ) {
     try {
       // API KEY와 ENDPOINT 가져오기
-      List<FKSM_API_KEY__c> apiKeyList = [SELECT Id, endpoint__c FROM FKSM_API_KEY__c LIMIT 1];
+      List<FKSM_API_KEY__c> apiKeyList = [
+        SELECT Id, endpoint__c
+        FROM FKSM_API_KEY__c
+        LIMIT 1
+      ];
       if (apiKeyList.size() == 0) {
         Log.LogWrapper errorLog = new Log.LogWrapper();
-        errorLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+        errorLog.recordTypeId = Schema.getGlobalDescribe()
+          .get('Log__c')
+          .getDescribe()
+          .getRecordTypeInfosByName()
+          .get('Outbound API')
+          .getRecordTypeId();
         errorLog.className = 'Ctr_RepairSearch.getRepairSearch';
         errorLog.status = 'Error';
         errorLog.errorMessage = 'Endpoint를 찾을 수 없습니다.';
@@ -72,7 +94,11 @@ public with sharing class Ctr_RepairSearch {
       String endpoint = apiKeyList[0].endpoint__c + '/api/repairsearch';
 
       // Access Token 가져오기
-      List<FKSM_ACCESS_TOKEN__c> accessTokenList = [SELECT Id, access_token__c FROM FKSM_ACCESS_TOKEN__c LIMIT 1];
+      List<FKSM_ACCESS_TOKEN__c> accessTokenList = [
+        SELECT Id, access_token__c
+        FROM FKSM_ACCESS_TOKEN__c
+        LIMIT 1
+      ];
       String accessToken = null;
       if (accessTokenList.size() > 0) {
         accessToken = accessTokenList[0].access_token__c;
@@ -80,7 +106,12 @@ public with sharing class Ctr_RepairSearch {
 
       if (accessToken == null) {
         Log.LogWrapper errorLog = new Log.LogWrapper();
-        errorLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+        errorLog.recordTypeId = Schema.getGlobalDescribe()
+          .get('Log__c')
+          .getDescribe()
+          .getRecordTypeInfosByName()
+          .get('Outbound API')
+          .getRecordTypeId();
         errorLog.className = 'Ctr_RepairSearch.getRepairSearch';
         errorLog.status = 'Error';
         errorLog.errorMessage = 'Access Token을 가져올 수 없습니다.';
@@ -99,7 +130,10 @@ public with sharing class Ctr_RepairSearch {
         req.setMethod('GET');
 
         // 요청 데이터 생성
-        Map<String, Object> requestData = new Map<String, Object>{ 'CoCd' => coCd, 'RepairReqNo' => repairReqNo };
+        Map<String, Object> requestData = new Map<String, Object>{
+          'CoCd' => coCd,
+          'RepairReqNo' => repairReqNo
+        };
         System.debug('requestData ---');
         System.debug(JSON.serializePretty(requestData));
         System.debug('requestData ---');
@@ -113,7 +147,12 @@ public with sharing class Ctr_RepairSearch {
 
         // API 호출 로그 생성
         Log.LogWrapper apiLog = new Log.LogWrapper();
-        apiLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+        apiLog.recordTypeId = Schema.getGlobalDescribe()
+          .get('Log__c')
+          .getDescribe()
+          .getRecordTypeInfosByName()
+          .get('Outbound API')
+          .getRecordTypeId();
         apiLog.method = 'GET';
         apiLog.endpoint = endpoint;
         apiLog.requestBody = JSON.serialize(requestData);
@@ -132,7 +171,9 @@ public with sharing class Ctr_RepairSearch {
           // 200번대 성공 처리
           apiLog.status = 'Success';
           Log.createLog(apiLog);
-          Map<String, Object> response = (Map<String, Object>) JSON.deserializeUntyped(res.getBody());
+          Map<String, Object> response = (Map<String, Object>) JSON.deserializeUntyped(
+            res.getBody()
+          );
           System.debug('response ---');
           System.debug(JSON.serializePretty(response));
           System.debug('response ---');
@@ -143,17 +184,22 @@ public with sharing class Ctr_RepairSearch {
           apiLog.errorMessage = '401 Unauthorized - 인증 오류';
           Log.createLog(apiLog);
 
-          Map<String, Object> response = (Map<String, Object>) JSON.deserializeUntyped(res.getBody());
+          Map<String, Object> response = (Map<String, Object>) JSON.deserializeUntyped(
+            res.getBody()
+          );
           System.debug(JSON.serializePretty(response));
           return response;
         } else if (statusCode >= 400 && statusCode < 500) {
           // 400번대 클라이언트 에러 (400이상, 500미만) - 응답값 반환
           apiLog.status = 'Error';
-          apiLog.errorMessage = '400번대 클라이언트 에러: Status Code ' + statusCode;
+          apiLog.errorMessage =
+            '400번대 클라이언트 에러: Status Code ' + statusCode;
           Log.createLog(apiLog);
 
           // 400번대 에러도 응답값 반환
-          Map<String, Object> response = (Map<String, Object>) JSON.deserializeUntyped(res.getBody());
+          Map<String, Object> response = (Map<String, Object>) JSON.deserializeUntyped(
+            res.getBody()
+          );
           System.debug('response ---');
           System.debug(JSON.serializePretty(response));
           System.debug('response ---');
@@ -165,7 +211,9 @@ public with sharing class Ctr_RepairSearch {
           Log.createLog(apiLog);
 
           // 500번대 에러도 응답값 반환
-          Map<String, Object> response = (Map<String, Object>) JSON.deserializeUntyped(res.getBody());
+          Map<String, Object> response = (Map<String, Object>) JSON.deserializeUntyped(
+            res.getBody()
+          );
           System.debug('response ---');
           System.debug(JSON.serializePretty(response));
           System.debug('response ---');
@@ -179,23 +227,37 @@ public with sharing class Ctr_RepairSearch {
         }
       } catch (Exception e) {
         Log.LogWrapper exceptionLog = new Log.LogWrapper();
-        exceptionLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+        exceptionLog.recordTypeId = Schema.getGlobalDescribe()
+          .get('Log__c')
+          .getDescribe()
+          .getRecordTypeInfosByName()
+          .get('Outbound API')
+          .getRecordTypeId();
         exceptionLog.className = 'Ctr_RepairSearch.getRepairSearch';
         exceptionLog.status = 'Error';
         exceptionLog.exceptionMessage = e.getMessage();
         exceptionLog.startTime = Datetime.now();
         Log.createLog(exceptionLog);
-        throw new AuraHandledException('Repair No 조회 중 오류가 발생했습니다: ' + e.getMessage());
+        throw new AuraHandledException(
+          'Repair No 조회 중 오류가 발생했습니다: ' + e.getMessage()
+        );
       }
     } catch (Exception e) {
       Log.LogWrapper exceptionLog = new Log.LogWrapper();
-      exceptionLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+      exceptionLog.recordTypeId = Schema.getGlobalDescribe()
+        .get('Log__c')
+        .getDescribe()
+        .getRecordTypeInfosByName()
+        .get('Outbound API')
+        .getRecordTypeId();
       exceptionLog.className = 'Ctr_RepairSearch.getRepairSearch';
       exceptionLog.status = 'Error';
       exceptionLog.exceptionMessage = e.getMessage();
       exceptionLog.startTime = Datetime.now();
       Log.createLog(exceptionLog);
-      throw new AuraHandledException('Repair No 조회 중 오류가 발생했습니다: ' + e.getMessage());
+      throw new AuraHandledException(
+        'Repair No 조회 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 }

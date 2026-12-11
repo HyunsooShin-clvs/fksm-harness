@@ -52,7 +52,10 @@ private class Ctr_GetAccessToken_Test {
   @isTest
   static void testGetAccessToken_Success() {
     // Mock 설정
-    Test.setMock(HttpCalloutMock.class, new AccessTokenMock(200, 'test_access_token_12345'));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new AccessTokenMock(200, 'test_access_token_12345')
+    );
 
     Test.startTest();
     Ctr_GetAccessToken.getAccessToken();
@@ -88,7 +91,10 @@ private class Ctr_GetAccessToken_Test {
     delete [SELECT Id FROM FKSM_ACCESS_TOKEN__c];
 
     // Mock 설정
-    Test.setMock(HttpCalloutMock.class, new AccessTokenMock(200, 'test_access_token_12345'));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new AccessTokenMock(200, 'test_access_token_12345')
+    );
 
     Test.startTest();
     Ctr_GetAccessToken.getAccessToken();
@@ -99,7 +105,10 @@ private class Ctr_GetAccessToken_Test {
   @isTest
   static void testGetAccessToken_SameToken() {
     // Mock 설정 - 기존 토큰과 동일한 토큰 반환
-    Test.setMock(HttpCalloutMock.class, new AccessTokenMock(200, 'existing_test_token'));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new AccessTokenMock(200, 'existing_test_token')
+    );
 
     Test.startTest();
     Ctr_GetAccessToken.getAccessToken();
@@ -121,7 +130,10 @@ private class Ctr_GetAccessToken_Test {
   @isTest
   static void testGetAccessToken_LogCreation() {
     // Mock 설정
-    Test.setMock(HttpCalloutMock.class, new AccessTokenMock(200, 'test_access_token_12345'));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new AccessTokenMock(200, 'test_access_token_12345')
+    );
 
     Test.startTest();
     Ctr_GetAccessToken.getAccessToken();
@@ -132,7 +144,10 @@ private class Ctr_GetAccessToken_Test {
   @isTest
   static void testExecute_Success200() {
     // Mock 설정
-    Test.setMock(HttpCalloutMock.class, new AccessTokenMock(200, 'test_access_token_queueable'));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new AccessTokenMock(200, 'test_access_token_queueable')
+    );
 
     Test.startTest();
     Ctr_GetAccessToken queueable = new Ctr_GetAccessToken();
@@ -171,7 +186,10 @@ private class Ctr_GetAccessToken_Test {
     delete [SELECT Id FROM FKSM_ACCESS_TOKEN__c];
 
     // Mock 설정
-    Test.setMock(HttpCalloutMock.class, new AccessTokenMock(200, 'test_access_token_12345'));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new AccessTokenMock(200, 'test_access_token_12345')
+    );
 
     Test.startTest();
     Ctr_GetAccessToken queueable = new Ctr_GetAccessToken();

@@ -137,11 +137,24 @@ public with sharing class Ctr_QuotePdfInfo {
     // URL 파라미터에서 id와 option 가져오기
     recordId = ApexPages.currentPage().getParameters().get('id');
     pdfOption = ApexPages.currentPage().getParameters().get('option');
-    productNameOption = ApexPages.currentPage().getParameters().get('productNameOption');
+    productNameOption = ApexPages.currentPage()
+      .getParameters()
+      .get('productNameOption');
 
     //메타데이터에서 회사 정보 가져와서 보여주기
     Company_Info__mdt companyInfo = [
-      SELECT Id, ENG_Fax__c, ENG_Tel__c, ENG_President_Name__c, ENG_Address__c, ENG_Company_Name__c, FAX__c, TEL__c, President_Name__c, Address__c, Company_Name__c
+      SELECT
+        Id,
+        ENG_Fax__c,
+        ENG_Tel__c,
+        ENG_President_Name__c,
+        ENG_Address__c,
+        ENG_Company_Name__c,
+        FAX__c,
+        TEL__c,
+        President_Name__c,
+        Address__c,
+        Company_Name__c
       FROM Company_Info__mdt
       LIMIT 1
     ];
@@ -217,24 +230,56 @@ public with sharing class Ctr_QuotePdfInfo {
       quoteName = q.Name;
       accountName = q.Account != null ? q.Account.Name : '';
       // accountContactName이 빈 문자열이거나 공백만 있을 경우 null로 설정
-      String contactName = q.Account_Contact_Owner__r != null ? q.Account_Contact_Owner__r.Name : '';
-      accountContactTitle = q.Account_Contact_Owner__r != null ? q.Account_Contact_Owner__r.Title : '';
+      String contactName = q.Account_Contact_Owner__r != null
+        ? q.Account_Contact_Owner__r.Name
+        : '';
+      accountContactTitle = q.Account_Contact_Owner__r != null
+        ? q.Account_Contact_Owner__r.Title
+        : '';
       accountContactName = String.isBlank(contactName) ? null : contactName;
-      specificationSubmissionDate = q.Specification_Submission_Date__c != null ? formatDateByLanguage(q.Specification_Submission_Date__c, q.Lang__c) : '';
+      specificationSubmissionDate = q.Specification_Submission_Date__c != null
+        ? formatDateByLanguage(q.Specification_Submission_Date__c, q.Lang__c)
+        : '';
       estRegNo = q.Est_Reg_No__c != null ? q.Est_Reg_No__c : '';
       // externalRemarks가 빈 문자열이거나 공백만 있을 경우 null로 설정
-      externalRemarks = String.isBlank(q.External_Remarks__c) ? null : q.External_Remarks__c;
+      externalRemarks = String.isBlank(q.External_Remarks__c)
+        ? null
+        : q.External_Remarks__c;
       lang = q.Lang__c != null ? q.Lang__c : '';
       title = q.Title__c != null ? q.Title__c : '';
       // 선택목록 필드들의 label 값 가져오기
-      deliveryAddress = q.Delivery_Address__c != null ? q.Delivery_Address__c : '';
-      delivStatus = mapDelivStatusByCode(q.Deliv_Status__c, getPicklistLabel('Quote', 'Deliv_Status__c', q.Deliv_Status__c));
-      delivTerm = q.Deliv_Term__c != null ? String.valueOf(q.Deliv_Term__c) : '';
-      delivTermUnit = getPicklistLabel('Quote', 'Deliv_Term_Unit__c', q.Deliv_Term_Unit__c, true);
-      expireTerm = q.Expire_Term__c != null ? String.valueOf(q.Expire_Term__c) : '';
-      expireTermUnit = getPicklistLabel('Quote', 'Expire_Term_Unit__c', q.Expire_Term_Unit__c, true);
-      paymentCondition = mapPaymentConditionByCode(q.Pay_Con__c, getPicklistLabel('Quote', 'Pay_Con__c', q.Pay_Con__c));
-      currencyCode = q.Currency__c != null ? (q.Currency__c.toUpperCase() == 'KRW' ? '₩' : q.Currency__c) : '';
+      deliveryAddress = q.Delivery_Address__c != null
+        ? q.Delivery_Address__c
+        : '';
+      delivStatus = mapDelivStatusByCode(
+        q.Deliv_Status__c,
+        getPicklistLabel('Quote', 'Deliv_Status__c', q.Deliv_Status__c)
+      );
+      delivTerm = q.Deliv_Term__c != null
+        ? String.valueOf(q.Deliv_Term__c)
+        : '';
+      delivTermUnit = getPicklistLabel(
+        'Quote',
+        'Deliv_Term_Unit__c',
+        q.Deliv_Term_Unit__c,
+        true
+      );
+      expireTerm = q.Expire_Term__c != null
+        ? String.valueOf(q.Expire_Term__c)
+        : '';
+      expireTermUnit = getPicklistLabel(
+        'Quote',
+        'Expire_Term_Unit__c',
+        q.Expire_Term_Unit__c,
+        true
+      );
+      paymentCondition = mapPaymentConditionByCode(
+        q.Pay_Con__c,
+        getPicklistLabel('Quote', 'Pay_Con__c', q.Pay_Con__c)
+      );
+      currencyCode = q.Currency__c != null
+        ? (q.Currency__c.toUpperCase() == 'KRW' ? '₩' : q.Currency__c)
+        : '';
       owner = q.Owner != null ? q.Owner.Name : '';
 
       // Department__c 필드 사용 (픽리스트 라벨 가져오기)
@@ -280,7 +325,9 @@ public with sharing class Ctr_QuotePdfInfo {
       ];
 
       // currencyCode에 따라 한화/외화 결정
-      Boolean isKrw = q.Currency__c != null && q.Currency__c.toUpperCase() == 'KRW';
+      Boolean isKrw =
+        q.Currency__c != null &&
+        q.Currency__c.toUpperCase() == 'KRW';
 
       // 상세 아이템들을 한 번에 조회하여 맵으로 구성 (SOQL 1회만 사용)
       Set<Id> quoteLineItemIds = new Set<Id>();
@@ -310,7 +357,10 @@ public with sharing class Ctr_QuotePdfInfo {
           ORDER BY QuoteLineItem__c, Sort_Order__c ASC NULLS LAST
         ]) {
           if (!detailMap.containsKey(detail.QuoteLineItem__c)) {
-            detailMap.put(detail.QuoteLineItem__c, new List<QuoteLineDetail__c>());
+            detailMap.put(
+              detail.QuoteLineItem__c,
+              new List<QuoteLineDetail__c>()
+            );
           }
           detailMap.get(detail.QuoteLineItem__c).add(detail);
         }
@@ -319,10 +369,16 @@ public with sharing class Ctr_QuotePdfInfo {
       // 래퍼 클래스로 변환하여 순번 추가
       quoteLineItemWrappers = new List<QuoteLineItemWrapper>();
       for (Integer i = 0; i < quoteLineItems.size(); i++) {
-        QuoteLineItemWrapper wrapper = new QuoteLineItemWrapper(quoteLineItems[i], i + 1, isKrw);
+        QuoteLineItemWrapper wrapper = new QuoteLineItemWrapper(
+          quoteLineItems[i],
+          i + 1,
+          isKrw
+        );
 
         // 상세 아이템들을 맵에서 가져와 래퍼로 변환
-        List<QuoteLineDetail__c> detailItems = detailMap.containsKey(quoteLineItems[i].Id)
+        List<QuoteLineDetail__c> detailItems = detailMap.containsKey(
+            quoteLineItems[i].Id
+          )
           ? detailMap.get(quoteLineItems[i].Id)
           : new List<QuoteLineDetail__c>();
 
@@ -341,7 +397,9 @@ public with sharing class Ctr_QuotePdfInfo {
         formattedTotalAmount = formatCurrencyStatic(q.totalPrice);
       } else {
         totalAmount = q.Sum_Total_Price_Foreign__c;
-        formattedTotalAmount = formatCurrencyStatic(q.Sum_Total_Price_Foreign__c);
+        formattedTotalAmount = formatCurrencyStatic(
+          q.Sum_Total_Price_Foreign__c
+        );
       }
     }
   }
@@ -354,7 +412,12 @@ public with sharing class Ctr_QuotePdfInfo {
    * @param applyCustomMapping 커스텀 매핑 적용 여부 (MM -> 개월)
    * @return 선택목록 label 또는 원본 값
    */
-  private String getPicklistLabel(String objectName, String fieldName, String fieldValue, Boolean applyCustomMapping) {
+  private String getPicklistLabel(
+    String objectName,
+    String fieldName,
+    String fieldValue,
+    Boolean applyCustomMapping
+  ) {
     if (String.isBlank(fieldValue)) {
       return '';
     }
@@ -365,9 +428,25 @@ public with sharing class Ctr_QuotePdfInfo {
 
       // 언어에 따른 매핑 설정
       if (lang == 'ENG') {
-        customMapping = new Map<String, String>{ 'DD' => 'days', 'WW' => 'weeks', 'MM' => 'months', 'YY' => 'years', 'H' => 'hours', 'M' => 'minutes', 'S' => 'seconds' };
+        customMapping = new Map<String, String>{
+          'DD' => 'days',
+          'WW' => 'weeks',
+          'MM' => 'months',
+          'YY' => 'years',
+          'H' => 'hours',
+          'M' => 'minutes',
+          'S' => 'seconds'
+        };
       } else {
-        customMapping = new Map<String, String>{ 'DD' => '일', 'WW' => '주', 'MM' => '개월', 'YY' => '년', 'H' => '시간', 'M' => '분', 'S' => '초' };
+        customMapping = new Map<String, String>{
+          'DD' => '일',
+          'WW' => '주',
+          'MM' => '개월',
+          'YY' => '년',
+          'H' => '시간',
+          'M' => '분',
+          'S' => '초'
+        };
       }
 
       if (customMapping.containsKey(fieldValue)) {
@@ -376,7 +455,8 @@ public with sharing class Ctr_QuotePdfInfo {
     }
 
     try {
-      Schema.SObjectType objectType = Schema.getGlobalDescribe().get(objectName);
+      Schema.SObjectType objectType = Schema.getGlobalDescribe()
+        .get(objectName);
       if (objectType == null) {
         return fieldValue;
       }
@@ -388,7 +468,8 @@ public with sharing class Ctr_QuotePdfInfo {
         return fieldValue;
       }
 
-      Schema.DescribeFieldResult fieldDescribe = fieldMap.get(fieldName).getDescribe();
+      Schema.DescribeFieldResult fieldDescribe = fieldMap.get(fieldName)
+        .getDescribe();
 
       if (fieldDescribe.getType() != Schema.DisplayType.PICKLIST) {
         return fieldValue;
@@ -461,7 +542,11 @@ public with sharing class Ctr_QuotePdfInfo {
    * @param fieldValue 필드 값
    * @return 선택목록 label 또는 원본 값
    */
-  private String getPicklistLabel(String objectName, String fieldName, String fieldValue) {
+  private String getPicklistLabel(
+    String objectName,
+    String fieldName,
+    String fieldValue
+  ) {
     return getPicklistLabel(objectName, fieldName, fieldValue, false);
   }
 
@@ -498,7 +583,9 @@ public with sharing class Ctr_QuotePdfInfo {
         11 => 'November',
         12 => 'December'
       };
-      String monthName = monthNames.containsKey(month) ? monthNames.get(month) : String.valueOf(month);
+      String monthName = monthNames.containsKey(month)
+        ? monthNames.get(month)
+        : String.valueOf(month);
       return monthName + ' ' + day + ', ' + year;
     } else {
       // 한글 형식: 2025년 11월 13일
@@ -560,17 +647,29 @@ public with sharing class Ctr_QuotePdfInfo {
     public String formattedTotalPrice { get; set; }
     public String formattedQuantity { get; set; }
 
-    public QuoteLineItemWrapper(QuoteLineItem item, Integer seqNum, Boolean isKrw) {
+    public QuoteLineItemWrapper(
+      QuoteLineItem item,
+      Integer seqNum,
+      Boolean isKrw
+    ) {
       this.lineItem = item;
       this.sequenceNumber = seqNum;
       this.detailItems = new List<QuoteLineDetailWrapper>();
       // currencyCode에 따라 한화/외화 단가 및 총액 결정
       if (isKrw) {
-        this.formattedUnitPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(item.Unit_Price__c);
-        this.formattedTotalPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(item.Total_Price__c);
+        this.formattedUnitPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(
+          item.Unit_Price__c
+        );
+        this.formattedTotalPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(
+          item.Total_Price__c
+        );
       } else {
-        this.formattedUnitPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(item.Unit_Price_Foreign__c);
-        this.formattedTotalPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(item.Total_Price_Foreign__c);
+        this.formattedUnitPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(
+          item.Unit_Price_Foreign__c
+        );
+        this.formattedTotalPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(
+          item.Total_Price_Foreign__c
+        );
       }
       this.formattedQuantity = formatQuantity(item.Quantity__c);
     }
@@ -589,13 +688,23 @@ public with sharing class Ctr_QuotePdfInfo {
       this.detailItem = item;
       // currencyCode에 따라 한화/외화 단가 및 총액 결정
       if (isKrw) {
-        this.formattedUnitPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(item.Unit_Price__c);
-        this.formattedTotalPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(item.Total_Price__c);
+        this.formattedUnitPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(
+          item.Unit_Price__c
+        );
+        this.formattedTotalPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(
+          item.Total_Price__c
+        );
       } else {
-        this.formattedUnitPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(item.Unit_Price_Foreign__c);
-        this.formattedTotalPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(item.Total_Price_Foreign__c);
+        this.formattedUnitPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(
+          item.Unit_Price_Foreign__c
+        );
+        this.formattedTotalPrice = Ctr_QuotePdfInfo.formatCurrencyStatic(
+          item.Total_Price_Foreign__c
+        );
       }
-      this.formattedQuantity = Ctr_QuotePdfInfo.formatQuantity(item.Quantity__c);
+      this.formattedQuantity = Ctr_QuotePdfInfo.formatQuantity(
+        item.Quantity__c
+      );
     }
   }
 }

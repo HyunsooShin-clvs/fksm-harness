@@ -23,8 +23,7 @@
 *수정자 :
 *수정사항: 
 ***********************************************************************/
-trigger Tri_Product on Product2 (after insert) {
-
-    new TriggerHandler_Product().run();
+trigger Tri_Product on Product2(after insert) {
+  new TriggerHandler_Product().run();
 
 }

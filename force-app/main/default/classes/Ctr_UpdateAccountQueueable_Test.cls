@@ -15,7 +15,9 @@ private class Ctr_UpdateAccountQueueable_Test {
     // API KEY와 Access Token을 생성하지 않음 (조회 불가 상태)
 
     Test.startTest();
-    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -35,7 +37,9 @@ private class Ctr_UpdateAccountQueueable_Test {
     insert apiKey;
 
     Test.startTest();
-    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -58,10 +62,15 @@ private class Ctr_UpdateAccountQueueable_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(200, 'Update Success', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(200, 'Update Success', new List<Object>())
+    );
 
     Test.startTest();
-    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -85,10 +94,15 @@ private class Ctr_UpdateAccountQueueable_Test {
     insert accessToken;
 
     // 401 응답 Mock 설정
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(401, 'Unauthorized', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(401, 'Unauthorized', new List<Object>())
+    );
 
     Test.startTest();
-    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -112,11 +126,17 @@ private class Ctr_UpdateAccountQueueable_Test {
     insert accessToken;
 
     // 401 응답 Mock 설정
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(401, 'Unauthorized', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(401, 'Unauthorized', new List<Object>())
+    );
 
     Test.startTest();
     // 최대 재시도 횟수(1)로 초기화하여 바로 초과 상태로 만듦
-    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }, 1);
+    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id },
+      1
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -139,10 +159,15 @@ private class Ctr_UpdateAccountQueueable_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(400, 'Bad Request', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(400, 'Bad Request', new List<Object>())
+    );
 
     Test.startTest();
-    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -165,10 +190,15 @@ private class Ctr_UpdateAccountQueueable_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(404, 'Not Found', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(404, 'Not Found', new List<Object>())
+    );
 
     Test.startTest();
-    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -191,10 +221,15 @@ private class Ctr_UpdateAccountQueueable_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(500, 'Internal Server Error', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(500, 'Internal Server Error', new List<Object>())
+    );
 
     Test.startTest();
-    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -217,10 +252,15 @@ private class Ctr_UpdateAccountQueueable_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(502, 'Bad Gateway', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(502, 'Bad Gateway', new List<Object>())
+    );
 
     Test.startTest();
-    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -243,10 +283,15 @@ private class Ctr_UpdateAccountQueueable_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(503, 'Service Unavailable', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(503, 'Service Unavailable', new List<Object>())
+    );
 
     Test.startTest();
-    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_UpdateAccountQueueable queueable = new Ctr_UpdateAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -269,7 +314,10 @@ private class Ctr_UpdateAccountQueueable_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(200, 'Update Success', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(200, 'Update Success', new List<Object>())
+    );
 
     Test.startTest();
     // Account 업데이트 시 trigger가 실행되어 Queueable이 호출됨
@@ -298,7 +346,10 @@ private class Ctr_UpdateAccountQueueable_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(200, 'Update Success', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(200, 'Update Success', new List<Object>())
+    );
 
     Test.startTest();
     // Cust_Cd__c 필드 변경 시 trigger에서 API 호출 제외됨

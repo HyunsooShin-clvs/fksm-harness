@@ -27,7 +27,10 @@
 global with sharing class Ctr_UpdateOrderProduct {
   public static Datetime requestTime;
   public static Datetime responseTime;
-  public static String recordTypeId = Clvs_Util.getRecordTypeLabelValueMap('Log__c').get('InboundAPI');
+  public static String recordTypeId = Clvs_Util.getRecordTypeLabelValueMap(
+      'Log__c'
+    )
+    .get('InboundAPI');
   public static final String CLASSNAME = 'Ctr_UpdateOrderProduct';
 
   @HttpPost
@@ -46,7 +49,10 @@ global with sharing class Ctr_UpdateOrderProduct {
     try {
       String requestBody = req.requestBody.toString();
       requestBody = requestBody.replace('"Currency"', '"CurrencyCd"');
-      List<SalesOrderDTO> liSalesOrders = (List<SalesOrderDTO>) JSON.deserialize(requestBody, List<SalesOrderDTO>.class);
+      List<SalesOrderDTO> liSalesOrders = (List<SalesOrderDTO>) JSON.deserialize(
+        requestBody,
+        List<SalesOrderDTO>.class
+      );
 
       /* SFDC 사용자정보 조회 */
       List<User> liUsers = [SELECT Id, Emp_No__c FROM User];
@@ -84,44 +90,75 @@ global with sharing class Ctr_UpdateOrderProduct {
       }
       /* SFDC 거래처정보 쿼리 */
       Map<String, Account> mExistingAccount = new Map<String, Account>();
-      for (Account a : [SELECT Id, Rep_Cust_Cd__c, Cust_Cd__c FROM Account WHERE Cust_Cd__c IN :sCustCd]) {
+      for (Account a : [
+        SELECT Id, Rep_Cust_Cd__c, Cust_Cd__c
+        FROM Account
+        WHERE Cust_Cd__c IN :sCustCd
+      ]) {
         mExistingAccount.put(a.Cust_Cd__c, a);
       }
 
       /* SFDC 기회정보 쿼리 */
       Map<String, Id> mExistingOppty = new Map<String, Id>();
-      for (Opportunity o : [SELECT Id, Opportunity_No__c FROM Opportunity WHERE Opportunity_No__c IN :sOppNo]) {
+      for (Opportunity o : [
+        SELECT Id, Opportunity_No__c
+        FROM Opportunity
+        WHERE Opportunity_No__c IN :sOppNo
+      ]) {
         mExistingOppty.put(o.Opportunity_No__c, o.Id);
       }
 
       /* SFDC 수주정보 쿼리 */
       Map<String, Id> mExistingOrder = new Map<String, Id>();
-      for (Order o : [SELECT Id, So_No__c FROM Order WHERE So_No__c IN :sSoNo]) {
+      for (Order o : [
+        SELECT Id, So_No__c
+        FROM Order
+        WHERE So_No__c IN :sSoNo
+      ]) {
         mExistingOrder.put(o.So_No__c, o.Id);
       }
 
       /* SFDC 프로젝트 쿼리 */
       Map<String, Id> mExistingProject = new Map<String, Id>();
-      for (Project__c p : [SELECT Id, Project_Cd__c, Project_No__c FROM Project__c WHERE Project_Cd__c IN :sProjectCd]) {
+      for (Project__c p : [
+        SELECT Id, Project_Cd__c, Project_No__c
+        FROM Project__c
+        WHERE Project_Cd__c IN :sProjectCd
+      ]) {
         mExistingProject.put(p.Project_No__c, p.Id);
         // mExistingProject.put(p.Project_Cd__c, p.Id);
       }
 
       /* SFDC 품목 쿼리 */
       Map<String, Id> mExistingItem = new Map<String, Id>();
-      for (Product2 p : [SELECT Id, Product_Code__c FROM Product2 WHERE Product_Code__c IN :sItemCd]) {
+      for (Product2 p : [
+        SELECT Id, Product_Code__c
+        FROM Product2
+        WHERE Product_Code__c IN :sItemCd
+      ]) {
         mExistingItem.put(p.Product_Code__c, p.Id);
       }
 
       /* 자산정보 쿼리 */
       Map<String, Id> mExistingSeal = new Map<String, Id>();
-      for (Asset ast : [SELECT Id, Item_No__c, dwg_No__c, Account.Cust_Cd__c FROM Asset WHERE Item_No__c IN :sEquipItemCd]) {
-        mExistingSeal.put(ast.Item_No__c + ast.dwg_No__c + ast.Account.Cust_Cd__c, ast.Id);
+      for (Asset ast : [
+        SELECT Id, Item_No__c, dwg_No__c, Account.Cust_Cd__c
+        FROM Asset
+        WHERE Item_No__c IN :sEquipItemCd
+      ]) {
+        mExistingSeal.put(
+          ast.Item_No__c + ast.dwg_No__c + ast.Account.Cust_Cd__c,
+          ast.Id
+        );
       }
 
       /* 고객불만 쿼리 */
       Map<String, Id> mExistingCase = new Map<String, Id>();
-      for (Case c : [SELECT Id, Repair_Req_No__c FROM Case WHERE Repair_Req_No__c IN :sReqNo]) {
+      for (Case c : [
+        SELECT Id, Repair_Req_No__c
+        FROM Case
+        WHERE Repair_Req_No__c IN :sReqNo
+      ]) {
         mExistingCase.put(c.Repair_Req_No__c, c.Id);
       }
 
@@ -146,7 +183,10 @@ global with sharing class Ctr_UpdateOrderProduct {
         // 1. SFDC 수주 ID 있음 >> SFDC에서 등록한 수주
         // 2. SFDC 수주 ID 없음 && 수주번호 있음 >> ERP에서 등록한 수주
         // 3. 이외의 조건은 수주(마스터) 데이터 처리 안함
-        if (String.isNotEmpty(dto.CRMSoID) || (String.isEmpty(dto.CRMSoID) && String.isNotEmpty(dto.SoNo))) {
+        if (
+          String.isNotEmpty(dto.CRMSoID) ||
+          (String.isEmpty(dto.CRMSoID) && String.isNotEmpty(dto.SoNo))
+        ) {
           Order o = new Order();
           o.Co_Cd__c = dto.CoCd;
 
@@ -156,7 +196,9 @@ global with sharing class Ctr_UpdateOrderProduct {
           //      - 기회번호로 기회ID 조회 >> 있으면 맵핑
           if (String.isNotEmpty(dto.CRMOpptyID)) {
             o.OpportunityId = dto.CRMOpptyID;
-          } else if (String.isEmpty(dto.CRMOpptyID) && String.isNotEmpty(dto.OpptyNo)) {
+          } else if (
+            String.isEmpty(dto.CRMOpptyID) && String.isNotEmpty(dto.OpptyNo)
+          ) {
             o.OpportunityId = opptyId;
           }
           o.So_No__c = dto.SoNo;
@@ -208,7 +250,10 @@ global with sharing class Ctr_UpdateOrderProduct {
 
       // 수주(마스터) 정보 Upsert
       if (!liUpsertOrder.isEmpty()) {
-        List<Database.UpsertResult> results = Database.upsert(liUpsertOrder, false);
+        List<Database.UpsertResult> results = Database.upsert(
+          liUpsertOrder,
+          false
+        );
         for (Integer i = 0; i < results.size(); i++) {
           // 새로 생성된 수주(마스터) 레코드 Id 저장
           if (results[i].isSuccess()) {
@@ -227,7 +272,14 @@ global with sharing class Ctr_UpdateOrderProduct {
         // 1. Delete 데이터
         if (dto.ERPIFFlag == 'DELETE') {
           if (String.isNotEmpty(dto.CRMSoProdID)) {
-            liDeleteOrderProducts.add(new OrderProduct__c(Id = dto.CRMSoProdID, So_No__c = dto.SoNo, So_Seq__c = dto.SoSeq, Rev__c = dto.Rev));
+            liDeleteOrderProducts.add(
+              new OrderProduct__c(
+                Id = dto.CRMSoProdID,
+                So_No__c = dto.SoNo,
+                So_Seq__c = dto.SoSeq,
+                Rev__c = dto.Rev
+              )
+            );
             continue;
           }
 
@@ -252,23 +304,41 @@ global with sharing class Ctr_UpdateOrderProduct {
         String repCustCd = null;
         if (useCust != null) {
           useCustId = useCust.Id;
-          repCustCd = useCust.Rep_Cust_Cd__c != null ? useCust.Rep_Cust_Cd__c : null;
+          repCustCd = useCust.Rep_Cust_Cd__c != null
+            ? useCust.Rep_Cust_Cd__c
+            : null;
         }
         Id soAdminId = mExistingUsers.get(dto.SoAdmin);
-        Id saleDutyId = dto.SaleDuty != null ? mExistingUsers.get(dto.SaleDuty) : null;
-        Id collectDutyId = dto.CollectDuty != null ? mExistingUsers.get(dto.CollectDuty) : null;
+        Id saleDutyId = dto.SaleDuty != null
+          ? mExistingUsers.get(dto.SaleDuty)
+          : null;
+        Id collectDutyId = dto.CollectDuty != null
+          ? mExistingUsers.get(dto.CollectDuty)
+          : null;
         Id projectId = mExistingProject.get(dto.ProjectCd);
         Id opptyId = mExistingOppty.get(dto.OpptyNo);
         Id orderId = mExistingOrder.get(dto.SoNo);
         Id caseId = mExistingCase.get(dto.RepairReqNo);
         Id productId = mExistingItem.get(dto.ItemCd);
-        Id sealListId = mExistingSeal.get(dto.EquipItemCd + dto.DwgNo + repCustCd);
-        String pk = dto.CRMSoProdID + '_' + dto.SoNo + '_' + String.valueOf(dto.SoSeq) + '_' + String.valueOf(dto.Rev);
+        Id sealListId = mExistingSeal.get(
+          dto.EquipItemCd + dto.DwgNo + repCustCd
+        );
+        String pk =
+          dto.CRMSoProdID +
+          '_' +
+          dto.SoNo +
+          '_' +
+          String.valueOf(dto.SoSeq) +
+          '_' +
+          String.valueOf(dto.Rev);
 
         /* Validation */
         if (
           (dto.NoOppty != 'Y' &&
-          ((String.isEmpty(dto.CRMOpptyID) && String.isEmpty(dto.OpptyNo)) || (String.isEmpty(dto.CRMOpptyID) && String.isNotEmpty(dto.OpptyNo) && String.isEmpty(opptyId)))) ||
+          ((String.isEmpty(dto.CRMOpptyID) && String.isEmpty(dto.OpptyNo)) ||
+          (String.isEmpty(dto.CRMOpptyID) &&
+          String.isNotEmpty(dto.OpptyNo) &&
+          String.isEmpty(opptyId)))) ||
           (String.isNotEmpty(dto.SoldCust) && soldCust == null) ||
           (String.isNotEmpty(dto.MidCust) && midCust == null) ||
           (String.isNotEmpty(dto.UseCust) && useCust == null) ||
@@ -299,24 +369,58 @@ global with sharing class Ctr_UpdateOrderProduct {
           fail.errors = new List<String>();
           if (dto.NoOppty != 'Y') {
             if (String.isEmpty(dto.CRMOpptyID) && String.isEmpty(dto.OpptyNo))
-              fail.errors.add('Required Field: Both CRMOpptyID and OpptyNo are Not Null');
-            if (String.isEmpty(dto.CRMOpptyID) && String.isNotEmpty(dto.OpptyNo) && String.isEmpty(opptyId))
-              fail.errors.add('Foreign key external ID: ' + dto.OpptyNo + ' not found for field Opportunity_No__c(OpptyNo) in entity Opportunity');
+              fail.errors.add(
+                'Required Field: Both CRMOpptyID and OpptyNo are Not Null'
+              );
+            if (
+              String.isEmpty(dto.CRMOpptyID) &&
+              String.isNotEmpty(dto.OpptyNo) &&
+              String.isEmpty(opptyId)
+            )
+              fail.errors.add(
+                'Foreign key external ID: ' +
+                  dto.OpptyNo +
+                  ' not found for field Opportunity_No__c(OpptyNo) in entity Opportunity'
+              );
           }
           if (String.isEmpty(dto.CoCd))
             fail.errors.add('Required Field: CoCd is Not Null');
           if (String.isNotEmpty(dto.SoldCust) && soldCust == null)
-            fail.errors.add('Foreign key external ID: ' + dto.SoldCust + ' not found for field Cust_Cd__c(SoldCust) in entity Account');
+            fail.errors.add(
+              'Foreign key external ID: ' +
+                dto.SoldCust +
+                ' not found for field Cust_Cd__c(SoldCust) in entity Account'
+            );
           if (String.isNotEmpty(dto.MidCust) && midCust == null)
-            fail.errors.add('Foreign key external ID: ' + dto.MidCust + ' not found for field Cust_Cd__c(MidCust) in entity Account');
+            fail.errors.add(
+              'Foreign key external ID: ' +
+                dto.MidCust +
+                ' not found for field Cust_Cd__c(MidCust) in entity Account'
+            );
           if (String.isNotEmpty(dto.UseCust) && useCust == null)
-            fail.errors.add('Foreign key external ID: ' + dto.UseCust + ' not found for field Cust_Cd__c(UseCust) in entity Account');
+            fail.errors.add(
+              'Foreign key external ID: ' +
+                dto.UseCust +
+                ' not found for field Cust_Cd__c(UseCust) in entity Account'
+            );
           if (String.isNotEmpty(dto.SoAdmin) && String.isEmpty(soAdminId))
-            fail.errors.add('Foreign key external ID: ' + dto.SoAdmin + ' not found for field Emp_No__c(SoAdmin) in entity User');
+            fail.errors.add(
+              'Foreign key external ID: ' +
+                dto.SoAdmin +
+                ' not found for field Emp_No__c(SoAdmin) in entity User'
+            );
           if (String.isNotEmpty(dto.SaleDuty) && String.isEmpty(saleDutyId))
-            fail.errors.add('Foreign key external ID: ' + dto.SaleDuty + ' not found for field Emp_No__c(SaleDuty) in entity User');
+            fail.errors.add(
+              'Foreign key external ID: ' +
+                dto.SaleDuty +
+                ' not found for field Emp_No__c(SaleDuty) in entity User'
+            );
           if (String.isNotEmpty(dto.ProjectCd) && String.isEmpty(projectId))
-            fail.errors.add('Foreign key external ID: ' + dto.ProjectCd + ' not found for field Project_No__c(ProjectCd) in entity Project__c');
+            fail.errors.add(
+              'Foreign key external ID: ' +
+                dto.ProjectCd +
+                ' not found for field Project_No__c(ProjectCd) in entity Project__c'
+            );
           if (dto.SoNo == null)
             fail.errors.add('Required Field: SoNo is Not Null');
           if (String.isEmpty(dto.SoType))
@@ -351,7 +455,9 @@ global with sharing class Ctr_UpdateOrderProduct {
         if (dto.NoOppty != 'Y') {
           if (String.isNotEmpty(dto.CRMOpptyID)) {
             op.Opportunity__c = dto.CRMOpptyID;
-          } else if (String.isEmpty(dto.CRMOpptyID) && String.isNotEmpty(dto.OpptyNo)) {
+          } else if (
+            String.isEmpty(dto.CRMOpptyID) && String.isNotEmpty(dto.OpptyNo)
+          ) {
             op.Opportunity__c = opptyId;
           }
         }
@@ -364,7 +470,7 @@ global with sharing class Ctr_UpdateOrderProduct {
         if (String.isNotEmpty(dto.CRMSoProdID)) {
           op.Id = dto.CRMSoProdID;
         }
-        
+
         op.So_No__c = dto.SoNo;
         op.So_Seq__c = dto.SoSeq;
         op.So_Type__c = dto.SoType;
@@ -460,14 +566,24 @@ global with sharing class Ctr_UpdateOrderProduct {
 
       /* 수주항목 Upsert */
       if (!liUpsertOrderProducts.isEmpty()) {
-        List<Database.UpsertResult> liUpsertResult = Database.upsert(liUpsertOrderProducts, false);
+        List<Database.UpsertResult> liUpsertResult = Database.upsert(
+          liUpsertOrderProducts,
+          false
+        );
         addResults(liUpsertResult, liSalesOrders, response.results);
       }
 
       /* 수주항목 Delete */
       if (!liDeleteOrderProducts.isEmpty()) {
-        List<Database.DeleteResult> liDeleteResult = Database.delete(liDeleteOrderProducts, false);
-        addDeleteResults(liDeleteResult, liDeleteOrderProducts, response.results);
+        List<Database.DeleteResult> liDeleteResult = Database.delete(
+          liDeleteOrderProducts,
+          false
+        );
+        addDeleteResults(
+          liDeleteResult,
+          liDeleteOrderProducts,
+          response.results
+        );
       }
 
       /* Response Result Count */
@@ -527,7 +643,11 @@ global with sharing class Ctr_UpdateOrderProduct {
     }
   }
 
-  private static void addResults(List<Database.UpsertResult> results, List<SalesOrderDTO> dtos, List<ResultDetail> responseList) {
+  private static void addResults(
+    List<Database.UpsertResult> results,
+    List<SalesOrderDTO> dtos,
+    List<ResultDetail> responseList
+  ) {
     for (Integer i = 0; i < results.size(); i++) {
       Database.UpsertResult res = results[i];
       ResultDetail rd = new ResultDetail();
@@ -551,7 +671,11 @@ global with sharing class Ctr_UpdateOrderProduct {
     }
   }
 
-  private static void addDeleteResults(List<Database.DeleteResult> results, List<OrderProduct__c> records, List<ResultDetail> responseList) {
+  private static void addDeleteResults(
+    List<Database.DeleteResult> results,
+    List<OrderProduct__c> records,
+    List<ResultDetail> responseList
+  ) {
     for (Integer i = 0; i < results.size(); i++) {
       Database.DeleteResult res = results[i];
       ResultDetail rd = new ResultDetail();

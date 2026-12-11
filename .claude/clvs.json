@@ -45,7 +45,7 @@
     "commitPattern": ""
   },
   "training": {
-    "org": "fksm-harness-uat",
+    "org": "fksm-harness-dev",
     "baseUrl": "https://fksm--partial.sandbox.lightning.force.com",
     "viewport": [1600, 900]
   },

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>65.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
@@ -15,7 +15,8 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>ActionItem.Related_Record_Id__c</assignToReference>
+            <assignToReference
+      >ActionItem.Related_Record_Id__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>GetEventRecord.Id</elementReference>
@@ -56,11 +57,13 @@
     <customProperties>
         <name>ScreenProgressIndicator</name>
         <value>
-            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
+            <stringValue
+      >{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
         </value>
     </customProperties>
     <environments>Default</environments>
-    <interviewLabel>Action Item Create Screen Flow(Event) {!$Flow.CurrentDateTime}</interviewLabel>
+    <interviewLabel
+  >Action Item Create Screen Flow(Event) {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Action Item Create Screen Flow(Event)</label>
     <processMetadataValues>
         <name>BuilderType</name>
@@ -96,7 +99,8 @@
         <label>GetEventRecord</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Action_Item_Create_Screen</targetReference>
         </connector>
@@ -158,7 +162,8 @@
                     <inputParameters>
                         <name>recordId</name>
                         <value>
-                            <elementReference>GetEventRecord.OwnerId</elementReference>
+                            <elementReference
+              >GetEventRecord.OwnerId</elementReference>
                         </value>
                     </inputParameters>
                     <inputParameters>
@@ -173,7 +178,8 @@
                             <booleanValue>true</booleanValue>
                         </value>
                     </inputParameters>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <inputsOnNextNavToAssocScrn
+          >UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                     <styleProperties>
@@ -200,11 +206,13 @@
                     <name>EventSubject</name>
                     <dataType>String</dataType>
                     <defaultValue>
-                        <elementReference>GetEventRecord.Subject</elementReference>
+                        <elementReference
+            >GetEventRecord.Subject</elementReference>
                     </defaultValue>
                     <fieldText>이벤트 제목</fieldText>
                     <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <inputsOnNextNavToAssocScrn
+          >UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isDisabled>
                         <booleanValue>true</booleanValue>
                     </isDisabled>
@@ -237,7 +245,8 @@
                     </defaultValue>
                     <fieldText>기한</fieldText>
                     <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <inputsOnNextNavToAssocScrn
+          >UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <styleProperties>
                         <verticalAlignment>
@@ -271,7 +280,8 @@
             <name>Request</name>
             <fieldText>요청업무</fieldText>
             <fieldType>LargeTextArea</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <inputsOnNextNavToAssocScrn
+      >UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <styleProperties>
                 <verticalAlignment>
@@ -296,7 +306,8 @@
         <allowPause>false</allowPause>
         <fields>
             <name>Text_Finish</name>
-            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;Action Item이 생성되었습니다.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;🔗&lt;a href=&quot;/{!ActionItem.Id}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;생성된 레코드 열기&lt;/a&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText
+      >&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;Action Item이 생성되었습니다.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;🔗&lt;a href=&quot;/{!ActionItem.Id}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;생성된 레코드 열기&lt;/a&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <styleProperties>
                 <verticalAlignment>

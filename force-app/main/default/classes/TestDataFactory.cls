@@ -164,9 +164,19 @@ public with sharing class TestDataFactory {
     // ***** Create PricebookEntry */
     // 트리거/자동화로 이미 생성된 Entry가 있을 수 있으므로 먼저 조회 후, 없는 것만 insert
     Set<Id> productIdSet = new Set<Id>();
-    for (Product2 p : liProducts) { productIdSet.add(p.Id); }
+    for (Product2 p : liProducts) {
+      productIdSet.add(p.Id);
+    }
     Map<Id, PricebookEntry> pbeByProductId = new Map<Id, PricebookEntry>();
-    for (PricebookEntry pbe : [SELECT Id, UnitPrice, Product2Id FROM PricebookEntry WHERE Pricebook2Id = :PRICEBOOKID AND Product2Id IN :productIdSet AND CurrencyIsoCode = 'KRW' AND IsActive = TRUE]) {
+    for (PricebookEntry pbe : [
+      SELECT Id, UnitPrice, Product2Id
+      FROM PricebookEntry
+      WHERE
+        Pricebook2Id = :PRICEBOOKID
+        AND Product2Id IN :productIdSet
+        AND CurrencyIsoCode = 'KRW'
+        AND IsActive = TRUE
+    ]) {
       pbeByProductId.put(pbe.Product2Id, pbe);
     }
     List<PricebookEntry> newPbes = new List<PricebookEntry>();
@@ -183,10 +193,14 @@ public with sharing class TestDataFactory {
     }
     if (!newPbes.isEmpty()) {
       insert newPbes;
-      for (PricebookEntry pe : newPbes) { pbeByProductId.put(pe.Product2Id, pe); }
+      for (PricebookEntry pe : newPbes) {
+        pbeByProductId.put(pe.Product2Id, pe);
+      }
     }
     List<PricebookEntry> liPricebookEntries = new List<PricebookEntry>();
-    for (Product2 p : liProducts) { liPricebookEntries.add(pbeByProductId.get(p.Id)); }
+    for (Product2 p : liProducts) {
+      liPricebookEntries.add(pbeByProductId.get(p.Id));
+    }
 
     // ***** Create Opportunity */
     // Opportunity
@@ -198,7 +212,9 @@ public with sharing class TestDataFactory {
       o.Pricebook2Id = PRICEBOOKID;
       o.Name = '[Test] Opportunity' + i;
       o.StageName = Math.mod(i, 2) == 0 ? 'Prospecting' : 'Closed Won';
-      o.CloseDate = Math.mod(i, 2) == 0 ? Date.valueOf('2000-01-01') : Date.today();
+      o.CloseDate = Math.mod(i, 2) == 0
+        ? Date.valueOf('2000-01-01')
+        : Date.today();
       o.Type = '일반';
       liOpportunities.add(o);
     }
@@ -488,9 +504,19 @@ public with sharing class TestDataFactory {
 
     // Pricebook
     Set<Id> productIdSet = new Set<Id>();
-    for (Product2 p : liProducts) { productIdSet.add(p.Id); }
+    for (Product2 p : liProducts) {
+      productIdSet.add(p.Id);
+    }
     Map<Id, PricebookEntry> pbeByProductId = new Map<Id, PricebookEntry>();
-    for (PricebookEntry pbe : [SELECT Id, UnitPrice, Product2Id FROM PricebookEntry WHERE Pricebook2Id = :PRICEBOOKID AND Product2Id IN :productIdSet AND CurrencyIsoCode = 'KRW' AND IsActive = TRUE]) {
+    for (PricebookEntry pbe : [
+      SELECT Id, UnitPrice, Product2Id
+      FROM PricebookEntry
+      WHERE
+        Pricebook2Id = :PRICEBOOKID
+        AND Product2Id IN :productIdSet
+        AND CurrencyIsoCode = 'KRW'
+        AND IsActive = TRUE
+    ]) {
       pbeByProductId.put(pbe.Product2Id, pbe);
     }
     List<PricebookEntry> newPbes = new List<PricebookEntry>();
@@ -507,10 +533,14 @@ public with sharing class TestDataFactory {
     }
     if (!newPbes.isEmpty()) {
       insert newPbes;
-      for (PricebookEntry pe : newPbes) { pbeByProductId.put(pe.Product2Id, pe); }
+      for (PricebookEntry pe : newPbes) {
+        pbeByProductId.put(pe.Product2Id, pe);
+      }
     }
     List<PricebookEntry> liPricebookEntries = new List<PricebookEntry>();
-    for (Product2 p : liProducts) { liPricebookEntries.add(pbeByProductId.get(p.Id)); }
+    for (Product2 p : liProducts) {
+      liPricebookEntries.add(pbeByProductId.get(p.Id));
+    }
 
     // Opportunity
     List<Account> liAccounts = [SELECT Id FROM Account];
@@ -523,7 +553,9 @@ public with sharing class TestDataFactory {
       o.Pricebook2Id = PRICEBOOKID;
       o.Name = '[Test] Opportunity' + i;
       o.StageName = Math.mod(i, 2) == 0 ? '검토' : '예산견적';
-      o.CloseDate = Math.mod(i, 2) == 0 ? Date.valueOf('2000-01-01') : Date.today();
+      o.CloseDate = Math.mod(i, 2) == 0
+        ? Date.valueOf('2000-01-01')
+        : Date.today();
       o.Type = '일반';
       liOpportunities.add(o);
     }
@@ -640,7 +672,12 @@ public with sharing class TestDataFactory {
       liPricebookEntries.add(pe);
     }
     insert liPricebookEntries; */
-    liPricebookEntries = [SELECT Id, UnitPrice, Product2Id, IsActive FROM PricebookEntry WHERE CurrencyIsoCode = 'KRW' LIMIT 1];
+    liPricebookEntries = [
+      SELECT Id, UnitPrice, Product2Id, IsActive
+      FROM PricebookEntry
+      WHERE CurrencyIsoCode = 'KRW'
+      LIMIT 1
+    ];
 
     List<Account> liAccounts = [
       SELECT Id, (SELECT Id FROM Opportunities), (SELECT Id FROM Contracts)
@@ -677,7 +714,10 @@ public with sharing class TestDataFactory {
 
   //^ 08. Create Asset
   public static void createAssets() {
-    List<Account> liAccounts = [SELECT Id, (SELECT Id FROM Contacts) FROM Account];
+    List<Account> liAccounts = [
+      SELECT Id, (SELECT Id FROM Contacts)
+      FROM Account
+    ];
     List<Product2> liProducts = [SELECT Id FROM Product2];
     List<Asset> liAssets = new List<Asset>();
     for (Integer i = 0; i < liAccounts.size(); i++) {
@@ -700,7 +740,10 @@ public with sharing class TestDataFactory {
 
   //^ 09. Create Case
   public static void createCases() {
-    List<Account> liAccounts = [SELECT Id, (SELECT Id FROM Contacts) FROM Account];
+    List<Account> liAccounts = [
+      SELECT Id, (SELECT Id FROM Contacts)
+      FROM Account
+    ];
     List<Case> liCases = new List<Case>();
     for (Integer i = 0; i < liAccounts.size(); i++) {
       Case c = new Case();
@@ -774,5 +817,43 @@ public with sharing class TestDataFactory {
       }
     }
     insert liCampaignMember;
+  }
+
+  //^ 13. Create Test User By Profile (REQ-INT-001)
+  // 지정한 Profile 의 테스트 사용자 1명을 만들어 반환한다. 권한 시나리오(System.runAs)용
+  public static User createUserByProfile(
+    String profileName,
+    String usernamePrefix
+  ) {
+    List<Profile> profiles = [
+      SELECT Id
+      FROM Profile
+      WHERE Name = :profileName
+      LIMIT 1
+    ];
+    if (profiles.isEmpty()) {
+      throw new IllegalArgumentException(
+        '테스트 사용자 생성 실패 — Profile 없음: ' + profileName
+      );
+    }
+    User u = new User();
+    u.FirstName = 'Test';
+    u.LastName = usernamePrefix;
+    u.Email = usernamePrefix + '@testclvs.co.kr';
+    // Username 은 전체 Salesforce 에서 고유해야 하므로 Org Id 를 붙인다
+    u.Username =
+      usernamePrefix +
+      '.' +
+      UserInfo.getOrganizationId() +
+      '@testclvs.co.kr';
+    u.EmailEncodingKey = 'ks_c_5601-1987';
+    u.Alias = usernamePrefix.left(8);
+    u.TimeZoneSidKey = 'Asia/Seoul';
+    u.LocaleSidKey = 'ko';
+    u.LanguageLocaleKey = 'ko';
+    u.ProfileId = profiles[0].Id;
+    u.IsActive = true;
+    insert u;
+    return u;
   }
 }

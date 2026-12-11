@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>GTEC_Final_Quotation_Receipt_Date__c</fullName>
     <label>GTEC견적 최종접수일자</label>

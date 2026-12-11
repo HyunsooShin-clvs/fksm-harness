@@ -1,8 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Case_AS_Change_Status_After</fullName>
     <active>true</active>
-    <description>A/S 유형은 접수 단계에서 이후 단계(분석, 협의, 완료)로 임의로 변경 불가하다.</description>
+    <description
+  >A/S 유형은 접수 단계에서 이후 단계(분석, 협의, 완료)로 임의로 변경 불가하다.</description>
     <errorConditionFormula>AND(
     NOT(OR(
     $Profile.Name = &quot;Minimum Access - API Only Integrations&quot;,

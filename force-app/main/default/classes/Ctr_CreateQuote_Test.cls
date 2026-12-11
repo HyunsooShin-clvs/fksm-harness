@@ -44,7 +44,11 @@ public with sharing class Ctr_CreateQuote_Test {
     Test.startTest();
 
     // 테스트 데이터 준비
-    List<Opportunity> opportunities = [SELECT Id, OwnerId, AccountId FROM Opportunity LIMIT 1];
+    List<Opportunity> opportunities = [
+      SELECT Id, OwnerId, AccountId
+      FROM Opportunity
+      LIMIT 1
+    ];
     List<Account> accounts = [SELECT Id, Name FROM Account LIMIT 4];
     List<Package__c> packages = [SELECT Id FROM Package__c LIMIT 1];
     List<Project__c> projects = [SELECT Id FROM Project__c LIMIT 1];
@@ -70,10 +74,22 @@ public with sharing class Ctr_CreateQuote_Test {
     quoteData.put('project', projectId);
     quoteData.put('package', packageId);
     quoteData.put('accountContactOwner', contactId);
-    quoteData.put('quoteReceivedDate', DateTime.now().format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('requestedDueDate', DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('adjustedDueDate', DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('specificationSubmissionDate', DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss'));
+    quoteData.put(
+      'quoteReceivedDate',
+      DateTime.now().format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'requestedDueDate',
+      DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'adjustedDueDate',
+      DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'specificationSubmissionDate',
+      DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss')
+    );
     quoteData.put('equipmentType', '201');
     quoteData.put('requestType', '1');
     quoteData.put('quoteProgressStatus', '진행중');
@@ -111,7 +127,11 @@ public with sharing class Ctr_CreateQuote_Test {
   static void testSaveQuoteLineItems() {
     Test.startTest();
 
-    List<Opportunity> opportunities = [SELECT Id, OwnerId, AccountId FROM Opportunity LIMIT 1];
+    List<Opportunity> opportunities = [
+      SELECT Id, OwnerId, AccountId
+      FROM Opportunity
+      LIMIT 1
+    ];
     List<Account> accounts = [SELECT Id, Name FROM Account LIMIT 4];
     List<Package__c> packages = [SELECT Id FROM Package__c LIMIT 1];
     List<Project__c> projects = [SELECT Id FROM Project__c LIMIT 1];
@@ -148,10 +168,22 @@ public with sharing class Ctr_CreateQuote_Test {
     quoteData.put('project', projectId);
     quoteData.put('package', packageId);
     quoteData.put('accountContactOwner', contactId);
-    quoteData.put('quoteReceivedDate', DateTime.now().format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('requestedDueDate', DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('adjustedDueDate', DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('specificationSubmissionDate', DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss'));
+    quoteData.put(
+      'quoteReceivedDate',
+      DateTime.now().format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'requestedDueDate',
+      DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'adjustedDueDate',
+      DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'specificationSubmissionDate',
+      DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss')
+    );
     quoteData.put('equipmentType', '201');
     quoteData.put('requestType', '1');
     quoteData.put('quoteProgressStatus', '진행중');
@@ -169,9 +201,16 @@ public with sharing class Ctr_CreateQuote_Test {
     String quoteId = Ctr_CreateQuote.createQuote(quoteData);
 
     // PricebookEntry 조회
-    List<PricebookEntry> pricebookEntries = [SELECT Id, Product2Id, CurrencyIsoCode FROM PricebookEntry WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE LIMIT 2];
+    List<PricebookEntry> pricebookEntries = [
+      SELECT Id, Product2Id, CurrencyIsoCode
+      FROM PricebookEntry
+      WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE
+      LIMIT 2
+    ];
     Id pricebookEntryId1 = pricebookEntries[0].Id;
-    Id pricebookEntryId2 = pricebookEntries.size() > 1 ? pricebookEntries[1].Id : pricebookEntries[0].Id;
+    Id pricebookEntryId2 = pricebookEntries.size() > 1
+      ? pricebookEntries[1].Id
+      : pricebookEntries[0].Id;
 
     // 생성할 견적 행아이템 데이터 준비
     List<Object> itemsToCreate = new List<Object>();
@@ -233,7 +272,15 @@ public with sharing class Ctr_CreateQuote_Test {
     itemsToCreate.add(item2);
 
     // saveQuoteLineItems 메서드 호출 (생성만)
-    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(quoteId, itemsToCreate, null, null, '0.06', 'KRW', '2025-01-01');
+    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      itemsToCreate,
+      null,
+      null,
+      '0.06',
+      'KRW',
+      '2025-01-01'
+    );
 
     Test.stopTest();
   }
@@ -243,7 +290,11 @@ public with sharing class Ctr_CreateQuote_Test {
     Test.startTest();
 
     // 견적 생성
-    List<Opportunity> opportunities = [SELECT Id, OwnerId, AccountId FROM Opportunity LIMIT 1];
+    List<Opportunity> opportunities = [
+      SELECT Id, OwnerId, AccountId
+      FROM Opportunity
+      LIMIT 1
+    ];
     List<Account> accounts = [SELECT Id, Name FROM Account LIMIT 4];
     List<Package__c> packages = [SELECT Id FROM Package__c LIMIT 1];
     List<Project__c> projects = [SELECT Id FROM Project__c LIMIT 1];
@@ -268,10 +319,22 @@ public with sharing class Ctr_CreateQuote_Test {
     quoteData.put('project', projectId);
     quoteData.put('package', packageId);
     quoteData.put('accountContactOwner', contactId);
-    quoteData.put('quoteReceivedDate', DateTime.now().format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('requestedDueDate', DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('adjustedDueDate', DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('specificationSubmissionDate', DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss'));
+    quoteData.put(
+      'quoteReceivedDate',
+      DateTime.now().format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'requestedDueDate',
+      DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'adjustedDueDate',
+      DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'specificationSubmissionDate',
+      DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss')
+    );
     quoteData.put('equipmentType', '201');
     quoteData.put('requestType', '1');
     quoteData.put('quoteProgressStatus', '진행중');
@@ -289,7 +352,12 @@ public with sharing class Ctr_CreateQuote_Test {
     String quoteId = Ctr_CreateQuote.createQuote(quoteData);
 
     // PricebookEntry 조회
-    List<PricebookEntry> pricebookEntries = [SELECT Id, Product2Id FROM PricebookEntry WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE LIMIT 1];
+    List<PricebookEntry> pricebookEntries = [
+      SELECT Id, Product2Id
+      FROM PricebookEntry
+      WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE
+      LIMIT 1
+    ];
     Id pricebookEntryId = pricebookEntries[0].Id;
 
     // 먼저 견적 행아이템 생성
@@ -306,10 +374,22 @@ public with sharing class Ctr_CreateQuote_Test {
     item1.put('productCategory', pricebookEntryId);
     itemsToCreate.add(item1);
 
-    Ctr_CreateQuote.saveQuoteLineItems(quoteId, itemsToCreate, null, null, '0.06', 'KRW', '2025-01-01');
+    Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      itemsToCreate,
+      null,
+      null,
+      '0.06',
+      'KRW',
+      '2025-01-01'
+    );
 
     // 생성된 견적 행아이템 조회
-    List<QuoteLineItem> createdItems = [SELECT Id FROM QuoteLineItem WHERE QuoteId = :quoteId];
+    List<QuoteLineItem> createdItems = [
+      SELECT Id
+      FROM QuoteLineItem
+      WHERE QuoteId = :quoteId
+    ];
     String itemId = createdItems[0].Id;
 
     // 업데이트할 견적 행아이템 데이터 준비
@@ -346,7 +426,15 @@ public with sharing class Ctr_CreateQuote_Test {
     itemsToUpdate.add(updateItem);
 
     // saveQuoteLineItems 메서드 호출 (업데이트만)
-    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(quoteId, null, itemsToUpdate, null, '0.06', 'KRW', '2025-01-01');
+    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      null,
+      itemsToUpdate,
+      null,
+      '0.06',
+      'KRW',
+      '2025-01-01'
+    );
 
     Test.stopTest();
   }
@@ -356,7 +444,11 @@ public with sharing class Ctr_CreateQuote_Test {
     Test.startTest();
 
     // 견적 생성
-    List<Opportunity> opportunities = [SELECT Id, OwnerId, AccountId FROM Opportunity LIMIT 1];
+    List<Opportunity> opportunities = [
+      SELECT Id, OwnerId, AccountId
+      FROM Opportunity
+      LIMIT 1
+    ];
     List<Account> accounts = [SELECT Id, Name FROM Account LIMIT 4];
     List<Package__c> packages = [SELECT Id FROM Package__c LIMIT 1];
     List<Project__c> projects = [SELECT Id FROM Project__c LIMIT 1];
@@ -381,10 +473,22 @@ public with sharing class Ctr_CreateQuote_Test {
     quoteData.put('project', projectId);
     quoteData.put('package', packageId);
     quoteData.put('accountContactOwner', contactId);
-    quoteData.put('quoteReceivedDate', DateTime.now().format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('requestedDueDate', DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('adjustedDueDate', DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('specificationSubmissionDate', DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss'));
+    quoteData.put(
+      'quoteReceivedDate',
+      DateTime.now().format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'requestedDueDate',
+      DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'adjustedDueDate',
+      DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'specificationSubmissionDate',
+      DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss')
+    );
     quoteData.put('equipmentType', '201');
     quoteData.put('requestType', '1');
     quoteData.put('quoteProgressStatus', '진행중');
@@ -402,7 +506,12 @@ public with sharing class Ctr_CreateQuote_Test {
     String quoteId = Ctr_CreateQuote.createQuote(quoteData);
 
     // PricebookEntry 조회
-    List<PricebookEntry> pricebookEntries = [SELECT Id, Product2Id FROM PricebookEntry WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE LIMIT 1];
+    List<PricebookEntry> pricebookEntries = [
+      SELECT Id, Product2Id
+      FROM PricebookEntry
+      WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE
+      LIMIT 1
+    ];
     Id pricebookEntryId = pricebookEntries[0].Id;
 
     // 먼저 견적 행아이템 생성
@@ -419,17 +528,37 @@ public with sharing class Ctr_CreateQuote_Test {
     item1.put('productCategory', pricebookEntryId);
     itemsToCreate.add(item1);
 
-    Ctr_CreateQuote.saveQuoteLineItems(quoteId, itemsToCreate, null, null, '0.06', 'KRW', '2025-01-01');
+    Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      itemsToCreate,
+      null,
+      null,
+      '0.06',
+      'KRW',
+      '2025-01-01'
+    );
 
     // 생성된 견적 행아이템 조회
-    List<QuoteLineItem> createdItems = [SELECT Id FROM QuoteLineItem WHERE QuoteId = :quoteId];
+    List<QuoteLineItem> createdItems = [
+      SELECT Id
+      FROM QuoteLineItem
+      WHERE QuoteId = :quoteId
+    ];
     List<String> itemsToDelete = new List<String>();
     for (QuoteLineItem item : createdItems) {
       itemsToDelete.add(item.Id);
     }
 
     // saveQuoteLineItems 메서드 호출 (삭제만)
-    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(quoteId, null, null, itemsToDelete, '0.06', 'KRW', '2025-01-01');
+    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      null,
+      null,
+      itemsToDelete,
+      '0.06',
+      'KRW',
+      '2025-01-01'
+    );
 
     Test.stopTest();
   }
@@ -439,7 +568,11 @@ public with sharing class Ctr_CreateQuote_Test {
     Test.startTest();
 
     // 견적 생성
-    List<Opportunity> opportunities = [SELECT Id, OwnerId, AccountId FROM Opportunity LIMIT 1];
+    List<Opportunity> opportunities = [
+      SELECT Id, OwnerId, AccountId
+      FROM Opportunity
+      LIMIT 1
+    ];
     List<Account> accounts = [SELECT Id, Name FROM Account LIMIT 4];
     List<Package__c> packages = [SELECT Id FROM Package__c LIMIT 1];
     List<Project__c> projects = [SELECT Id FROM Project__c LIMIT 1];
@@ -464,10 +597,22 @@ public with sharing class Ctr_CreateQuote_Test {
     quoteData.put('project', projectId);
     quoteData.put('package', packageId);
     quoteData.put('accountContactOwner', contactId);
-    quoteData.put('quoteReceivedDate', DateTime.now().format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('requestedDueDate', DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('adjustedDueDate', DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('specificationSubmissionDate', DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss'));
+    quoteData.put(
+      'quoteReceivedDate',
+      DateTime.now().format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'requestedDueDate',
+      DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'adjustedDueDate',
+      DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'specificationSubmissionDate',
+      DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss')
+    );
     quoteData.put('equipmentType', '201');
     quoteData.put('requestType', '1');
     quoteData.put('quoteProgressStatus', '진행중');
@@ -485,10 +630,19 @@ public with sharing class Ctr_CreateQuote_Test {
     String quoteId = Ctr_CreateQuote.createQuote(quoteData);
 
     // PricebookEntry 조회
-    List<PricebookEntry> pricebookEntries = [SELECT Id, Product2Id FROM PricebookEntry WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE LIMIT 3];
+    List<PricebookEntry> pricebookEntries = [
+      SELECT Id, Product2Id
+      FROM PricebookEntry
+      WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE
+      LIMIT 3
+    ];
     Id pricebookEntryId1 = pricebookEntries[0].Id;
-    Id pricebookEntryId2 = pricebookEntries.size() > 1 ? pricebookEntries[1].Id : pricebookEntries[0].Id;
-    Id pricebookEntryId3 = pricebookEntries.size() > 2 ? pricebookEntries[2].Id : pricebookEntries[0].Id;
+    Id pricebookEntryId2 = pricebookEntries.size() > 1
+      ? pricebookEntries[1].Id
+      : pricebookEntries[0].Id;
+    Id pricebookEntryId3 = pricebookEntries.size() > 2
+      ? pricebookEntries[2].Id
+      : pricebookEntries[0].Id;
 
     // 먼저 견적 행아이템 생성
     List<Object> initialItems = new List<Object>();
@@ -516,10 +670,22 @@ public with sharing class Ctr_CreateQuote_Test {
     item2.put('productCategory', pricebookEntryId2);
     initialItems.add(item2);
 
-    Ctr_CreateQuote.saveQuoteLineItems(quoteId, initialItems, null, null, '0.06', 'KRW', '2025-01-01');
+    Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      initialItems,
+      null,
+      null,
+      '0.06',
+      'KRW',
+      '2025-01-01'
+    );
 
     // 생성된 견적 행아이템 조회
-    List<QuoteLineItem> createdItems = [SELECT Id FROM QuoteLineItem WHERE QuoteId = :quoteId];
+    List<QuoteLineItem> createdItems = [
+      SELECT Id
+      FROM QuoteLineItem
+      WHERE QuoteId = :quoteId
+    ];
     String itemToUpdateId = createdItems[0].Id;
     String itemToDeleteId = createdItems[1].Id;
 
@@ -554,7 +720,15 @@ public with sharing class Ctr_CreateQuote_Test {
     itemsToDelete.add(itemToDeleteId);
 
     // saveQuoteLineItems 메서드 호출 (모든 작업)
-    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(quoteId, itemsToCreate, itemsToUpdate, itemsToDelete, '0.06', 'KRW', '2025-01-01');
+    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      itemsToCreate,
+      itemsToUpdate,
+      itemsToDelete,
+      '0.06',
+      'KRW',
+      '2025-01-01'
+    );
 
     Test.stopTest();
   }
@@ -564,7 +738,11 @@ public with sharing class Ctr_CreateQuote_Test {
     Test.startTest();
 
     // 견적 생성
-    List<Opportunity> opportunities = [SELECT Id, OwnerId, AccountId FROM Opportunity LIMIT 1];
+    List<Opportunity> opportunities = [
+      SELECT Id, OwnerId, AccountId
+      FROM Opportunity
+      LIMIT 1
+    ];
     List<Account> accounts = [SELECT Id, Name FROM Account LIMIT 4];
     List<Package__c> packages = [SELECT Id FROM Package__c LIMIT 1];
     List<Project__c> projects = [SELECT Id FROM Project__c LIMIT 1];
@@ -589,10 +767,22 @@ public with sharing class Ctr_CreateQuote_Test {
     quoteData.put('project', projectId);
     quoteData.put('package', packageId);
     quoteData.put('accountContactOwner', contactId);
-    quoteData.put('quoteReceivedDate', DateTime.now().format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('requestedDueDate', DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('adjustedDueDate', DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('specificationSubmissionDate', DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss'));
+    quoteData.put(
+      'quoteReceivedDate',
+      DateTime.now().format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'requestedDueDate',
+      DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'adjustedDueDate',
+      DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'specificationSubmissionDate',
+      DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss')
+    );
     quoteData.put('equipmentType', '201');
     quoteData.put('requestType', '1');
     quoteData.put('quoteProgressStatus', '진행중');
@@ -610,7 +800,15 @@ public with sharing class Ctr_CreateQuote_Test {
     String quoteId = Ctr_CreateQuote.createQuote(quoteData);
 
     // saveQuoteLineItems 메서드 호출 (빈 리스트들)
-    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(quoteId, new List<Object>(), new List<Object>(), new List<String>(), '0.06', 'KRW', '2025-01-01');
+    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      new List<Object>(),
+      new List<Object>(),
+      new List<String>(),
+      '0.06',
+      'KRW',
+      '2025-01-01'
+    );
 
     Test.stopTest();
   }
@@ -620,7 +818,11 @@ public with sharing class Ctr_CreateQuote_Test {
     Test.startTest();
 
     // 견적 생성
-    List<Opportunity> opportunities = [SELECT Id, OwnerId, AccountId FROM Opportunity LIMIT 1];
+    List<Opportunity> opportunities = [
+      SELECT Id, OwnerId, AccountId
+      FROM Opportunity
+      LIMIT 1
+    ];
     List<Account> accounts = [SELECT Id, Name FROM Account LIMIT 4];
     List<Package__c> packages = [SELECT Id FROM Package__c LIMIT 1];
     List<Project__c> projects = [SELECT Id FROM Project__c LIMIT 1];
@@ -645,10 +847,22 @@ public with sharing class Ctr_CreateQuote_Test {
     quoteData.put('project', projectId);
     quoteData.put('package', packageId);
     quoteData.put('accountContactOwner', contactId);
-    quoteData.put('quoteReceivedDate', DateTime.now().format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('requestedDueDate', DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('adjustedDueDate', DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('specificationSubmissionDate', DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss'));
+    quoteData.put(
+      'quoteReceivedDate',
+      DateTime.now().format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'requestedDueDate',
+      DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'adjustedDueDate',
+      DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'specificationSubmissionDate',
+      DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss')
+    );
     quoteData.put('equipmentType', '201');
     quoteData.put('requestType', '1');
     quoteData.put('quoteProgressStatus', '진행중');
@@ -666,7 +880,15 @@ public with sharing class Ctr_CreateQuote_Test {
     String quoteId = Ctr_CreateQuote.createQuote(quoteData);
 
     // saveQuoteLineItems 메서드 호출 (null 리스트들)
-    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(quoteId, null, null, null, '0.06', 'KRW', '2025-01-01');
+    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      null,
+      null,
+      null,
+      '0.06',
+      'KRW',
+      '2025-01-01'
+    );
 
     Test.stopTest();
   }
@@ -676,7 +898,11 @@ public with sharing class Ctr_CreateQuote_Test {
     Test.startTest();
 
     // 견적 생성
-    List<Opportunity> opportunities = [SELECT Id, OwnerId, AccountId FROM Opportunity LIMIT 1];
+    List<Opportunity> opportunities = [
+      SELECT Id, OwnerId, AccountId
+      FROM Opportunity
+      LIMIT 1
+    ];
     List<Account> accounts = [SELECT Id, Name FROM Account LIMIT 4];
     List<Package__c> packages = [SELECT Id FROM Package__c LIMIT 1];
     List<Project__c> projects = [SELECT Id FROM Project__c LIMIT 1];
@@ -701,10 +927,22 @@ public with sharing class Ctr_CreateQuote_Test {
     quoteData.put('project', projectId);
     quoteData.put('package', packageId);
     quoteData.put('accountContactOwner', contactId);
-    quoteData.put('quoteReceivedDate', DateTime.now().format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('requestedDueDate', DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('adjustedDueDate', DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('specificationSubmissionDate', DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss'));
+    quoteData.put(
+      'quoteReceivedDate',
+      DateTime.now().format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'requestedDueDate',
+      DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'adjustedDueDate',
+      DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'specificationSubmissionDate',
+      DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss')
+    );
     quoteData.put('equipmentType', '201');
     quoteData.put('requestType', '1');
     quoteData.put('quoteProgressStatus', '진행중');
@@ -722,10 +960,19 @@ public with sharing class Ctr_CreateQuote_Test {
     String quoteId = Ctr_CreateQuote.createQuote(quoteData);
 
     // PricebookEntry 조회
-    List<PricebookEntry> pricebookEntries = [SELECT Id, Product2Id FROM PricebookEntry WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE LIMIT 3];
+    List<PricebookEntry> pricebookEntries = [
+      SELECT Id, Product2Id
+      FROM PricebookEntry
+      WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE
+      LIMIT 3
+    ];
     Id pricebookEntryId1 = pricebookEntries[0].Id;
-    Id pricebookEntryId2 = pricebookEntries.size() > 1 ? pricebookEntries[1].Id : pricebookEntries[0].Id;
-    Id pricebookEntryId3 = pricebookEntries.size() > 2 ? pricebookEntries[2].Id : pricebookEntries[0].Id;
+    Id pricebookEntryId2 = pricebookEntries.size() > 1
+      ? pricebookEntries[1].Id
+      : pricebookEntries[0].Id;
+    Id pricebookEntryId3 = pricebookEntries.size() > 2
+      ? pricebookEntries[2].Id
+      : pricebookEntries[0].Id;
 
     // 견적 행아이템 생성
     List<Object> itemsToCreate = new List<Object>();
@@ -820,10 +1067,20 @@ public with sharing class Ctr_CreateQuote_Test {
     itemsToCreate.add(item3);
 
     // 견적 행아이템 저장
-    Ctr_CreateQuote.saveQuoteLineItems(quoteId, itemsToCreate, null, null, '0.06', 'KRW', '2025-01-01');
+    Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      itemsToCreate,
+      null,
+      null,
+      '0.06',
+      'KRW',
+      '2025-01-01'
+    );
 
     // getExistingQuoteLineItems 메서드 호출
-    List<Map<String, Object>> result = Ctr_CreateQuote.getExistingQuoteLineItems(quoteId);
+    List<Map<String, Object>> result = Ctr_CreateQuote.getExistingQuoteLineItems(
+      quoteId
+    );
 
     Test.stopTest();
   }
@@ -833,7 +1090,11 @@ public with sharing class Ctr_CreateQuote_Test {
     Test.startTest();
 
     // 견적 생성
-    List<Opportunity> opportunities = [SELECT Id, OwnerId, AccountId FROM Opportunity LIMIT 1];
+    List<Opportunity> opportunities = [
+      SELECT Id, OwnerId, AccountId
+      FROM Opportunity
+      LIMIT 1
+    ];
     List<Account> accounts = [SELECT Id, Name FROM Account LIMIT 4];
     List<Package__c> packages = [SELECT Id FROM Package__c LIMIT 1];
     List<Project__c> projects = [SELECT Id FROM Project__c LIMIT 1];
@@ -858,10 +1119,22 @@ public with sharing class Ctr_CreateQuote_Test {
     quoteData.put('project', projectId);
     quoteData.put('package', packageId);
     quoteData.put('accountContactOwner', contactId);
-    quoteData.put('quoteReceivedDate', DateTime.now().format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('requestedDueDate', DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('adjustedDueDate', DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('specificationSubmissionDate', DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss'));
+    quoteData.put(
+      'quoteReceivedDate',
+      DateTime.now().format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'requestedDueDate',
+      DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'adjustedDueDate',
+      DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'specificationSubmissionDate',
+      DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss')
+    );
     quoteData.put('equipmentType', '201');
     quoteData.put('requestType', '1');
     quoteData.put('quoteProgressStatus', '진행중');
@@ -879,7 +1152,9 @@ public with sharing class Ctr_CreateQuote_Test {
     String quoteId = Ctr_CreateQuote.createQuote(quoteData);
 
     // getExistingQuoteLineItems 메서드 호출 (빈 견적)
-    List<Map<String, Object>> result = Ctr_CreateQuote.getExistingQuoteLineItems(quoteId);
+    List<Map<String, Object>> result = Ctr_CreateQuote.getExistingQuoteLineItems(
+      quoteId
+    );
 
     Test.stopTest();
   }
@@ -889,7 +1164,11 @@ public with sharing class Ctr_CreateQuote_Test {
     Test.startTest();
 
     // 기회 및 기타 데이터 준비
-    List<Opportunity> opportunities = [SELECT Id, OwnerId, AccountId FROM Opportunity LIMIT 1];
+    List<Opportunity> opportunities = [
+      SELECT Id, OwnerId, AccountId
+      FROM Opportunity
+      LIMIT 1
+    ];
     List<Account> accounts = [SELECT Id, Name FROM Account LIMIT 1];
     Id opportunityId = opportunities[0].Id;
     Id ownerId = opportunities[0].OwnerId;
@@ -903,7 +1182,9 @@ public with sharing class Ctr_CreateQuote_Test {
     String quoteId = Ctr_CreateQuote.createQuote(quoteData);
 
     // 메서드 호출
-    Map<String, String> info = Ctr_CreateQuote.getQuoteAccountOpportunityInfo(quoteId);
+    Map<String, String> info = Ctr_CreateQuote.getQuoteAccountOpportunityInfo(
+      quoteId
+    );
 
     Test.stopTest();
   }
@@ -920,7 +1201,11 @@ public with sharing class Ctr_CreateQuote_Test {
     Test.startTest();
 
     // 견적 생성
-    List<Opportunity> opportunities = [SELECT Id, OwnerId, AccountId FROM Opportunity LIMIT 1];
+    List<Opportunity> opportunities = [
+      SELECT Id, OwnerId, AccountId
+      FROM Opportunity
+      LIMIT 1
+    ];
     List<Account> accounts = [SELECT Id, Name FROM Account LIMIT 4];
     List<Package__c> packages = [SELECT Id FROM Package__c LIMIT 1];
     List<Project__c> projects = [SELECT Id FROM Project__c LIMIT 1];
@@ -945,10 +1230,22 @@ public with sharing class Ctr_CreateQuote_Test {
     quoteData.put('project', projectId);
     quoteData.put('package', packageId);
     quoteData.put('accountContactOwner', contactId);
-    quoteData.put('quoteReceivedDate', DateTime.now().format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('requestedDueDate', DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('adjustedDueDate', DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss'));
-    quoteData.put('specificationSubmissionDate', DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss'));
+    quoteData.put(
+      'quoteReceivedDate',
+      DateTime.now().format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'requestedDueDate',
+      DateTime.now().addDays(1).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'adjustedDueDate',
+      DateTime.now().addDays(2).format('yyyy-MM-dd HH:mm:ss')
+    );
+    quoteData.put(
+      'specificationSubmissionDate',
+      DateTime.now().addDays(3).format('yyyy-MM-dd HH:mm:ss')
+    );
     quoteData.put('equipmentType', '201');
     quoteData.put('requestType', '1');
     quoteData.put('quoteProgressStatus', '진행중');
@@ -966,7 +1263,12 @@ public with sharing class Ctr_CreateQuote_Test {
     String quoteId = Ctr_CreateQuote.createQuote(quoteData);
 
     // PricebookEntry 조회
-    List<PricebookEntry> pricebookEntries = [SELECT Id, Product2Id FROM PricebookEntry WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE LIMIT 1];
+    List<PricebookEntry> pricebookEntries = [
+      SELECT Id, Product2Id
+      FROM PricebookEntry
+      WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE
+      LIMIT 1
+    ];
     Id pricebookEntryId = pricebookEntries[0].Id;
 
     // 단가정보가 없는 견적 행아이템 생성
@@ -1007,7 +1309,15 @@ public with sharing class Ctr_CreateQuote_Test {
     itemsToCreate.add(item2);
 
     // saveQuoteLineItems 메서드 호출
-    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(quoteId, itemsToCreate, null, null, '0.06', 'KRW', '2025-01-01');
+    Map<String, Object> result = Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      itemsToCreate,
+      null,
+      null,
+      '0.06',
+      'KRW',
+      '2025-01-01'
+    );
 
     Test.stopTest();
   }
@@ -1017,7 +1327,11 @@ public with sharing class Ctr_CreateQuote_Test {
     Test.startTest();
 
     // 견적 생성
-    List<Opportunity> opportunities = [SELECT Id, OwnerId, AccountId FROM Opportunity LIMIT 1];
+    List<Opportunity> opportunities = [
+      SELECT Id, OwnerId, AccountId
+      FROM Opportunity
+      LIMIT 1
+    ];
     List<Account> accounts = [SELECT Id, Name FROM Account LIMIT 1];
     Id opportunityId = opportunities[0].Id;
     Id ownerId = opportunities[0].OwnerId;
@@ -1029,7 +1343,12 @@ public with sharing class Ctr_CreateQuote_Test {
     String quoteId = Ctr_CreateQuote.createQuote(quoteData);
 
     // PricebookEntry 준비
-    List<PricebookEntry> pricebookEntries = [SELECT Id, CurrencyIsoCode FROM PricebookEntry WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE LIMIT 1];
+    List<PricebookEntry> pricebookEntries = [
+      SELECT Id, CurrencyIsoCode
+      FROM PricebookEntry
+      WHERE CurrencyIsoCode = 'KRW' AND IsActive = TRUE
+      LIMIT 1
+    ];
     Id pricebookEntryId = pricebookEntries[0].Id;
 
     // 선택 필드 전체 커버리지용 아이템 (값 채워진 케이스)
@@ -1145,7 +1464,15 @@ public with sharing class Ctr_CreateQuote_Test {
     itemsToCreate.add(blankItem);
 
     // 저장 호출로 매핑 로직 커버
-    Ctr_CreateQuote.saveQuoteLineItems(quoteId, itemsToCreate, null, null, '0.06', 'KRW', '2025-01-01');
+    Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      itemsToCreate,
+      null,
+      null,
+      '0.06',
+      'KRW',
+      '2025-01-01'
+    );
 
     Test.stopTest();
   }
@@ -1200,28 +1527,68 @@ public with sharing class Ctr_CreateQuote_Test {
     insert asset2;
 
     // 케이스 1: itemNo가 비어있는 경우
-    Id result1 = Ctr_CreateQuote.searchAssetByItemNo('', accountId1, 'TEST_REP_001', 'TEST_CUST_001');
+    Id result1 = Ctr_CreateQuote.searchAssetByItemNo(
+      '',
+      accountId1,
+      'TEST_REP_001',
+      'TEST_CUST_001'
+    );
 
     // 케이스 2: itemNo가 null인 경우
-    Id result2 = Ctr_CreateQuote.searchAssetByItemNo(null, accountId1, 'TEST_REP_001', 'TEST_CUST_001');
+    Id result2 = Ctr_CreateQuote.searchAssetByItemNo(
+      null,
+      accountId1,
+      'TEST_REP_001',
+      'TEST_CUST_001'
+    );
 
     // 케이스 3: useCustRepCustCd가 있고 Asset이 있는 경우
-    Id result3 = Ctr_CreateQuote.searchAssetByItemNo('ITEM_REP_001', accountId1, 'TEST_REP_001', 'TEST_CUST_001');
+    Id result3 = Ctr_CreateQuote.searchAssetByItemNo(
+      'ITEM_REP_001',
+      accountId1,
+      'TEST_REP_001',
+      'TEST_CUST_001'
+    );
 
     // 케이스 4: useCustRepCustCd가 있고 Asset이 없는 경우
-    Id result4 = Ctr_CreateQuote.searchAssetByItemNo('ITEM_NOT_FOUND', accountId1, 'TEST_REP_001', 'TEST_CUST_001');
+    Id result4 = Ctr_CreateQuote.searchAssetByItemNo(
+      'ITEM_NOT_FOUND',
+      accountId1,
+      'TEST_REP_001',
+      'TEST_CUST_001'
+    );
 
     // 케이스 5: useCustRepCustCd가 없고 useCustCustCd가 있고 Asset이 있는 경우
-    Id result5 = Ctr_CreateQuote.searchAssetByItemNo('ITEM_CUST_001', accountId2, null, 'TEST_CUST_002');
+    Id result5 = Ctr_CreateQuote.searchAssetByItemNo(
+      'ITEM_CUST_001',
+      accountId2,
+      null,
+      'TEST_CUST_002'
+    );
 
     // 케이스 6: useCustRepCustCd가 없고 useCustCustCd가 있고 Asset이 없는 경우
-    Id result6 = Ctr_CreateQuote.searchAssetByItemNo('ITEM_NOT_FOUND', accountId2, null, 'TEST_CUST_002');
+    Id result6 = Ctr_CreateQuote.searchAssetByItemNo(
+      'ITEM_NOT_FOUND',
+      accountId2,
+      null,
+      'TEST_CUST_002'
+    );
 
     // 케이스 7: useCustRepCustCd가 없고 useCustCustCd도 없는 경우
-    Id result7 = Ctr_CreateQuote.searchAssetByItemNo('ITEM_ANY', accountId1, null, null);
+    Id result7 = Ctr_CreateQuote.searchAssetByItemNo(
+      'ITEM_ANY',
+      accountId1,
+      null,
+      null
+    );
 
     // 케이스 8: useCustRepCustCd가 빈 문자열인 경우 (Cust_Cd__c로 검색)
-    Id result8 = Ctr_CreateQuote.searchAssetByItemNo('ITEM_CUST_001', accountId2, '', 'TEST_CUST_002');
+    Id result8 = Ctr_CreateQuote.searchAssetByItemNo(
+      'ITEM_CUST_001',
+      accountId2,
+      '',
+      'TEST_CUST_002'
+    );
 
     Test.stopTest();
   }

@@ -56,7 +56,9 @@ const detailColumns = [
  * 상위 견적 테이블과 하위 견적상세 테이블을 관리하는 2단계 테이블 구조
  * 각 상위 행을 클릭하면 해당 행의 상세 정보를 하위 테이블에서 관리할 수 있음
  */
-export default class CreateQuoteLineItem extends NavigationMixin(LightningElement) {
+export default class CreateQuoteLineItem extends NavigationMixin(
+  LightningElement
+) {
   /* 사용자 정의 라벨 변수 */
   label = {
     buttonCancel,
@@ -144,9 +146,17 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
       ];
     } else if (error) {
       console.error("단위 Picklist 값 로드 실패:", error);
-      this.showToast("오류", "관리자에게 문의하세요. " + JSON.stringify(error), "error");
+      this.showToast(
+        "오류",
+        "관리자에게 문의하세요. " + JSON.stringify(error),
+        "error"
+      );
     } else {
-      this.showToast("오류", "관리자에게 문의하세요. " + JSON.stringify(error), "error");
+      this.showToast(
+        "오류",
+        "관리자에게 문의하세요. " + JSON.stringify(error),
+        "error"
+      );
     }
   }
 
@@ -169,7 +179,11 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
       ];
     } else if (error) {
       console.error("활성 PricebookEntry 목록 로드 실패:", error);
-      this.showToast("오류", "품목 목록을 불러오는 중 오류가 발생했습니다: " + JSON.stringify(error), "error");
+      this.showToast(
+        "오류",
+        "품목 목록을 불러오는 중 오류가 발생했습니다: " + JSON.stringify(error),
+        "error"
+      );
     }
   }
 
@@ -214,7 +228,10 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
       console.log("connectedCallback에서 데이터 로드 시작 (견적 사용자 버튼)");
       this.loadExistingData();
     } else {
-      console.log("connectedCallback에서 데이터 로드 건너뜀 - isFromQuoteButton:", this.isFromQuoteButton);
+      console.log(
+        "connectedCallback에서 데이터 로드 건너뜀 - isFromQuoteButton:",
+        this.isFromQuoteButton
+      );
     }
   }
 
@@ -267,7 +284,11 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
       if (existingData && existingData.length > 0) {
         // 기존 데이터가 있으면 해당 데이터로 초기화
         this.data = existingData;
-        console.log("기존 견적 행아이템 데이터 로드됨:", existingData.length, "개");
+        console.log(
+          "기존 견적 행아이템 데이터 로드됨:",
+          existingData.length,
+          "개"
+        );
 
         // 각 견적 행아이템의 상세 정보 로드
         await this.loadQuoteLineDetails();
@@ -284,8 +305,12 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
           let updatedRow = { ...row };
 
           if (row.details && row.details.length > 0) {
-            const calculatedTotalPrice = this.calculateRowTotalPrice(row.details);
-            console.log(`기존 데이터 로드 후 행 ${row.Id}의 totalPrice 재계산: ${row.totalPrice} → ${calculatedTotalPrice}`);
+            const calculatedTotalPrice = this.calculateRowTotalPrice(
+              row.details
+            );
+            console.log(
+              `기존 데이터 로드 후 행 ${row.Id}의 totalPrice 재계산: ${row.totalPrice} → ${calculatedTotalPrice}`
+            );
             updatedRow = {
               ...updatedRow,
               totalPrice: calculatedTotalPrice,
@@ -303,12 +328,18 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
             let finalTotalPrice = row.totalPrice; // 기존 totalPrice 값 유지
 
             // 기존 totalPrice가 없거나 0인 경우에만 quantity * unitPrice로 계산
-            if (!finalTotalPrice || finalTotalPrice === "0" || finalTotalPrice === "0.00") {
+            if (
+              !finalTotalPrice ||
+              finalTotalPrice === "0" ||
+              finalTotalPrice === "0.00"
+            ) {
               const quantity = parseFloat(row.quantity) || 0;
               const unitPrice = parseFloat(row.unitPrice) || 0;
               const calculatedTotalPrice = quantity * unitPrice;
               finalTotalPrice = calculatedTotalPrice.toFixed(2);
-              console.log(`상세 데이터 없는 행 ${row.Id}의 totalPrice 계산: ${quantity} × ${unitPrice} = ${finalTotalPrice}`);
+              console.log(
+                `상세 데이터 없는 행 ${row.Id}의 totalPrice 계산: ${quantity} × ${unitPrice} = ${finalTotalPrice}`
+              );
             }
 
             updatedRow = {
@@ -354,7 +385,10 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
 
       // Salesforce ID가 있는 행들만 필터링
       const rowsWithSalesforceId = this.data.filter((row) => row.salesforceId);
-      console.log("상세 정보를 로드할 견적 행아이템 수:", rowsWithSalesforceId.length);
+      console.log(
+        "상세 정보를 로드할 견적 행아이템 수:",
+        rowsWithSalesforceId.length
+      );
 
       if (rowsWithSalesforceId.length === 0) {
         console.log("로드할 견적 행아이템 상세가 없습니다.");
@@ -364,14 +398,23 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
       // 각 견적 행아이템의 상세 정보를 병렬로 로드
       const detailPromises = rowsWithSalesforceId.map(async (row) => {
         try {
-          console.log(`견적 행아이템 ${row.salesforceId}의 상세 정보 로드 중...`);
+          console.log(
+            `견적 행아이템 ${row.salesforceId}의 상세 정보 로드 중...`
+          );
           const details = await getQuoteLineDetails({
             quoteLineItemId: row.salesforceId
           });
-          console.log(`견적 행아이템 ${row.salesforceId}의 상세 정보 로드 완료:`, details.length, "개");
+          console.log(
+            `견적 행아이템 ${row.salesforceId}의 상세 정보 로드 완료:`,
+            details.length,
+            "개"
+          );
           return { rowId: row.Id, details: details };
         } catch (error) {
-          console.error(`견적 행아이템 상세 로드 실패 (${row.salesforceId}):`, error);
+          console.error(
+            `견적 행아이템 상세 로드 실패 (${row.salesforceId}):`,
+            error
+          );
           return { rowId: row.Id, details: [] };
         }
       });
@@ -381,9 +424,13 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
 
       // 로드된 상세 정보를 해당 행의 details 배열에 저장
       this.data = this.data.map((row) => {
-        const detailResult = detailResults.find((result) => result.rowId === row.Id);
+        const detailResult = detailResults.find(
+          (result) => result.rowId === row.Id
+        );
         if (detailResult) {
-          console.log(`행 ${row.Id}에 상세 정보 ${detailResult.details.length}개 할당`);
+          console.log(
+            `행 ${row.Id}에 상세 정보 ${detailResult.details.length}개 할당`
+          );
 
           // 상세 항목들의 totalPrice를 다시 계산 (기존 데이터에서 totalPrice가 없거나 잘못된 경우 대비)
           const updatedDetails = detailResult.details.map((detail) => {
@@ -392,9 +439,15 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
             const calculatedTotalPrice = quantity * unitPrice;
 
             // 기존 totalPrice가 없거나 0인 경우에만 재계산
-            if (!detail.totalPrice || detail.totalPrice === "0" || detail.totalPrice === "0.00") {
+            if (
+              !detail.totalPrice ||
+              detail.totalPrice === "0" ||
+              detail.totalPrice === "0.00"
+            ) {
               detail.totalPrice = calculatedTotalPrice.toFixed(2);
-              console.log(`상세 항목 ${detail.Id}의 totalPrice 재계산: ${quantity} × ${unitPrice} = ${detail.totalPrice}`);
+              console.log(
+                `상세 항목 ${detail.Id}의 totalPrice 재계산: ${quantity} × ${unitPrice} = ${detail.totalPrice}`
+              );
             }
 
             return detail;
@@ -410,21 +463,30 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
             updatedRow.unitPriceDisabled = true;
             updatedRow.unitPrice = "";
             updatedRow.detailExpanded = true; // 상세 데이터가 있으면 토글 펼침
-            console.log(`기존 데이터 로드 시 상세 데이터 존재로 인해 행 ${row.Id}의 단가 필드 비활성화 및 토글 펼침`);
+            console.log(
+              `기존 데이터 로드 시 상세 데이터 존재로 인해 행 ${row.Id}의 단가 필드 비활성화 및 토글 펼침`
+            );
           } else {
             updatedRow.unitPriceEnabled = true;
             updatedRow.unitPriceDisabled = false;
             updatedRow.detailExpanded = false; // 상세 데이터가 없으면 토글 접음
-            console.log(`기존 데이터 로드 시 상세 데이터 없음으로 인해 행 ${row.Id}의 단가 필드 활성화 및 토글 접음`);
+            console.log(
+              `기존 데이터 로드 시 상세 데이터 없음으로 인해 행 ${row.Id}의 단가 필드 활성화 및 토글 접음`
+            );
           }
 
-          console.log(`기존 데이터 로드 시 상위 행 ${row.Id}의 totalPrice 계산: ${updatedRow.totalPrice}`);
+          console.log(
+            `기존 데이터 로드 시 상위 행 ${row.Id}의 totalPrice 계산: ${updatedRow.totalPrice}`
+          );
           return updatedRow;
         }
         return row;
       });
 
-      console.log("견적 행아이템 상세 정보 로드 완료 - 최종 데이터:", this.data);
+      console.log(
+        "견적 행아이템 상세 정보 로드 완료 - 최종 데이터:",
+        this.data
+      );
     } catch (error) {
       console.error("견적 행아이템 상세 로드 중 오류:", error);
     }
@@ -570,13 +632,24 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
           const updatedRow = { ...row, [fieldName]: value };
 
           // 상세 데이터가 없고 단가나 수량이 변경되면 금액 계산
-          if ((!row.details || row.details.length === 0) && (fieldName === "quantity" || fieldName === "unitPrice")) {
-            const quantity = fieldName === "quantity" ? parseFloat(value) || 0 : parseFloat(row.quantity) || 0;
-            const unitPrice = fieldName === "unitPrice" ? parseFloat(value) || 0 : parseFloat(row.unitPrice) || 0;
+          if (
+            (!row.details || row.details.length === 0) &&
+            (fieldName === "quantity" || fieldName === "unitPrice")
+          ) {
+            const quantity =
+              fieldName === "quantity"
+                ? parseFloat(value) || 0
+                : parseFloat(row.quantity) || 0;
+            const unitPrice =
+              fieldName === "unitPrice"
+                ? parseFloat(value) || 0
+                : parseFloat(row.unitPrice) || 0;
             const totalPrice = quantity * unitPrice;
 
             updatedRow.totalPrice = totalPrice.toFixed(2);
-            console.log(`상위 행 ${row.Id}의 totalPrice 계산: ${quantity} × ${unitPrice} = ${updatedRow.totalPrice}`);
+            console.log(
+              `상위 행 ${row.Id}의 totalPrice 계산: ${quantity} × ${unitPrice} = ${updatedRow.totalPrice}`
+            );
           }
 
           return updatedRow;
@@ -652,7 +725,10 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
           };
 
           // PriceType이나 Reference 값이 변경된 경우 Surcharge 필드 상태 업데이트
-          if (fieldName === "PriceType__c" || fieldName === "Reference_Flag__c") {
+          if (
+            fieldName === "PriceType__c" ||
+            fieldName === "Reference_Flag__c"
+          ) {
             return this.updateSurchargeFieldsState(updatedRow);
           }
 
@@ -675,7 +751,11 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
     const updatedRow = { ...row };
 
     // PriceType이 'New'이고 Reference가 'Y'가 아닌 경우 Surcharge 필드들 비활성화 및 기본값 0 설정
-    if (updatedRow.priceInfo && updatedRow.priceInfo.PriceType__c === "New" && updatedRow.priceInfo.Reference_Flag__c !== "Y") {
+    if (
+      updatedRow.priceInfo &&
+      updatedRow.priceInfo.PriceType__c === "New" &&
+      updatedRow.priceInfo.Reference_Flag__c !== "Y"
+    ) {
       // Surcharge 필드들을 기본값 0으로 설정
       updatedRow.priceInfo.SurchargeOring__c = "0";
       updatedRow.priceInfo.SurchargeFace__c = "0";
@@ -715,10 +795,14 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
     this.data = this.data.map((row) => {
       if (found) return row; // 이미 찾았으면 건너뛰기
 
-      const detailIndex = row.details.findIndex((detail) => detail.Id === detailId);
+      const detailIndex = row.details.findIndex(
+        (detail) => detail.Id === detailId
+      );
       if (detailIndex !== -1) {
         found = true;
-        console.log(`상세 항목 찾음 - 행: ${row.Id}, 상세 인덱스: ${detailIndex}`);
+        console.log(
+          `상세 항목 찾음 - 행: ${row.Id}, 상세 인덱스: ${detailIndex}`
+        );
 
         // details 배열을 새로 생성하여 업데이트
         const updatedDetails = [...row.details];
@@ -729,12 +813,20 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
 
         // quantity나 unitPrice가 변경되면 totalPrice 자동 계산
         if (fieldName === "quantity" || fieldName === "unitPrice") {
-          const quantity = fieldName === "quantity" ? parseFloat(value) || 0 : parseFloat(updatedDetail.quantity) || 0;
-          const unitPrice = fieldName === "unitPrice" ? parseFloat(value) || 0 : parseFloat(updatedDetail.unitPrice) || 0;
+          const quantity =
+            fieldName === "quantity"
+              ? parseFloat(value) || 0
+              : parseFloat(updatedDetail.quantity) || 0;
+          const unitPrice =
+            fieldName === "unitPrice"
+              ? parseFloat(value) || 0
+              : parseFloat(updatedDetail.unitPrice) || 0;
           const totalPrice = quantity * unitPrice;
 
           updatedDetail.totalPrice = totalPrice.toFixed(2);
-          console.log(`totalPrice 자동 계산: ${quantity} × ${unitPrice} = ${updatedDetail.totalPrice}`);
+          console.log(
+            `totalPrice 자동 계산: ${quantity} × ${unitPrice} = ${updatedDetail.totalPrice}`
+          );
         }
 
         updatedDetails[detailIndex] = updatedDetail;
@@ -747,7 +839,9 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
         // 상세 항목들의 totalPrice 합산하여 상위 행의 totalPrice 업데이트
         const updatedRow = { ...row, details: updatedDetails };
         updatedRow.totalPrice = this.calculateRowTotalPrice(updatedDetails);
-        console.log(`상위 행 ${row.Id}의 totalPrice 업데이트: ${updatedRow.totalPrice}`);
+        console.log(
+          `상위 행 ${row.Id}의 totalPrice 업데이트: ${updatedRow.totalPrice}`
+        );
 
         return updatedRow;
       }
@@ -809,15 +903,30 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
     const row = this.data[rowIndex];
 
     // 품목코드나 도면번호 중 하나는 필수 입력 확인
-    if ((!row.productCode || row.productCode.trim() === "") && (!row.drawingNo || row.drawingNo.trim() === "")) {
-      this.showToast("경고", "품목코드나 도면번호 중 하나는 반드시 입력해주세요.", "warning");
+    if (
+      (!row.productCode || row.productCode.trim() === "") &&
+      (!row.drawingNo || row.drawingNo.trim() === "")
+    ) {
+      this.showToast(
+        "경고",
+        "품목코드나 도면번호 중 하나는 반드시 입력해주세요.",
+        "warning"
+      );
       return;
     }
 
     // PriceType이 refurbish일 경우 Rep Level 필수 선택 확인
     if (row.priceInfo && row.priceInfo.PriceType__c === "refurbish") {
-      if (!row.priceFilters || !row.priceFilters.repLevel || row.priceFilters.repLevel.trim() === "") {
-        this.showToast("경고", "PriceType이 refurbish인 경우 Rep Level을 반드시 선택해주세요.", "warning");
+      if (
+        !row.priceFilters ||
+        !row.priceFilters.repLevel ||
+        row.priceFilters.repLevel.trim() === ""
+      ) {
+        this.showToast(
+          "경고",
+          "PriceType이 refurbish인 경우 Rep Level을 반드시 선택해주세요.",
+          "warning"
+        );
         return;
       }
     }
@@ -862,7 +971,11 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
     });
 
     this.isLoading = false;
-    this.showToast("성공", `품목코드 ${row.productCode}의 단가정보가 조회되었습니다.`, "success");
+    this.showToast(
+      "성공",
+      `품목코드 ${row.productCode}의 단가정보가 조회되었습니다.`,
+      "success"
+    );
   }
 
   /**
@@ -970,14 +1083,20 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
           updatedRow.unitPriceEnabled = false;
           updatedRow.unitPriceDisabled = true;
           updatedRow.unitPrice = "";
-          console.log(`상세 데이터 추가로 인해 행 ${row.Id}의 단가 필드 비활성화`);
+          console.log(
+            `상세 데이터 추가로 인해 행 ${row.Id}의 단가 필드 비활성화`
+          );
         } else {
           updatedRow.unitPriceEnabled = true;
           updatedRow.unitPriceDisabled = false;
-          console.log(`상세 데이터 없음으로 인해 행 ${row.Id}의 단가 필드 활성화`);
+          console.log(
+            `상세 데이터 없음으로 인해 행 ${row.Id}의 단가 필드 활성화`
+          );
         }
 
-        console.log(`새 상세 행 추가 후 상위 행 ${row.Id}의 totalPrice 업데이트: ${updatedRow.totalPrice}`);
+        console.log(
+          `새 상세 행 추가 후 상위 행 ${row.Id}의 totalPrice 업데이트: ${updatedRow.totalPrice}`
+        );
         return updatedRow;
       }
       return row;
@@ -1002,13 +1121,17 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
     this.data = this.data.map((row) => {
       if (found) return row; // 이미 찾았으면 건너뛰기
 
-      const detailIndex = row.details.findIndex((detail) => detail.Id === detailId);
+      const detailIndex = row.details.findIndex(
+        (detail) => detail.Id === detailId
+      );
       if (detailIndex !== -1) {
         found = true;
         parentRowId = row.Id;
         detailToDelete = row.details[detailIndex];
 
-        console.log(`삭제할 상세 항목 찾음 - 행: ${row.Id}, 상세 인덱스: ${detailIndex}`);
+        console.log(
+          `삭제할 상세 항목 찾음 - 행: ${row.Id}, 상세 인덱스: ${detailIndex}`
+        );
 
         // 기존 Salesforce ID가 있는 경우 삭제 목록에 추가
         if (detailToDelete && detailToDelete.salesforceId) {
@@ -1046,14 +1169,20 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
           updatedRow.unitPriceEnabled = false;
           updatedRow.unitPriceDisabled = true;
           updatedRow.unitPrice = "";
-          console.log(`상세 데이터 존재로 인해 행 ${row.Id}의 단가 필드 비활성화`);
+          console.log(
+            `상세 데이터 존재로 인해 행 ${row.Id}의 단가 필드 비활성화`
+          );
         } else {
           updatedRow.unitPriceEnabled = true;
           updatedRow.unitPriceDisabled = false;
-          console.log(`상세 데이터 없음으로 인해 행 ${row.Id}의 단가 필드 활성화`);
+          console.log(
+            `상세 데이터 없음으로 인해 행 ${row.Id}의 단가 필드 활성화`
+          );
         }
 
-        console.log(`상세 행 삭제 후 상위 행 ${row.Id}의 totalPrice 업데이트: ${updatedRow.totalPrice}`);
+        console.log(
+          `상세 행 삭제 후 상위 행 ${row.Id}의 totalPrice 업데이트: ${updatedRow.totalPrice}`
+        );
         return updatedRow;
       }
       return row;
@@ -1138,19 +1267,30 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
         console.log("row.productCategory:", row.productCategory);
 
         //품목분류 productCategory도 필수값
-        if (!row.productCategory || row.productCategory.toString().trim() === "") {
+        if (
+          !row.productCategory ||
+          row.productCategory.toString().trim() === ""
+        ) {
           missingFields.push("품목분류");
         }
 
         if (!row.productCode || row.productCode.trim() === "") {
           missingFields.push("품목코드");
         }
-        if (!row.quantity || row.quantity.toString().trim() === "" || parseFloat(row.quantity) <= 0) {
+        if (
+          !row.quantity ||
+          row.quantity.toString().trim() === "" ||
+          parseFloat(row.quantity) <= 0
+        ) {
           missingFields.push("수량");
         }
         // 단가(외화)는 필수가 아님 - 상세 데이터가 없을 때만 검증
         if (!row.details || row.details.length === 0) {
-          if (!row.unitPrice || row.unitPrice.toString().trim() === "" || parseFloat(row.unitPrice) < 0) {
+          if (
+            !row.unitPrice ||
+            row.unitPrice.toString().trim() === "" ||
+            parseFloat(row.unitPrice) < 0
+          ) {
             missingFields.push("단가(외화)");
           }
         }
@@ -1164,9 +1304,17 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
       });
 
       if (invalidRows.length > 0) {
-        const errorMessage = invalidRows.map((row) => `${row.rowNumber}번째 행: ${row.missingFields.join(", ")}`).join("\n");
+        const errorMessage = invalidRows
+          .map(
+            (row) => `${row.rowNumber}번째 행: ${row.missingFields.join(", ")}`
+          )
+          .join("\n");
 
-        this.showToast("경고", `다음 필수 필드가 입력되지 않았습니다:\n${errorMessage}`, "warning");
+        this.showToast(
+          "경고",
+          `다음 필수 필드가 입력되지 않았습니다:\n${errorMessage}`,
+          "warning"
+        );
         return;
       }
 
@@ -1183,7 +1331,10 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
       console.log("삭제할 ID들:", itemsToDelete);
 
       // 전체 데이터 상태 확인
-      console.log("저장 시점의 전체 데이터:", JSON.stringify(this.data, null, 2));
+      console.log(
+        "저장 시점의 전체 데이터:",
+        JSON.stringify(this.data, null, 2)
+      );
 
       // Apex 메서드 호출하여 견적 행아이템 저장
       const result = await saveQuoteLineItems({
@@ -1205,7 +1356,11 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
         // 견적 행아이템 저장 성공 후 상세 정보도 저장
         await this.saveAllQuoteLineDetails();
 
-        this.showToast("성공", "견적 행아이템이 성공적으로 저장되었습니다.", "success");
+        this.showToast(
+          "성공",
+          "견적 행아이템이 성공적으로 저장되었습니다.",
+          "success"
+        );
         this[NavigationMixin.Navigate](
           {
             type: "standard__recordPage",
@@ -1224,7 +1379,12 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
       }
     } catch (error) {
       console.error("견적 행아이템 저장 중 오류:", error);
-      this.showToast("오류", "견적 행아이템 저장 중 오류가 발생했습니다: " + error.body?.message || error.message, "error");
+      this.showToast(
+        "오류",
+        "견적 행아이템 저장 중 오류가 발생했습니다: " + error.body?.message ||
+          error.message,
+        "error"
+      );
     } finally {
       this.isLoading = false;
     }
@@ -1250,7 +1410,11 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
 
     // 생성된 아이템들의 임시 ID와 새로 받은 Salesforce ID를 매핑
     const idMapping = {};
-    for (let i = 0; i < itemsToCreate.length && i < createdItemIds.length; i++) {
+    for (
+      let i = 0;
+      i < itemsToCreate.length && i < createdItemIds.length;
+      i++
+    ) {
       const tempId = itemsToCreate[i].Id;
       const salesforceId = createdItemIds[i];
       idMapping[tempId] = salesforceId;
@@ -1261,8 +1425,12 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
     // 데이터 배열에서 해당 임시 ID를 가진 행을 찾아서 salesforceId 업데이트
     this.data = this.data.map((row) => {
       if (idMapping[row.Id]) {
-        console.log(`행 ${row.Id}의 salesforceId를 ${idMapping[row.Id]}로 업데이트`);
-        console.log(`행 ${row.Id}의 상세 개수: ${row.details ? row.details.length : 0}`);
+        console.log(
+          `행 ${row.Id}의 salesforceId를 ${idMapping[row.Id]}로 업데이트`
+        );
+        console.log(
+          `행 ${row.Id}의 상세 개수: ${row.details ? row.details.length : 0}`
+        );
         return { ...row, salesforceId: idMapping[row.Id] };
       }
       return row;
@@ -1274,7 +1442,9 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
     const rowsWithSalesforceId = this.data.filter((row) => row.salesforceId);
     console.log("salesforceId가 있는 행들:", rowsWithSalesforceId.length);
     rowsWithSalesforceId.forEach((row) => {
-      console.log(`행 ${row.Id} (salesforceId: ${row.salesforceId})의 상세 개수: ${row.details ? row.details.length : 0}`);
+      console.log(
+        `행 ${row.Id} (salesforceId: ${row.salesforceId})의 상세 개수: ${row.details ? row.details.length : 0}`
+      );
     });
   }
 
@@ -1286,13 +1456,18 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
     try {
       const allDetailsData = {};
 
-      console.log("견적 행아이템 상세 저장 시작 - 전체 데이터:", JSON.stringify(this.data, null, 2));
+      console.log(
+        "견적 행아이템 상세 저장 시작 - 전체 데이터:",
+        JSON.stringify(this.data, null, 2)
+      );
 
       // 각 견적 행아이템별로 상세 정보 분류
       for (const row of this.data) {
         // salesforceId가 없는 경우 경고 로그만 출력하고 건너뛰기
         if (!row.salesforceId) {
-          console.warn(`행 ${row.Id}는 salesforceId가 없어서 상세 정보 저장을 건너뜀`);
+          console.warn(
+            `행 ${row.Id}는 salesforceId가 없어서 상세 정보 저장을 건너뜀`
+          );
           continue;
         }
 
@@ -1305,7 +1480,9 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
 
         // 각 상세 행을 생성/수정으로 분류
         if (row.details && row.details.length > 0) {
-          console.log(`견적 행아이템 ${row.salesforceId}의 상세 정보 상세 로그:`);
+          console.log(
+            `견적 행아이템 ${row.salesforceId}의 상세 정보 상세 로그:`
+          );
           for (let i = 0; i < row.details.length; i++) {
             const detail = row.details[i];
             console.log(`  상세 ${i + 1}:`, {
@@ -1337,7 +1514,11 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
         }
 
         // 변경사항이 있는 경우만 저장
-        if (detailsToCreate.length > 0 || detailsToUpdate.length > 0 || detailsToDelete.length > 0) {
+        if (
+          detailsToCreate.length > 0 ||
+          detailsToUpdate.length > 0 ||
+          detailsToDelete.length > 0
+        ) {
           allDetailsData[row.salesforceId] = {
             detailsToCreate: detailsToCreate,
             detailsToUpdate: detailsToUpdate,
@@ -1351,7 +1532,10 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
 
           // 생성할 상세 데이터의 내용을 자세히 로깅
           if (detailsToCreate.length > 0) {
-            console.log(`생성할 상세 데이터 상세 내용:`, JSON.stringify(detailsToCreate, null, 2));
+            console.log(
+              `생성할 상세 데이터 상세 내용:`,
+              JSON.stringify(detailsToCreate, null, 2)
+            );
           }
         } else {
           console.log(`견적 행아이템 ${row.salesforceId}는 변경사항이 없음`);
@@ -1360,34 +1544,45 @@ export default class CreateQuoteLineItem extends NavigationMixin(LightningElemen
 
       // 변경사항이 있는 경우에만 저장
       if (Object.keys(allDetailsData).length > 0) {
-        console.log("견적 행아이템 상세 저장 데이터:", JSON.stringify(allDetailsData, null, 2));
+        console.log(
+          "견적 행아이템 상세 저장 데이터:",
+          JSON.stringify(allDetailsData, null, 2)
+        );
 
         // 각 견적 행아이템별로 상세 정보 저장 (병렬 처리)
-        const savePromises = Object.keys(allDetailsData).map(async (quoteLineItemId) => {
-          const detailData = allDetailsData[quoteLineItemId];
-          console.log(`견적 행아이템 ${quoteLineItemId}의 상세 저장 시작`);
-          console.log(`저장할 데이터:`, {
-            quoteLineItemId: quoteLineItemId,
-            detailsToCreate: detailData.detailsToCreate,
-            detailsToUpdate: detailData.detailsToUpdate,
-            detailsToDelete: detailData.detailsToDelete
-          });
-
-          try {
-            const result = await saveQuoteLineDetails({
+        const savePromises = Object.keys(allDetailsData).map(
+          async (quoteLineItemId) => {
+            const detailData = allDetailsData[quoteLineItemId];
+            console.log(`견적 행아이템 ${quoteLineItemId}의 상세 저장 시작`);
+            console.log(`저장할 데이터:`, {
               quoteLineItemId: quoteLineItemId,
               detailsToCreate: detailData.detailsToCreate,
               detailsToUpdate: detailData.detailsToUpdate,
               detailsToDelete: detailData.detailsToDelete
             });
 
-            console.log(`견적 행아이템 ${quoteLineItemId}의 상세 저장 완료:`, result);
-            return result;
-          } catch (error) {
-            console.error(`견적 행아이템 ${quoteLineItemId}의 상세 저장 실패:`, error);
-            throw error;
+            try {
+              const result = await saveQuoteLineDetails({
+                quoteLineItemId: quoteLineItemId,
+                detailsToCreate: detailData.detailsToCreate,
+                detailsToUpdate: detailData.detailsToUpdate,
+                detailsToDelete: detailData.detailsToDelete
+              });
+
+              console.log(
+                `견적 행아이템 ${quoteLineItemId}의 상세 저장 완료:`,
+                result
+              );
+              return result;
+            } catch (error) {
+              console.error(
+                `견적 행아이템 ${quoteLineItemId}의 상세 저장 실패:`,
+                error
+              );
+              throw error;
+            }
           }
-        });
+        );
 
         // 모든 저장 작업을 병렬로 실행
         await Promise.all(savePromises);

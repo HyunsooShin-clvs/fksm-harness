@@ -1,90 +1,90 @@
 .file-row {
-    display: flex;
-    align-items: center;
-    border-bottom: 1px solid var(--lwc-colorBorderSeparator);
-    min-height: 2.25rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--lwc-colorBorderSeparator);
+  min-height: 2.25rem;
 }
 
 .file-row:last-child {
-    border-bottom: none;
+  border-bottom: none;
 }
 
 .file-row:hover {
-    background-color: var(--lwc-colorBackgroundRowHover);
+  background-color: var(--lwc-colorBackgroundRowHover);
 }
 
 .col {
-    padding: 0 0.5rem;
-    flex-shrink: 0;
-    overflow: hidden;
+  padding: 0 0.5rem;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .icon-col {
-    width: 32px;
-    min-width: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  width: 32px;
+  min-width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .name-col {
-    width: var(--col-name-width, 200px);
-    min-width: 80px;
+  width: var(--col-name-width, 200px);
+  min-width: 80px;
 }
 
 .size-col {
-    width: var(--col-size-width, 65px);
-    min-width: 45px;
-    font-size: 0.75rem;
-    color: var(--lwc-colorTextLabel);
-    white-space: nowrap;
+  width: var(--col-size-width, 65px);
+  min-width: 45px;
+  font-size: 0.75rem;
+  color: var(--lwc-colorTextLabel);
+  white-space: nowrap;
 }
 
 .date-col {
-    width: var(--col-date-width, 85px);
-    min-width: 60px;
-    font-size: 0.75rem;
-    color: var(--lwc-colorTextLabel);
-    white-space: nowrap;
+  width: var(--col-date-width, 85px);
+  min-width: 60px;
+  font-size: 0.75rem;
+  color: var(--lwc-colorTextLabel);
+  white-space: nowrap;
 }
 
 .action-col {
-    width: 76px;
-    min-width: 76px;
-    display: flex;
-    align-items: center;
-    gap: 2px;
+  width: 76px;
+  min-width: 76px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
 
 .file-link {
-    font-size: 0.75rem;
-    color: var(--lwc-colorTextLink);
-    text-decoration: none;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: block;
+  font-size: 0.75rem;
+  color: var(--lwc-colorTextLink);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
 }
 
 .file-link:hover {
-    text-decoration: underline;
-    color: var(--lwc-colorTextLinkActive);
+  text-decoration: underline;
+  color: var(--lwc-colorTextLinkActive);
 }
 
 .action-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 2px 3px;
-    border-radius: 3px;
-    color: var(--lwc-colorTextLabel);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    line-height: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 3px;
+  border-radius: 3px;
+  color: var(--lwc-colorTextLabel);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
 }
 
 .action-btn:hover {
-    background-color: var(--lwc-colorBackgroundButtonDefault);
-    color: var(--lwc-colorActionLabelActive);
+  background-color: var(--lwc-colorBackgroundButtonDefault);
+  color: var(--lwc-colorActionLabelActive);
 }

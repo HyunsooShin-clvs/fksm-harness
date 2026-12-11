@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionOverrides>
         <actionName>CancelEdit</actionName>
@@ -90,7 +90,8 @@
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
-        <comment>Action override updated by Lightning App Builder during activation.</comment>
+        <comment
+    >Action override updated by Lightning App Builder during activation.</comment>
         <content>Seal_List_Record_Page</content>
         <formFactor>Large</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
@@ -98,7 +99,8 @@
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
-        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <comment
+    >Action override created by Lightning App Builder during activation.</comment>
         <content>Seal_List_Record_Page</content>
         <formFactor>Small</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
@@ -112,28 +114,48 @@
     <enableFeeds>false</enableFeeds>
     <externalSharingModel>ReadWrite</externalSharingModel>
     <searchLayouts>
-        <customTabListAdditionalFields>ASSET.NAME</customTabListAdditionalFields>
-        <customTabListAdditionalFields>ASSET.SERIAL_NUMBER</customTabListAdditionalFields>
-        <customTabListAdditionalFields>ASSET.INSTALL_DATE</customTabListAdditionalFields>
-        <customTabListAdditionalFields>ACCOUNT.NAME</customTabListAdditionalFields>
-        <customTabListAdditionalFields>CONTACT.NAME</customTabListAdditionalFields>
-        <customTabListAdditionalFields>PRODUCT2.NAME</customTabListAdditionalFields>
-        <lookupDialogsAdditionalFields>ASSET.NAME</lookupDialogsAdditionalFields>
-        <lookupDialogsAdditionalFields>ASSET.SERIAL_NUMBER</lookupDialogsAdditionalFields>
-        <lookupDialogsAdditionalFields>ASSET.INSTALL_DATE</lookupDialogsAdditionalFields>
-        <lookupDialogsAdditionalFields>ACCOUNT.NAME</lookupDialogsAdditionalFields>
-        <lookupDialogsAdditionalFields>CONTACT.NAME</lookupDialogsAdditionalFields>
-        <lookupPhoneDialogsAdditionalFields>ASSET.NAME</lookupPhoneDialogsAdditionalFields>
-        <lookupPhoneDialogsAdditionalFields>ASSET.SERIAL_NUMBER</lookupPhoneDialogsAdditionalFields>
-        <lookupPhoneDialogsAdditionalFields>ASSET.INSTALL_DATE</lookupPhoneDialogsAdditionalFields>
-        <lookupPhoneDialogsAdditionalFields>ACCOUNT.NAME</lookupPhoneDialogsAdditionalFields>
-        <lookupPhoneDialogsAdditionalFields>CONTACT.NAME</lookupPhoneDialogsAdditionalFields>
-        <searchResultsAdditionalFields>ASSET.NAME</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>ACCOUNT.NAME</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Use_Cust_Qrc_Div__c</searchResultsAdditionalFields>
+        <customTabListAdditionalFields
+    >ASSET.NAME</customTabListAdditionalFields>
+        <customTabListAdditionalFields
+    >ASSET.SERIAL_NUMBER</customTabListAdditionalFields>
+        <customTabListAdditionalFields
+    >ASSET.INSTALL_DATE</customTabListAdditionalFields>
+        <customTabListAdditionalFields
+    >ACCOUNT.NAME</customTabListAdditionalFields>
+        <customTabListAdditionalFields
+    >CONTACT.NAME</customTabListAdditionalFields>
+        <customTabListAdditionalFields
+    >PRODUCT2.NAME</customTabListAdditionalFields>
+        <lookupDialogsAdditionalFields
+    >ASSET.NAME</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields
+    >ASSET.SERIAL_NUMBER</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields
+    >ASSET.INSTALL_DATE</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields
+    >ACCOUNT.NAME</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields
+    >CONTACT.NAME</lookupDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields
+    >ASSET.NAME</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields
+    >ASSET.SERIAL_NUMBER</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields
+    >ASSET.INSTALL_DATE</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields
+    >ACCOUNT.NAME</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields
+    >CONTACT.NAME</lookupPhoneDialogsAdditionalFields>
+        <searchResultsAdditionalFields
+    >ASSET.NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >ACCOUNT.NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Use_Cust_Qrc_Div__c</searchResultsAdditionalFields>
         <searchResultsAdditionalFields>BoM__c</searchResultsAdditionalFields>
         <searchResultsAdditionalFields>Dwg_No__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>ASSET.IS_COMPETITOR_PRODUCT</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >ASSET.IS_COMPETITOR_PRODUCT</searchResultsAdditionalFields>
     </searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
 </CustomObject>

@@ -27,51 +27,55 @@
 ========================================================================
 */
 
-
 @isTest
 global with sharing class TestAPIMockFactory implements HttpCalloutMock {
-    
-    private Integer statusCode;
-    private String statusMessage;
-    private List<Object> liBody;
-    
-    public TestAPIMockFactory(Integer statusCode, String statusMessage, List<Object> liBody) {
-        this.statusCode = statusCode;
-        this.statusMessage = statusMessage;
-        this.liBody = liBody;
+  private Integer statusCode;
+  private String statusMessage;
+  private List<Object> liBody;
+
+  public TestAPIMockFactory(
+    Integer statusCode,
+    String statusMessage,
+    List<Object> liBody
+  ) {
+    this.statusCode = statusCode;
+    this.statusMessage = statusMessage;
+    this.liBody = liBody;
+  }
+
+  global HttpResponse respond(HttpRequest req) {
+    HttpResponse res = new HttpResponse();
+    string endpoint = req.getEndpoint();
+    Map<String, Object> responseBody = new Map<String, Object>();
+
+    // endpoint 별로 분기처리해서 response를 생성
+    if (
+      endpoint.endsWith('account/insert') || endpoint.endsWith('account/update')
+    ) {
+      responseBody = createResponseBody(statusCode, statusMessage, liBody);
+
+      // 예시: Access Token
+    } else if (endpoint.endsWith('oauth2/token')) {
+      // responseBody = createResponseBodyForAuth(statusCode, liBody);
     }
 
-    global HttpResponse respond(HttpRequest req) {
+    res.setHeader('Content-Type', 'application/json');
+    res.setStatusCode(statusCode);
+    res.setBody(JSON.serialize(responseBody));
+    return res;
+  }
 
-        HttpResponse res = new HttpResponse();
-        string endpoint = req.getEndpoint();
-        Map<String, Object> responseBody = new Map<String, Object>();
-        
-        // endpoint 별로 분기처리해서 response를 생성
-        if (endpoint.endsWith('account/insert') || endpoint.endsWith('account/update')) {
-            responseBody = createResponseBody(statusCode, statusMessage, liBody);
-        
-        // 예시: Access Token
-        } else if (endpoint.endsWith('oauth2/token')) {
-            // responseBody = createResponseBodyForAuth(statusCode, liBody);
-        }
-
-        res.setHeader('Content-Type', 'application/json');
-        res.setStatusCode(statusCode);
-        res.setBody(JSON.serialize(responseBody));
-        return res;
-    }
-
-
-    // API 명세에 따라 responseBody 구조에 맞춰 코드 수정 필요
-    public Map<String, Object> createResponseBody(Integer statusCode, String statusMessage, List<Object> liBody) {
-        Map<String, Object> mResponseBody = new Map<String, Object>();
-        mResponseBody.put('status', statusCode);
-        mResponseBody.put('message', statusMessage);
-        mResponseBody.put('result', liBody);
-        mResponseBody.put('timestamp', Datetime.now());
-        return mResponseBody;
-    }
-
-    
+  // API 명세에 따라 responseBody 구조에 맞춰 코드 수정 필요
+  public Map<String, Object> createResponseBody(
+    Integer statusCode,
+    String statusMessage,
+    List<Object> liBody
+  ) {
+    Map<String, Object> mResponseBody = new Map<String, Object>();
+    mResponseBody.put('status', statusCode);
+    mResponseBody.put('message', statusMessage);
+    mResponseBody.put('result', liBody);
+    mResponseBody.put('timestamp', Datetime.now());
+    return mResponseBody;
+  }
 }

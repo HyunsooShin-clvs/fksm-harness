@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Case_Change_ReportYN</fullName>
     <active>true</active>
@@ -15,5 +15,6 @@
     ),
     ISBLANK(Report_Due_Dt__c)
 )</errorConditionFormula>
-    <errorMessage>Report 제출이 필요한 경우, Report 요구 납기일을 반드시 입력해야합니다.</errorMessage>
+    <errorMessage
+  >Report 제출이 필요한 경우, Report 요구 납기일을 반드시 입력해야합니다.</errorMessage>
 </ValidationRule>
