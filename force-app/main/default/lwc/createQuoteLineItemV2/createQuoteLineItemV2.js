@@ -16,6 +16,7 @@ import searchCaseByRepairReqNo from "@salesforce/apex/Ctr_RepairSearch.searchCas
 import { getPicklistValues } from "lightning/uiObjectInfoApi"; // Picklist 값들 가져오기
 import UNIT_FIELD from "@salesforce/schema/QuoteLineItem.Est_Unit__c"; // 단위 필드
 import refreshAccessToken from "@salesforce/apex/Ctr_GetAccessToken.refreshAccessTokenViaLwc";
+import { normalizeStdCost, normalizeStdCostDate } from "./stdCostUtils";
 /* 사용자 정의 라벨 */
 import buttonCancel from "@salesforce/label/c.Button_Cancel";
 import buttonClose from "@salesforce/label/c.Button_Close";
@@ -128,45 +129,6 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
 
     // 소수점 절삭하고 세자리마다 콤마 추가
     return Math.floor(numValue).toLocaleString("ko-KR");
-  }
-
-  /**
-   * REQ-SAL-002: ERP 표준원가 금액 정리 — 쉼표·공백을 지운 숫자 문자열
-   * @param {String|Number} raw - ERP 응답 값
-   * @returns {{value: String, invalid: Boolean}} - 값이 없으면 "", 숫자가 아니면 "" + invalid
-   */
-  normalizeStdCost(raw) {
-    if (raw === undefined || raw === null) return { value: "", invalid: false };
-    const text = String(raw).replace(/[,\s]/g, "");
-    if (text === "") return { value: "", invalid: false };
-    if (!/^-?\d+(\.\d+)?$/.test(text)) return { value: "", invalid: true };
-    return { value: text, invalid: false };
-  }
-
-  /**
-   * REQ-SAL-002: ERP 표준원가 기준일 정리 — YYYY-MM-DD 만 받는다
-   * @param {String} raw - ERP 응답 값
-   * @returns {{value: String, invalid: Boolean}} - 값이 없으면 "", 형식·날짜가 틀리면 "" + invalid
-   */
-  normalizeStdCostDate(raw) {
-    if (raw === undefined || raw === null) return { value: "", invalid: false };
-    const text = String(raw).trim();
-    if (text === "") return { value: "", invalid: false };
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
-    if (!match) return { value: "", invalid: true };
-    const [year, month, day] = [
-      Number(match[1]),
-      Number(match[2]),
-      Number(match[3])
-    ];
-    const date = new Date(Date.UTC(year, month - 1, day));
-    const isValid =
-      date.getUTCFullYear() === year &&
-      date.getUTCMonth() === month - 1 &&
-      date.getUTCDate() === day;
-    return isValid
-      ? { value: text, invalid: false }
-      : { value: "", invalid: true };
   }
 
   // 데이터 getter
@@ -2344,13 +2306,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
         };
 
         // REQ-SAL-002: ERP 표준원가 3개 값. 키가 없으면 빈 값, 형식 오류 항목만 빈 값 + 경고 1회
-        const stdDirCostValue = this.normalizeStdCost(response.StdDirCost);
-        const stdProductCostValue = this.normalizeStdCost(
-          response.StdProductCost
-        );
-        const stdCostDateValue = this.normalizeStdCostDate(
-          response.StdCostDate
-        );
+        const stdDirCostValue = normalizeStdCost(response.StdDirCost);
+        const stdProductCostValue = normalizeStdCost(response.StdProductCost);
+        const stdCostDateValue = normalizeStdCostDate(response.StdCostDate);
         priceInfo.Std_Dir_Cost__c = stdDirCostValue.value;
         priceInfo.Std_Product_Cost__c = stdProductCostValue.value;
         priceInfo.Std_Cost_Date__c = stdCostDateValue.value;
