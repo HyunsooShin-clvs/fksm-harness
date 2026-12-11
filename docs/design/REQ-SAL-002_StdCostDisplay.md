@@ -1,13 +1,13 @@
 # REQ-SAL-002 ERP 표준원가 단가 노출 설계서
 
-| 항목        | 내용                                                                                           |
-| ----------- | ---------------------------------------------------------------------------------------------- |
-| 요구사항    | REQ-SAL-002 (구 #3, 1차)                                                                       |
-| 작성 / 검토 | Claude / HS (PL)                                                                               |
-| 버전        | v0.1 (2026-12-09)                                                                              |
-| 상태        | 작성중                                                                                         |
-| 기준 설계   | v1.0 (docs/design/baseline/) · 기준 미확정 구성요소 0건(요청 대기 포함)                        |
-| 분석        | [2026-12-08_개선요청_작업계획](../requirements/2026-12-08_개선요청_작업계획.md) §2 REQ-SAL-002 |
+| 항목        | 내용                                                                                                 |
+| ----------- | ---------------------------------------------------------------------------------------------------- |
+| 요구사항    | REQ-SAL-002 (구 #3, 1차)                                                                             |
+| 작성 / 검토 | Claude / HS (PL)                                                                                     |
+| 버전        | v0.1 (2026-12-09)                                                                                    |
+| 상태        | 작성중                                                                                               |
+| 기준 설계   | v1.0 (docs/design/baseline/) · 기준 미확정 구성요소 3건(요청 대기 — `requests/REQ-SAL-002.md` #1~#3) |
+| 분석        | [2026-12-08_개선요청_작업계획](../requirements/2026-12-08_개선요청_작업계획.md) §2 REQ-SAL-002       |
 
 ## 1. 개요
 
@@ -35,7 +35,7 @@ ERP List Price API(IF-ERP-001, `/api/listprice`) 응답에 추가되는 표준�
 | `QuoteLineItem` | 표준원가 기준일 | `Std_Cost_Date__c`    | Date           |      | ERP 응답 `StdCostDate`(`YYYY-MM-DD`). 견적 복제 시 복제. Help Text "표준원가를 산정한 기준일"                                              | 확정 |
 
 - 세 필드 모두 신규다. Description 에는 용도와 `REQ-SAL-002` 를 적는다 (`clvs-metadata-naming`). API Name 은 기존 Org 관례(`Snake_Case__c`, ADR 0001)를 따른다.
-- 견적제품 Page Layout 에는 배치하지 않는다 (기준 설계에 Layout 변경 없음, §10 #4).
+- 견적제품 Page Layout 과 견적제품 Custom Report Type 2개에 3개 필드를 추가한다 (PL 결정 2026-12-11, §4.1·§4.2, 기준 설계 변경 요청 `requests/REQ-SAL-002.md`).
 
 ## 3. 자동화
 
@@ -65,9 +65,13 @@ ERP List Price API(IF-ERP-001, `/api/listprice`) 응답에 추가되는 표준�
 
 ### 4.1 화면 (Lightning Page / LWC)
 
-| 화면                                       | 구현 방식               | 구성                                                                            | 컴포넌트                | 시안                      |
-| ------------------------------------------ | ----------------------- | ------------------------------------------------------------------------------- | ----------------------- | ------------------------- |
-| 견적제품관리 (탭 `Create_QuoteLineItemV2`) | 커스텀 (LWC, 기존 수정) | 행별 단가정보 영역(`price-info-grid`)에 '종전Level' 다음 3항목 추가 (읽기 전용) | `createQuoteLineItemV2` | 해당 없음(기존 화면 수정) |
+| 화면                                                           | 구현 방식                     | 구성                                                                                                                                                                                                            | 컴포넌트                | 시안                      |
+| -------------------------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ------------------------- |
+| 견적제품관리 (탭 `Create_QuoteLineItemV2`)                     | 커스텀 (LWC, 기존 수정)       | 행별 단가정보 영역(`price-info-grid`)에 '종전Level' 다음 3항목 추가 (읽기 전용)                                                                                                                                 | `createQuoteLineItemV2` | 해당 없음(기존 화면 수정) |
+| 견적제품 레코드 상세 (`QuoteLineItem_RecordPage` 의 상세 패널) | 표준 (Page Layout, 기존 수정) | `QuoteLineItem-Quote Line Item Layout` 'List Price 정보' 섹션 — 왼쪽 열 `Base_Cost__c` 다음 `Std_Dir_Cost__c`·`Std_Product_Cost__c`, 오른쪽 열 `Reference_Level__c` 다음 `Std_Cost_Date__c`. 3개 모두 읽기 전용 | Layout                  | 해당 없음 (기준 요청 #1)  |
+
+- Lightning Page `QuoteLineItem_RecordPage` 는 `force:detailPanel`(Page Layout 표시)을 쓰므로 FlexiPage 는 바꾸지 않는다.
+- Layout 에서 읽기 전용으로 두는 이유: ERP 가 준 값을 그대로 보관하는 필드라 표준 화면에서 손으로 고치지 않게 한다. 저장은 `Ctr_CreateQuote`(시스템 모드)가 하므로 FLS 편집(§5)은 그대로 둔다.
 
 `createQuoteLineItemV2` 변경 위치 (현재 소스 기준 행 번호는 참고용)
 
@@ -96,7 +100,16 @@ ERP List Price API(IF-ERP-001, `/api/listprice`) 응답에 추가되는 표준�
 
 ### 4.2 보고서 · 대시보드
 
-해당 없음 (분석 문서 구성요소 후보에 Report 없음).
+PL 결정(2026-12-11)으로 견적제품을 포함하는 기존 Custom Report Type 2개에 3개 필드를 추가한다 (기준 요청 #2·#3). 새 보고서·대시보드는 만들지 않는다.
+
+| Report Type (API)             | Label                        | 섹션 (경로)                                                      | 변경                           |
+| ----------------------------- | ---------------------------- | ---------------------------------------------------------------- | ------------------------------ |
+| `Quote_QuoteLineItem_Acocunt` | 견적과 견적제품 있는 거래처  | 견적서 행 아이템 (`Account.Opportunities.Quotes.QuoteLineItems`) | 3개 필드 추가, 기본 선택 안 함 |
+| `Case_QuoteLineItems`         | 고객불만 및 견적제품(커스텀) | 견적제품 (`Case.QuoteLineItem__r`)                               | 3개 필드 추가, 기본 선택 안 함 |
+
+- 표준 Report Type(견적과 견적제품)은 새 필드를 자동으로 포함한다. 보고서에서 보려면 FLS 읽기(§5)가 필요하다.
+- 기존 보고서에 열을 추가하는 것은 범위 밖이다. 사용자가 보고서 편집에서 필드를 추가한다.
+- 두 Report Type 은 로컬 소스에 없다. 개발 착수 때 비운영 Org 에서 `force-app/main/default/reportTypes/` 로 retrieve 한 뒤 수정한다.
 
 ### 4.3 알림
 
@@ -153,20 +166,23 @@ Apex 는 `Ctr_CreateQuote_Test`·`Ctr_DuplicateRecord_Test` 를 보강한다 (�
 
 ## 9. 배포 대상 메타데이터
 
-| 유형                     | API Name                            | 신규/수정/삭제 |
-| ------------------------ | ----------------------------------- | -------------- |
-| CustomField              | `QuoteLineItem.Std_Dir_Cost__c`     | 신규           |
-| CustomField              | `QuoteLineItem.Std_Product_Cost__c` | 신규           |
-| CustomField              | `QuoteLineItem.Std_Cost_Date__c`    | 신규           |
-| CustomLabel              | `QuoteLineItem_StdDirCost`          | 신규           |
-| CustomLabel              | `QuoteLineItem_StdProductCost`      | 신규           |
-| CustomLabel              | `QuoteLineItem_StdCostDate`         | 신규           |
-| CustomLabel              | `QuoteLineItem_StdCostInvalid`      | 신규           |
-| ApexClass                | `Ctr_CreateQuote`                   | 수정           |
-| ApexClass                | `Ctr_CreateQuote_Test`              | 수정           |
-| ApexClass                | `Ctr_DuplicateRecord`               | 수정           |
-| ApexClass                | `Ctr_DuplicateRecord_Test`          | 수정           |
-| LightningComponentBundle | `createQuoteLineItemV2`             | 수정           |
+| 유형                     | API Name                               | 신규/수정/삭제 |
+| ------------------------ | -------------------------------------- | -------------- |
+| CustomField              | `QuoteLineItem.Std_Dir_Cost__c`        | 신규           |
+| CustomField              | `QuoteLineItem.Std_Product_Cost__c`    | 신규           |
+| CustomField              | `QuoteLineItem.Std_Cost_Date__c`       | 신규           |
+| CustomLabel              | `QuoteLineItem_StdDirCost`             | 신규           |
+| CustomLabel              | `QuoteLineItem_StdProductCost`         | 신규           |
+| CustomLabel              | `QuoteLineItem_StdCostDate`            | 신규           |
+| CustomLabel              | `QuoteLineItem_StdCostInvalid`         | 신규           |
+| ApexClass                | `Ctr_CreateQuote`                      | 수정           |
+| ApexClass                | `Ctr_CreateQuote_Test`                 | 수정           |
+| ApexClass                | `Ctr_DuplicateRecord`                  | 수정           |
+| ApexClass                | `Ctr_DuplicateRecord_Test`             | 수정           |
+| LightningComponentBundle | `createQuoteLineItemV2`                | 수정           |
+| Layout                   | `QuoteLineItem-Quote Line Item Layout` | 수정           |
+| ReportType               | `Quote_QuoteLineItem_Acocunt`          | 수정           |
+| ReportType               | `Case_QuoteLineItems`                  | 수정           |
 
 비고
 
@@ -179,11 +195,11 @@ Apex 는 `Ctr_CreateQuote_Test`·`Ctr_DuplicateRecord_Test` 를 보강한다 (�
 
 ## 10. 확인 필요
 
-| #   | 내용                                                                                                                                                                                                                                                                                                                                                  | 담당      | 기한         |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------ |
-| 1   | IF-ERP-001 정의서 갱신 — 응답 키 `StdDirCost`·`StdProductCost`·`StdCostDate` 추가 (`/clvs-salesforce:design-doc 인터페이스 IF-ERP-001`). REQ-INT-001 의 요청 필드 `UseCustCd` 와 함께 반영                                                                                                                                                            | PL        | 개발 착수 전 |
-| 2   | ERP 응답 값 형식 — 금액의 쉼표 포함 여부·소수 자리(필드는 소수 2자리), `StdCostDate` 형식(`YYYY-MM-DD`), 값이 없을 때 키 생략인지 빈 문자열인지. ERP 테스트 환경 반영 일정                                                                                                                                                                            | PL · ERP  | SIT 전       |
-| 3   | 외화 견적(`Quote.Currency__c` ≠ KRW)에서 표준원가 통화 — ERP 표준원가가 원화 금액이면 견적 통화와 다를 수 있다. 기존 기본비용(`Base_Cost__c`)과 같이 받은 값을 그대로 저장하는 것으로 설계했다                                                                                                                                                        | PL · 고객 | 개발 착수 전 |
-| 4   | 견적제품 표준 레코드 화면(Page Layout)·보고서에 3개 필드를 둘지 — 기준 설계에 Layout 변경이 없어 이번 설계는 커스텀 화면 표시만 한다. 필요하면 기준 설계 변경 요청으로 추가한다                                                                                                                                                                       | PL        | 개발 착수 전 |
-| 5   | 영업 Profile 4종의 `Ctr_CreateQuote`·`Ctr_DuplicateRecord` Apex 클래스 접근 여부 (기준 설계 `security.md` §5.2 — 로컬 소스로 확인 불가, Org 확인)                                                                                                                                                                                                     | PL        | 개발 착수 전 |
-| 6   | 같은 파일 동시 수정 — `createQuoteLineItemV2`(REQ-INT-001·SAL-002·SAL-003·SAL-004), `Ctr_CreateQuote`(REQ-SAL-002·SAL-003). REQ-SAL-004 의 "품목코드 변경 시 이전 List Price 조회 결과 초기화" 와 REQ-SAL-003 의 Price Type 제어가 단가정보를 비우는 경우에도 표준원가 3개 키를 함께 비워야 한다. 머지 순서와 나중에 머지하는 쪽의 반영 책임을 정한다 | PL        | 첫 PR 전     |
+| #   | 내용                                                                                                                                                                                                                                                                                                                                                                   | 담당      | 기한         |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------ |
+| 1   | IF-ERP-001 정의서 갱신 — 응답 키 `StdDirCost`·`StdProductCost`·`StdCostDate` 추가 (`/clvs-salesforce:design-doc 인터페이스 IF-ERP-001`). REQ-INT-001 의 요청 필드 `UseCustCd` 와 함께 반영 → **해소 (2026-12-11)**: IF-ERP-001 정의서 v0.2 에 응답 #13~#15 로 반영 (`feature/REQ-INT-001-listprice-usecust` 에서 두 REQ 함께 갱신). ERP 응답 형식은 정의서 §10 #11     | PL        | 개발 착수 전 |
+| 2   | ERP 응답 값 형식 — 금액의 쉼표 포함 여부·소수 자리(필드는 소수 2자리), `StdCostDate` 형식(`YYYY-MM-DD`), 값이 없을 때 키 생략인지 빈 문자열인지. ERP 테스트 환경 반영 일정                                                                                                                                                                                             | PL · ERP  | SIT 전       |
+| 3   | 외화 견적(`Quote.Currency__c` ≠ KRW)에서 표준원가 통화 — ERP 표준원가가 원화 금액이면 견적 통화와 다를 수 있다. 기존 기본비용(`Base_Cost__c`)과 같이 받은 값을 그대로 저장하는 것으로 설계했다 → **해소 (2026-12-11, PL 결정)**: ERP 가 준 값을 견적 통화와 관계없이 그대로 저장한다 (통화 변환 없음)                                                                  | PL · 고객 | 개발 착수 전 |
+| 4   | 견적제품 표준 레코드 화면(Page Layout)·보고서에 3개 필드를 둘지 — 기준 설계에 Layout 변경이 없어 이번 설계는 커스텀 화면 표시만 한다. 필요하면 기준 설계 변경 요청으로 추가한다 → **해소 (2026-12-11, PL 결정)**: Page Layout·Custom Report Type 2개에 추가한다 (§4.1·§4.2·§9). 기준 설계 변경 요청 `requests/REQ-SAL-002.md` #1~#3 — PL 이 기준 설계에 반영한 뒤 개발 | PL        | 개발 착수 전 |
+| 5   | 영업 Profile 4종의 `Ctr_CreateQuote`·`Ctr_DuplicateRecord` Apex 클래스 접근 여부 (기준 설계 `security.md` §5.2 — 로컬 소스로 확인 불가, Org 확인) → **해소 (2026-12-11)**: fksm-harness-prod `SetupEntityAccess` 조회 결과 두 클래스 모두 영업 Profile 4종·`FKSM 사용자(팀장/부서장)`·시스템 관리자에 접근 있음. 권한 작업 없음                                        | PL        | 개발 착수 전 |
+| 6   | 같은 파일 동시 수정 — `createQuoteLineItemV2`(REQ-INT-001·SAL-002·SAL-003·SAL-004), `Ctr_CreateQuote`(REQ-SAL-002·SAL-003). REQ-SAL-004 의 "품목코드 변경 시 이전 List Price 조회 결과 초기화" 와 REQ-SAL-003 의 Price Type 제어가 단가정보를 비우는 경우에도 표준원가 3개 키를 함께 비워야 한다. 머지 순서와 나중에 머지하는 쪽의 반영 책임을 정한다                  | PL        | 첫 PR 전     |
