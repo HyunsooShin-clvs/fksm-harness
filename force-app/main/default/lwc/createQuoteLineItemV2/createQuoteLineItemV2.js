@@ -28,6 +28,7 @@ import stdDirCost from "@salesforce/label/c.QuoteLineItem_StdDirCost";
 import stdProductCost from "@salesforce/label/c.QuoteLineItem_StdProductCost";
 import stdCostDate from "@salesforce/label/c.QuoteLineItem_StdCostDate";
 import stdCostInvalid from "@salesforce/label/c.QuoteLineItem_StdCostInvalid";
+import stdCostInvalidTitle from "@salesforce/label/c.QuoteLineItem_StdCostInvalidTitle";
 
 /**
  * 견적 행아이템 생성 컴포넌트
@@ -47,7 +48,8 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
     stdDirCost,
     stdProductCost,
     stdCostDate,
-    stdCostInvalid
+    stdCostInvalid,
+    stdCostInvalidTitle
   };
 
   @api quoteId; // 부모 컴포넌트로부터 받은 견적 ID (createQuote에서 사용)
@@ -2317,7 +2319,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
           stdProductCostValue.invalid ||
           stdCostDateValue.invalid
         ) {
-          this.showToast("경고", this.label.stdCostInvalid, "warning");
+          this.showToast(
+            this.label.stdCostInvalidTitle,
+            this.label.stdCostInvalid,
+            "warning"
+          );
         }
 
         // 해당 행의 단가정보 업데이트

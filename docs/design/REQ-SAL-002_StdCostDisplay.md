@@ -19,7 +19,7 @@ ERP List Price API(IF-ERP-001, `/api/listprice`) 응답에 추가되는 표준�
 | `StdProductCost` | 표준제조원가    | `QuoteLineItem.Std_Product_Cost__c` |
 | `StdCostDate`    | 표준원가 기준일 | `QuoteLineItem.Std_Cost_Date__c`    |
 
-- 세 항목은 단가정보 영역의 '종전Level' 오른쪽에 이 순서로 표시한다. 금액 2개는 천 단위 쉼표로 표시한다.
+- 세 항목은 단가정보 영역의 '종전Level' 오른쪽에 이 순서로 표시한다. 금액 2개는 기존 단가정보(기본비용 등)와 같은 방식으로 표시한다 — 천 단위 쉼표, 소수점 이하는 버리고 표시하지 않으며, 값 0 은 빈 값으로 보인다. 저장 값은 소수 2자리다 (§10 #7).
 - 값은 다른 단가정보(종전가격·기본비용 등)와 같이 '조회' 결과로 행에 들어가고, 사용자가 저장할 때 견적제품에 기록된다. 저장된 견적제품을 다시 열면 저장된 값을 표시한다.
 - 표준원가는 Salesforce 사용자 모두 볼 수 있다 (화면 표시 제한 없음).
 - 견적을 복제하면 견적제품의 표준원가 3개 값도 함께 복제한다.
@@ -77,7 +77,7 @@ ERP List Price API(IF-ERP-001, `/api/listprice`) 응답에 추가되는 표준�
 
 | 위치                                                                          | 변경                                                                                                                                                                                                                                                                                                              |
 | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.js` import · `label` 객체 (약 20~39행)                                      | Custom Label 4개 import, `label` 객체에 추가                                                                                                                                                                                                                                                                      |
+| `.js` import · `label` 객체 (약 20~39행)                                      | Custom Label 5개 import, `label` 객체에 추가                                                                                                                                                                                                                                                                      |
 | `.js` 첫 행 생성(약 1164행)·`addRow()`(약 1287행)의 `priceInfo` 초기값        | `Std_Dir_Cost__c: ""`, `Std_Product_Cost__c: ""`, `Std_Cost_Date__c: ""` 추가                                                                                                                                                                                                                                     |
 | `.js` `searchPrice()` 응답 매핑 `priceInfo` (약 1961행)                       | `Std_Dir_Cost__c` ← `StdDirCost`, `Std_Product_Cost__c` ← `StdProductCost`, `Std_Cost_Date__c` ← `StdCostDate`. 금액은 쉼표·공백을 지운 숫자 문자열로 넣는다. 응답에 키가 없으면 `""`. 형식이 맞지 않는 값은 `""` 로 두고 경고 토스트를 한 번 띄운다 (§7). 요청 파라미터(`apiParams`)는 이 REQ 에서 바꾸지 않는다 |
 | `.js` `handlePriceInputChange()` 의 단가정보 초기화 (약 1570행)               | 초기화 키 목록에 3개 키 추가 — 조회 조건(Price Type·Reference·재질변경)이 바뀌면 이전 조회 결과와 함께 비운다                                                                                                                                                                                                     |
@@ -91,12 +91,13 @@ ERP List Price API(IF-ERP-001, `/api/listprice`) 응답에 추가되는 표준�
 
 화면 문구 (Custom Label, 신규)
 
-| API Name                       | 값 (한국어)                                                            | 용도                  |
-| ------------------------------ | ---------------------------------------------------------------------- | --------------------- |
-| `QuoteLineItem_StdDirCost`     | 표준직접비                                                             | 단가정보 항목 이름    |
-| `QuoteLineItem_StdProductCost` | 표준제조원가                                                           | 단가정보 항목 이름    |
-| `QuoteLineItem_StdCostDate`    | 표준원가 기준일                                                        | 단가정보 항목 이름    |
-| `QuoteLineItem_StdCostInvalid` | ERP 표준원가 값의 형식이 올바르지 않아 표준원가를 표시하지 않았습니다. | 형식 오류 경고 토스트 |
+| API Name                            | 값 (한국어)                                                            | 용도                       |
+| ----------------------------------- | ---------------------------------------------------------------------- | -------------------------- |
+| `QuoteLineItem_StdDirCost`          | 표준직접비                                                             | 단가정보 항목 이름         |
+| `QuoteLineItem_StdProductCost`      | 표준제조원가                                                           | 단가정보 항목 이름         |
+| `QuoteLineItem_StdCostDate`         | 표준원가 기준일                                                        | 단가정보 항목 이름         |
+| `QuoteLineItem_StdCostInvalid`      | ERP 표준원가 값의 형식이 올바르지 않아 표준원가를 표시하지 않았습니다. | 형식 오류 경고 토스트      |
+| `QuoteLineItem_StdCostInvalidTitle` | 경고                                                                   | 형식 오류 경고 토스트 제목 |
 
 ### 4.2 보고서 · 대시보드
 
@@ -135,15 +136,15 @@ PL 결정(2026-12-11)으로 견적제품을 포함하는 기존 Custom Report Ty
 
 ## 7. 예외 처리
 
-| 상황                                                                                                    | 처리                                                                                                                                                      | 사용자 메시지(Custom Label)           |
-| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| ERP 응답에 표준원가 키가 없음 (ERP 반영 전 등)                                                          | 3개 항목을 빈 값으로 두고 나머지 단가정보는 정상 표시. 저장 시 3개 필드 null                                                                              | 없음                                  |
-| `StdDirCost`·`StdProductCost` 가 숫자가 아님 (쉼표·공백 제거 후), `StdCostDate` 가 `YYYY-MM-DD` 가 아님 | 형식이 맞지 않는 항목만 빈 값으로 두고 나머지는 정상 반영. 저장 시 그 필드는 null. 저장 단계 `Decimal.valueOf`·`Date.valueOf` 예외를 화면에서 미리 막는다 | `QuoteLineItem_StdCostInvalid` (경고) |
-| 금액 소수 3자리 이상                                                                                    | 저장 시 소수 2자리로 반올림 (`HALF_UP`)                                                                                                                   | 없음                                  |
-| 조회 조건 변경(Price Type·Reference·재질변경) / 단가정보 초기화 버튼                                    | 기존 단가정보와 함께 3개 항목도 비운다                                                                                                                    | 기존 문구                             |
-| 이 기능 배포 전에 저장된 견적제품                                                                       | 3개 항목 빈 값 표시. 다시 '조회' 후 저장하면 채워진다 (기존 데이터 일괄 채움 없음)                                                                        | 없음                                  |
-| ERP 오류(401·4xx·5xx), 토큰·엔드포인트 없음                                                             | 기존 처리 그대로 (정의서 IF-ERP-001 §7)                                                                                                                   | 기존 문구                             |
-| 저장 실패 (그 밖의 DML 오류)                                                                            | 기존 처리 그대로 — `saveQuoteLineItems` 가 `AuraHandledException` 으로 반환, 화면 오류 토스트                                                             | 기존 문구                             |
+| 상황                                                                                                    | 처리                                                                                                                                                      | 사용자 메시지(Custom Label)                                                     |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| ERP 응답에 표준원가 키가 없음 (ERP 반영 전 등)                                                          | 3개 항목을 빈 값으로 두고 나머지 단가정보는 정상 표시. 저장 시 3개 필드 null                                                                              | 없음                                                                            |
+| `StdDirCost`·`StdProductCost` 가 숫자가 아님 (쉼표·공백 제거 후), `StdCostDate` 가 `YYYY-MM-DD` 가 아님 | 형식이 맞지 않는 항목만 빈 값으로 두고 나머지는 정상 반영. 저장 시 그 필드는 null. 저장 단계 `Decimal.valueOf`·`Date.valueOf` 예외를 화면에서 미리 막는다 | `QuoteLineItem_StdCostInvalid` (경고, 제목 `QuoteLineItem_StdCostInvalidTitle`) |
+| 금액 소수 3자리 이상                                                                                    | 저장 시 소수 2자리로 반올림 (`HALF_UP`)                                                                                                                   | 없음                                                                            |
+| 조회 조건 변경(Price Type·Reference·재질변경) / 단가정보 초기화 버튼                                    | 기존 단가정보와 함께 3개 항목도 비운다                                                                                                                    | 기존 문구                                                                       |
+| 이 기능 배포 전에 저장된 견적제품                                                                       | 3개 항목 빈 값 표시. 다시 '조회' 후 저장하면 채워진다 (기존 데이터 일괄 채움 없음)                                                                        | 없음                                                                            |
+| ERP 오류(401·4xx·5xx), 토큰·엔드포인트 없음                                                             | 기존 처리 그대로 (정의서 IF-ERP-001 §7)                                                                                                                   | 기존 문구                                                                       |
+| 저장 실패 (그 밖의 DML 오류)                                                                            | 기존 처리 그대로 — `saveQuoteLineItems` 가 `AuraHandledException` 으로 반환, 화면 오류 토스트                                                             | 기존 문구                                                                       |
 
 ## 8. 테스트 시나리오
 
@@ -160,6 +161,7 @@ Apex 는 `Ctr_CreateQuote_Test`·`Ctr_DuplicateRecord_Test` 를 보강한다 (�
 | 7   | 예외 (화면) | 표준원가가 표시된 행                                                | Price Type 변경 / 단가정보 초기화                                                                                                                                    | 3항목이 다른 조회 결과와 함께 비워진다                                                                           |
 | 8   | 권한        | 영업 Profile 테스트 사용자 (`TestDataFactory.createUser()`)         | `System.runAs` 로 #1·#2·#3 수행                                                                                                                                      | 결과 동일. Profile FLS(§5) 설정 후 SIT 에서 영업 사용자로 견적제품 레코드 상세·보고서에 3개 필드가 보이는지 확인 |
 | 9   | 대량(200건) | 견적 1건                                                            | 표준원가가 있는 `priceInfo` 행 200건 `saveQuoteLineItems` → `getExistingQuoteLineItems` → `duplicateQuote`                                                           | 200건 저장·조회·복제 모두 성공, 값 일치. 거버너 한도 내 (DML·SOQL 은 행 수와 무관하게 기존 횟수)                 |
+| 10  | 대량(200건) | 견적제품 200건, 일부에 견적제품상세(`QuoteLineDetail__c`)           | `duplicateQuote`, `duplicateOpportunityAndQuote` 각각                                                                                                                | 200건 복제, 견적제품상세가 복제된 대응 견적제품에 붙는다. 견적제품 200건 이상 복제 실패 결함(§10 #8) 재발 방지   |
 
 - 커버리지: `Ctr_CreateQuote`·`Ctr_DuplicateRecord` 각 85% 이상, 의미 있는 Assert (`clvs-apex-standards`). 기존 `testSaveQuoteLineItemsWithPriceInfo`·`testGetExistingQuoteLineItems`·`test_duplicateQuote`·`test_duplicateOpportunityAndQuote` 에 Assert 를 더하고, #5·#9 는 새 테스트 메서드로 둔다.
 - SIT: ERP 가 응답 키를 추가한 뒤 실제 응답으로 #4 확인 (`/clvs-salesforce:test-scenario`).
@@ -175,6 +177,7 @@ Apex 는 `Ctr_CreateQuote_Test`·`Ctr_DuplicateRecord_Test` 를 보강한다 (�
 | CustomLabel              | `QuoteLineItem_StdProductCost`         | 신규           |
 | CustomLabel              | `QuoteLineItem_StdCostDate`            | 신규           |
 | CustomLabel              | `QuoteLineItem_StdCostInvalid`         | 신규           |
+| CustomLabel              | `QuoteLineItem_StdCostInvalidTitle`    | 신규           |
 | ApexClass                | `Ctr_CreateQuote`                      | 수정           |
 | ApexClass                | `Ctr_CreateQuote_Test`                 | 수정           |
 | ApexClass                | `Ctr_DuplicateRecord`                  | 수정           |
@@ -187,7 +190,7 @@ Apex 는 `Ctr_CreateQuote_Test`·`Ctr_DuplicateRecord_Test` 를 보강한다 (�
 비고
 
 - 필드 3개는 Apex·LWC 보다 먼저(또는 같은 배포에) 배포해야 Apex 컴파일이 된다. Profile FLS 는 배포 대상이 아니다 — 배포 후 PL 이 Setup 에서 설정한다 (§5, ADR 0002).
-- Custom Label 4개는 `labels/CustomLabels.labels-meta.xml` 에 추가한다.
+- Custom Label 5개는 `labels/CustomLabels.labels-meta.xml` 에 추가한다.
 - `createQuoteLineItemV2` 는 REQ-INT-001, REQ-SAL-002, REQ-SAL-003, REQ-SAL-004 가 모두 수정한다. 이 REQ 는 `searchPrice` 의 응답 매핑(`priceInfo`), 단가정보 초기값·초기화(`handlePriceInputChange`·`resetPriceInputs`), 표시 포맷(`processedData`), 단가정보 영역 HTML 을 바꾼다. 같은 `searchPrice` 의 요청 파라미터(`apiParams`)는 REQ-INT-001 이 바꾼다.
 - `Ctr_CreateQuote` 는 REQ-SAL-002 와 REQ-SAL-003 이 수정한다. 이 REQ 는 `createQuoteLineItemFromData` 의 `priceInfo` 블록과 `getExistingQuoteLineItems` 를 바꾸고, REQ-SAL-003 은 같은 `createQuoteLineItemFromData` 의 Price Type·Refurbish Level 저장 부분을 바꾼다.
 - `Ctr_GetListPrice`·`Ctr_GetListPrice_Test` 는 이 REQ 에서 수정하지 않는다 (REQ-INT-001 이 수정).
@@ -203,3 +206,5 @@ Apex 는 `Ctr_CreateQuote_Test`·`Ctr_DuplicateRecord_Test` 를 보강한다 (�
 | 4   | 견적제품 표준 레코드 화면(Page Layout)·보고서에 3개 필드를 둘지 — 기준 설계에 Layout 변경이 없어 이번 설계는 커스텀 화면 표시만 한다. 필요하면 기준 설계 변경 요청으로 추가한다 → **해소 (2026-12-11, PL 결정)**: Page Layout·Custom Report Type 2개에 추가한다 (§4.1·§4.2·§9). 기준 설계 변경 요청 `requests/REQ-SAL-002.md` #1~#3 — PL 이 기준 설계에 반영한 뒤 개발                                                                                                                                                                                              | PL        | 개발 착수 전 |
 | 5   | 영업 Profile 4종의 `Ctr_CreateQuote`·`Ctr_DuplicateRecord` Apex 클래스 접근 여부 (기준 설계 `security.md` §5.2 — 로컬 소스로 확인 불가, Org 확인) → **해소 (2026-12-11)**: fksm-harness-prod `SetupEntityAccess` 조회 결과 두 클래스 모두 영업 Profile 4종·`FKSM 사용자(팀장/부서장)`·시스템 관리자에 접근 있음. 권한 작업 없음                                                                                                                                                                                                                                     | PL        | 개발 착수 전 |
 | 6   | 같은 파일 동시 수정 — `createQuoteLineItemV2`(REQ-INT-001·SAL-002·SAL-003·SAL-004), `Ctr_CreateQuote`(REQ-SAL-002·SAL-003). REQ-SAL-004 의 "품목코드 변경 시 이전 List Price 조회 결과 초기화" 와 REQ-SAL-003 의 Price Type 제어가 단가정보를 비우는 경우에도 표준원가 3개 키를 함께 비워야 한다. 머지 순서와 나중에 머지하는 쪽의 반영 책임을 정한다 → **정리 (2026-12-11)**: REQ-INT-001 이 먼저 머지됨(PR #19). 이 REQ 를 다음으로 머지하고, 나중에 머지하는 REQ-SAL-003·004 가 develop 을 merge 할 때 단가정보를 비우는 새 경로에 표준원가 3개 키를 함께 넣는다 | PL        | 첫 PR 전     |
+| 7   | 표준원가 금액 화면 표시 정밀도 — 저장은 소수 2자리, 기존 `formatPrice` 는 소수점 이하를 버린다 (코드 리뷰 2026-12-11) → **해소 (2026-12-11, PL 결정)**: 기존 단가정보와 같이 소수점 이하 버림·천 단위 쉼표로 표시한다 (§1)                                                                                                                                                                                                                                                                                                                                          | PL        | 첫 PR 전     |
+| 8   | 기존 결함 — 견적제품 200건 이상인 견적의 복제 실패 (`docs/test/defects.md` DEF-001). 표준원가 복제를 위해 `Ctr_DuplicateRecord` 를 수정하면서 함께 조치했다 (§8 #10)                                                                                                                                                                                                                                                                                                                                                                                                | HS        | 첫 PR 전     |

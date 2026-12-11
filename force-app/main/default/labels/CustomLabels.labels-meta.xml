@@ -95,6 +95,14 @@
     >ERP 표준원가 값의 형식이 올바르지 않아 표준원가를 표시하지 않았습니다.</value>
     </labels>
     <labels>
+        <fullName>QuoteLineItem_StdCostInvalidTitle</fullName>
+        <language>ko</language>
+        <protected>false</protected>
+        <shortDescription
+    >견적제품 단가정보 - 표준원가 형식 오류 경고 제목 (REQ-SAL-002)</shortDescription>
+        <value>경고</value>
+    </labels>
+    <labels>
         <fullName>QuoteLineItem_StdDirCost</fullName>
         <language>ko</language>
         <protected>false</protected>

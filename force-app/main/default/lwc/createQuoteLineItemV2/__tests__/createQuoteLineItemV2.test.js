@@ -220,5 +220,8 @@ describe("c-create-quote-line-item-v2 — REQ-SAL-002 표준원가", () => {
     );
     expect(warnings).toHaveLength(1);
     expect(warnings[0][0].detail.variant).toBe("warning");
+    expect(warnings[0][0].detail.title).toBe(
+      "c.QuoteLineItem_StdCostInvalidTitle"
+    );
   });
 });
