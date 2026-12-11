@@ -2250,7 +2250,8 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
         reference: row.referenceFlag || "",
         surchargeOring: row.surchargeOring || "0",
         surchargeFace: row.surchargeFace || "0",
-        surchargeMatl: row.surchargeMatl || "0"
+        surchargeMatl: row.surchargeMatl || "0",
+        useCustCd: this.accountOpportunityInfo.useCustCustCd || "" // 사용처 거래처코드, assignYn 과 무관 (REQ-INT-001)
       };
 
       // API 호출

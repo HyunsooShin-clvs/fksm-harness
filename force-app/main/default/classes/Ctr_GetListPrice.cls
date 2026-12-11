@@ -17,7 +17,8 @@ public with sharing class Ctr_GetListPrice {
     String reference,
     String surchargeOring,
     String surchargeFace,
-    String surchargeMatl
+    String surchargeMatl,
+    String useCustCd
   ) {
     try {
       // API KEY와 ENDPOINT 가져오기
@@ -113,7 +114,9 @@ public with sharing class Ctr_GetListPrice {
           'Reference' => reference,
           'SurchargeOring' => surchargeOring,
           'SurchargeFace' => surchargeFace,
-          'SurchargeMatl' => surchargeMatl
+          'SurchargeMatl' => surchargeMatl,
+          // REQ-INT-001: 견적 사용처의 ERP 거래처코드. 사용여부와 무관하게 항상 전송, 없으면 '' (키 생략·null 아님)
+          'UseCustCd' => (useCustCd == null ? '' : useCustCd)
         };
         System.debug('requestData ---');
         System.debug(JSON.serializePretty(requestData));

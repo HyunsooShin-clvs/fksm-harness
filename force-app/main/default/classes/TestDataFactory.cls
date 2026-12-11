@@ -818,4 +818,42 @@ public with sharing class TestDataFactory {
     }
     insert liCampaignMember;
   }
+
+  //^ 13. Create Test User By Profile (REQ-INT-001)
+  // 지정한 Profile 의 테스트 사용자 1명을 만들어 반환한다. 권한 시나리오(System.runAs)용
+  public static User createUserByProfile(
+    String profileName,
+    String usernamePrefix
+  ) {
+    List<Profile> profiles = [
+      SELECT Id
+      FROM Profile
+      WHERE Name = :profileName
+      LIMIT 1
+    ];
+    if (profiles.isEmpty()) {
+      throw new IllegalArgumentException(
+        '테스트 사용자 생성 실패 — Profile 없음: ' + profileName
+      );
+    }
+    User u = new User();
+    u.FirstName = 'Test';
+    u.LastName = usernamePrefix;
+    u.Email = usernamePrefix + '@testclvs.co.kr';
+    // Username 은 전체 Salesforce 에서 고유해야 하므로 Org Id 를 붙인다
+    u.Username =
+      usernamePrefix +
+      '.' +
+      UserInfo.getOrganizationId() +
+      '@testclvs.co.kr';
+    u.EmailEncodingKey = 'ks_c_5601-1987';
+    u.Alias = usernamePrefix.left(8);
+    u.TimeZoneSidKey = 'Asia/Seoul';
+    u.LocaleSidKey = 'ko';
+    u.LanguageLocaleKey = 'ko';
+    u.ProfileId = profiles[0].Id;
+    u.IsActive = true;
+    insert u;
+    return u;
+  }
 }
