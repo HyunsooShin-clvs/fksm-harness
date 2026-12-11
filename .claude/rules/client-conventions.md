@@ -8,7 +8,8 @@ paths:
 > 회사 공통 표준(clvs-salesforce 플러그인)과 다르거나 추가되는 규칙만 적는다. 이 파일은 force-app 아래 파일을 다룰 때만 로드된다.
 > 규칙이 늘어나면 영역별로 파일을 나눈다 (예: `integration.md` 에 `paths: ["force-app/**/classes/*Integration*.cls"]`). 권한·보안 규칙은 `security.md` 에 둔다.
 
-- API Name 접두어: {없음}
+- API Name 접두어: 없음
+- API Name 형식: 기존 Org 관례를 따른다 — Custom Field 는 `Snake_Case__c`(예: `Std_Dir_Cost__c`, Checkbox `Is_Deleted__c`, Formula `F_<의미>__c`), 기존 Picklist 에 값을 더할 때 값 API 이름은 한글 Label 과 같게 둔다(예: `CloseType__c` 의 `패키지 수주실패`). CLVS 표준(PascalCase, 영문 값 API 이름)과 다르다 — ADR 0001 (2026-12-08 PL 결정)
 - 연동 Named Credential: {NC_ERP 등 — Named Credential + External Credential 모델. Legacy Named Credential 이 남아 있으면 이름과 전환 계획}
 - 그 밖의 고객사 요청 사항: {예: 모든 화면 문구는 Custom Label, 날짜 형식 YYYY.MM.DD}
 

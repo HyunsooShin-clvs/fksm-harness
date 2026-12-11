@@ -16,7 +16,7 @@
 | 고객사                | FKSM                                                                                                       |
 | 기간                  | {YYYY-MM-DD ~ YYYY-MM-DD}                                                                                  |
 | 범위                  | Sales Cloud (거래처·기회·견적·프로젝트), Service Cloud (Repair/AS), ERP 연동, 리멤버 명함 연동 — 확정 필요 |
-| PM / PL / 배포 담당자 | {이름} / {이름} / {이름}                                                                                   |
+| PM / PL / 배포 담당자 | HS / HS / HS                                                                                               |
 | 역할·승인 기준        | docs/roles.md                                                                                              |
 | 요구사항 목록         | docs/requirements/README.md                                                                                |
 | 기준 설계             | docs/design/baseline/                                                                                      |
@@ -63,7 +63,7 @@ Salesforce 공식 권장 사항 중 이 프로젝트가 따르는 값이다. 고
 
 | 항목             | 이 프로젝트 기준                                                                                                                                                                                                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| sourceApiVersion | {67.0} — 새 클래스·메타데이터는 이 버전. 기존 클래스 apiVersion 상향은 기능 변경과 다른 커밋으로                                                                                                                                                                                     |
+| sourceApiVersion | 68.0 — 새 클래스·메타데이터는 이 버전. 기존 클래스 apiVersion 상향은 기능 변경과 다른 커밋으로                                                                                                                                                                                       |
 | Apex 실행 모드   | API 67.0+ 는 SOQL/DML 기본이 user mode. 사용자 데이터는 `WITH USER_MODE`/`as user` 를 명시하고, 시스템 권한이 필요한 처리만 `WITH SYSTEM_MODE`/`AccessLevel.SYSTEM_MODE` + 사유 주석. `WITH SECURITY_ENFORCED` 는 쓰지 않는다                                                        |
 | 권한 모델        | 기능 단위 Permission Set + 직무 단위 Permission Set Group. Profile 에는 최소 권한만 (`clvs-security-standards`, 저장 직후 `check-metadata-edit` hook 이 점검). 고객사 정책·예외는 `.claude/rules/security.md`, 관리자용 PS는 `.claude/clvs.json` `security.privilegedPermissionSets` |
 | 자동화 진입점    | 객체당 하나. 같은 객체에서 Flow 와 Apex Trigger 를 섞지 않는다 (예외는 ADR). Workflow Rule·Process Builder 신규 금지 (2025-12-31 지원 종료)                                                                                                                                          |
@@ -75,10 +75,10 @@ Salesforce 공식 권장 사항 중 이 프로젝트가 따르는 값이다. 고
 ## 자주 쓰는 명령
 
 ```bash
-sf project retrieve start --manifest manifest/package.xml --target-org {acme-dev}
-sf project deploy start --source-dir force-app --target-org {acme-dev}
-sf project deploy start --dry-run --manifest manifest/package.xml --test-level RunLocalTests --target-org {acme-qa}   # 저장 없이 검증
-sf apex run test --test-level RunLocalTests --code-coverage --result-format human --async --target-org {acme-dev}   # → sf apex get test --test-run-id <Id> --code-coverage
+sf project retrieve start --manifest manifest/package.xml --target-org fksm-harness-dev
+sf project deploy start --source-dir force-app --target-org fksm-harness-dev
+sf project deploy start --dry-run --manifest manifest/package.xml --test-level RunLocalTests --target-org fksm-harness-dev   # 저장 없이 검증
+sf apex run test --test-level RunLocalTests --code-coverage --result-format human --async --target-org fksm-harness-dev   # → sf apex get test --test-run-id <Id> --code-coverage
 sf code-analyzer run --workspace . --target force-app --rule-selector Recommended
 sf code-analyzer run --workspace . --target force-app/main/default/flows --rule-selector flow
 npm run lint && npm run test:unit && npm run prettier:verify
@@ -95,6 +95,7 @@ npm run lint && npm run test:unit && npm run prettier:verify
 - `docs/org/overview.md` — Org 현황 / `docs/decisions/` — 설계 결정 기록(ADR) / `docs/roles.md` — 역할과 승인 기준 / `docs/security/` — 권한·보안 점검 기록
 - `docs/test/` — SIT·UAT 시나리오·회차 기록·결함 원장·현황 보고 / `docs/data-migration/` — 이관 원장·객체별 매핑·리허설 기록
 - `scripts/migration/` — 이관 변환 스크립트 (데이터 없음) / `migration-data/` — 이관 원천·적재·결과 CSV (고객 실데이터, 커밋하지 않음)
+- `docs/harness-pilot/` — 하네스 시범 도입 기록 (사용 로그·개선 요청·내부 보고서, 이 프로젝트만. CLVS 내부용)
 - `.claude/rules/` — 고객사 규칙 (`client-conventions.md`, 권한·보안 정책과 예외 `security.md`)
 - `.vscode/settings.json` — Salesforce 확장의 저장 시 자동 배포(push-or-deploy-on-save)를 끈다 (켜면 편집기 저장마다 기본 Org 로 배포되어 하네스를 거치지 않는다)
 - `scripts/apex/` — 익명 Apex 스크립트 (실행 전 사람 확인)
@@ -108,6 +109,19 @@ npm run lint && npm run test:unit && npm run prettier:verify
 - 연동: {ERP, 그룹웨어 등 — Named Credential 이름}
 - CLVS Core·기존 프레임워크: `.claude/rules/client-conventions.md` "CLVS Core" (설치 구성요소, 고객사 Trigger 프레임워크·로그 유틸로 대체한 항목, 로그 보관 기간)
 - 상세 규칙은 `.claude/rules/` 에 경로별로 둔다.
+
+## 하네스 시범 기록 (이 프로젝트에만 해당)
+
+FKSM 은 CLVS 하네스 시범 도입 프로젝트다. 하네스 사용 결과를 `docs/harness-pilot/` 에 남겨 내부 보고와 원본 저장소 개선 요청에 쓴다. 양식과 기준은 `docs/harness-pilot/README.md` 를 따른다. 이 절은 다른 고객사 프로젝트 템플릿으로 옮기지 않는다.
+
+- 다음 일이 있으면 그 작업을 마친 뒤 `docs/harness-pilot/log/<오늘 날짜>-<git user.name>.md` 에 항목을 덧붙이고, 응답 끝에 "하네스 기록: <한 줄 요약>" 으로 알린다: clvs-salesforce skill·subagent 실행, hook 차단·확인 창·경고, 하네스가 맞지 않거나 잘못 동작한 일, 사용자가 Claude 산출물을 고친 일.
+- 파일이 없으면 새로 만든다. 다른 사람의 로그 파일과 이미 쓴 항목은 고치지 않는다 (사용자가 자기 항목 정정을 요청할 때만).
+- hook 반응은 정당·오탐·놓침 중 무엇인지 판단과 이유를 적는다. 판단이 어려우면 "판단 필요" 로 적고 사용자에게 묻는다.
+- 수작업 예상 시간은 추정해 넣지 않는다. 큰 작업(skill 실행)이 끝나면 "이 작업을 직접 했으면 얼마나 걸렸을지" 한 번만 묻고, 답이 없으면 "-" 로 둔다.
+- 기록에 고객 개인정보·인증정보·고객 원문 내용을 적지 않는다. REQ-ID·파일 경로·API Name 으로 가리킨다.
+- "하네스 기록 남겨줘" 는 지금까지의 세션 내용을 위 양식으로 정리하라는 뜻이고, "하네스 보고서 써줘 (기간)" 은 README §5 목차로 `docs/harness-pilot/reports/` 에 초안을 쓰라는 뜻이다. 보고서 수치는 로그에 있는 값만 집계한다.
+- `improvements.md` 의 번호(HP-NNN)·상태는 사용자가 지시할 때만 매기고 바꾼다.
+- 로그 커밋은 그 작업 커밋에 함께 넣거나, 따로 할 때는 `[CMN] 하네스 시범 기록` 으로 한다.
 
 ## 하지 말 것
 

@@ -53,7 +53,7 @@ paths:
 
 다르게 운영하는 항목만 적고 ADR 번호를 단다. 없으면 "없음".
 
-- Profile 에 남겨 두는 권한: {Profile·객체·사유 — ADR 번호 / 없음}
+- Profile 에 남겨 두는 권한: 영업 Profile 4종(`FKSM 사용자`, `(팀장)`, `(부서장/본부장)`, `(대표)`)의 객체·필드 권한과 Apex 클래스 접근. 현재 운영 방식을 유지하고, 신규 필드 FLS·클래스 접근도 PL 이 Setup 에서 Profile 에 직접 준다. Claude 는 Profile 메타데이터를 고치지 않고 작업 목록만 만든다(기준 설계 `security.md` §5) — ADR 0002 (2026-12-08 PL 결정)
 - Public Read/Write OWD 객체: {객체·사유 — ADR 번호 / 없음}
 - 전체 내부 사용자 대상 Sharing Rule: {규칙·사유 / 없음}
 - Guest 사용자 공유: {사이트·객체·사유 / 없음}

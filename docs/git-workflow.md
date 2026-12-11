@@ -131,6 +131,7 @@ REQ 를 나눠 개발해도 문서는 두 종류다. REQ 별 문서는 담당자
 | `docs/decisions/NNNN-*.md` (ADR)                                                                                | 결정 기록                    | PL. 번호가 겹치지 않게 PL 이 매긴다                                                 |
 | `CLAUDE.md`, `.claude/clvs.json`, `.claude/rules/`, `docs/roles.md`                                             | 프로젝트 설정                | PL — `cmn/`                                                                         |
 | `docs/test/defects.md`                                                                                          | 공유 원장 (행 단위)          | 결함 등록·상태는 `docs/roles.md` §4 주체. 조치 Dev 는 자기 DEF 행의 조치 내용만     |
+| `docs/harness-pilot/log/<날짜>-<이름>.md` (하네스 시범 기록, 이 프로젝트만)                                     | 사람·날짜별                  | 본인 — 어느 브랜치에서든. `improvements.md`·`reports/` 는 PL                        |
 
 - 기능 브랜치(`feature/*`·`fix/*`)에서 기준 설계 파일(`requests/` 제외)을 Write·Edit 하면 guard-shared-docs hook 이 확인 창을 띄운다. design-doc 은 기능 브랜치에서 기준 설계를 고치지 않고 변경 요청을 쓴다.
 - 1인 프로젝트는 `.claude/clvs.json` `hooks.sharedDocCheck: false` 로 끈다 (PL 이 바꾼다 — `hooks` 는 보호 항목이라 확인 창이 뜬다).
