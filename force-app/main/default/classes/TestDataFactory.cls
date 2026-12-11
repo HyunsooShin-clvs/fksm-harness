@@ -825,18 +825,33 @@ public with sharing class TestDataFactory {
     String profileName,
     String usernamePrefix
   ) {
-    Profile pf = [SELECT Id FROM Profile WHERE Name = :profileName LIMIT 1];
+    List<Profile> profiles = [
+      SELECT Id
+      FROM Profile
+      WHERE Name = :profileName
+      LIMIT 1
+    ];
+    if (profiles.isEmpty()) {
+      throw new IllegalArgumentException(
+        '테스트 사용자 생성 실패 — Profile 없음: ' + profileName
+      );
+    }
     User u = new User();
     u.FirstName = 'Test';
     u.LastName = usernamePrefix;
     u.Email = usernamePrefix + '@testclvs.co.kr';
-    u.Username = usernamePrefix + '@testclvs.co.kr';
+    // Username 은 전체 Salesforce 에서 고유해야 하므로 Org Id 를 붙인다
+    u.Username =
+      usernamePrefix +
+      '.' +
+      UserInfo.getOrganizationId() +
+      '@testclvs.co.kr';
     u.EmailEncodingKey = 'ks_c_5601-1987';
     u.Alias = usernamePrefix.left(8);
     u.TimeZoneSidKey = 'Asia/Seoul';
     u.LocaleSidKey = 'ko';
     u.LanguageLocaleKey = 'ko';
-    u.ProfileId = pf.Id;
+    u.ProfileId = profiles[0].Id;
     u.IsActive = true;
     insert u;
     return u;
