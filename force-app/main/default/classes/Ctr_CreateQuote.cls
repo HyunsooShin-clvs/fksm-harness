@@ -26,6 +26,9 @@
                    - buildQuoteLineItem(헬퍼): repairNoLookupId → Case__c 저장 처리
  2026-06-23 | HN | [REQ] Repair 기회 Price Type 고정 및 Refurbish Lev 필수화
                    - getQuoteAccountOpportunityInfo: SOQL에 Opportunity.Type 추가, optyType 반환
+ 2026-12-11 | HS | [REQ-SAL-002] ERP 표준원가 단가 노출
+                   - createQuoteLineItemFromData: priceInfo 표준원가 3개 키 → Std_Dir_Cost__c·Std_Product_Cost__c·Std_Cost_Date__c
+                   - getExistingQuoteLineItems: SOQL·priceInfo 에 표준원가 3개 필드 추가
  */
 
 public with sharing class Ctr_CreateQuote {
@@ -825,11 +828,34 @@ public with sharing class Ctr_CreateQuote {
       qli.Reference_Level__c = String.isNotBlank(referenceLevel)
         ? referenceLevel
         : null;
+
+      // REQ-SAL-002: ERP 표준원가 3개 값 (IF-ERP-001 응답 StdDirCost·StdProductCost·StdCostDate)
+      qli.Std_Dir_Cost__c = toStdCost(
+        (String) priceInfo.get('Std_Dir_Cost__c')
+      );
+      qli.Std_Product_Cost__c = toStdCost(
+        (String) priceInfo.get('Std_Product_Cost__c')
+      );
+      String stdCostDate = (String) priceInfo.get('Std_Cost_Date__c');
+      qli.Std_Cost_Date__c = String.isNotBlank(stdCostDate)
+        ? Date.valueOf(stdCostDate.trim())
+        : null;
       // Ref_Level__c, Reference_Flag__c, Material_Change 필드들은 row에서 직접 가져옴
       // priceInfo에서는 읽지 않음 (필드명 통일)
     }
 
     return qli;
+  }
+
+  /**
+   * REQ-SAL-002: 표준원가 금액 문자열 → Decimal(소수 2자리, HALF_UP). 빈 값이면 null
+   */
+  private static Decimal toStdCost(String value) {
+    if (String.isBlank(value)) {
+      return null;
+    }
+    return Decimal.valueOf(value.trim().replaceAll(' ', '').replaceAll(',', ''))
+      .setScale(2, System.RoundingMode.HALF_UP);
   }
 
   // /**
@@ -887,6 +913,9 @@ public with sharing class Ctr_CreateQuote {
           quoteId,
           Price_Type__c,
           Reference_Level__c,
+          Std_Dir_Cost__c,
+          Std_Product_Cost__c,
+          Std_Cost_Date__c,
           // shouldShowPriceInfo가 true일 때 추가되는 필드들
           DE_NDE__c,
           Equipment_Type__c,
@@ -1135,6 +1164,18 @@ public with sharing class Ctr_CreateQuote {
           'Reference_Level__c',
           item.Reference_Level__c != null ? item.Reference_Level__c : ''
         );
+        // REQ-SAL-002: ERP 표준원가 3개 값
+        priceInfo.put(
+          'Std_Dir_Cost__c',
+          item.Std_Dir_Cost__c != null ? item.Std_Dir_Cost__c.toString() : ''
+        );
+        priceInfo.put(
+          'Std_Product_Cost__c',
+          item.Std_Product_Cost__c != null
+            ? item.Std_Product_Cost__c.toString()
+            : ''
+        );
+        priceInfo.put('Std_Cost_Date__c', item.Std_Cost_Date__c);
         // Ref_Level__c, Reference_Flag__c, Material_Change 필드들은 row의 refurbishLevel, referenceFlag, surchargeOring/Face/Matl로 직접 매핑되므로 priceInfo에는 포함하지 않음
 
         rowData.put('priceInfo', priceInfo);

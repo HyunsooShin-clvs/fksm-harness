@@ -35,7 +35,11 @@ public with sharing class Ctr_CreateQuote_Test {
     List<Opportunity> liOpportunities = [SELECT Id FROM Opportunity LIMIT 1];
     Id opportunityId = liOpportunities[0].Id;
     System.debug('opportunityId: ' + opportunityId);
-    Ctr_CreateQuote.getOpportunityData(opportunityId);
+    List<Opportunity> result = Ctr_CreateQuote.getOpportunityData(
+      opportunityId
+    );
+    Assert.areEqual(1, result.size(), '기회 1건 조회');
+    Assert.areEqual(opportunityId, result[0].Id, '요청한 기회');
     Test.stopTest();
   }
 
@@ -109,6 +113,11 @@ public with sharing class Ctr_CreateQuote_Test {
 
     // createQuote 메서드 호출
     String quoteId = Ctr_CreateQuote.createQuote(quoteData);
+    Assert.areEqual(
+      1,
+      [SELECT COUNT() FROM Quote WHERE Id = :quoteId],
+      '견적 생성'
+    );
 
     Test.stopTest();
   }
@@ -119,6 +128,7 @@ public with sharing class Ctr_CreateQuote_Test {
 
     // getActivePricebookEntries 메서드 호출
     List<Map<String, String>> result = Ctr_CreateQuote.getActivePricebookEntries();
+    Assert.isNotNull(result, '활성 가격표 항목 목록');
 
     Test.stopTest();
   }
@@ -281,6 +291,12 @@ public with sharing class Ctr_CreateQuote_Test {
       'KRW',
       '2025-01-01'
     );
+    Assert.areEqual('SUCCESS', result.get('status'), '생성 저장');
+    Assert.areEqual(
+      itemsToCreate.size(),
+      [SELECT COUNT() FROM QuoteLineItem WHERE QuoteId = :quoteId],
+      '요청한 건수만큼 생성'
+    );
 
     Test.stopTest();
   }
@@ -435,6 +451,13 @@ public with sharing class Ctr_CreateQuote_Test {
       'KRW',
       '2025-01-01'
     );
+    Assert.areEqual('SUCCESS', result.get('status'), '수정 저장');
+    Assert.areEqual(
+      'REF001_UPDATED',
+      [SELECT Reference_No__c FROM QuoteLineItem WHERE Id = :itemId]
+      .Reference_No__c,
+      '수정 값 반영'
+    );
 
     Test.stopTest();
   }
@@ -558,6 +581,12 @@ public with sharing class Ctr_CreateQuote_Test {
       '0.06',
       'KRW',
       '2025-01-01'
+    );
+    Assert.areEqual('SUCCESS', result.get('status'), '삭제 저장');
+    Assert.areEqual(
+      0,
+      [SELECT COUNT() FROM QuoteLineItem WHERE Id IN :itemsToDelete],
+      '요청한 행 삭제'
     );
 
     Test.stopTest();
@@ -729,6 +758,12 @@ public with sharing class Ctr_CreateQuote_Test {
       'KRW',
       '2025-01-01'
     );
+    Assert.areEqual('SUCCESS', result.get('status'), '생성·수정·삭제 저장');
+    Assert.areEqual(
+      0,
+      [SELECT COUNT() FROM QuoteLineItem WHERE Id IN :itemsToDelete],
+      '삭제 대상 삭제'
+    );
 
     Test.stopTest();
   }
@@ -809,6 +844,12 @@ public with sharing class Ctr_CreateQuote_Test {
       'KRW',
       '2025-01-01'
     );
+    Assert.areEqual('SUCCESS', result.get('status'), '빈 목록도 성공');
+    Assert.areEqual(
+      0,
+      ((List<String>) result.get('createdItemIds')).size(),
+      '생성 없음'
+    );
 
     Test.stopTest();
   }
@@ -888,6 +929,12 @@ public with sharing class Ctr_CreateQuote_Test {
       '0.06',
       'KRW',
       '2025-01-01'
+    );
+    Assert.areEqual('SUCCESS', result.get('status'), 'null 목록도 성공');
+    Assert.areEqual(
+      0,
+      ((List<String>) result.get('createdItemIds')).size(),
+      '생성 없음'
     );
 
     Test.stopTest();
@@ -1081,6 +1128,19 @@ public with sharing class Ctr_CreateQuote_Test {
     List<Map<String, Object>> result = Ctr_CreateQuote.getExistingQuoteLineItems(
       quoteId
     );
+    Assert.areEqual(
+      [SELECT COUNT() FROM QuoteLineItem WHERE QuoteId = :quoteId],
+      result.size(),
+      '견적제품 건수만큼 반환'
+    );
+    Map<String, Object> firstPriceInfo = (Map<String, Object>) result[0]
+      .get('priceInfo');
+    Assert.isTrue(
+      firstPriceInfo.containsKey('Std_Dir_Cost__c') &&
+        firstPriceInfo.containsKey('Std_Product_Cost__c') &&
+        firstPriceInfo.containsKey('Std_Cost_Date__c'),
+      'priceInfo 에 표준원가 3개 키 (REQ-SAL-002)'
+    );
 
     Test.stopTest();
   }
@@ -1155,6 +1215,7 @@ public with sharing class Ctr_CreateQuote_Test {
     List<Map<String, Object>> result = Ctr_CreateQuote.getExistingQuoteLineItems(
       quoteId
     );
+    Assert.isTrue(result.isEmpty(), '견적제품 없는 견적은 빈 목록');
 
     Test.stopTest();
   }
@@ -1185,6 +1246,8 @@ public with sharing class Ctr_CreateQuote_Test {
     Map<String, String> info = Ctr_CreateQuote.getQuoteAccountOpportunityInfo(
       quoteId
     );
+    Assert.isNotNull(info, '견적 거래처·기회 정보');
+    Assert.isFalse(info.isEmpty(), '정보 키가 있어야 한다');
 
     Test.stopTest();
   }
@@ -1193,6 +1256,7 @@ public with sharing class Ctr_CreateQuote_Test {
   static void testGetApplicationTeamUsers() {
     Test.startTest();
     List<User> users = Ctr_CreateQuote.getApplicationTeamUsers();
+    Assert.isNotNull(users, 'Application 팀 사용자 목록');
     Test.stopTest();
   }
 
@@ -1318,6 +1382,15 @@ public with sharing class Ctr_CreateQuote_Test {
       'KRW',
       '2025-01-01'
     );
+    Assert.areEqual('SUCCESS', result.get('status'), 'priceInfo 없는 행 저장');
+    for (QuoteLineItem q : [
+      SELECT Base_Cost__c, Std_Dir_Cost__c
+      FROM QuoteLineItem
+      WHERE QuoteId = :quoteId
+    ]) {
+      Assert.isNull(q.Base_Cost__c, 'priceInfo 없으면 단가정보 비어 있음');
+      Assert.isNull(q.Std_Dir_Cost__c, 'priceInfo 없으면 표준원가 비어 있음');
+    }
 
     Test.stopTest();
   }
@@ -1464,7 +1537,7 @@ public with sharing class Ctr_CreateQuote_Test {
     itemsToCreate.add(blankItem);
 
     // 저장 호출로 매핑 로직 커버
-    Ctr_CreateQuote.saveQuoteLineItems(
+    Map<String, Object> saveResult = Ctr_CreateQuote.saveQuoteLineItems(
       quoteId,
       itemsToCreate,
       null,
@@ -1472,6 +1545,12 @@ public with sharing class Ctr_CreateQuote_Test {
       '0.06',
       'KRW',
       '2025-01-01'
+    );
+    Assert.areEqual('SUCCESS', saveResult.get('status'), '선택 필드 매핑 저장');
+    Assert.areEqual(
+      itemsToCreate.size(),
+      [SELECT COUNT() FROM QuoteLineItem WHERE QuoteId = :quoteId],
+      '요청한 건수만큼 생성'
     );
 
     Test.stopTest();
@@ -1590,6 +1669,342 @@ public with sharing class Ctr_CreateQuote_Test {
       'TEST_CUST_002'
     );
 
+    // Seal List 자동화가 Item_No__c 를 Name 기준으로 다시 정하고, 거래처 자동화가
+    // Rep_Cust_Cd__c·Cust_Cd__c 를 바꿀 수 있으므로 저장된 실제 값으로 기대값을 정한다
+    Map<Id, Asset> saved = new Map<Id, Asset>(
+      [
+        SELECT Item_No__c, F_Account_Rep_Cust_Cd__c, F_Account_Cust_Cd__c
+        FROM Asset
+        WHERE Id IN :new List<Id>{ asset1.Id, asset2.Id }
+      ]
+    );
+    String itemNo1 = saved.get(asset1.Id).Item_No__c;
+    String itemNo2 = saved.get(asset2.Id).Item_No__c;
+    String repCd1 = saved.get(asset1.Id).F_Account_Rep_Cust_Cd__c;
+    String custCd2 = saved.get(asset2.Id).F_Account_Cust_Cd__c;
+    Id resultRep = String.isBlank(repCd1) || String.isBlank(itemNo1)
+      ? null
+      : Ctr_CreateQuote.searchAssetByItemNo(itemNo1, accountId1, repCd1, null);
+    Id resultCust = String.isBlank(custCd2) || String.isBlank(itemNo2)
+      ? null
+      : Ctr_CreateQuote.searchAssetByItemNo(itemNo2, accountId2, null, custCd2);
+
     Test.stopTest();
+
+    Assert.isNull(result1, '품목번호 빈 값 → null');
+    Assert.isNull(result2, '품목번호 null → null');
+    Assert.areEqual(
+      repCd1 == 'TEST_REP_001' && itemNo1 == 'ITEM_REP_001' ? asset1.Id : null,
+      result3,
+      '대표 거래처코드로 Asset 검색'
+    );
+    Assert.isNull(result4, '대표 거래처코드 — 없는 품목번호');
+    Id expectedCust = custCd2 == 'TEST_CUST_002' &&
+      itemNo2 == 'ITEM_CUST_001'
+      ? asset2.Id
+      : null;
+    Assert.areEqual(expectedCust, result5, '거래처코드로 Asset 검색');
+    Assert.isNull(result6, '거래처코드 — 없는 품목번호');
+    Assert.isNull(result7, '거래처코드가 모두 없으면 null');
+    Assert.areEqual(
+      expectedCust,
+      result8,
+      '대표 거래처코드 빈 값이면 거래처코드로 검색'
+    );
+    if (String.isNotBlank(repCd1) && String.isNotBlank(itemNo1)) {
+      Assert.areEqual(
+        asset1.Id,
+        resultRep,
+        '실제 대표 거래처코드로 Asset 검색'
+      );
+    }
+    if (String.isNotBlank(custCd2) && String.isNotBlank(itemNo2)) {
+      Assert.areEqual(asset2.Id, resultCust, '실제 거래처코드로 Asset 검색');
+    }
+  }
+
+  // ===== REQ-SAL-002: ERP 표준원가 3개 필드 저장·조회 =====
+
+  /** 저장용 행 데이터 — 기존 견적제품 수정(salesforceId) 또는 새 행(productCategory) */
+  private static Map<String, Object> stdCostRow(
+    Id salesforceId,
+    Id pricebookEntryId,
+    Map<String, Object> priceInfo
+  ) {
+    Map<String, Object> row = new Map<String, Object>();
+    if (salesforceId != null) {
+      row.put('salesforceId', salesforceId);
+    }
+    if (pricebookEntryId != null) {
+      row.put('productCategory', pricebookEntryId);
+    }
+    row.put('productCode', 'SAL002-PROD');
+    row.put('productName', 'SAL002 Test Product');
+    row.put('unit', 'EA');
+    row.put('quantity', '1');
+    row.put('unitPrice', '1000');
+    row.put('totalPrice', '1000');
+    if (priceInfo != null) {
+      row.put('priceInfo', priceInfo);
+    }
+    return row;
+  }
+
+  private static Map<String, Object> stdCostPriceInfo(
+    String dirCost,
+    String productCost,
+    String costDate
+  ) {
+    return new Map<String, Object>{
+      'Base_Cost__c' => '900',
+      'Std_Dir_Cost__c' => dirCost,
+      'Std_Product_Cost__c' => productCost,
+      'Std_Cost_Date__c' => costDate
+    };
+  }
+
+  private static Map<String, Object> saveStdCostRows(
+    Id quoteId,
+    List<Object> toCreate,
+    List<Object> toUpdate
+  ) {
+    return Ctr_CreateQuote.saveQuoteLineItems(
+      quoteId,
+      toCreate,
+      toUpdate,
+      null,
+      '1',
+      'KRW',
+      '2026-01-15'
+    );
+  }
+
+  private static Map<String, Object> findRow(
+    List<Map<String, Object>> rows,
+    Id qliId
+  ) {
+    for (Map<String, Object> row : rows) {
+      if (String.valueOf(row.get('salesforceId')) == String.valueOf(qliId)) {
+        return row;
+      }
+    }
+    return null;
+  }
+
+  @isTest
+  static void testStdCostSaveAndGet() {
+    QuoteLineItem qli = [SELECT Id, QuoteId FROM QuoteLineItem LIMIT 1];
+
+    Test.startTest();
+    Map<String, Object> result = saveStdCostRows(
+      qli.QuoteId,
+      null,
+      new List<Object>{
+        stdCostRow(
+          qli.Id,
+          null,
+          stdCostPriceInfo(' 1,234.565 ', '2000', '2026-01-15')
+        )
+      }
+    );
+    List<Map<String, Object>> rows = Ctr_CreateQuote.getExistingQuoteLineItems(
+      qli.QuoteId
+    );
+    Test.stopTest();
+
+    Assert.areEqual('SUCCESS', result.get('status'), '저장 결과');
+    QuoteLineItem saved = [
+      SELECT Std_Dir_Cost__c, Std_Product_Cost__c, Std_Cost_Date__c
+      FROM QuoteLineItem
+      WHERE Id = :qli.Id
+    ];
+    Assert.areEqual(
+      1234.57,
+      saved.Std_Dir_Cost__c,
+      '쉼표·공백 제거 후 소수 2자리 HALF_UP'
+    );
+    Assert.areEqual(2000.00, saved.Std_Product_Cost__c, '표준제조원가');
+    Assert.areEqual(
+      Date.newInstance(2026, 1, 15),
+      saved.Std_Cost_Date__c,
+      '기준일'
+    );
+
+    Map<String, Object> row = findRow(rows, qli.Id);
+    Assert.isNotNull(row, '조회 결과에 저장한 행이 있어야 한다');
+    Map<String, Object> priceInfo = (Map<String, Object>) row.get('priceInfo');
+    Assert.areEqual(
+      '1234.57',
+      priceInfo.get('Std_Dir_Cost__c'),
+      '조회 표준직접비'
+    );
+    Assert.areEqual(
+      '2000.00',
+      priceInfo.get('Std_Product_Cost__c'),
+      '조회 표준제조원가'
+    );
+    Assert.areEqual(
+      Date.newInstance(2026, 1, 15),
+      priceInfo.get('Std_Cost_Date__c'),
+      '조회 기준일'
+    );
+  }
+
+  @isTest
+  static void testStdCostEmptyOrMissingClears() {
+    QuoteLineItem qli = [SELECT Id, QuoteId FROM QuoteLineItem LIMIT 1];
+    qli.Std_Dir_Cost__c = 10;
+    qli.Std_Product_Cost__c = 20;
+    qli.Std_Cost_Date__c = Date.newInstance(2025, 1, 1);
+    update qli;
+
+    Test.startTest();
+    // 1) 빈 문자열이면 null 로 덮어씀
+    saveStdCostRows(
+      qli.QuoteId,
+      null,
+      new List<Object>{ stdCostRow(qli.Id, null, stdCostPriceInfo('', '', '')) }
+    );
+    QuoteLineItem cleared = [
+      SELECT
+        Std_Dir_Cost__c,
+        Std_Product_Cost__c,
+        Std_Cost_Date__c,
+        Base_Cost__c
+      FROM QuoteLineItem
+      WHERE Id = :qli.Id
+    ];
+    // 2) priceInfo 에 키가 없어도 null (ERP 반영 전 응답)
+    qli.Std_Dir_Cost__c = 10;
+    update qli;
+    saveStdCostRows(
+      qli.QuoteId,
+      null,
+      new List<Object>{
+        stdCostRow(
+          qli.Id,
+          null,
+          new Map<String, Object>{ 'Base_Cost__c' => '900' }
+        )
+      }
+    );
+    Test.stopTest();
+
+    Assert.isNull(cleared.Std_Dir_Cost__c, '빈 값 → null (표준직접비)');
+    Assert.isNull(cleared.Std_Product_Cost__c, '빈 값 → null (표준제조원가)');
+    Assert.isNull(cleared.Std_Cost_Date__c, '빈 값 → null (기준일)');
+    Assert.areEqual(
+      900,
+      cleared.Base_Cost__c,
+      '다른 단가정보는 기존 규칙대로 저장'
+    );
+    QuoteLineItem missing = [
+      SELECT Std_Dir_Cost__c
+      FROM QuoteLineItem
+      WHERE Id = :qli.Id
+    ];
+    Assert.isNull(missing.Std_Dir_Cost__c, '키 없음 → null');
+  }
+
+  @isTest
+  static void testStdCostBulk200() {
+    QuoteLineItem template = [
+      SELECT QuoteId, PricebookEntryId
+      FROM QuoteLineItem
+      LIMIT 1
+    ];
+    List<Object> toCreate = new List<Object>();
+    for (Integer i = 0; i < 200; i++) {
+      toCreate.add(
+        stdCostRow(
+          null,
+          template.PricebookEntryId,
+          stdCostPriceInfo(String.valueOf(1000 + i), '2,500.5', '2026-02-01')
+        )
+      );
+    }
+
+    Test.startTest();
+    Map<String, Object> result = saveStdCostRows(
+      template.QuoteId,
+      toCreate,
+      null
+    );
+    List<Map<String, Object>> rows = Ctr_CreateQuote.getExistingQuoteLineItems(
+      template.QuoteId
+    );
+    Test.stopTest();
+
+    Assert.areEqual('SUCCESS', result.get('status'), '200건 저장');
+    List<QuoteLineItem> saved = [
+      SELECT Std_Dir_Cost__c, Std_Product_Cost__c, Std_Cost_Date__c
+      FROM QuoteLineItem
+      WHERE QuoteId = :template.QuoteId AND Std_Product_Cost__c != NULL
+    ];
+    Assert.areEqual(200, saved.size(), '200건 모두 표준원가 저장');
+    for (QuoteLineItem q : saved) {
+      Assert.areEqual(2500.50, q.Std_Product_Cost__c, '표준제조원가');
+      Assert.areEqual(
+        Date.newInstance(2026, 2, 1),
+        q.Std_Cost_Date__c,
+        '기준일'
+      );
+    }
+    Integer withStdCost = 0;
+    for (Map<String, Object> row : rows) {
+      Map<String, Object> priceInfo = (Map<String, Object>) row.get(
+        'priceInfo'
+      );
+      if (priceInfo.get('Std_Product_Cost__c') == '2500.50') {
+        withStdCost++;
+      }
+    }
+    Assert.areEqual(200, withStdCost, '조회에서도 200건 표준원가 반환');
+  }
+
+  @isTest
+  static void testStdCostAsSalesUser() {
+    QuoteLineItem qli = [SELECT Id, QuoteId FROM QuoteLineItem LIMIT 1];
+    User salesUser = TestDataFactory.createUserByProfile(
+      'FKSM 사용자',
+      'tsal002'
+    );
+
+    Test.startTest();
+    List<Map<String, Object>> rows;
+    System.runAs(salesUser) {
+      saveStdCostRows(
+        qli.QuoteId,
+        null,
+        new List<Object>{
+          stdCostRow(
+            qli.Id,
+            null,
+            stdCostPriceInfo('1500', '1800', '2026-03-31')
+          )
+        }
+      );
+      rows = Ctr_CreateQuote.getExistingQuoteLineItems(qli.QuoteId);
+    }
+    Test.stopTest();
+
+    QuoteLineItem saved = [
+      SELECT Std_Dir_Cost__c, Std_Cost_Date__c
+      FROM QuoteLineItem
+      WHERE Id = :qli.Id
+    ];
+    Assert.areEqual(1500.00, saved.Std_Dir_Cost__c, '영업 사용자 저장');
+    Assert.areEqual(
+      Date.newInstance(2026, 3, 31),
+      saved.Std_Cost_Date__c,
+      '영업 사용자 저장 기준일'
+    );
+    Map<String, Object> priceInfo = (Map<String, Object>) findRow(rows, qli.Id)
+      .get('priceInfo');
+    Assert.areEqual(
+      '1500.00',
+      priceInfo.get('Std_Dir_Cost__c'),
+      '영업 사용자 조회'
+    );
   }
 }

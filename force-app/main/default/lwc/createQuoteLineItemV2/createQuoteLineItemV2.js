@@ -16,12 +16,19 @@ import searchCaseByRepairReqNo from "@salesforce/apex/Ctr_RepairSearch.searchCas
 import { getPicklistValues } from "lightning/uiObjectInfoApi"; // Picklist 값들 가져오기
 import UNIT_FIELD from "@salesforce/schema/QuoteLineItem.Est_Unit__c"; // 단위 필드
 import refreshAccessToken from "@salesforce/apex/Ctr_GetAccessToken.refreshAccessTokenViaLwc";
+import { normalizeStdCost, normalizeStdCostDate } from "./stdCostUtils";
 /* 사용자 정의 라벨 */
 import buttonCancel from "@salesforce/label/c.Button_Cancel";
 import buttonClose from "@salesforce/label/c.Button_Close";
 import buttonSave from "@salesforce/label/c.Button_Save";
 import buttonNext from "@salesforce/label/c.Button_Next";
 import buttonPrevious from "@salesforce/label/c.Button_Previous";
+// REQ-SAL-002: ERP 표준원가
+import stdDirCost from "@salesforce/label/c.QuoteLineItem_StdDirCost";
+import stdProductCost from "@salesforce/label/c.QuoteLineItem_StdProductCost";
+import stdCostDate from "@salesforce/label/c.QuoteLineItem_StdCostDate";
+import stdCostInvalid from "@salesforce/label/c.QuoteLineItem_StdCostInvalid";
+import stdCostInvalidTitle from "@salesforce/label/c.QuoteLineItem_StdCostInvalidTitle";
 
 /**
  * 견적 행아이템 생성 컴포넌트
@@ -37,7 +44,12 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
     buttonClose,
     buttonSave,
     buttonNext,
-    buttonPrevious
+    buttonPrevious,
+    stdDirCost,
+    stdProductCost,
+    stdCostDate,
+    stdCostInvalid,
+    stdCostInvalidTitle
   };
 
   @api quoteId; // 부모 컴포넌트로부터 받은 견적 ID (createQuote에서 사용)
@@ -181,6 +193,13 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
       );
       formattedPriceInfo.Base_Cost__c_Formatted = this.formatPrice(
         formattedPriceInfo.Base_Cost__c
+      );
+      // REQ-SAL-002: 표준원가 금액은 기본비용과 같은 표시 (천 단위 쉼표)
+      formattedPriceInfo.Std_Dir_Cost__c_Formatted = this.formatPrice(
+        formattedPriceInfo.Std_Dir_Cost__c
+      );
+      formattedPriceInfo.Std_Product_Cost__c_Formatted = this.formatPrice(
+        formattedPriceInfo.Std_Product_Cost__c
       );
 
       // 할인률 포맷팅 (값이 있으면 % 기호 추가)
@@ -1373,7 +1392,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
           Lead_Time__c: "", // LeadTime
           Ref_Level__c: "", // Refurbish Level
           Reference_Flag__c: "", // Reference 유무
-          Reference_Level__c: "" // 종전Level
+          Reference_Level__c: "", // 종전Level
+          Std_Dir_Cost__c: "", // 표준직접비 (REQ-SAL-002)
+          Std_Product_Cost__c: "", // 표준제조원가
+          Std_Cost_Date__c: "" // 표준원가 기준일
         },
         // 새로운 입력 필드들
         refurbishLevel: "", // Refurbish Level 입력
@@ -1496,7 +1518,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
         Lead_Time__c: "", // LeadTime
         Ref_Level__c: "", // Refurbish Level
         Reference_Flag__c: "", // Reference 유무
-        Reference_Level__c: "" // 종전Level
+        Reference_Level__c: "", // 종전Level
+        Std_Dir_Cost__c: "", // 표준직접비 (REQ-SAL-002)
+        Std_Product_Cost__c: "", // 표준제조원가
+        Std_Cost_Date__c: "" // 표준원가 기준일
       },
       // 새로운 입력 필드들
       refurbishLevel: "", // Refurbish Level 입력
@@ -1831,7 +1856,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
             Base_Date__c: "",
             EXP_Delivery__c: "",
             Lead_Time__c: "",
-            Reference_Level__c: ""
+            Reference_Level__c: "",
+            Std_Dir_Cost__c: "", // REQ-SAL-002
+            Std_Product_Cost__c: "",
+            Std_Cost_Date__c: ""
           };
 
           // PriceType이나 Reference Flag가 변경된 경우 Surcharge 필드 상태 업데이트
@@ -2135,7 +2163,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
               Base_Date__c: "",
               EXP_Delivery__c: "",
               Lead_Time__c: "",
-              Reference_Level__c: ""
+              Reference_Level__c: "",
+              Std_Dir_Cost__c: "", // REQ-SAL-002
+              Std_Product_Cost__c: "",
+              Std_Cost_Date__c: ""
             }
           };
         }
@@ -2275,6 +2306,25 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(
               ? "Level" + response.RefLevel
               : ""
         };
+
+        // REQ-SAL-002: ERP 표준원가 3개 값. 키가 없으면 빈 값, 형식 오류 항목만 빈 값 + 경고 1회
+        const stdDirCostValue = normalizeStdCost(response.StdDirCost);
+        const stdProductCostValue = normalizeStdCost(response.StdProductCost);
+        const stdCostDateValue = normalizeStdCostDate(response.StdCostDate);
+        priceInfo.Std_Dir_Cost__c = stdDirCostValue.value;
+        priceInfo.Std_Product_Cost__c = stdProductCostValue.value;
+        priceInfo.Std_Cost_Date__c = stdCostDateValue.value;
+        if (
+          stdDirCostValue.invalid ||
+          stdProductCostValue.invalid ||
+          stdCostDateValue.invalid
+        ) {
+          this.showToast(
+            this.label.stdCostInvalidTitle,
+            this.label.stdCostInvalid,
+            "warning"
+          );
+        }
 
         // 해당 행의 단가정보 업데이트
         this.data = this.data.map((dataRow) => {

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Std_Dir_Cost__c</fullName>
+    <description
+  >ERP List Price 응답 StdDirCost (IF-ERP-001). 견적제품관리 화면 조회 결과를 저장 시 기록, 견적 복제 시 복제. REQ-SAL-002</description>
+    <inlineHelpText>ERP 표준원가 기준 표준직접비</inlineHelpText>
+    <label>표준직접비</label>
+    <precision>16</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>
