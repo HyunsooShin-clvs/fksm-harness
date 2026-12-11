@@ -162,6 +162,23 @@ describe("c-create-quote-line-item-v2 — REQ-SAL-002 표준원가", () => {
     });
   });
 
+  it("표준원가 3항목은 'List Price (조회용)' 바로 다음에 이 순서로 있다", async () => {
+    mockExistingLine({});
+
+    const element = await render();
+
+    const labels = Array.from(
+      element.shadowRoot.querySelectorAll(".price-info-item label")
+    ).map((label) => label.textContent);
+    const start = labels.indexOf("List Price (조회용):");
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(labels.slice(start + 1, start + 4)).toEqual([
+      "c.QuoteLineItem_StdDirCost:",
+      "c.QuoteLineItem_StdProductCost:",
+      "c.QuoteLineItem_StdCostDate:"
+    ]);
+  });
+
   it("단가조회 응답의 표준원가를 표시하고 경고를 띄우지 않는다", async () => {
     mockExistingLine({});
     getListPrice.mockResolvedValue({

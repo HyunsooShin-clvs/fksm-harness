@@ -965,6 +965,7 @@
 .price-info-item {
   display: flex;
   flex-direction: row;
+  align-items: center; /* 레이블과 값의 세로 위치를 맞춘다 (REQ-SAL-002) */
   padding: 0.3rem;
   background-color: #ffffff;
   border-radius: 4px;
@@ -979,7 +980,7 @@
   font-weight: 600;
   color: #54698d;
   font-size: 0.7rem;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0; /* 아래 여백이 있으면 레이블이 값보다 위로 올라간다 (REQ-SAL-002) */
   white-space: nowrap;
 }
 
