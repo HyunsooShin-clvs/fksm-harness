@@ -1,7 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>F_Unissued_Amount__c</fullName>
-    <formula>Act_So_Amt_Loc__c - IF(ISBLANK(Bn_Amt_Loc__c), 0, Bn_Amt_Loc__c)</formula>
+    <formula
+  >Act_So_Amt_Loc__c - IF(ISBLANK(Bn_Amt_Loc__c), 0, Bn_Amt_Loc__c)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>미발행금액</label>
     <precision>18</precision>

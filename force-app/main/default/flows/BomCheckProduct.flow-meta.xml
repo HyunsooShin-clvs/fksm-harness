@@ -1,15 +1,17 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>66.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <customErrors>
-        <description>N/A 또는 등록된 BoM만 입력가능합니다. 등록된 BoM인데 오류 발생 시 데이터 연동을 위해 DX팀에 문의해 주시기 바랍니다.</description>
+        <description
+    >N/A 또는 등록된 BoM만 입력가능합니다. 등록된 BoM인데 오류 발생 시 데이터 연동을 위해 DX팀에 문의해 주시기 바랍니다.</description>
         <name>noproduct1</name>
         <label>noproduct</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <customErrorMessages>
-            <errorMessage>N/A 또는 등록된 BoM만 입력가능합니다. 등록된 BoM인데 오류 발생 시 데이터 연동을 위해 DX팀에 문의해 주시기 바랍니다.</errorMessage>
+            <errorMessage
+      >N/A 또는 등록된 BoM만 입력가능합니다. 등록된 BoM인데 오류 발생 시 데이터 연동을 위해 DX팀에 문의해 주시기 바랍니다.</errorMessage>
             <isFieldError>false</isFieldError>
         </customErrorMessages>
     </customErrors>
@@ -36,7 +38,8 @@
             <label>품목없음</label>
         </rules>
     </decisions>
-    <description>Seal List 데이터 입력, 수정 시 BOM 값에 입력되어 있는 품목이 실제 품목 객체에 존재하는 값인지 확인한다.</description>
+    <description
+  >Seal List 데이터 입력, 수정 시 BOM 값에 입력되어 있는 품목이 실제 품목 객체에 존재하는 값인지 확인한다.</description>
     <environments>Default</environments>
     <interviewLabel>BomCheckProduct {!$Flow.CurrentDateTime}</interviewLabel>
     <label>BomCheckProduct</label>
@@ -65,7 +68,8 @@
         <label>getproduct</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>decisionAsset</targetReference>
         </connector>

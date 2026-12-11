@@ -1,443 +1,626 @@
 <template>
-    <lightning-spinner lwc:if={isLoading} alternative-text="처리 중..." size="medium"></lightning-spinner>
+  <lightning-spinner
+    lwc:if={isLoading}
+    alternative-text="처리 중..."
+    size="medium"
+  ></lightning-spinner>
 
-    <div class="slds-p-around_medium" data-scroll-anchor>
-
-        <!-- BOM 조회 섹션 -->
-        <div class="bom-section slds-m-bottom_medium">
-            <div class="bom-section__header">
-                <lightning-icon icon-name="utility:search" size="x-small" class="slds-m-right_x-small"></lightning-icon>
-                <span>BOM 조회</span>
-                <span class="bom-section__badge">BOM</span>
-            </div>
-            <div class="bom-section__body">
-                <div class="slds-grid slds-gutters slds-m-bottom_small">
-                    <div class="slds-col slds-size_3-of-4">
-                        <lightning-input
-                            label="BoM"
-                            value={bomCode}
-                            onchange={handleBomCodeChange}
-                            placeholder="BoM을 입력하세요">
-                        </lightning-input>
-                    </div>
-                    <div class="slds-col slds-size_1-of-4 slds-align-bottom">
-                        <lightning-button
-                            label="조회"
-                            onclick={handleSearch}
-                            variant="brand"
-                            class="slds-m-top_large">
-                        </lightning-button>
-                    </div>
-                </div>
-
-                <template lwc:if={searchAttempted}>
-                    <template lwc:if={isResultValid}>
-                        <div class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_small" role="alert">
-                            <lightning-icon icon-name="utility:success" size="x-small" class="slds-m-right_x-small"></lightning-icon>
-                            조회된 건수 : {searchResultCount}개
-                        </div>
-                        <lightning-datatable
-                            key-field="id"
-                            data={searchResult}
-                            columns={tableColumns}
-                            selected-rows={selectedRowIds}
-                            onrowselection={handleRowSelection}
-                            max-row-selection="1"
-                            class="slds-m-bottom_small">
-                        </lightning-datatable>
-                        <div class="slds-grid slds-grid_align-end">
-                            <lightning-button
-                                label="적용"
-                                variant="brand"
-                                onclick={handleApply}
-                                disabled={isApplyDisabled}>
-                            </lightning-button>
-                        </div>
-                    </template>
-                    <template lwc:else>
-                        <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
-                            <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small"></lightning-icon>
-                            유효하지 않은 BoM입니다. 
-                        </div>
-                    </template>
-                </template>
-            </div>
+  <div class="slds-p-around_medium" data-scroll-anchor>
+    <!-- BOM 조회 섹션 -->
+    <div class="bom-section slds-m-bottom_medium">
+      <div class="bom-section__header">
+        <lightning-icon
+          icon-name="utility:search"
+          size="x-small"
+          class="slds-m-right_x-small"
+        ></lightning-icon>
+        <span>BOM 조회</span>
+        <span class="bom-section__badge">BOM</span>
+      </div>
+      <div class="bom-section__body">
+        <div class="slds-grid slds-gutters slds-m-bottom_small">
+          <div class="slds-col slds-size_3-of-4">
+            <lightning-input
+              label="BoM"
+              value={bomCode}
+              onchange={handleBomCodeChange}
+              placeholder="BoM을 입력하세요"
+            >
+            </lightning-input>
+          </div>
+          <div class="slds-col slds-size_1-of-4 slds-align-bottom">
+            <lightning-button
+              label="조회"
+              onclick={handleSearch}
+              variant="brand"
+              class="slds-m-top_large"
+            >
+            </lightning-button>
+          </div>
         </div>
 
-        <div class="bom-divider slds-m-bottom_medium"></div>
-
-        <!-- 레코드 생성 폼 -->
-        <template lwc:if={showForm}>
-        <lightning-record-edit-form
-            object-api-name="Asset"
-            onsuccess={handleSuccess}
-            onerror={handleError}>
-
-            <!-- 기본 정보 -->
-            <div class="form-section slds-m-bottom_medium">
-                <div class="form-section__header slds-p-around_x-small slds-m-bottom_small">
-                    <span>기본 정보</span>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field data-field="Name" field-name="Name" onchange={handleNameChange}></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Status"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="AccountId" required onchange={handleAccountChange}></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input
-                            label="담당QRC"
-                            value={useCustQrcDivValue}
-                            variant = "label-inline"
-                            readonly>
-                        </lightning-input>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Related_Cust__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Company__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="OEM_Text__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Cust_Remark__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Activated_Date__c"
-                        readonly disabled></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Remarks__c"></lightning-input-field>
-                    </div>
-                </div>
+        <template lwc:if={searchAttempted}>
+          <template lwc:if={isResultValid}>
+            <div
+              class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_small"
+              role="alert"
+            >
+              <lightning-icon
+                icon-name="utility:success"
+                size="x-small"
+                class="slds-m-right_x-small"
+              ></lightning-icon>
+              조회된 건수 : {searchResultCount}개
             </div>
-
-            <!-- 경쟁사 정보 -->
-            <div class="form-section slds-m-bottom_medium">
-                <div class="form-section__header slds-p-around_x-small slds-m-bottom_small">
-                    <span>경쟁사 정보</span>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="IsCompetitorProduct"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Competitor__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2"></div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Competitor_ETC_Detail__c"></lightning-input-field>
-                    </div>
-                </div>
+            <lightning-datatable
+              key-field="id"
+              data={searchResult}
+              columns={tableColumns}
+              selected-rows={selectedRowIds}
+              onrowselection={handleRowSelection}
+              max-row-selection="1"
+              class="slds-m-bottom_small"
+            >
+            </lightning-datatable>
+            <div class="slds-grid slds-grid_align-end">
+              <lightning-button
+                label="적용"
+                variant="brand"
+                onclick={handleApply}
+                disabled={isApplyDisabled}
+              >
+              </lightning-button>
             </div>
-
-            <!-- 품목 정보 -->
-            <div class="form-section slds-m-bottom_medium">
-                <div class="form-section__header slds-p-around_x-small slds-m-bottom_small">
-                    <span>품목 정보</span>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field data-field="BoM__c" field-name="BoM__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2"></div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="ER_Job_No__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="ER_Job_Seq__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field data-field="Dwg_No__c" field-name="Dwg_No__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field data-field="Dwg_Rev__c" field-name="Dwg_Rev__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="So_No__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="So_Seq__c"></lightning-input-field>
-                    </div>
-                </div>
+          </template>
+          <template lwc:else>
+            <div
+              class="slds-notify slds-notify_alert slds-theme_error"
+              role="alert"
+            >
+              <lightning-icon
+                icon-name="utility:error"
+                size="x-small"
+                class="slds-m-right_x-small"
+              ></lightning-icon>
+              유효하지 않은 BoM입니다.
             </div>
-
-            <!-- 품목 상세 정보 -->
-            <div class="form-section slds-m-bottom_medium">
-                <div class="form-section__header slds-p-around_x-small slds-m-bottom_small">
-                    <span>품목 상세 정보</span>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Inner_Seal_Size__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Inner_Seal_Size_Unit__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Outer_Seal_Size__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Outer_Seal_Size_Unit__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Inner_Seal_Type__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Outer_Seal_Type__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Inner_Seal_Material__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Outer_Seal_Material__c"></lightning-input-field>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 장비 정보 -->
-            <div class="form-section slds-m-bottom_medium">
-                <div class="form-section__header slds-p-around_x-small slds-m-bottom_small">
-                    <span>장비 정보</span>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Est_Equip_Type__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="DE_NDE__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Equipment_Type__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Model__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Unit__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Equipment_Qty_1__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Plant__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Equipment_Qty_2__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Equip_Type__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2"></div>
-                </div>
-            </div>
-
-            <!-- 장비 정보 (Service Conditions) -->
-            <div class="form-section slds-m-bottom_medium">
-                <div class="form-section__header slds-p-around_x-small slds-m-bottom_small">
-                    <span>장비 정보</span>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field
-                            field-name="Item_No__c"
-                            value={itemNoPreview}
-                            readonly>
-                        </lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Product__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Service__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Pipe_Plan__c"></lightning-input-field>
-                    </div>
-                </div>
-
-                <!-- Temperature -->
-                <div class="subsection-title slds-m-top_small slds-m-bottom_x-small">Temperature</div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Temperature_Rtd__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Temperature_Min__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Temperature_Max__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Temperature_Unit__c"></lightning-input-field>
-                    </div>
-                </div>
-
-                <!-- Suction Pressure -->
-                <div class="subsection-title slds-m-top_small slds-m-bottom_x-small">Suction Pressure</div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Suction_Pressure_Rtd__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Suction_Pressure_Min__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Suction_Pressure_Max__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Suction_Pressure_Unit__c"></lightning-input-field>
-                    </div>
-                </div>
-
-                <!-- Seal Chamber Pressure -->
-                <div class="subsection-title slds-m-top_small slds-m-bottom_x-small">Seal Chamber Pressure</div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Seal_Chamber_Pressure_Rtd__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Seal_Chamber_Pressure_Min__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Seal_Chamber_Pressure_Max__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Chamber_Pressure_Unit__c"></lightning-input-field>
-                    </div>
-                </div>
-
-                <!-- Discharge Pressure -->
-                <div class="subsection-title slds-m-top_small slds-m-bottom_x-small">Discharge Pressure</div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Discharge_Pressure_Rtd__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Discharge_Pressure_Min__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Discharge_Pressure_Max__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Discharge_Pressure_Unit__c"></lightning-input-field>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 기타 조건 -->
-            <div class="form-section slds-m-bottom_medium">
-                <div class="form-section__header slds-p-around_x-small slds-m-bottom_small">
-                    <span>기타 조건</span>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="S_G__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="RPM__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Viscosity__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Viscosity_Unit__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Vapor_Pressure__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Vapor_Pressure_Unit__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Shaft_Size__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Shaft_Size_Unit__c"></lightning-input-field>
-                    </div>
-                </div>
-                <div class="slds-grid slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <lightning-input-field field-name="Rotation__c"></lightning-input-field>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2"></div>
-                </div>
-            </div>
-
-            <!-- 하단 버튼 -->
-            <div class="slds-grid slds-grid_align-end slds-m-top_medium">
-                <lightning-button
-                    variant="neutral"
-                    label="취소"
-                    onclick={handleCancel}
-                    class="slds-m-right_x-small">
-                </lightning-button>
-                <lightning-button
-                    variant="neutral"
-                    label="저장 및 새로 만들기"
-                    onclick={handleSaveAndNew}
-                    class="slds-m-right_x-small">
-                </lightning-button>
-                <lightning-button
-                    variant="brand"
-                    label="저장"
-                    onclick={handleSave}>
-                </lightning-button>
-            </div>
-
-        </lightning-record-edit-form>
+          </template>
         </template>
+      </div>
     </div>
+
+    <div class="bom-divider slds-m-bottom_medium"></div>
+
+    <!-- 레코드 생성 폼 -->
+    <template lwc:if={showForm}>
+      <lightning-record-edit-form
+        object-api-name="Asset"
+        onsuccess={handleSuccess}
+        onerror={handleError}
+      >
+        <!-- 기본 정보 -->
+        <div class="form-section slds-m-bottom_medium">
+          <div
+            class="form-section__header slds-p-around_x-small slds-m-bottom_small"
+          >
+            <span>기본 정보</span>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                data-field="Name"
+                field-name="Name"
+                onchange={handleNameChange}
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Status"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="AccountId"
+                required
+                onchange={handleAccountChange}
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input
+                label="담당QRC"
+                value={useCustQrcDivValue}
+                variant="label-inline"
+                readonly
+              >
+              </lightning-input>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Related_Cust__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Company__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="OEM_Text__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Cust_Remark__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Activated_Date__c"
+                readonly
+                disabled
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Remarks__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+        </div>
+
+        <!-- 경쟁사 정보 -->
+        <div class="form-section slds-m-bottom_medium">
+          <div
+            class="form-section__header slds-p-around_x-small slds-m-bottom_small"
+          >
+            <span>경쟁사 정보</span>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="IsCompetitorProduct"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Competitor__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2"></div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Competitor_ETC_Detail__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+        </div>
+
+        <!-- 품목 정보 -->
+        <div class="form-section slds-m-bottom_medium">
+          <div
+            class="form-section__header slds-p-around_x-small slds-m-bottom_small"
+          >
+            <span>품목 정보</span>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                data-field="BoM__c"
+                field-name="BoM__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2"></div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="ER_Job_No__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="ER_Job_Seq__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                data-field="Dwg_No__c"
+                field-name="Dwg_No__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                data-field="Dwg_Rev__c"
+                field-name="Dwg_Rev__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="So_No__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="So_Seq__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+        </div>
+
+        <!-- 품목 상세 정보 -->
+        <div class="form-section slds-m-bottom_medium">
+          <div
+            class="form-section__header slds-p-around_x-small slds-m-bottom_small"
+          >
+            <span>품목 상세 정보</span>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Inner_Seal_Size__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Inner_Seal_Size_Unit__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Outer_Seal_Size__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Outer_Seal_Size_Unit__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Inner_Seal_Type__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Outer_Seal_Type__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Inner_Seal_Material__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Outer_Seal_Material__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+        </div>
+
+        <!-- 장비 정보 -->
+        <div class="form-section slds-m-bottom_medium">
+          <div
+            class="form-section__header slds-p-around_x-small slds-m-bottom_small"
+          >
+            <span>장비 정보</span>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Est_Equip_Type__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="DE_NDE__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Equipment_Type__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Model__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Unit__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Equipment_Qty_1__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Plant__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Equipment_Qty_2__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Equip_Type__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2"></div>
+          </div>
+        </div>
+
+        <!-- 장비 정보 (Service Conditions) -->
+        <div class="form-section slds-m-bottom_medium">
+          <div
+            class="form-section__header slds-p-around_x-small slds-m-bottom_small"
+          >
+            <span>장비 정보</span>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Item_No__c"
+                value={itemNoPreview}
+                readonly
+              >
+              </lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Product__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Service__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Pipe_Plan__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+
+          <!-- Temperature -->
+          <div class="subsection-title slds-m-top_small slds-m-bottom_x-small">
+            Temperature
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Temperature_Rtd__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Temperature_Min__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Temperature_Max__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Temperature_Unit__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+
+          <!-- Suction Pressure -->
+          <div class="subsection-title slds-m-top_small slds-m-bottom_x-small">
+            Suction Pressure
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Suction_Pressure_Rtd__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Suction_Pressure_Min__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Suction_Pressure_Max__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Suction_Pressure_Unit__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+
+          <!-- Seal Chamber Pressure -->
+          <div class="subsection-title slds-m-top_small slds-m-bottom_x-small">
+            Seal Chamber Pressure
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Seal_Chamber_Pressure_Rtd__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Seal_Chamber_Pressure_Min__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Seal_Chamber_Pressure_Max__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Chamber_Pressure_Unit__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+
+          <!-- Discharge Pressure -->
+          <div class="subsection-title slds-m-top_small slds-m-bottom_x-small">
+            Discharge Pressure
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Discharge_Pressure_Rtd__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Discharge_Pressure_Min__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Discharge_Pressure_Max__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Discharge_Pressure_Unit__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+        </div>
+
+        <!-- 기타 조건 -->
+        <div class="form-section slds-m-bottom_medium">
+          <div
+            class="form-section__header slds-p-around_x-small slds-m-bottom_small"
+          >
+            <span>기타 조건</span>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="S_G__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="RPM__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Viscosity__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Viscosity_Unit__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Vapor_Pressure__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Vapor_Pressure_Unit__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Shaft_Size__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Shaft_Size_Unit__c"
+              ></lightning-input-field>
+            </div>
+          </div>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-input-field
+                field-name="Rotation__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2"></div>
+          </div>
+        </div>
+
+        <!-- 하단 버튼 -->
+        <div class="slds-grid slds-grid_align-end slds-m-top_medium">
+          <lightning-button
+            variant="neutral"
+            label="취소"
+            onclick={handleCancel}
+            class="slds-m-right_x-small"
+          >
+          </lightning-button>
+          <lightning-button
+            variant="neutral"
+            label="저장 및 새로 만들기"
+            onclick={handleSaveAndNew}
+            class="slds-m-right_x-small"
+          >
+          </lightning-button>
+          <lightning-button variant="brand" label="저장" onclick={handleSave}>
+          </lightning-button>
+        </div>
+      </lightning-record-edit-form>
+    </template>
+  </div>
 </template>

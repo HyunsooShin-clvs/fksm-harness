@@ -96,17 +96,30 @@ public with sharing class TriggerHandler_Project extends TriggerHandler {
     for (Project__c project : projectsToProcess) {
       // 1. API Only Integrations 사용자에 의한 업데이트인 경우 API 호출 제외
       User modifier = userMap.get(project.LastModifiedById);
-      if (modifier != null && modifier.Profile.Name == 'Minimum Access - API Only Integrations') {
-        System.debug('API Only Integrations 사용자에 의한 Insert - API 호출 제외: ' + project.Id);
+      if (
+        modifier != null &&
+        modifier.Profile.Name == 'Minimum Access - API Only Integrations'
+      ) {
+        System.debug(
+          'API Only Integrations 사용자에 의한 Insert - API 호출 제외: ' +
+          project.Id
+        );
         continue;
       }
 
       Boolean isException = false;
-      if (project.Use_Cust__c != null && accMap.containsKey(project.Use_Cust__c)) {
-        isException = accMap.get(project.Use_Cust__c).Is_Exception_Project_Integration__c;
+      if (
+        project.Use_Cust__c != null && accMap.containsKey(project.Use_Cust__c)
+      ) {
+        isException = accMap.get(project.Use_Cust__c)
+          .Is_Exception_Project_Integration__c;
       }
       // ERP 전송 대상 여부 확인
-      if (project.IsErpCode_Yn__c == 'N' || project.Project_Type__c == '수처리' || isException == true)
+      if (
+        project.IsErpCode_Yn__c == 'N' ||
+        project.Project_Type__c == '수처리' ||
+        isException == true
+      )
         break;
 
       Map<String, Object> projectData = new Map<String, Object>();
@@ -116,30 +129,46 @@ public with sharing class TriggerHandler_Project extends TriggerHandler {
       projectData.put('ProjectNm', project.Name);
 
       if (project.Use_Cust__c != null) {
-        Account acc = [SELECT Id, Cust_Cd__c FROM Account WHERE Id = :project.Use_Cust__c];
+        Account acc = [
+          SELECT Id, Cust_Cd__c
+          FROM Account
+          WHERE Id = :project.Use_Cust__c
+        ];
         if (acc.Cust_Cd__c != null) {
           projectData.put('UseCust', acc.Cust_Cd__c);
         } else {
           // projectData.put('UseCust', ' ');
           Project__c triggerNew = this.newMap.get(project.Id);
-          triggerNew.addError('사용처의 ERP 거래처코드가 없습니다. ERP 거래처코드를 확인해주세요.');
+          triggerNew.addError(
+            '사용처의 ERP 거래처코드가 없습니다. ERP 거래처코드를 확인해주세요.'
+          );
         }
       } else {
         Project__c triggerNew = this.newMap.get(project.Id);
-        triggerNew.addError('사용처의 ERP 거래처코드가 없습니다. ERP 거래처코드를 확인해주세요.');
+        triggerNew.addError(
+          '사용처의 ERP 거래처코드가 없습니다. ERP 거래처코드를 확인해주세요.'
+        );
       }
 
       if (project.Use_Cust__c != null) {
-        Account acc = [SELECT Id, Use_Cust_Qrc_Div__c FROM Account WHERE Id = :project.Use_Cust__c];
+        Account acc = [
+          SELECT Id, Use_Cust_Qrc_Div__c
+          FROM Account
+          WHERE Id = :project.Use_Cust__c
+        ];
         if (acc.Use_Cust_Qrc_Div__c != null) {
           projectData.put('UseCustQrcDiv', acc.Use_Cust_Qrc_Div__c);
         } else {
           Project__c triggerNew = this.newMap.get(project.Id);
-          triggerNew.addError('사용처의 사용처 관할지가 없습니다. 사용처 관할지를 확인해주세요.');
+          triggerNew.addError(
+            '사용처의 사용처 관할지가 없습니다. 사용처 관할지를 확인해주세요.'
+          );
         }
       } else {
         Project__c triggerNew = this.newMap.get(project.Id);
-        triggerNew.addError('사용처의 사용처 관할지가 없습니다. 사용처 관할지를 확인해주세요.');
+        triggerNew.addError(
+          '사용처의 사용처 관할지가 없습니다. 사용처 관할지를 확인해주세요.'
+        );
       }
 
       projectData.put('InDt', project.CreatedDate);
@@ -149,7 +178,10 @@ public with sharing class TriggerHandler_Project extends TriggerHandler {
       projectData.put('SpareExpCost', project.Spare_Exp_Cost__c);
       projectData.put('SpareYear', project.Spare_Year__c);
       projectData.put('ExpSoAmt', project.Exp_So_Amt__c);
-      projectData.put('FlsCompensationAmt', project.Flowserve_Compensation_Amount__c);
+      projectData.put(
+        'FlsCompensationAmt',
+        project.Flowserve_Compensation_Amount__c
+      );
       projectData.put('ContributionProfit', project.Contribution_Profit__c);
       projectData.put('TotSalesProfit', project.Total_Sales_Profit__c);
       projectData.put('ConstructionPeriod', project.Construction_Period__c);
@@ -168,7 +200,9 @@ public with sharing class TriggerHandler_Project extends TriggerHandler {
       System.debug('project Data for API: ' + projectData);
 
       // 3. SFDC API 호출 (Queueable 사용 - 단건)
-      Ctr_InsertProjectQueueable insertQueueable = new Ctr_InsertProjectQueueable(projectData);
+      Ctr_InsertProjectQueueable insertQueueable = new Ctr_InsertProjectQueueable(
+        projectData
+      );
       System.enqueueJob(insertQueueable);
     }
 
@@ -209,17 +243,27 @@ public with sharing class TriggerHandler_Project extends TriggerHandler {
     for (Project__c p : newList) {
       // API Only Integrations 사용자에 의한 업데이트인 경우 API 호출 제외
       User modifier = userMap.get(p.LastModifiedById);
-      if (modifier != null && modifier.Profile.Name == 'Minimum Access - API Only Integrations') {
-        System.debug('API Only Integrations 사용자에 의한 Update - API 호출 제외: ' + p.Id);
+      if (
+        modifier != null &&
+        modifier.Profile.Name == 'Minimum Access - API Only Integrations'
+      ) {
+        System.debug(
+          'API Only Integrations 사용자에 의한 Update - API 호출 제외: ' + p.Id
+        );
         continue;
       }
 
       Boolean isException = false;
       if (p.Use_Cust__c != null && accMap.containsKey(p.Use_Cust__c)) {
-        isException = accMap.get(p.Use_Cust__c).Is_Exception_Project_Integration__c;
+        isException = accMap.get(p.Use_Cust__c)
+          .Is_Exception_Project_Integration__c;
       }
       // ERP 전송 대상 여부 확인
-      if (p.IsErpCode_Yn__c == 'N' || p.Project_Type__c == '수처리' || isException == true)
+      if (
+        p.IsErpCode_Yn__c == 'N' ||
+        p.Project_Type__c == '수처리' ||
+        isException == true
+      )
         break;
 
       Map<String, Object> projectData = new Map<String, Object>();
@@ -228,30 +272,46 @@ public with sharing class TriggerHandler_Project extends TriggerHandler {
       projectData.put('ProjectNm', p.Name);
 
       if (p.Use_Cust__c != null) {
-        Account acc = [SELECT Id, Cust_Cd__c FROM Account WHERE Id = :p.Use_Cust__c];
+        Account acc = [
+          SELECT Id, Cust_Cd__c
+          FROM Account
+          WHERE Id = :p.Use_Cust__c
+        ];
         if (acc.Cust_Cd__c != null) {
           projectData.put('UseCust', acc.Cust_Cd__c);
         } else {
           // projectData.put('UseCust', ' ');
           Project__c triggerNew = this.newMap.get(p.Id);
-          triggerNew.addError('사용처의 ERP 거래처코드가 없습니다. ERP 거래처코드를 확인해주세요.');
+          triggerNew.addError(
+            '사용처의 ERP 거래처코드가 없습니다. ERP 거래처코드를 확인해주세요.'
+          );
         }
       } else {
         Project__c triggerNew = this.newMap.get(p.Id);
-        triggerNew.addError('사용처의 ERP 거래처코드가 없습니다. ERP 거래처코드를 확인해주세요.');
+        triggerNew.addError(
+          '사용처의 ERP 거래처코드가 없습니다. ERP 거래처코드를 확인해주세요.'
+        );
       }
 
       if (p.Use_Cust__c != null) {
-        Account acc = [SELECT Id, Use_Cust_Qrc_Div__c FROM Account WHERE Id = :p.Use_Cust__c];
+        Account acc = [
+          SELECT Id, Use_Cust_Qrc_Div__c
+          FROM Account
+          WHERE Id = :p.Use_Cust__c
+        ];
         if (acc.Use_Cust_Qrc_Div__c != null) {
           projectData.put('UseCustQrcDiv', acc.Use_Cust_Qrc_Div__c);
         } else {
           Project__c triggerNew = this.newMap.get(p.Id);
-          triggerNew.addError('사용처의 사용처 관할지가 없습니다. 사용처 관할지를 확인해주세요.');
+          triggerNew.addError(
+            '사용처의 사용처 관할지가 없습니다. 사용처 관할지를 확인해주세요.'
+          );
         }
       } else {
         Project__c triggerNew = this.newMap.get(p.Id);
-        triggerNew.addError('사용처의 사용처 관할지가 없습니다. 사용처 관할지를 확인해주세요.');
+        triggerNew.addError(
+          '사용처의 사용처 관할지가 없습니다. 사용처 관할지를 확인해주세요.'
+        );
       }
 
       projectData.put('InDt', p.CreatedDate);
@@ -279,7 +339,9 @@ public with sharing class TriggerHandler_Project extends TriggerHandler {
       projectData.put('UpId', p.F_Modifier_Emp_No__c);
 
       // SFDC API 호출 (Queueable 사용 - 단건)
-      Ctr_UpdateProjectQueueableV2 updateQueueable = new Ctr_UpdateProjectQueueableV2(projectData);
+      Ctr_UpdateProjectQueueableV2 updateQueueable = new Ctr_UpdateProjectQueueableV2(
+        projectData
+      );
       System.enqueueJob(updateQueueable);
     }
   }

@@ -1,8 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>OpportunityValidationRule_05</fullName>
     <active>true</active>
-    <description>동기화된 견적이 없거나 견적이 마감상태가 아니면 수주검토 단계로 변경할 수 없습니다.</description>
+    <description
+  >동기화된 견적이 없거나 견적이 마감상태가 아니면 수주검토 단계로 변경할 수 없습니다.</description>
     <errorConditionFormula>AND(
  RecordType.DeveloperName != &apos;UnitPrice_Contract&apos;,
  ISCHANGED(StageName),
@@ -12,5 +13,6 @@
   TEXT(SyncedQuote__r.Status) != &apos;마감&apos;
  )
 )</errorConditionFormula>
-    <errorMessage>동기화된 견적이 없거나 견적이 마감상태가 아니면 수주검토 단계로 변경할 수 없습니다.</errorMessage>
+    <errorMessage
+  >동기화된 견적이 없거나 견적이 마감상태가 아니면 수주검토 단계로 변경할 수 없습니다.</errorMessage>
 </ValidationRule>

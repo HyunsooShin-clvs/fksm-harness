@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionOverrides>
         <actionName>CallHighlightAction</actionName>
@@ -212,7 +212,8 @@
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
-        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <comment
+    >Action override created by Lightning App Builder during activation.</comment>
         <content>Account_Record_Page_Mobile</content>
         <formFactor>Small</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
@@ -220,7 +221,8 @@
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
-        <comment>Action override updated by Lightning App Builder during activation.</comment>
+        <comment
+    >Action override updated by Lightning App Builder during activation.</comment>
         <content>Account_Record_Page_Three_Column1</content>
         <formFactor>Large</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
@@ -264,40 +266,65 @@
     <enableHistory>true</enableHistory>
     <externalSharingModel>Private</externalSharingModel>
     <searchLayouts>
-        <customTabListAdditionalFields>ACCOUNT.NAME</customTabListAdditionalFields>
-        <customTabListAdditionalFields>ACCOUNT.ADDRESS1_CITY</customTabListAdditionalFields>
-        <customTabListAdditionalFields>ACCOUNT.PHONE1</customTabListAdditionalFields>
+        <customTabListAdditionalFields
+    >ACCOUNT.NAME</customTabListAdditionalFields>
+        <customTabListAdditionalFields
+    >ACCOUNT.ADDRESS1_CITY</customTabListAdditionalFields>
+        <customTabListAdditionalFields
+    >ACCOUNT.PHONE1</customTabListAdditionalFields>
         <excludedStandardButtons>OpenListInQuip</excludedStandardButtons>
         <excludedStandardButtons>NewFromDocument</excludedStandardButtons>
-        <excludedStandardButtons>DataDotComGetAccountsMultiAddAction</excludedStandardButtons>
-        <excludedStandardButtons>DiscoveryGetAccountsAction</excludedStandardButtons>
+        <excludedStandardButtons
+    >DataDotComGetAccountsMultiAddAction</excludedStandardButtons>
+        <excludedStandardButtons
+    >DiscoveryGetAccountsAction</excludedStandardButtons>
         <excludedStandardButtons>Import</excludedStandardButtons>
         <excludedStandardButtons>MassCreateCallList</excludedStandardButtons>
         <excludedStandardButtons>MassCancelSdrOutreach</excludedStandardButtons>
         <excludedStandardButtons>PrintableListView</excludedStandardButtons>
         <excludedStandardButtons>SendBulkMessageAction</excludedStandardButtons>
-        <excludedStandardButtons>MassAddToActionableList</excludedStandardButtons>
-        <excludedStandardButtons>NavigateToAccountDiscoveryDashboard</excludedStandardButtons>
+        <excludedStandardButtons
+    >MassAddToActionableList</excludedStandardButtons>
+        <excludedStandardButtons
+    >NavigateToAccountDiscoveryDashboard</excludedStandardButtons>
         <excludedStandardButtons>PipelineInspection</excludedStandardButtons>
         <excludedStandardButtons>MassAssignRecordLabel</excludedStandardButtons>
-        <excludedStandardButtons>MassEvalAccForResearchStudy</excludedStandardButtons>
-        <lookupDialogsAdditionalFields>ACCOUNT.NAME</lookupDialogsAdditionalFields>
-        <lookupDialogsAdditionalFields>CORE.USERS.ALIAS</lookupDialogsAdditionalFields>
-        <lookupDialogsAdditionalFields>ACCOUNT.TYPE</lookupDialogsAdditionalFields>
-        <lookupPhoneDialogsAdditionalFields>ACCOUNT.NAME</lookupPhoneDialogsAdditionalFields>
-        <lookupPhoneDialogsAdditionalFields>CORE.USERS.ALIAS</lookupPhoneDialogsAdditionalFields>
-        <lookupPhoneDialogsAdditionalFields>ACCOUNT.TYPE</lookupPhoneDialogsAdditionalFields>
-        <lookupPhoneDialogsAdditionalFields>ACCOUNT.PHONE1</lookupPhoneDialogsAdditionalFields>
-        <searchResultsAdditionalFields>ACCOUNT.NAME</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Cust_Cd__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Dist_Type__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Cust_Div__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Biz_Type__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Ind_Type__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Use_Cust_Qrc_Div__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Assign_Yn__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Use_Main_Yn__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Use_Cust_Use_Yn__c</searchResultsAdditionalFields>
+        <excludedStandardButtons
+    >MassEvalAccForResearchStudy</excludedStandardButtons>
+        <lookupDialogsAdditionalFields
+    >ACCOUNT.NAME</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields
+    >CORE.USERS.ALIAS</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields
+    >ACCOUNT.TYPE</lookupDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields
+    >ACCOUNT.NAME</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields
+    >CORE.USERS.ALIAS</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields
+    >ACCOUNT.TYPE</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields
+    >ACCOUNT.PHONE1</lookupPhoneDialogsAdditionalFields>
+        <searchResultsAdditionalFields
+    >ACCOUNT.NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Cust_Cd__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Dist_Type__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Cust_Div__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Biz_Type__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Ind_Type__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Use_Cust_Qrc_Div__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Assign_Yn__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Use_Main_Yn__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Use_Cust_Use_Yn__c</searchResultsAdditionalFields>
     </searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
 </CustomObject>

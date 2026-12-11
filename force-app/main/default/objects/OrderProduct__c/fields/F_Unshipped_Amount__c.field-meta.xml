@@ -1,7 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>F_Unshipped_Amount__c</fullName>
-    <formula>Act_So_Amt_Loc__c - ((Act_So_Amt_Loc__c /So_Qty__c) * Dn_Qty__c)</formula>
+    <formula
+  >Act_So_Amt_Loc__c - ((Act_So_Amt_Loc__c /So_Qty__c) * Dn_Qty__c)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>미출고금액</label>
     <precision>18</precision>

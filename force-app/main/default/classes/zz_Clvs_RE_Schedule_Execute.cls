@@ -14,46 +14,44 @@
 */
 
 public with sharing class zz_Clvs_RE_Schedule_Execute implements Schedulable {
+  private Date startDate;
+  private Date endDate;
+  private Boolean isAuto = false;
 
-    private Date startDate;
-    private Date endDate;
-    private Boolean isAuto = false;
+  public zz_Clvs_RE_Schedule_Execute(Date startDate) {
+    this.startDate = startDate;
+  }
 
-    public zz_Clvs_RE_Schedule_Execute(Date startDate){
-        this.startDate = startDate;    
+  public zz_Clvs_RE_Schedule_Execute(Date startDate, Date endDate) {
+    this.startDate = startDate;
+    this.endDate = endDate;
+  }
+
+  public zz_Clvs_RE_Schedule_Execute() {
+    this.isAuto = true;
+  }
+
+  public void execute(SchedulableContext sc) {
+    this.startDate = Date.today();
+
+    if (this.endDate == null) {
+      this.endDate = this.startDate.addDays(1);
     }
 
-    public zz_Clvs_RE_Schedule_Execute(Date startDate, Date endDate){
-        this.startDate = startDate;
-        this.endDate = endDate;
+    if (this.isAuto) {
+      this.startDate = Date.today();
+      this.endDate = this.startDate.addDays(1);
     }
 
+    zz_Clvs_RE_CalloutQueable cq = new zz_Clvs_RE_CalloutQueable(
+      this.startDate,
+      this.endDate
+    );
+    Id jobID = System.enqueueJob(cq);
+    System.debug('JOB ID : ' + jobId);
+  }
 
-    public zz_Clvs_RE_Schedule_Execute (){
-        this.isAuto = true;
-    }
-
-    public void execute(SchedulableContext sc) {
-
-
-        this.startDate = Date.today();
-            
-        if(this.endDate == null){
-            this.endDate = this.startDate.addDays(1);
-        }
-
-        if(this.isAuto){
-            this.startDate = Date.today();
-            this.endDate = this.startDate.addDays(1);
-        }
-            
-        zz_Clvs_RE_CalloutQueable cq = new zz_Clvs_RE_CalloutQueable(this.startDate, this.endDate);
-        Id jobID = System.enqueueJob(cq);
-        System.debug('JOB ID : ' + jobId);
-    }
-
-
-    /* 
+  /* 
     public void execute(SchedulableContext sc) {
 
         RememberAccessInfo__c CustomSetupOBJ = RememberAccessInfo__c.getOrgDefaults();
@@ -87,5 +85,4 @@ public with sharing class zz_Clvs_RE_Schedule_Execute implements Schedulable {
     }
 
     */
-
 }

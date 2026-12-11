@@ -1,19 +1,19 @@
-import { LightningElement, api, wire } from 'lwc';
-import { ShowToastEvent } from 'lightning/platformShowToastEvent';
-import { getObjectInfo, getPicklistValues } from 'lightning/uiObjectInfoApi';
+import { LightningElement, api, wire } from "lwc";
+import { ShowToastEvent } from "lightning/platformShowToastEvent";
+import { getObjectInfo, getPicklistValues } from "lightning/uiObjectInfoApi";
 
-import getItemSearch from '@salesforce/apex/Ctr_ItemVerify.getItemSearch';
-import refreshAccessToken from '@salesforce/apex/Ctr_GetAccessToken.refreshAccessTokenViaLwc';
-import updateCaseItemFields from '@salesforce/apex/Lwc_Case.updateCaseItemFields';
+import getItemSearch from "@salesforce/apex/Ctr_ItemVerify.getItemSearch";
+import refreshAccessToken from "@salesforce/apex/Ctr_GetAccessToken.refreshAccessTokenViaLwc";
+import updateCaseItemFields from "@salesforce/apex/Lwc_Case.updateCaseItemFields";
 
-import CASE_OBJECT from '@salesforce/schema/Case';
-import SALE_ITEM_GROUP_FIELD from '@salesforce/schema/Case.Sale_Item_Group__c';
+import CASE_OBJECT from "@salesforce/schema/Case";
+import SALE_ITEM_GROUP_FIELD from "@salesforce/schema/Case.Sale_Item_Group__c";
 
 export default class QuickActionItemSearch extends LightningElement {
   @api recordId;
 
   isLoading = false;
-  itemSearchCode = '';
+  itemSearchCode = "";
   itemSearchResult = [];
   selectedRow = null;
   selectedItemRowIds = [];
@@ -28,7 +28,10 @@ export default class QuickActionItemSearch extends LightningElement {
     return this.caseObjectInfo?.data?.defaultRecordTypeId;
   }
 
-  @wire(getPicklistValues, { recordTypeId: '$_defaultRecordTypeId', fieldApiName: SALE_ITEM_GROUP_FIELD })
+  @wire(getPicklistValues, {
+    recordTypeId: "$_defaultRecordTypeId",
+    fieldApiName: SALE_ITEM_GROUP_FIELD
+  })
   wiredItemGroupOptions({ data }) {
     if (data) this.itemGroupOptions = data.values;
   }
@@ -38,8 +41,8 @@ export default class QuickActionItemSearch extends LightningElement {
   }
 
   async handleSearch() {
-    if (!this.itemSearchCode || this.itemSearchCode.trim() === '') {
-      this.showToast('경고', '품목코드를 입력해주세요.', 'warning');
+    if (!this.itemSearchCode || this.itemSearchCode.trim() === "") {
+      this.showToast("경고", "품목코드를 입력해주세요.", "warning");
       return;
     }
 
@@ -50,14 +53,18 @@ export default class QuickActionItemSearch extends LightningElement {
       this.isLoading = true;
 
       const result = await getItemSearch({
-        coCd: '1000',
-        searchType: 'I',
+        coCd: "1000",
+        searchType: "I",
         itemCd: this.itemSearchCode.trim()
       });
 
-      if (result && result.status === '401') {
+      if (result && result.status === "401") {
         await refreshAccessToken();
-        this.showToast('오류', '인증오류입니다. 다시 한번 시도해주세요.', 'warning');
+        this.showToast(
+          "오류",
+          "인증오류입니다. 다시 한번 시도해주세요.",
+          "warning"
+        );
         this.itemSearchResult = [];
         this.isItemResultValid = false;
         this.itemSearchAttempted = true;
@@ -67,16 +74,16 @@ export default class QuickActionItemSearch extends LightningElement {
       if (result && result.success === true && result.data) {
         this.itemSearchResult = result.data.map((item, index) => ({
           id: String(index + 1),
-          itemCd: item.ItemCd || '',
-          itemNm: item.ItemNm || '',
-          saleItemGroup: item.SaleItemGroup || ''
+          itemCd: item.ItemCd || "",
+          itemNm: item.ItemNm || "",
+          saleItemGroup: item.SaleItemGroup || ""
         }));
         this.isItemResultValid = this.itemSearchResult.length > 0;
       } else {
         this.itemSearchResult = [];
         this.isItemResultValid = false;
         if (result && result.message) {
-          this.showToast('오류', result.message, 'error');
+          this.showToast("오류", result.message, "error");
         }
       }
       this.itemSearchAttempted = true;
@@ -84,8 +91,11 @@ export default class QuickActionItemSearch extends LightningElement {
       this.itemSearchResult = [];
       this.isItemResultValid = false;
       this.itemSearchAttempted = true;
-      const msg = error?.body?.message || error?.message || '품목코드 조회 중 오류가 발생했습니다.';
-      this.showToast('오류', msg, 'error');
+      const msg =
+        error?.body?.message ||
+        error?.message ||
+        "품목코드 조회 중 오류가 발생했습니다.";
+      this.showToast("오류", msg, "error");
     } finally {
       this.isLoading = false;
     }
@@ -95,7 +105,7 @@ export default class QuickActionItemSearch extends LightningElement {
     const rows = event.detail.selectedRows;
     if (rows?.length > 0) {
       this.selectedRow = rows[0];
-      this.selectedItemRowIds = rows.map(r => r.id);
+      this.selectedItemRowIds = rows.map((r) => r.id);
     } else {
       this.selectedRow = null;
       this.selectedItemRowIds = [];
@@ -104,13 +114,13 @@ export default class QuickActionItemSearch extends LightningElement {
 
   async handleItemApply() {
     if (!this.selectedRow) {
-      this.showToast('경고', '품목을 선택해주세요.', 'warning');
+      this.showToast("경고", "품목을 선택해주세요.", "warning");
       return;
     }
 
-    const saleItemGroupRaw = this.selectedRow.saleItemGroup || '';
+    const saleItemGroupRaw = this.selectedRow.saleItemGroup || "";
     const saleItemGroupOpt = this.itemGroupOptions.find(
-      o => o.value === saleItemGroupRaw || o.label === saleItemGroupRaw
+      (o) => o.value === saleItemGroupRaw || o.label === saleItemGroupRaw
     );
     const saleItemGroup = saleItemGroupOpt?.value ?? saleItemGroupRaw;
 
@@ -120,27 +130,37 @@ export default class QuickActionItemSearch extends LightningElement {
         caseId: this.recordId,
         itemCd: this.selectedRow.itemCd,
         itemNm: this.selectedRow.itemNm,
-        saleItemGroup: saleItemGroup || null,
+        saleItemGroup: saleItemGroup || null
       });
-      this.showToast('성공', '품목 정보가 저장되었습니다.', 'success');
-      this.dispatchEvent(new CustomEvent('closemodal', { bubbles: true, composed: true }));
+      this.showToast("성공", "품목 정보가 저장되었습니다.", "success");
+      this.dispatchEvent(
+        new CustomEvent("closemodal", { bubbles: true, composed: true })
+      );
     } catch (error) {
-      console.error('updateRecord error:', JSON.stringify(error));
+      console.error("updateRecord error:", JSON.stringify(error));
       const fieldErrors = error?.body?.output?.fieldErrors;
       let msg;
       if (fieldErrors) {
-        msg = Object.values(fieldErrors).flat().map(e => e.message).join(', ');
+        msg = Object.values(fieldErrors)
+          .flat()
+          .map((e) => e.message)
+          .join(", ");
       } else {
-        msg = error?.body?.message || error?.message || '저장 중 오류가 발생했습니다.';
+        msg =
+          error?.body?.message ||
+          error?.message ||
+          "저장 중 오류가 발생했습니다.";
       }
-      this.showToast('오류', msg, 'error');
+      this.showToast("오류", msg, "error");
     } finally {
       this.isLoading = false;
     }
   }
 
   handleCancel() {
-    this.dispatchEvent(new CustomEvent('closemodal', { bubbles: true, composed: true }));
+    this.dispatchEvent(
+      new CustomEvent("closemodal", { bubbles: true, composed: true })
+    );
   }
 
   showToast(title, message, variant) {
@@ -149,9 +169,9 @@ export default class QuickActionItemSearch extends LightningElement {
 
   get itemTableColumns() {
     return [
-      { label: '품목코드', fieldName: 'itemCd', type: 'text' },
-      { label: '품목명', fieldName: 'itemNm', type: 'text' },
-      { label: '영업품목', fieldName: 'saleItemGroup', type: 'text' },
+      { label: "품목코드", fieldName: "itemCd", type: "text" },
+      { label: "품목명", fieldName: "itemNm", type: "text" },
+      { label: "영업품목", fieldName: "saleItemGroup", type: "text" }
     ];
   }
 

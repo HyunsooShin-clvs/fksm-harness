@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPageRegions>
         <name>header</name>
@@ -149,7 +149,8 @@
                     <name>showLegacyActivityComposer</name>
                     <value>false</value>
                 </componentInstanceProperties>
-                <componentName>runtime_sales_activities:activityPanel</componentName>
+                <componentName
+        >runtime_sales_activities:activityPanel</componentName>
                 <identifier>runtime_sales_activities_activityPanel</identifier>
             </componentInstance>
         </itemInstances>
@@ -296,8 +297,10 @@
                     <name>displayOption</name>
                     <value>TOAST</value>
                 </componentInstanceProperties>
-                <componentName>runtime_sales_merge:mergeCandidatesPreviewCard</componentName>
-                <identifier>runtime_sales_merge_mergeCandidatesPreviewCard</identifier>
+                <componentName
+        >runtime_sales_merge:mergeCandidatesPreviewCard</componentName>
+                <identifier
+        >runtime_sales_merge_mergeCandidatesPreviewCard</identifier>
             </componentInstance>
         </itemInstances>
         <name>sidebar</name>
@@ -423,7 +426,8 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Corporation_Registration_Number__c</fieldItem>
-                <identifier>RecordCorporation_Registration_Number__cField</identifier>
+                <identifier
+        >RecordCorporation_Registration_Number__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -677,7 +681,8 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Prev_Bn_Amt__c</fieldItem>
-                <identifier>RecordPrevious_Year_Sales_Amount__cField</identifier>
+                <identifier
+        >RecordPrevious_Year_Sales_Amount__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2712,7 +2717,8 @@
         </properties>
         <properties>
             <name>saveOptions</name>
-            <value>[{&quot;name&quot;:&quot;UseDefaultAssignmentRule&quot;,&quot;value&quot;:&quot;NONE&quot;}]</value>
+            <value
+      >[{&quot;name&quot;:&quot;UseDefaultAssignmentRule&quot;,&quot;value&quot;:&quot;NONE&quot;}]</value>
         </properties>
     </template>
     <type>RecordPage</type>

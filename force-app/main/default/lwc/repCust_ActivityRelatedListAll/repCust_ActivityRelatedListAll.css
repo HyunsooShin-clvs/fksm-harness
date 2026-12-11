@@ -1,16 +1,16 @@
 :host {
-    display: block;
-    padding: 1rem;
+  display: block;
+  padding: 1rem;
 }
 
 .activityRLAll-header {
-    margin-bottom: 1rem;
+  margin-bottom: 1rem;
 }
 
 .activityRLAll-card {
-    border-radius: 0.25rem;
+  border-radius: 0.25rem;
 }
 
 .activityRLAll-spinner {
-    height: 10rem;
+  height: 10rem;
 }

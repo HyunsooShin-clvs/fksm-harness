@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Case_Change_Status_Before</fullName>
     <active>true</active>
@@ -11,5 +11,6 @@
                 ISPICKVAL(Status, &quot;결재&quot;)
             )
         )</errorConditionFormula>
-    <errorMessage>고객불만의 상태를 이전 단계로 변경할 수 없습니다.</errorMessage>
+    <errorMessage
+  >고객불만의 상태를 이전 단계로 변경할 수 없습니다.</errorMessage>
 </ValidationRule>

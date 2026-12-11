@@ -1,11 +1,12 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>66.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <customProperties>
         <name>ScreenProgressIndicator</name>
         <value>
-            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
+            <stringValue
+      >{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
         </value>
     </customProperties>
     <decisions>
@@ -21,7 +22,8 @@
             <name>sync_success</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>sync_case_to_erp.varIsSuccess</leftValueReference>
+                <leftValueReference
+        >sync_case_to_erp.varIsSuccess</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -60,7 +62,8 @@
         <label>Get Record</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>sync_case_to_erp</targetReference>
         </connector>
@@ -89,7 +92,8 @@
         </connector>
         <fields>
             <name>confirm_sync_to_erp</name>
-            <fieldText>&lt;p&gt;&lt;strong&gt;[다음]&lt;/strong&gt;을 누르면 고객불만 데이터가 ERP 시스템에 반영됩니다.&lt;/p&gt;&lt;p&gt;계속하시려면 &lt;strong&gt;[다음]&lt;/strong&gt; 버튼을 눌러주세요.&lt;/p&gt;</fieldText>
+            <fieldText
+      >&lt;p&gt;&lt;strong&gt;[다음]&lt;/strong&gt;을 누르면 고객불만 데이터가 ERP 시스템에 반영됩니다.&lt;/p&gt;&lt;p&gt;계속하시려면 &lt;strong&gt;[다음]&lt;/strong&gt; 버튼을 눌러주세요.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <styleProperties>
                 <verticalAlignment>
@@ -138,7 +142,8 @@
         <allowPause>false</allowPause>
         <fields>
             <name>ERP_fail</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(24, 24, 24);&quot;&gt;ERP 연동 중 에러가 발생했습니다. 관리자에게 문의해주세요.&lt;/span&gt;&amp;nbsp;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;statusCode &lt;/strong&gt; &lt;/p&gt;&lt;p&gt;{!sync_case_to_erp.varStatusCode}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;errorMessage&lt;/strong&gt; &lt;/p&gt;&lt;p&gt;{!sync_case_to_erp.varMessage}&lt;/p&gt;</fieldText>
+            <fieldText
+      >&lt;p&gt;&lt;span style=&quot;color: rgb(24, 24, 24);&quot;&gt;ERP 연동 중 에러가 발생했습니다. 관리자에게 문의해주세요.&lt;/span&gt;&amp;nbsp;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;statusCode &lt;/strong&gt; &lt;/p&gt;&lt;p&gt;{!sync_case_to_erp.varStatusCode}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;errorMessage&lt;/strong&gt; &lt;/p&gt;&lt;p&gt;{!sync_case_to_erp.varMessage}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <styleProperties>
                 <verticalAlignment>

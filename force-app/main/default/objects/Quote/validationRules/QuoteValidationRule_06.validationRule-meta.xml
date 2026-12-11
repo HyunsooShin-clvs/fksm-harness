@@ -1,8 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>QuoteValidationRule_06</fullName>
     <active>true</active>
-    <description>GTEC 의뢰 시에는 GTEC 의뢰일자, Job Type, GTEC 요청 납기, GTEC 조정 납기를 반드시 입력해야 합니다.</description>
+    <description
+  >GTEC 의뢰 시에는 GTEC 의뢰일자, Job Type, GTEC 요청 납기, GTEC 조정 납기를 반드시 입력해야 합니다.</description>
     <errorConditionFormula>AND(
     GTEC_Request__c,
 
@@ -13,5 +14,6 @@
         ISBLANK(GTEC_Adjusted_Delivery_Date__c)
     )
 )</errorConditionFormula>
-    <errorMessage>GTEC 의뢰 시에는 GTEC 의뢰일자, Job Type, GTEC 요청 납기, GTEC 조정 납기를 반드시 입력해야 합니다.</errorMessage>
+    <errorMessage
+  >GTEC 의뢰 시에는 GTEC 의뢰일자, Job Type, GTEC 요청 납기, GTEC 조정 납기를 반드시 입력해야 합니다.</errorMessage>
 </ValidationRule>

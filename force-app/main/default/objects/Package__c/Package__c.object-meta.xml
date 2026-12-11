@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionOverrides>
         <actionName>Accept</actionName>
@@ -128,7 +128,8 @@
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
-        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <comment
+    >Action override created by Lightning App Builder during activation.</comment>
         <content>Package_Record_Page_Mobile</content>
         <formFactor>Small</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
@@ -136,7 +137,8 @@
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
-        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <comment
+    >Action override created by Lightning App Builder during activation.</comment>
         <content>Package_Record_Page</content>
         <formFactor>Large</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
@@ -175,15 +177,21 @@
         <excludedStandardButtons>MassChangeOwner</excludedStandardButtons>
         <excludedStandardButtons>PrintableListView</excludedStandardButtons>
         <excludedStandardButtons>MassAssignRecordLabel</excludedStandardButtons>
-        <searchResultsAdditionalFields>Project__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Project__c</searchResultsAdditionalFields>
         <searchResultsAdditionalFields>EPC__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Use_Cust__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Use_Cust__c</searchResultsAdditionalFields>
         <searchResultsAdditionalFields>Stage__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Package_No__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Package_No__c</searchResultsAdditionalFields>
         <searchResultsAdditionalFields>Type__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Equipment_Type_Package__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Quantity_Item__c</searchResultsAdditionalFields>
-        <searchResultsAdditionalFields>Quantity_Equipment__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Equipment_Type_Package__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Quantity_Item__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields
+    >Quantity_Equipment__c</searchResultsAdditionalFields>
     </searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>

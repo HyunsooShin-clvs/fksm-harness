@@ -50,7 +50,18 @@ private class Ctr_ItemVerify_Test {
     insert accessToken;
 
     // 200 응답 Mock 설정
-    Test.setMock(HttpCalloutMock.class, new ItemVerifyHttpCalloutMock(200, 'Success', new Map<String, Object>{ 'CoCd' => 'TEST_CO', 'ItemCd' => 'TEST_ITEM', 'valid' => true }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ItemVerifyHttpCalloutMock(
+        200,
+        'Success',
+        new Map<String, Object>{
+          'CoCd' => 'TEST_CO',
+          'ItemCd' => 'TEST_ITEM',
+          'valid' => true
+        }
+      )
+    );
 
     Test.startTest();
     Ctr_ItemVerify.getItemVerify('TEST_CO', 'TEST_ITEM');
@@ -72,7 +83,14 @@ private class Ctr_ItemVerify_Test {
     insert accessToken;
 
     // 401 응답 Mock 설정 (Access Token 갱신도 Mock 필요)
-    Test.setMock(HttpCalloutMock.class, new ItemVerifyHttpCalloutMock(401, 'Unauthorized', new Map<String, Object>{}));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ItemVerifyHttpCalloutMock(
+        401,
+        'Unauthorized',
+        new Map<String, Object>{}
+      )
+    );
 
     Test.startTest();
     try {
@@ -98,7 +116,14 @@ private class Ctr_ItemVerify_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ItemVerifyHttpCalloutMock(400, 'Bad Request', new Map<String, Object>{ 'error' => 'Invalid request' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ItemVerifyHttpCalloutMock(
+        400,
+        'Bad Request',
+        new Map<String, Object>{ 'error' => 'Invalid request' }
+      )
+    );
 
     Test.startTest();
     Ctr_ItemVerify.getItemVerify('TEST_CO', 'TEST_ITEM');
@@ -119,7 +144,14 @@ private class Ctr_ItemVerify_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ItemVerifyHttpCalloutMock(404, 'Not Found', new Map<String, Object>{ 'error' => 'Item not found' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ItemVerifyHttpCalloutMock(
+        404,
+        'Not Found',
+        new Map<String, Object>{ 'error' => 'Item not found' }
+      )
+    );
 
     Test.startTest();
     Ctr_ItemVerify.getItemVerify('TEST_CO', 'TEST_ITEM');
@@ -140,7 +172,14 @@ private class Ctr_ItemVerify_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ItemVerifyHttpCalloutMock(500, 'Internal Server Error', new Map<String, Object>{ 'error' => 'Server error' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ItemVerifyHttpCalloutMock(
+        500,
+        'Internal Server Error',
+        new Map<String, Object>{ 'error' => 'Server error' }
+      )
+    );
 
     Test.startTest();
     Ctr_ItemVerify.getItemVerify('TEST_CO', 'TEST_ITEM');
@@ -161,7 +200,14 @@ private class Ctr_ItemVerify_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ItemVerifyHttpCalloutMock(502, 'Bad Gateway', new Map<String, Object>{ 'error' => 'Gateway error' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ItemVerifyHttpCalloutMock(
+        502,
+        'Bad Gateway',
+        new Map<String, Object>{ 'error' => 'Gateway error' }
+      )
+    );
 
     Test.startTest();
     Ctr_ItemVerify.getItemVerify('TEST_CO', 'TEST_ITEM');
@@ -182,7 +228,14 @@ private class Ctr_ItemVerify_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ItemVerifyHttpCalloutMock(503, 'Service Unavailable', new Map<String, Object>{ 'error' => 'Service unavailable' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ItemVerifyHttpCalloutMock(
+        503,
+        'Service Unavailable',
+        new Map<String, Object>{ 'error' => 'Service unavailable' }
+      )
+    );
 
     Test.startTest();
     Ctr_ItemVerify.getItemVerify('TEST_CO', 'TEST_ITEM');
@@ -243,7 +296,16 @@ private class Ctr_ItemVerify_Test {
     // 200 응답 Mock 설정
     Test.setMock(
       HttpCalloutMock.class,
-      new ItemVerifyHttpCalloutMock(200, 'Success', new Map<String, Object>{ 'CoCd' => 'TEST_CO', 'SearchType' => 'TEST_TYPE', 'SearchKey' => 'TEST_ITEM', 'result' => 'success' })
+      new ItemVerifyHttpCalloutMock(
+        200,
+        'Success',
+        new Map<String, Object>{
+          'CoCd' => 'TEST_CO',
+          'SearchType' => 'TEST_TYPE',
+          'SearchKey' => 'TEST_ITEM',
+          'result' => 'success'
+        }
+      )
     );
 
     Test.startTest();
@@ -266,7 +328,14 @@ private class Ctr_ItemVerify_Test {
     insert accessToken;
 
     // 401 응답 Mock 설정 (Access Token 갱신도 Mock 필요)
-    Test.setMock(HttpCalloutMock.class, new ItemVerifyHttpCalloutMock(401, 'Unauthorized', new Map<String, Object>{}));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ItemVerifyHttpCalloutMock(
+        401,
+        'Unauthorized',
+        new Map<String, Object>{}
+      )
+    );
 
     Test.startTest();
     try {
@@ -292,7 +361,14 @@ private class Ctr_ItemVerify_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ItemVerifyHttpCalloutMock(400, 'Bad Request', new Map<String, Object>{ 'error' => 'Invalid request' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ItemVerifyHttpCalloutMock(
+        400,
+        'Bad Request',
+        new Map<String, Object>{ 'error' => 'Invalid request' }
+      )
+    );
 
     Test.startTest();
     Ctr_ItemVerify.getItemSearch('TEST_CO', 'TEST_TYPE', 'TEST_ITEM');
@@ -313,7 +389,14 @@ private class Ctr_ItemVerify_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ItemVerifyHttpCalloutMock(404, 'Not Found', new Map<String, Object>{ 'error' => 'Item not found' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ItemVerifyHttpCalloutMock(
+        404,
+        'Not Found',
+        new Map<String, Object>{ 'error' => 'Item not found' }
+      )
+    );
 
     Test.startTest();
     Ctr_ItemVerify.getItemSearch('TEST_CO', 'TEST_TYPE', 'TEST_ITEM');
@@ -334,7 +417,14 @@ private class Ctr_ItemVerify_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ItemVerifyHttpCalloutMock(500, 'Internal Server Error', new Map<String, Object>{ 'error' => 'Server error' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ItemVerifyHttpCalloutMock(
+        500,
+        'Internal Server Error',
+        new Map<String, Object>{ 'error' => 'Server error' }
+      )
+    );
 
     Test.startTest();
     Ctr_ItemVerify.getItemSearch('TEST_CO', 'TEST_TYPE', 'TEST_ITEM');
@@ -355,7 +445,14 @@ private class Ctr_ItemVerify_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ItemVerifyHttpCalloutMock(502, 'Bad Gateway', new Map<String, Object>{ 'error' => 'Gateway error' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ItemVerifyHttpCalloutMock(
+        502,
+        'Bad Gateway',
+        new Map<String, Object>{ 'error' => 'Gateway error' }
+      )
+    );
 
     Test.startTest();
     Ctr_ItemVerify.getItemSearch('TEST_CO', 'TEST_TYPE', 'TEST_ITEM');
@@ -376,7 +473,14 @@ private class Ctr_ItemVerify_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ItemVerifyHttpCalloutMock(503, 'Service Unavailable', new Map<String, Object>{ 'error' => 'Service unavailable' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ItemVerifyHttpCalloutMock(
+        503,
+        'Service Unavailable',
+        new Map<String, Object>{ 'error' => 'Service unavailable' }
+      )
+    );
 
     Test.startTest();
     Ctr_ItemVerify.getItemSearch('TEST_CO', 'TEST_TYPE', 'TEST_ITEM');
@@ -388,14 +492,21 @@ private class Ctr_ItemVerify_Test {
   // 1. Product_Code__c 일치하는 Product2 존재 - Id 반환
   @isTest
   static void testGetProductByBoM_Found() {
-    Product2 prod = new Product2(Name = 'Test Product', Product_Code__c = 'TEST-001');
+    Product2 prod = new Product2(
+      Name = 'Test Product',
+      Product_Code__c = 'TEST-001'
+    );
     insert prod;
 
     Test.startTest();
     Id result = Ctr_ItemVerify.getProductByBoM('TEST-001');
     Test.stopTest();
 
-    Assert.areEqual(prod.Id, result, 'Product_Code__c가 일치하는 Product2의 Id가 반환되어야 합니다.');
+    Assert.areEqual(
+      prod.Id,
+      result,
+      'Product_Code__c가 일치하는 Product2의 Id가 반환되어야 합니다.'
+    );
   }
 
   // 2. 일치하는 Product2 없음 - null 반환
@@ -405,7 +516,11 @@ private class Ctr_ItemVerify_Test {
     Id result = Ctr_ItemVerify.getProductByBoM('NONEXISTENT-999');
     Test.stopTest();
 
-    Assert.areEqual(null, result, '존재하지 않는 코드일 경우 null이 반환되어야 합니다.');
+    Assert.areEqual(
+      null,
+      result,
+      '존재하지 않는 코드일 경우 null이 반환되어야 합니다.'
+    );
   }
 
   // 3. 빈 문자열 입력 - null 반환
@@ -424,10 +539,7 @@ private class Ctr_ItemVerify_Test {
     Test.startTest();
     Id result = Ctr_ItemVerify.getProductByBoM(null);
     Test.stopTest();
-
   }
-
-
 
   // Item Verify API용 커스텀 HttpCalloutMock 클래스
   private class ItemVerifyHttpCalloutMock implements HttpCalloutMock {
@@ -435,7 +547,11 @@ private class Ctr_ItemVerify_Test {
     private String statusMessage;
     private Map<String, Object> responseData;
 
-    public ItemVerifyHttpCalloutMock(Integer statusCode, String statusMessage, Map<String, Object> responseData) {
+    public ItemVerifyHttpCalloutMock(
+      Integer statusCode,
+      String statusMessage,
+      Map<String, Object> responseData
+    ) {
       this.statusCode = statusCode;
       this.statusMessage = statusMessage;
       this.responseData = responseData;

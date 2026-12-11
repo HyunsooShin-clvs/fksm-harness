@@ -11,7 +11,9 @@ private class Ctr_InsertAccountQueueable_Test {
     // API KEY와 Access Token을 생성하지 않음 (조회 불가 상태)
 
     Test.startTest();
-    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -32,7 +34,9 @@ private class Ctr_InsertAccountQueueable_Test {
     insert apiKey;
 
     Test.startTest();
-    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -57,18 +61,33 @@ private class Ctr_InsertAccountQueueable_Test {
     insert accessToken;
 
     // 커스텀 Mock 생성 - erpAccountId를 루트 레벨에 포함
-    Test.setMock(HttpCalloutMock.class, new CustomHttpCalloutMock(200, 'Insert Success', testAccount.Id, 'ERP123456'));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new CustomHttpCalloutMock(
+        200,
+        'Insert Success',
+        testAccount.Id,
+        'ERP123456'
+      )
+    );
 
     // 플래그 초기화
     TriggerHandler_Account.setUpdatingFromAPI(false);
 
     Test.startTest();
-    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
 
     // 업데이트 후 Account 확인 (플래그 처리로 인한 업데이트 확인)
-    Account updatedAccount = [SELECT Id, Cust_Cd__c FROM Account WHERE Id = :testAccount.Id LIMIT 1];
+    Account updatedAccount = [
+      SELECT Id, Cust_Cd__c
+      FROM Account
+      WHERE Id = :testAccount.Id
+      LIMIT 1
+    ];
     String custCd = updatedAccount.Cust_Cd__c;
 
     // 플래그가 리셋되었는지 확인 (finally 블록에서 false로 리셋되어야 함)
@@ -82,7 +101,12 @@ private class Ctr_InsertAccountQueueable_Test {
     private String accountId;
     private String erpAccountId;
 
-    public CustomHttpCalloutMock(Integer statusCode, String statusMessage, String accountId, String erpAccountId) {
+    public CustomHttpCalloutMock(
+      Integer statusCode,
+      String statusMessage,
+      String accountId,
+      String erpAccountId
+    ) {
       this.statusCode = statusCode;
       this.statusMessage = statusMessage;
       this.accountId = accountId;
@@ -126,10 +150,15 @@ private class Ctr_InsertAccountQueueable_Test {
     insert accessToken;
 
     // 401 응답 Mock 설정
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(401, 'Unauthorized', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(401, 'Unauthorized', new List<Object>())
+    );
 
     Test.startTest();
-    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -154,11 +183,17 @@ private class Ctr_InsertAccountQueueable_Test {
     insert accessToken;
 
     // 401 응답 Mock 설정
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(401, 'Unauthorized', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(401, 'Unauthorized', new List<Object>())
+    );
 
     Test.startTest();
     // 최대 재시도 횟수(1)로 초기화하여 바로 초과 상태로 만듦
-    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }, 1);
+    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id },
+      1
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -182,10 +217,15 @@ private class Ctr_InsertAccountQueueable_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(400, 'Bad Request', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(400, 'Bad Request', new List<Object>())
+    );
 
     Test.startTest();
-    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -209,10 +249,15 @@ private class Ctr_InsertAccountQueueable_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(404, 'Not Found', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(404, 'Not Found', new List<Object>())
+    );
 
     Test.startTest();
-    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -236,10 +281,15 @@ private class Ctr_InsertAccountQueueable_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(500, 'Internal Server Error', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(500, 'Internal Server Error', new List<Object>())
+    );
 
     Test.startTest();
-    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -263,10 +313,15 @@ private class Ctr_InsertAccountQueueable_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(502, 'Bad Gateway', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(502, 'Bad Gateway', new List<Object>())
+    );
 
     Test.startTest();
-    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
@@ -290,10 +345,15 @@ private class Ctr_InsertAccountQueueable_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new TestAPIMockFactory(503, 'Service Unavailable', new List<Object>()));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new TestAPIMockFactory(503, 'Service Unavailable', new List<Object>())
+    );
 
     Test.startTest();
-    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(new Map<String, Object>{ 'CRMAccountID' => testAccount.Id });
+    Ctr_InsertAccountQueueable queueable = new Ctr_InsertAccountQueueable(
+      new Map<String, Object>{ 'CRMAccountID' => testAccount.Id }
+    );
     System.enqueueJob(queueable);
     Test.stopTest();
   }
