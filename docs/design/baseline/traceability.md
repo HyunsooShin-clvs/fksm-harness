@@ -1,6 +1,6 @@
 # REQ 추적표
 
-> 기준 버전 v1.0 (개선요청 1차 8건, 영역 SAL·SVC·INT). REQ × 구성요소 한 행. `/clvs-salesforce:design-doc 기준` 이 다시 만들고, 기능 설계(`design-doc REQ-...`)가 "기능 설계서" 열과 추가 행을 채운다.
+> 기준 버전 v1.1 (개선요청 1차 8건, 영역 SAL·SVC·INT). REQ × 구성요소 한 행. `/clvs-salesforce:design-doc 기준` 이 다시 만들고, 기능 설계(`design-doc REQ-...`)가 "기능 설계서" 열과 추가 행을 채운다.
 > 영향 범위는 `/clvs-salesforce:design-doc 추적 <REQ-ID | API Name>` 으로 본다. REQ 상태는 `docs/requirements/README.md` 가 원장이라 여기 적지 않는다.
 > 출처: `docs/requirements/2026-12-08_개선요청_작업계획.md` §2 구성요소 후보 (1차 REQ 8건 — REQ-INT-001, REQ-SAL-002·003·004·007·008, REQ-SVC-001·002)와 기준 설계 변경 요청 `requests/REQ-SAL-002·003·004·007, REQ-SVC-001` (README §5). 기능 설계서 열은 `docs/requirements/README.md` 설계서 링크와 요청 파일 §3 으로 채웠다 (2026-12-11).
 
@@ -51,7 +51,7 @@
 | REQ-SAL-004 | Integration    | `IF-ERP-002`                                                | automation.md §5                   | 참조 | `REQ-SAL-004_AsNoCaseLink.md`      | 바뀐 품목코드·수량이 Forecast 로 전송               |
 | REQ-SAL-004 | UI             | `createQuoteLineItemV2`                                     | data-model.md `QuoteLineItem` 화면 | 수정 | `REQ-SAL-004_AsNoCaseLink.md`      |                                                     |
 | REQ-SAL-007 | Automation     | `Lwc_Case.updateCaseItemFields`                             | automation.md §2 화면 #5           | 참조 | `REQ-SAL-007_ItemEditRefresh.md`   | 기존, 변경 없음                                     |
-| REQ-SAL-007 | UI             | `quickActionItemSearch`                                     | data-model.md `Case` 화면          | 수정 | `REQ-SAL-007_ItemEditRefresh.md`   | `Quote` 화면에서 이동 (README §3 #6, 변경중)        |
+| REQ-SAL-007 | UI             | `quickActionItemSearch`                                     | data-model.md `Case` 화면          | 수정 | `REQ-SAL-007_ItemEditRefresh.md`   | `Quote` 화면에서 이동 (README §3 #6)                |
 | REQ-SAL-008 | Field          | `Account.Cust_Cd__c`                                        | data-model.md `Account`            | 참조 | `REQ-SAL-008_AccountCodeSearch.md` | REQ-INT-001 도 사용                                 |
 | REQ-SAL-008 | UI             | `createContactModal`                                        | automation.md §2 화면 #6           | 수정 | `REQ-SAL-008_AccountCodeSearch.md` |                                                     |
 | REQ-SAL-008 | UI             | `createQuote`                                               | automation.md §2 화면 #6           | 수정 | `REQ-SAL-008_AccountCodeSearch.md` |                                                     |
