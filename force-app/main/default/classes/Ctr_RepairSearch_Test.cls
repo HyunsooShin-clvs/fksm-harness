@@ -52,7 +52,15 @@ private class Ctr_RepairSearch_Test {
     // 200 응답 Mock 설정
     Test.setMock(
       HttpCalloutMock.class,
-      new RepairSearchHttpCalloutMock(200, 'Success', new Map<String, Object>{ 'CoCd' => 'TEST_CO', 'RepairReqNo' => 'TEST_REPAIR', 'result' => 'success' })
+      new RepairSearchHttpCalloutMock(
+        200,
+        'Success',
+        new Map<String, Object>{
+          'CoCd' => 'TEST_CO',
+          'RepairReqNo' => 'TEST_REPAIR',
+          'result' => 'success'
+        }
+      )
     );
 
     Test.startTest();
@@ -75,7 +83,14 @@ private class Ctr_RepairSearch_Test {
     insert accessToken;
 
     // 401 응답 Mock 설정 (Access Token 갱신도 Mock 필요)
-    Test.setMock(HttpCalloutMock.class, new RepairSearchHttpCalloutMock(401, 'Unauthorized', new Map<String, Object>{ 'error' => 'Unauthorized' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new RepairSearchHttpCalloutMock(
+        401,
+        'Unauthorized',
+        new Map<String, Object>{ 'error' => 'Unauthorized' }
+      )
+    );
 
     Test.startTest();
     Ctr_RepairSearch.getRepairSearch('TEST_CO', 'TEST_REPAIR');
@@ -96,7 +111,14 @@ private class Ctr_RepairSearch_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new RepairSearchHttpCalloutMock(400, 'Bad Request', new Map<String, Object>{ 'error' => 'Invalid request' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new RepairSearchHttpCalloutMock(
+        400,
+        'Bad Request',
+        new Map<String, Object>{ 'error' => 'Invalid request' }
+      )
+    );
 
     Test.startTest();
     Ctr_RepairSearch.getRepairSearch('TEST_CO', 'TEST_REPAIR');
@@ -117,7 +139,14 @@ private class Ctr_RepairSearch_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new RepairSearchHttpCalloutMock(404, 'Not Found', new Map<String, Object>{ 'error' => 'Repair not found' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new RepairSearchHttpCalloutMock(
+        404,
+        'Not Found',
+        new Map<String, Object>{ 'error' => 'Repair not found' }
+      )
+    );
 
     Test.startTest();
     Ctr_RepairSearch.getRepairSearch('TEST_CO', 'TEST_REPAIR');
@@ -138,7 +167,14 @@ private class Ctr_RepairSearch_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new RepairSearchHttpCalloutMock(500, 'Internal Server Error', new Map<String, Object>{ 'error' => 'Server error' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new RepairSearchHttpCalloutMock(
+        500,
+        'Internal Server Error',
+        new Map<String, Object>{ 'error' => 'Server error' }
+      )
+    );
 
     Test.startTest();
     Ctr_RepairSearch.getRepairSearch('TEST_CO', 'TEST_REPAIR');
@@ -159,7 +195,14 @@ private class Ctr_RepairSearch_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new RepairSearchHttpCalloutMock(502, 'Bad Gateway', new Map<String, Object>{ 'error' => 'Gateway error' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new RepairSearchHttpCalloutMock(
+        502,
+        'Bad Gateway',
+        new Map<String, Object>{ 'error' => 'Gateway error' }
+      )
+    );
 
     Test.startTest();
     Ctr_RepairSearch.getRepairSearch('TEST_CO', 'TEST_REPAIR');
@@ -180,7 +223,14 @@ private class Ctr_RepairSearch_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new RepairSearchHttpCalloutMock(503, 'Service Unavailable', new Map<String, Object>{ 'error' => 'Service unavailable' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new RepairSearchHttpCalloutMock(
+        503,
+        'Service Unavailable',
+        new Map<String, Object>{ 'error' => 'Service unavailable' }
+      )
+    );
 
     Test.startTest();
     Ctr_RepairSearch.getRepairSearch('TEST_CO', 'TEST_REPAIR');
@@ -228,7 +278,11 @@ private class Ctr_RepairSearch_Test {
     private String statusMessage;
     private Map<String, Object> responseData;
 
-    public RepairSearchHttpCalloutMock(Integer statusCode, String statusMessage, Map<String, Object> responseData) {
+    public RepairSearchHttpCalloutMock(
+      Integer statusCode,
+      String statusMessage,
+      Map<String, Object> responseData
+    ) {
       this.statusCode = statusCode;
       this.statusMessage = statusMessage;
       this.responseData = responseData;

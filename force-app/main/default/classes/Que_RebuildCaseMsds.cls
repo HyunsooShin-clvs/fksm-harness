@@ -23,17 +23,16 @@
  ***********************************************************************/
 
 public class Que_RebuildCaseMsds implements Queueable {
-  
   private Set<String> caseIdStrings;
-  
+
   public Que_RebuildCaseMsds(Set<String> caseIdStrings) {
     this.caseIdStrings = caseIdStrings;
   }
-  
+
   public void execute(QueueableContext context) {
     rebuildMsds(caseIdStrings);
   }
-  
+
   /**
    * caseIdStrings에 해당하는 Case들의 MSDS__c를 재구성.
    * 남아있는 모든 MSDS FileUpload__c 레코드의 공개 링크를 쉼표(, )로 연결.
@@ -48,19 +47,20 @@ public class Que_RebuildCaseMsds implements Queueable {
         // 유효하지 않은 ID 형식 건너뜀
       }
     }
-    
+
     if (allCaseIds.isEmpty()) {
       return;
     }
-    
+
     // 남아있는 MSDS FileUpload__c 레코드 조회 (삭제된 레코드는 자동 제외)
     Map<Id, Id> fuToCaseId = new Map<Id, Id>();
     for (FileUpload__c fu : [
       SELECT Id, Parent_Record_Id__c
       FROM FileUpload__c
-      WHERE Parent_Record_Id__c IN :caseIdStrings
-      AND Object__c = 'Case'
-      AND Type__c = 'MSDS'
+      WHERE
+        Parent_Record_Id__c IN :caseIdStrings
+        AND Object__c = 'Case'
+        AND Type__c = 'MSDS'
       WITH USER_MODE
     ]) {
       try {
@@ -69,13 +69,13 @@ public class Que_RebuildCaseMsds implements Queueable {
         // 유효하지 않은 ID 형식 건너뜀
       }
     }
-    
+
     // Case별 URL 목록 초기화 (파일이 없는 Case는 null로 초기화되도록)
     Map<Id, List<String>> caseUrlMap = new Map<Id, List<String>>();
     for (Id caseId : allCaseIds) {
       caseUrlMap.put(caseId, new List<String>());
     }
-    
+
     if (!fuToCaseId.isEmpty()) {
       // 남은 FileUpload__c에 업로드된 ContentVersion → ContentDocumentId 수집
       Map<Id, Id> docIdToCaseId = new Map<Id, Id>();
@@ -88,7 +88,7 @@ public class Que_RebuildCaseMsds implements Queueable {
         Id caseId = fuToCaseId.get(cv.FirstPublishLocationId);
         docIdToCaseId.put(cv.ContentDocumentId, caseId);
       }
-      
+
       if (!docIdToCaseId.isEmpty()) {
         for (ContentDistribution dist : [
           SELECT ContentDocumentId, DistributionPublicUrl
@@ -106,16 +106,18 @@ public class Que_RebuildCaseMsds implements Queueable {
         }
       }
     }
-    
+
     List<Case> casesToUpdate = new List<Case>();
     for (Id caseId : allCaseIds) {
       List<String> urls = caseUrlMap.get(caseId);
-      casesToUpdate.add(new Case(
-        Id = caseId,
-      MSDS__c = urls.isEmpty() ? null : String.join(urls, ', ')
-        ));
+      casesToUpdate.add(
+        new Case(
+          Id = caseId,
+          MSDS__c = urls.isEmpty() ? null : String.join(urls, ', ')
+        )
+      );
     }
-    
+
     Database.update(casesToUpdate, AccessLevel.USER_MODE);
   }
 }

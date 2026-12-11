@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPageRegions>
         <itemInstances>
@@ -11,12 +11,14 @@
                             <visibilityRule>
                                 <booleanFilter>1 OR 2</booleanFilter>
                                 <criteria>
-                                    <leftValue>{!Record.syncStatus__c}</leftValue>
+                                    <leftValue
+                  >{!Record.syncStatus__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>연동 실패</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.syncStatus__c}</leftValue>
+                                    <leftValue
+                  >{!Record.syncStatus__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>연동 전</rightValue>
                                 </criteria>
@@ -29,7 +31,8 @@
                             <value>Case.duplicate_case</value>
                             <visibilityRule>
                                 <criteria>
-                                    <leftValue>{!Record.Repair_Req_No__c}</leftValue>
+                                    <leftValue
+                  >{!Record.Repair_Req_No__c}</leftValue>
                                     <operator>NE</operator>
                                 </criteria>
                             </visibilityRule>
@@ -58,14 +61,16 @@
                         <valueListItems>
                             <value>Delete</value>
                             <visibilityRule>
-                                <booleanFilter>NOT(1 AND 2) AND NOT(3 AND (4 OR 5)) AND NOT(6)</booleanFilter>
+                                <booleanFilter
+                >NOT(1 AND 2) AND NOT(3 AND (4 OR 5)) AND NOT(6)</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.Req_Type__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>G</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.Is_Order_Completed__c}</leftValue>
+                                    <leftValue
+                  >{!Record.Is_Order_Completed__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>true</rightValue>
                                 </criteria>
@@ -75,12 +80,14 @@
                                     <rightValue>A</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.Is_Order_Completed__c}</leftValue>
+                                    <leftValue
+                  >{!Record.Is_Order_Completed__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>true</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.As_End_Assign_Yn__c}</leftValue>
+                                    <leftValue
+                  >{!Record.As_End_Assign_Yn__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>Y</rightValue>
                                 </criteria>
@@ -131,8 +138,10 @@
                     <name>variant</name>
                     <value>linear</value>
                 </componentInstanceProperties>
-                <componentName>runtime_sales_pathassistant:pathAssistant</componentName>
-                <identifier>runtime_sales_pathassistant_pathAssistant</identifier>
+                <componentName
+        >runtime_sales_pathassistant:pathAssistant</componentName>
+                <identifier
+        >runtime_sales_pathassistant_pathAssistant</identifier>
             </componentInstance>
         </itemInstances>
         <name>header</name>
@@ -945,7 +954,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>richTextValue</name>
-                    <value>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 13px; color: rgb(255, 2, 2);&quot;&gt;ERP 연동에 실패했습니다. &lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 13px; color: rgb(255, 2, 2);&quot;&gt;&apos;재연동&apos; 버튼을 눌러 다시 시도해 주세요.&lt;/strong&gt;&lt;/p&gt;</value>
+                    <value
+          >&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 13px; color: rgb(255, 2, 2);&quot;&gt;ERP 연동에 실패했습니다. &lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 13px; color: rgb(255, 2, 2);&quot;&gt;&apos;재연동&apos; 버튼을 눌러 다시 시도해 주세요.&lt;/strong&gt;&lt;/p&gt;</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:richText</componentName>
                 <identifier>flexipage_richText</identifier>
@@ -966,7 +976,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>richTextValue</name>
-                    <value>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 2, 2);&quot;&gt;ERP 연동전 입니다. &lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 2, 2);&quot;&gt;메시지가 노출될 경우 새로고침을 눌러주세요.&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 2, 2);&quot;&gt;새로고침 후에도 지속적으로 메시지가 노출될 경우 &apos;재연동&apos; 버튼을 눌러 다시 시도해주세요.&lt;/strong&gt;&lt;/p&gt;</value>
+                    <value
+          >&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 2, 2);&quot;&gt;ERP 연동전 입니다. &lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 2, 2);&quot;&gt;메시지가 노출될 경우 새로고침을 눌러주세요.&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 2, 2);&quot;&gt;새로고침 후에도 지속적으로 메시지가 노출될 경우 &apos;재연동&apos; 버튼을 눌러 다시 시도해주세요.&lt;/strong&gt;&lt;/p&gt;</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:richText</componentName>
                 <identifier>flexipage_richText2</identifier>
@@ -2253,7 +2264,8 @@
         <name>flexipage:recordHomeTwoColEqualHeaderTemplateDesktop</name>
         <properties>
             <name>saveOptions</name>
-            <value>[{&quot;name&quot;:&quot;UseDefaultAssignmentRule&quot;,&quot;value&quot;:&quot;SHOW_CHECKBOX_WITH_DEFAULT_OFF&quot;},{&quot;name&quot;:&quot;triggerOtherEmail&quot;,&quot;value&quot;:&quot;SHOW_CHECKBOX_WITH_DEFAULT_OFF&quot;}]</value>
+            <value
+      >[{&quot;name&quot;:&quot;UseDefaultAssignmentRule&quot;,&quot;value&quot;:&quot;SHOW_CHECKBOX_WITH_DEFAULT_OFF&quot;},{&quot;name&quot;:&quot;triggerOtherEmail&quot;,&quot;value&quot;:&quot;SHOW_CHECKBOX_WITH_DEFAULT_OFF&quot;}]</value>
         </properties>
     </template>
     <type>RecordPage</type>

@@ -7,7 +7,11 @@ public with sharing class Ctr_QuotePdfAttachment {
    * @return ContentDocument ID
    */
   @AuraEnabled
-  public static String renderAndSavePdf(String quoteId, String option, String itemNameOption) {
+  public static String renderAndSavePdf(
+    String quoteId,
+    String option,
+    String itemNameOption
+  ) {
     try {
       Quote quote = [SELECT Id, Name FROM Quote WHERE Id = :quoteId LIMIT 1];
 
@@ -29,7 +33,9 @@ public with sharing class Ctr_QuotePdfAttachment {
       }
 
       if (pdfBlob == null || pdfBlob.size() == 0) {
-        throw new AuraHandledException('PDF 생성에 실패했습니다. PDF Blob이 비어있습니다.');
+        throw new AuraHandledException(
+          'PDF 생성에 실패했습니다. PDF Blob이 비어있습니다.'
+        );
       }
 
       // ContentVersion 생성/저장
@@ -41,27 +47,33 @@ public with sharing class Ctr_QuotePdfAttachment {
       insert cv;
 
       // ContentDocument ID 조회
-      ContentVersion insertedCv = [SELECT ContentDocumentId FROM ContentVersion WHERE Id = :cv.Id];
+      ContentVersion insertedCv = [
+        SELECT ContentDocumentId
+        FROM ContentVersion
+        WHERE Id = :cv.Id
+      ];
       String contentDocumentId = insertedCv.ContentDocumentId;
 
       // PDF 생성 시 FileUpload__c 자동 생성 (고객제출자료) 및 ContentDocument 링크
       FileUpload__c fu = new FileUpload__c();
       fu.Parent_Record_Id__c = quoteId;
-      fu.Object__c           = 'Quote';
-      fu.Type__c             = '고객제출자료';
-      fu.Name                = quote.Name + '.pdf';
+      fu.Object__c = 'Quote';
+      fu.Type__c = '고객제출자료';
+      fu.Name = quote.Name + '.pdf';
       insert fu;
 
       ContentDocumentLink cdlFu = new ContentDocumentLink();
-      cdlFu.LinkedEntityId    = fu.Id;
+      cdlFu.LinkedEntityId = fu.Id;
       cdlFu.ContentDocumentId = contentDocumentId;
-      cdlFu.ShareType         = 'V';
-      cdlFu.Visibility        = 'AllUsers';
+      cdlFu.ShareType = 'V';
+      cdlFu.Visibility = 'AllUsers';
       insert cdlFu;
 
       return contentDocumentId;
     } catch (Exception e) {
-      throw new AuraHandledException('PDF 생성 및 저장 중 오류가 발생했습니다: ' + e.getMessage());
+      throw new AuraHandledException(
+        'PDF 생성 및 저장 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 
@@ -80,7 +92,9 @@ public with sharing class Ctr_QuotePdfAttachment {
       ];
       return items.size();
     } catch (Exception e) {
-      throw new AuraHandledException('견적제품 개수 조회 중 오류가 발생했습니다: ' + e.getMessage());
+      throw new AuraHandledException(
+        '견적제품 개수 조회 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 }

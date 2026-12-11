@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPageRegions>
         <itemInstances>
@@ -10,7 +10,8 @@
                             <value>Project__c.Create_Package</value>
                             <visibilityRule>
                                 <criteria>
-                                    <leftValue>{!Record.Is_Project_Investment_Cancel__c}</leftValue>
+                                    <leftValue
+                  >{!Record.Is_Project_Investment_Cancel__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>false</rightValue>
                                 </criteria>
@@ -20,7 +21,8 @@
                             <value>Project__c.Create_Opportunity</value>
                             <visibilityRule>
                                 <criteria>
-                                    <leftValue>{!Record.Is_Project_Investment_Cancel__c}</leftValue>
+                                    <leftValue
+                  >{!Record.Is_Project_Investment_Cancel__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>false</rightValue>
                                 </criteria>
@@ -34,7 +36,8 @@
                             <visibilityRule>
                                 <booleanFilter>1 OR 2</booleanFilter>
                                 <criteria>
-                                    <leftValue>{!Record.IsErpCode_Yn__c}</leftValue>
+                                    <leftValue
+                  >{!Record.IsErpCode_Yn__c}</leftValue>
                                     <operator>NE</operator>
                                     <rightValue>Y</rightValue>
                                 </criteria>
@@ -48,14 +51,17 @@
                         <valueListItems>
                             <value>Project__c.Button_ProjectCancel</value>
                             <visibilityRule>
-                                <booleanFilter>(1 OR 2 OR 3 OR 5) AND 4</booleanFilter>
+                                <booleanFilter
+                >(1 OR 2 OR 3 OR 5) AND 4</booleanFilter>
                                 <criteria>
-                                    <leftValue>{!$User.ApprovalProcess_Role__c}</leftValue>
+                                    <leftValue
+                  >{!$User.ApprovalProcess_Role__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>부서장</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!$User.ApprovalProcess_Role__c}</leftValue>
+                                    <leftValue
+                  >{!$User.ApprovalProcess_Role__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>본부장</rightValue>
                                 </criteria>
@@ -65,12 +71,14 @@
                                     <rightValue>시스템 관리자</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.Is_Project_Investment_Cancel__c}</leftValue>
+                                    <leftValue
+                  >{!Record.Is_Project_Investment_Cancel__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>false</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!$User.ApprovalProcess_Role__c}</leftValue>
+                                    <leftValue
+                  >{!$User.ApprovalProcess_Role__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>팀장</rightValue>
                                 </criteria>
@@ -116,8 +124,10 @@
                     <name>variant</name>
                     <value>linear</value>
                 </componentInstanceProperties>
-                <componentName>runtime_sales_pathassistant:pathAssistant</componentName>
-                <identifier>runtime_sales_pathassistant_pathAssistant</identifier>
+                <componentName
+        >runtime_sales_pathassistant:pathAssistant</componentName>
+                <identifier
+        >runtime_sales_pathassistant_pathAssistant</identifier>
             </componentInstance>
         </itemInstances>
         <name>header</name>
@@ -195,7 +205,8 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Is_Project_Investment_Cancel__c</fieldItem>
-                <identifier>RecordIs_Project_Investment_Cancel__cField</identifier>
+                <identifier
+        >RecordIs_Project_Investment_Cancel__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -322,8 +333,10 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Target_Manufacturing_Cost_Recovery__c</fieldItem>
-                <identifier>RecordTarget_Manufacturing_Cost_Recovery__cField</identifier>
+                <fieldItem
+        >Record.Target_Manufacturing_Cost_Recovery__c</fieldItem>
+                <identifier
+        >RecordTarget_Manufacturing_Cost_Recovery__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -752,7 +765,8 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Flowserve_Compensation_Amount__c</fieldItem>
-                <identifier>RecordFlowserve_Compensation_Amount__cField</identifier>
+                <identifier
+        >RecordFlowserve_Compensation_Amount__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-6b8927cb-1d3a-4377-8536-aa2f60a9a6a7</name>
@@ -1391,7 +1405,8 @@
                     <name>showLegacyActivityComposer</name>
                     <value>false</value>
                 </componentInstanceProperties>
-                <componentName>runtime_sales_activities:activityPanel</componentName>
+                <componentName
+        >runtime_sales_activities:activityPanel</componentName>
                 <identifier>runtime_sales_activities_activityPanel2</identifier>
             </componentInstance>
         </itemInstances>
@@ -1584,7 +1599,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>Type__c|NOT_EQUAL|[&quot;OEM Bidding&quot;]</value>
+                            <value
+              >Type__c|NOT_EQUAL|[&quot;OEM Bidding&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -1659,7 +1675,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>OPPORTUNITY.TYPE|EQUALS|[&quot;프로젝트_예산용&quot;]</value>
+                            <value
+              >OPPORTUNITY.TYPE|EQUALS|[&quot;프로젝트_예산용&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -1810,7 +1827,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>Type__c|EQUALS|[&quot;OEM Bidding&quot;]</value>
+                            <value
+              >Type__c|EQUALS|[&quot;OEM Bidding&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -1885,7 +1903,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>OPPORTUNITY.TYPE|EQUALS|[&quot;프로젝트_구매용&quot;]</value>
+                            <value
+              >OPPORTUNITY.TYPE|EQUALS|[&quot;프로젝트_구매용&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -2030,7 +2049,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>OPPORTUNITY.RECORDTYPE|EQUALS|[&quot;AM_Market&quot;]</value>
+                            <value
+              >OPPORTUNITY.RECORDTYPE|EQUALS|[&quot;AM_Market&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -2099,7 +2119,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>F_Opportunity_RecordType__c|EQUALS|AM_Market</value>
+                            <value
+              >F_Opportunity_RecordType__c|EQUALS|AM_Market</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -2172,7 +2193,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>OPPORTUNITY.TYPE|EQUALS|[&quot;FA&quot;]</value>
+                            <value
+              >OPPORTUNITY.TYPE|EQUALS|[&quot;FA&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -2314,7 +2336,8 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>OPPORTUNITY.TYPE|EQUALS|[&quot;일반&quot;]</value>
+                            <value
+              >OPPORTUNITY.TYPE|EQUALS|[&quot;일반&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -2752,13 +2775,15 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>richTextValue</name>
-                    <value>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 24px; color: rgb(254, 3, 3);&quot;&gt;[프로젝트 투자취소]&lt;/strong&gt;&lt;/p&gt;</value>
+                    <value
+          >&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 24px; color: rgb(254, 3, 3);&quot;&gt;[프로젝트 투자취소]&lt;/strong&gt;&lt;/p&gt;</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:richText</componentName>
                 <identifier>flexipage_richText</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.Is_Project_Investment_Cancel__c}</leftValue>
+                        <leftValue
+            >{!Record.Is_Project_Investment_Cancel__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>true</rightValue>
                     </criteria>
@@ -2773,13 +2798,15 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>richTextValue</name>
-                    <value>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); font-size: 16px;&quot;&gt;등록된 사용처의 사용여부가 &apos;N&apos;입니다. &lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); font-size: 16px;&quot;&gt;사용처 정보를 확인해주세요.&lt;/strong&gt;&lt;/p&gt;</value>
+                    <value
+          >&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); font-size: 16px;&quot;&gt;등록된 사용처의 사용여부가 &apos;N&apos;입니다. &lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); font-size: 16px;&quot;&gt;사용처 정보를 확인해주세요.&lt;/strong&gt;&lt;/p&gt;</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:richText</componentName>
                 <identifier>flexipage_richText3</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.Use_Cust__r.Assign_Yn__c}</leftValue>
+                        <leftValue
+            >{!Record.Use_Cust__r.Assign_Yn__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>N</rightValue>
                     </criteria>
@@ -2794,13 +2821,15 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>richTextValue</name>
-                    <value>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); font-size: 16px;&quot;&gt;등록된 사용처의 사용처사용여부가 &apos;N&apos;입니다. &lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); font-size: 16px;&quot;&gt;사용처 정보를 확인해주세요.&lt;/strong&gt;&lt;/p&gt;</value>
+                    <value
+          >&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); font-size: 16px;&quot;&gt;등록된 사용처의 사용처사용여부가 &apos;N&apos;입니다. &lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); font-size: 16px;&quot;&gt;사용처 정보를 확인해주세요.&lt;/strong&gt;&lt;/p&gt;</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:richText</componentName>
                 <identifier>flexipage_richText2</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.Use_Cust__r.Use_Cust_Use_Yn__c}</leftValue>
+                        <leftValue
+            >{!Record.Use_Cust__r.Use_Cust_Use_Yn__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>N</rightValue>
                     </criteria>

@@ -1,8 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>F_YearMonth__c</fullName>
     <externalId>false</externalId>
-    <formula>Year__c&amp;&quot;년 &quot;&amp;TEXT(Month__c)&amp;&quot;월&quot;</formula>
+    <formula
+  >Year__c&amp;&quot;년 &quot;&amp;TEXT(Month__c)&amp;&quot;월&quot;</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>연도/월</label>
     <required>false</required>

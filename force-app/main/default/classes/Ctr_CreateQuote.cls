@@ -61,7 +61,9 @@ public with sharing class Ctr_CreateQuote {
 
       return oppList;
     } catch (Exception e) {
-      throw new AuraHandledException('기회 데이터를 가져오는 중 오류가 발생했습니다: ' + e.getMessage());
+      throw new AuraHandledException(
+        '기회 데이터를 가져오는 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 
@@ -81,12 +83,17 @@ public with sharing class Ctr_CreateQuote {
         ORDER BY Name
       ];
 
-      System.debug('Application 팀 사용자 조회 결과: ' + appTeamUsers.size() + '명');
+      System.debug(
+        'Application 팀 사용자 조회 결과: ' + appTeamUsers.size() + '명'
+      );
       System.debug(Json.serializePretty(appTeamUsers));
 
       return appTeamUsers;
     } catch (Exception e) {
-      throw new AuraHandledException('Application 팀 사용자를 가져오는 중 오류가 발생했습니다: ' + e.getMessage());
+      throw new AuraHandledException(
+        'Application 팀 사용자를 가져오는 중 오류가 발생했습니다: ' +
+        e.getMessage()
+      );
     }
   }
 
@@ -115,7 +122,10 @@ public with sharing class Ctr_CreateQuote {
         ];
         if (!oppList.isEmpty() && oppList[0].AccountId != null) {
           newQuote.Account_RelatedList__c = oppList[0].AccountId;
-          System.debug('Opportunity의 AccountId를 Account_RelatedList__c에 설정: ' + oppList[0].AccountId);
+          System.debug(
+            'Opportunity의 AccountId를 Account_RelatedList__c에 설정: ' +
+            oppList[0].AccountId
+          );
         }
       }
 
@@ -133,7 +143,11 @@ public with sharing class Ctr_CreateQuote {
       // 거래처 이름이 있으면 견적 이름 생성
       if (String.isNotBlank(accountName)) {
         Date today = Date.today();
-        DateTime dt = DateTime.newInstance(today.year(), today.month(), today.day());
+        DateTime dt = DateTime.newInstance(
+          today.year(),
+          today.month(),
+          today.day()
+        );
         String formattedDate = dt.format('yyyyMMdd');
         newQuote.Name = accountName + '_' + formattedDate;
       }
@@ -144,7 +158,12 @@ public with sharing class Ctr_CreateQuote {
         newQuote.Pricebook2Id = Test.getStandardPricebookId();
       } else {
         // 프로덕션에서는 쿼리로 표준 Pricebook 찾기
-        Pricebook2 standardPricebook = [SELECT Id FROM Pricebook2 WHERE IsStandard = TRUE LIMIT 1];
+        Pricebook2 standardPricebook = [
+          SELECT Id
+          FROM Pricebook2
+          WHERE IsStandard = TRUE
+          LIMIT 1
+        ];
         newQuote.Pricebook2Id = standardPricebook.Id;
       }
 
@@ -185,7 +204,9 @@ public with sharing class Ctr_CreateQuote {
         newQuote.Est_Reg_No_Pkg__c = (Id) quoteData.get('package');
       }
       if (quoteData.get('accountContactOwner') != null) {
-        newQuote.Account_Contact_Owner__c = (Id) quoteData.get('accountContactOwner');
+        newQuote.Account_Contact_Owner__c = (Id) quoteData.get(
+          'accountContactOwner'
+        );
       }
       if (quoteData.get('appManId') != null) {
         newQuote.App_Man_Id__c = (Id) quoteData.get('appManId');
@@ -195,7 +216,9 @@ public with sharing class Ctr_CreateQuote {
       if (quoteData.get('equipmentType') != null) {
         System.debug('equipmentType: ' + quoteData.get('equipmentType'));
         newQuote.Est_Equip_Type__c = (String) quoteData.get('equipmentType');
-        System.debug('newQuote.Est_Equip_Type__c: ' + newQuote.Est_Equip_Type__c);
+        System.debug(
+          'newQuote.Est_Equip_Type__c: ' + newQuote.Est_Equip_Type__c
+        );
       }
       if (quoteData.get('requestType') != null) {
         newQuote.Est_Type__c = (String) quoteData.get('requestType');
@@ -237,13 +260,19 @@ public with sharing class Ctr_CreateQuote {
       }
 
       if (quoteData.get('deliveryAddress') != null) {
-        newQuote.Delivery_Address__c = (String) quoteData.get('deliveryAddress');
+        newQuote.Delivery_Address__c = (String) quoteData.get(
+          'deliveryAddress'
+        );
       }
       if (quoteData.get('internalRemarks') != null) {
-        newQuote.Internal_Remarks__c = (String) quoteData.get('internalRemarks');
+        newQuote.Internal_Remarks__c = (String) quoteData.get(
+          'internalRemarks'
+        );
       }
       if (quoteData.get('externalRemarks') != null) {
-        newQuote.External_Remarks__c = (String) quoteData.get('externalRemarks');
+        newQuote.External_Remarks__c = (String) quoteData.get(
+          'externalRemarks'
+        );
       }
       if (quoteData.get('appReqYn') != null) {
         Boolean appReqYn = (Boolean) quoteData.get('appReqYn');
@@ -264,7 +293,9 @@ public with sharing class Ctr_CreateQuote {
       System.debug('견적 생성 중 오류: ' + e.getMessage());
       System.debug('견적 생성 중 오류: ' + e.getStackTraceString());
       System.debug('견적 생성 중 오류: ' + e.getLineNumber());
-      throw new AuraHandledException('견적 생성 중 오류가 발생했습니다: ' + e.getMessage());
+      throw new AuraHandledException(
+        '견적 생성 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 
@@ -304,7 +335,9 @@ public with sharing class Ctr_CreateQuote {
 
         if (!itemsToDeleteList.isEmpty()) {
           delete itemsToDeleteList;
-          System.debug('삭제된 견적 행아이템: ' + itemsToDeleteList.size() + '개');
+          System.debug(
+            '삭제된 견적 행아이템: ' + itemsToDeleteList.size() + '개'
+          );
         }
       }
 
@@ -344,7 +377,12 @@ public with sharing class Ctr_CreateQuote {
       }
 
       // 5. 견적의 환율 관련 필드 업데이트 (LWC에서 전달받은 적용 환율 정보 사용)
-      updateQuoteExchangeRateFields(quoteId, appliedExchangeRate, appliedCurrencyType, appliedExchangeRateDate);
+      updateQuoteExchangeRateFields(
+        quoteId,
+        appliedExchangeRate,
+        appliedCurrencyType,
+        appliedExchangeRateDate
+      );
 
       result.put('status', 'SUCCESS');
       result.put('createdItemIds', createdItemIds);
@@ -353,23 +391,33 @@ public with sharing class Ctr_CreateQuote {
     } catch (Exception e) {
       System.debug('견적 행아이템 저장 중 오류: ' + e.getMessage());
       System.debug('견적 행아이템 저장 중 오류: ' + e.getStackTraceString());
-      throw new AuraHandledException('견적 행아이템 저장 중 오류가 발생했습니다: ' + e.getMessage());
+      throw new AuraHandledException(
+        '견적 행아이템 저장 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 
   /**
    * 데이터로부터 QuoteLineItem 객체를 생성하는 헬퍼 메서드
    */
-  private static QuoteLineItem createQuoteLineItemFromData(Id quoteId, Object rowData) {
+  private static QuoteLineItem createQuoteLineItemFromData(
+    Id quoteId,
+    Object rowData
+  ) {
     // 안전한 타입 변환을 위해 JSON을 사용
     String jsonString = JSON.serialize(rowData);
-    Map<String, Object> row = (Map<String, Object>) JSON.deserializeUntyped(jsonString);
+    Map<String, Object> row = (Map<String, Object>) JSON.deserializeUntyped(
+      jsonString
+    );
 
     // 견적 행아이템 생성
     QuoteLineItem qli = new QuoteLineItem();
 
     // ID가 있으면 업데이트용으로 설정
-    if (row.get('salesforceId') != null && String.isNotBlank((String) row.get('salesforceId'))) {
+    if (
+      row.get('salesforceId') != null &&
+      String.isNotBlank((String) row.get('salesforceId'))
+    ) {
       qli.Id = (String) row.get('salesforceId');
     } else {
       // 새로 생성하는 경우에만 QuoteId 설정 (업데이트 시에는 수정 불가)
@@ -400,7 +448,9 @@ public with sharing class Ctr_CreateQuote {
     }
     // Equipment_Item_No__c 필드는 null로 명시적으로 설정할 수 있어야 함 (조회 필드 삭제 시)
     if (row.containsKey('equipmentItemNoId')) {
-      qli.Equipment_Item_No__c = row.get('equipmentItemNoId') != null ? (Id) row.get('equipmentItemNoId') : null; // Equip Item No (Equipment_Item_No__c)
+      qli.Equipment_Item_No__c = row.get('equipmentItemNoId') != null
+        ? (Id) row.get('equipmentItemNoId')
+        : null; // Equip Item No (Equipment_Item_No__c)
     }
     // Equipment_Item_No_Text__c 필드 처리 (텍스트 필드)
     if (row.get('equipmentItemNoText') != null) {
@@ -416,22 +466,46 @@ public with sharing class Ctr_CreateQuote {
     qli.Quantity = 1;
 
     // Quantity__c 커스텀 필드 처리 (화면에서 입력한 수량)
-    if (row.get('quantity') != null && String.isNotBlank((String) row.get('quantity'))) {
-      qli.Quantity__c = Decimal.valueOf(((String) row.get('quantity')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.get('quantity') != null &&
+      String.isNotBlank((String) row.get('quantity'))
+    ) {
+      qli.Quantity__c = Decimal.valueOf(
+        ((String) row.get('quantity'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
     } else {
       qli.Quantity__c = 1; // 기본값 1
     }
 
     // UnitPrice 필드 처리 - totalPrice 값을 사용
-    if (row.get('totalPrice') != null && String.isNotBlank((String) row.get('totalPrice'))) {
-      qli.UnitPrice = Decimal.valueOf(((String) row.get('totalPrice')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.get('totalPrice') != null &&
+      String.isNotBlank((String) row.get('totalPrice'))
+    ) {
+      qli.UnitPrice = Decimal.valueOf(
+        ((String) row.get('totalPrice'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
     } else {
       qli.UnitPrice = 0; // 기본값 0
     }
 
     // Unit_Price__c 커스텀 필드 처리 (단가가 직접 입력 가능한 경우에만 값 설정)
-    if (row.get('unitPrice') != null && String.isNotBlank((String) row.get('unitPrice'))) {
-      qli.Unit_Price__c = Decimal.valueOf(((String) row.get('unitPrice')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.get('unitPrice') != null &&
+      String.isNotBlank((String) row.get('unitPrice'))
+    ) {
+      qli.Unit_Price__c = Decimal.valueOf(
+        ((String) row.get('unitPrice'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
       System.debug('Unit_Price__c 설정: ' + qli.Unit_Price__c);
     } else {
       qli.Unit_Price__c = null; // 단가 입력 불가능한 경우 null로 설정
@@ -439,8 +513,16 @@ public with sharing class Ctr_CreateQuote {
     }
 
     // Total_Price__c 필드 처리 (화면에서 계산된 값을 사용)
-    if (row.get('totalPrice') != null && String.isNotBlank((String) row.get('totalPrice'))) {
-      qli.Total_Price__c = Decimal.valueOf(((String) row.get('totalPrice')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.get('totalPrice') != null &&
+      String.isNotBlank((String) row.get('totalPrice'))
+    ) {
+      qli.Total_Price__c = Decimal.valueOf(
+        ((String) row.get('totalPrice'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
       System.debug('Total_Price__c 화면에서 받은 값: ' + qli.Total_Price__c);
     } else {
       qli.Total_Price__c = 0;
@@ -448,8 +530,16 @@ public with sharing class Ctr_CreateQuote {
     }
 
     // Unit_Price_Foreign__c 필드 처리 (외화 단가)
-    if (row.get('unitPriceForeign') != null && String.isNotBlank((String) row.get('unitPriceForeign'))) {
-      qli.Unit_Price_Foreign__c = Decimal.valueOf(((String) row.get('unitPriceForeign')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.get('unitPriceForeign') != null &&
+      String.isNotBlank((String) row.get('unitPriceForeign'))
+    ) {
+      qli.Unit_Price_Foreign__c = Decimal.valueOf(
+        ((String) row.get('unitPriceForeign'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
       System.debug('Unit_Price_Foreign__c 설정: ' + qli.Unit_Price_Foreign__c);
     } else {
       qli.Unit_Price_Foreign__c = null; // 값이 없으면 null로 설정
@@ -457,12 +547,24 @@ public with sharing class Ctr_CreateQuote {
     }
 
     // Total_Price_Foreign__c 필드 처리 (외화 금액 - 화면에서 계산된 값을 사용)
-    if (row.get('totalPriceForeign') != null && String.isNotBlank((String) row.get('totalPriceForeign'))) {
-      qli.Total_Price_Foreign__c = Decimal.valueOf(((String) row.get('totalPriceForeign')).trim().replaceAll(' ', '').replaceAll(',', ''));
-      System.debug('Total_Price_Foreign__c 화면에서 받은 값: ' + qli.Total_Price_Foreign__c);
+    if (
+      row.get('totalPriceForeign') != null &&
+      String.isNotBlank((String) row.get('totalPriceForeign'))
+    ) {
+      qli.Total_Price_Foreign__c = Decimal.valueOf(
+        ((String) row.get('totalPriceForeign'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
+      System.debug(
+        'Total_Price_Foreign__c 화면에서 받은 값: ' + qli.Total_Price_Foreign__c
+      );
     } else {
       qli.Total_Price_Foreign__c = 0; // 기본값 0
-      System.debug('Total_Price_Foreign__c 기본값 설정: ' + qli.Total_Price_Foreign__c);
+      System.debug(
+        'Total_Price_Foreign__c 기본값 설정: ' + qli.Total_Price_Foreign__c
+      );
     }
 
     if (row.get('repairNo') != null) {
@@ -485,8 +587,16 @@ public with sharing class Ctr_CreateQuote {
     if (row.get('equipmentType') != null) {
       qli.Equipment_Type__c = (String) row.get('equipmentType');
     }
-    if (row.get('equipmentQuantity') != null && String.isNotBlank((String) row.get('equipmentQuantity'))) {
-      qli.Equipment_Quantity__c = Decimal.valueOf(((String) row.get('equipmentQuantity')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.get('equipmentQuantity') != null &&
+      String.isNotBlank((String) row.get('equipmentQuantity'))
+    ) {
+      qli.Equipment_Quantity__c = Decimal.valueOf(
+        ((String) row.get('equipmentQuantity'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
     }
     if (row.get('service') != null) {
       qli.Service__c = (String) row.get('service');
@@ -498,29 +608,76 @@ public with sharing class Ctr_CreateQuote {
       qli.API_Plan__c = (String) row.get('apiPlan');
     }
 
-    if (row.get('listPrice') != null && String.isNotBlank((String) row.get('listPrice'))) {
-      qli.List_Price__c = Decimal.valueOf(((String) row.get('listPrice')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.get('listPrice') != null &&
+      String.isNotBlank((String) row.get('listPrice'))
+    ) {
+      qli.List_Price__c = Decimal.valueOf(
+        ((String) row.get('listPrice'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
     }
-    if (row.get('listPriceTotal') != null && String.isNotBlank((String) row.get('listPriceTotal'))) {
-      qli.List_Price_Total__c = Decimal.valueOf(((String) row.get('listPriceTotal')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.get('listPriceTotal') != null &&
+      String.isNotBlank((String) row.get('listPriceTotal'))
+    ) {
+      qli.List_Price_Total__c = Decimal.valueOf(
+        ((String) row.get('listPriceTotal'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
     }
 
     // Direct Cost fields
-    if (row.get('directPrice') != null && String.isNotBlank((String) row.get('directPrice'))) {
-      qli.Direct_Cost__c = Decimal.valueOf(((String) row.get('directPrice')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.get('directPrice') != null &&
+      String.isNotBlank((String) row.get('directPrice'))
+    ) {
+      qli.Direct_Cost__c = Decimal.valueOf(
+        ((String) row.get('directPrice'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
     }
-    if (row.get('directTotalPrice') != null && String.isNotBlank((String) row.get('directTotalPrice'))) {
-      qli.Direct_Cost_Total__c = Decimal.valueOf(((String) row.get('directTotalPrice')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.get('directTotalPrice') != null &&
+      String.isNotBlank((String) row.get('directTotalPrice'))
+    ) {
+      qli.Direct_Cost_Total__c = Decimal.valueOf(
+        ((String) row.get('directTotalPrice'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
     }
 
     // Cost field
-    if (row.get('cost2') != null && String.isNotBlank((String) row.get('cost2'))) {
-      qli.Cost__c = Decimal.valueOf(((String) row.get('cost2')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.get('cost2') != null && String.isNotBlank((String) row.get('cost2'))
+    ) {
+      qli.Cost__c = Decimal.valueOf(
+        ((String) row.get('cost2'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
     }
 
     // Cost Total field
-    if (row.get('costTotalPrice') != null && String.isNotBlank((String) row.get('costTotalPrice'))) {
-      qli.Total_Cost__c = Decimal.valueOf(((String) row.get('costTotalPrice')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.get('costTotalPrice') != null &&
+      String.isNotBlank((String) row.get('costTotalPrice'))
+    ) {
+      qli.Total_Cost__c = Decimal.valueOf(
+        ((String) row.get('costTotalPrice'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
     }
 
     // 필터값들 저장
@@ -530,26 +687,61 @@ public with sharing class Ctr_CreateQuote {
     // refurbishLevel과 referenceFlag는 항상 설정 (row에서 직접 가져옴, priceInfo와 무관)
     if (row.containsKey('refurbishLevel')) {
       String refurbishLevel = (String) row.get('refurbishLevel');
-      qli.Ref_Level__c = String.isNotBlank(refurbishLevel) ? refurbishLevel : null;
+      qli.Ref_Level__c = String.isNotBlank(refurbishLevel)
+        ? refurbishLevel
+        : null;
     }
     if (row.containsKey('referenceFlag')) {
       String referenceFlag = (String) row.get('referenceFlag');
-      qli.Reference_Flag__c = String.isNotBlank(referenceFlag) ? referenceFlag : null;
+      qli.Reference_Flag__c = String.isNotBlank(referenceFlag)
+        ? referenceFlag
+        : null;
     }
     // surcharge 필드들도 row에서 직접 가져옴 (priceInfo와 무관)
-    if (row.containsKey('surchargeOring') && row.get('surchargeOring') != null && String.isNotBlank((String) row.get('surchargeOring'))) {
-      qli.Material_Change_Oring__c = Decimal.valueOf(((String) row.get('surchargeOring')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.containsKey('surchargeOring') &&
+      row.get('surchargeOring') != null &&
+      String.isNotBlank((String) row.get('surchargeOring'))
+    ) {
+      qli.Material_Change_Oring__c = Decimal.valueOf(
+        ((String) row.get('surchargeOring'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
     }
-    if (row.containsKey('surchargeFace') && row.get('surchargeFace') != null && String.isNotBlank((String) row.get('surchargeFace'))) {
-      qli.Material_Change_Face__c = Decimal.valueOf(((String) row.get('surchargeFace')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.containsKey('surchargeFace') &&
+      row.get('surchargeFace') != null &&
+      String.isNotBlank((String) row.get('surchargeFace'))
+    ) {
+      qli.Material_Change_Face__c = Decimal.valueOf(
+        ((String) row.get('surchargeFace'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
     }
-    if (row.containsKey('surchargeMatl') && row.get('surchargeMatl') != null && String.isNotBlank((String) row.get('surchargeMatl'))) {
-      qli.Material_Change_Metal__c = Decimal.valueOf(((String) row.get('surchargeMatl')).trim().replaceAll(' ', '').replaceAll(',', ''));
+    if (
+      row.containsKey('surchargeMatl') &&
+      row.get('surchargeMatl') != null &&
+      String.isNotBlank((String) row.get('surchargeMatl'))
+    ) {
+      qli.Material_Change_Metal__c = Decimal.valueOf(
+        ((String) row.get('surchargeMatl'))
+          .trim()
+          .replaceAll(' ', '')
+          .replaceAll(',', '')
+      );
     }
 
     // PricebookEntryId 매핑 (productCategory 필드에서 PricebookEntry Id 가져오기)
     // 기존 QLI의 경우 PricebookEntryId 수정할 수 없으므로 새로 생성하는 경우에만 설정
-    if (qli.Id == null && row.get('productCategory') != null && String.isNotBlank((String) row.get('productCategory'))) {
+    if (
+      qli.Id == null &&
+      row.get('productCategory') != null &&
+      String.isNotBlank((String) row.get('productCategory'))
+    ) {
       qli.PricebookEntryId = (Id) row.get('productCategory');
     }
 
@@ -561,30 +753,54 @@ public with sharing class Ctr_CreateQuote {
     // 단가정보 매핑 — priceInfo가 있으면 빈 값도 포함해서 무조건 덮어씀 (null로 클리어)
     if (row.get('priceInfo') != null) {
       String priceInfoJson = JSON.serialize(row.get('priceInfo'));
-      Map<String, Object> priceInfo = (Map<String, Object>) JSON.deserializeUntyped(priceInfoJson);
+      Map<String, Object> priceInfo = (Map<String, Object>) JSON.deserializeUntyped(
+        priceInfoJson
+      );
 
       String prevPrice = (String) priceInfo.get('Previous_Price__c');
       qli.Previous_Price__c = String.isNotBlank(prevPrice)
-        ? Decimal.valueOf(prevPrice.trim().replaceAll(' ', '').replaceAll(',', '')) : null;
+        ? Decimal.valueOf(
+            prevPrice.trim().replaceAll(' ', '').replaceAll(',', '')
+          )
+        : null;
 
       String baseCost = (String) priceInfo.get('Base_Cost__c');
       qli.Base_Cost__c = String.isNotBlank(baseCost)
-        ? Decimal.valueOf(baseCost.trim().replaceAll(' ', '').replaceAll(',', '')) : null;
+        ? Decimal.valueOf(
+            baseCost.trim().replaceAll(' ', '').replaceAll(',', '')
+          )
+        : null;
 
       String salesPrice = (String) priceInfo.get('Sales_Price__c');
       qli.Sales_Price__c = String.isNotBlank(salesPrice)
-        ? Decimal.valueOf(salesPrice.trim().replaceAll(' ', '').replaceAll(',', '')) : null;
+        ? Decimal.valueOf(
+            salesPrice.trim().replaceAll(' ', '').replaceAll(',', '')
+          )
+        : null;
 
       // List_Price__c는 사용자가 직접 입력하는 값이므로 priceInfo 객체 대신 row 객체에서 가져옴
-      if (row.get('listPrice') != null && String.isNotBlank((String) row.get('listPrice'))) {
-        qli.List_Price__c = Decimal.valueOf(((String) row.get('listPrice')).trim().replaceAll(' ', '').replaceAll(',', ''));
+      if (
+        row.get('listPrice') != null &&
+        String.isNotBlank((String) row.get('listPrice'))
+      ) {
+        qli.List_Price__c = Decimal.valueOf(
+          ((String) row.get('listPrice'))
+            .trim()
+            .replaceAll(' ', '')
+            .replaceAll(',', '')
+        );
       }
 
       // List_Price_API__c는 API에서 조회한 값이므로 priceInfo 객체에서 가져옴
       String listPriceApi = (String) priceInfo.get('List_Price_API__c');
       if (String.isNotBlank(listPriceApi)) {
-        Decimal listPriceApiDecimal = Decimal.valueOf(listPriceApi.trim().replaceAll(' ', '').replaceAll(',', ''));
-        qli.List_Price_API__c = listPriceApiDecimal.setScale(0, System.RoundingMode.DOWN);
+        Decimal listPriceApiDecimal = Decimal.valueOf(
+          listPriceApi.trim().replaceAll(' ', '').replaceAll(',', '')
+        );
+        qli.List_Price_API__c = listPriceApiDecimal.setScale(
+          0,
+          System.RoundingMode.DOWN
+        );
       } else {
         qli.List_Price_API__c = null;
       }
@@ -593,16 +809,22 @@ public with sharing class Ctr_CreateQuote {
       qli.Price_Ku__c = String.isNotBlank(priceKu) ? priceKu : null;
 
       String baseDate = (String) priceInfo.get('Base_Date__c');
-      qli.Base_Date__c = String.isNotBlank(baseDate) ? Date.valueOf(baseDate) : null;
+      qli.Base_Date__c = String.isNotBlank(baseDate)
+        ? Date.valueOf(baseDate)
+        : null;
 
       String expDelivery = (String) priceInfo.get('EXP_Delivery__c');
-      qli.EXP_Delivery__c = String.isNotBlank(expDelivery) ? Date.valueOf(expDelivery) : null;
+      qli.EXP_Delivery__c = String.isNotBlank(expDelivery)
+        ? Date.valueOf(expDelivery)
+        : null;
 
       String leadTime = (String) priceInfo.get('Lead_Time__c');
       qli.Lead_Time__c = String.isNotBlank(leadTime) ? leadTime : null;
 
       String referenceLevel = (String) priceInfo.get('Reference_Level__c');
-      qli.Reference_Level__c = String.isNotBlank(referenceLevel) ? referenceLevel : null;
+      qli.Reference_Level__c = String.isNotBlank(referenceLevel)
+        ? referenceLevel
+        : null;
       // Ref_Level__c, Reference_Flag__c, Material_Change 필드들은 row에서 직접 가져옴
       // priceInfo에서는 읽지 않음 (필드명 통일)
     }
@@ -614,7 +836,9 @@ public with sharing class Ctr_CreateQuote {
   //  * 기존 견적 행아이템 조회
   //  */
   @AuraEnabled(cacheable=false)
-  public static List<Map<String, Object>> getExistingQuoteLineItems(Id quoteId) {
+  public static List<Map<String, Object>> getExistingQuoteLineItems(
+    Id quoteId
+  ) {
     try {
       System.debug('getExistingQuoteLineItems 실행');
       System.debug('quoteId: ' + quoteId);
@@ -686,7 +910,9 @@ public with sharing class Ctr_CreateQuote {
       ];
 
       System.debug('조회된 견적 행아이템 수: ' + existingItems.size());
-      System.debug('조회된 견적 행아이템: ' + JSON.serializePretty(existingItems));
+      System.debug(
+        '조회된 견적 행아이템: ' + JSON.serializePretty(existingItems)
+      );
 
       List<Map<String, Object>> result = new List<Map<String, Object>>();
 
@@ -697,53 +923,167 @@ public with sharing class Ctr_CreateQuote {
         rowData.put('Id', item.Id);
         rowData.put('salesforceId', item.Id); // Salesforce ID를 별도 필드로 저장
         rowData.put('order', item.SortOrder != null ? item.SortOrder : 1);
-        rowData.put('referenceNo', item.Reference_No__c != null ? item.Reference_No__c : '');
-        rowData.put('productCode', item.Product_Code__c != null ? item.Product_Code__c : '');
+        rowData.put(
+          'referenceNo',
+          item.Reference_No__c != null ? item.Reference_No__c : ''
+        );
+        rowData.put(
+          'productCode',
+          item.Product_Code__c != null ? item.Product_Code__c : ''
+        );
         rowData.put('refBOM', item.Ref_BOM__c != null ? item.Ref_BOM__c : '');
-        rowData.put('productName', item.Product_Name__c != null ? item.Product_Name__c : '');
-        rowData.put('productCategory', item.PricebookEntryId != null ? item.PricebookEntryId : ''); // PricebookEntryId를 productCategory로 매핑
+        rowData.put(
+          'productName',
+          item.Product_Name__c != null ? item.Product_Name__c : ''
+        );
+        rowData.put(
+          'productCategory',
+          item.PricebookEntryId != null ? item.PricebookEntryId : ''
+        ); // PricebookEntryId를 productCategory로 매핑
         rowData.put('drawingNo', item.DWG_No__c != null ? item.DWG_No__c : '');
         rowData.put('dwgRev', item.DWG_Rev__c != null ? item.DWG_Rev__c : '');
-        rowData.put('dwgSheetNo', item.DWG_Sheet_No__c != null ? item.DWG_Sheet_No__c : '');
-        rowData.put('equipmentItemNoId', item.Equipment_Item_No__c != null ? item.Equipment_Item_No__c : null); // Equip Item No (Equipment_Item_No__c) - 조회 필드 ID
-        rowData.put('equipmentItemNo', item.Equipment_Item_No__r != null && item.Equipment_Item_No__r.Name != null ? item.Equipment_Item_No__r.Name : ''); // Equip Item No 표시명
-        rowData.put('equipmentItemNoText', item.Equipment_Item_No_Text__c != null ? item.Equipment_Item_No_Text__c : ''); // Equip Item No Text (Equipment_Item_No_Text__c) - 텍스트 필드
-        rowData.put('custItemNo', item.Cust_Item_No__c != null ? item.Cust_Item_No__c : ''); // 고객자재번호 (Cust_Item_No__c)
+        rowData.put(
+          'dwgSheetNo',
+          item.DWG_Sheet_No__c != null ? item.DWG_Sheet_No__c : ''
+        );
+        rowData.put(
+          'equipmentItemNoId',
+          item.Equipment_Item_No__c != null ? item.Equipment_Item_No__c : null
+        ); // Equip Item No (Equipment_Item_No__c) - 조회 필드 ID
+        rowData.put(
+          'equipmentItemNo',
+          item.Equipment_Item_No__r != null &&
+            item.Equipment_Item_No__r.Name != null
+            ? item.Equipment_Item_No__r.Name
+            : ''
+        ); // Equip Item No 표시명
+        rowData.put(
+          'equipmentItemNoText',
+          item.Equipment_Item_No_Text__c != null
+            ? item.Equipment_Item_No_Text__c
+            : ''
+        ); // Equip Item No Text (Equipment_Item_No_Text__c) - 텍스트 필드
+        rowData.put(
+          'custItemNo',
+          item.Cust_Item_No__c != null ? item.Cust_Item_No__c : ''
+        ); // 고객자재번호 (Cust_Item_No__c)
         rowData.put('unit', item.Est_Unit__c != null ? item.Est_Unit__c : '');
 
-        rowData.put('quantity', item.Quantity__c != null ? item.Quantity__c.toString() : '');
-        rowData.put('unitPrice', item.Unit_Price__c != null ? item.Unit_Price__c.toString() : '');
-        rowData.put('unitPriceForeign', item.Unit_Price_Foreign__c != null ? item.Unit_Price_Foreign__c.toString() : '');
-        rowData.put('totalPrice', item.Total_Price__c != null ? item.Total_Price__c.toString() : '');
-        rowData.put('totalPriceForeign', item.Total_Price_Foreign__c != null ? item.Total_Price_Foreign__c.toString() : '');
-        rowData.put('repairNo', item.Repair_No__c != null ? item.Repair_No__c : '');
-        rowData.put('repairNoLookupId', item.Case__c != null ? (String) item.Case__c : null);
+        rowData.put(
+          'quantity',
+          item.Quantity__c != null ? item.Quantity__c.toString() : ''
+        );
+        rowData.put(
+          'unitPrice',
+          item.Unit_Price__c != null ? item.Unit_Price__c.toString() : ''
+        );
+        rowData.put(
+          'unitPriceForeign',
+          item.Unit_Price_Foreign__c != null
+            ? item.Unit_Price_Foreign__c.toString()
+            : ''
+        );
+        rowData.put(
+          'totalPrice',
+          item.Total_Price__c != null ? item.Total_Price__c.toString() : ''
+        );
+        rowData.put(
+          'totalPriceForeign',
+          item.Total_Price_Foreign__c != null
+            ? item.Total_Price_Foreign__c.toString()
+            : ''
+        );
+        rowData.put(
+          'repairNo',
+          item.Repair_No__c != null ? item.Repair_No__c : ''
+        );
+        rowData.put(
+          'repairNoLookupId',
+          item.Case__c != null ? (String) item.Case__c : null
+        );
         rowData.put('note', item.Remark__c != null ? item.Remark__c : '');
 
         // shouldShowPriceInfo가 true일 때 추가되는 필드들 매핑
         rowData.put('deNde', item.DE_NDE__c != null ? item.DE_NDE__c : '');
-        rowData.put('equipmentType', item.Equipment_Type__c != null ? item.Equipment_Type__c : '');
-        rowData.put('equipmentQuantity', item.Equipment_Quantity__c != null ? item.Equipment_Quantity__c.toString() : '');
+        rowData.put(
+          'equipmentType',
+          item.Equipment_Type__c != null ? item.Equipment_Type__c : ''
+        );
+        rowData.put(
+          'equipmentQuantity',
+          item.Equipment_Quantity__c != null
+            ? item.Equipment_Quantity__c.toString()
+            : ''
+        );
         rowData.put('service', item.Service__c != null ? item.Service__c : '');
         rowData.put('product', item.Product__c != null ? item.Product__c : '');
-        rowData.put('apiPlan', item.API_Plan__c != null ? item.API_Plan__c : '');
+        rowData.put(
+          'apiPlan',
+          item.API_Plan__c != null ? item.API_Plan__c : ''
+        );
         // rowData.put('orderUnitPrice', item.Order_Unit_Price__c != null ? item.Order_Unit_Price__c.toString() : '');
         // rowData.put('orderTotalPrice', item.Order_Total_Price__c != null ? item.Order_Total_Price__c.toString() : '');
-        rowData.put('directPrice', item.Direct_Cost__c != null ? item.Direct_Cost__c.toString() : '');
-        rowData.put('directTotalPrice', item.Direct_Cost_Total__c != null ? item.Direct_Cost_Total__c.toString() : '');
-        rowData.put('cost2', item.Cost__c != null ? item.Cost__c.toString() : '');
-        rowData.put('costTotalPrice', item.Total_Cost__c != null ? item.Total_Cost__c.toString() : '');
+        rowData.put(
+          'directPrice',
+          item.Direct_Cost__c != null ? item.Direct_Cost__c.toString() : ''
+        );
+        rowData.put(
+          'directTotalPrice',
+          item.Direct_Cost_Total__c != null
+            ? item.Direct_Cost_Total__c.toString()
+            : ''
+        );
+        rowData.put(
+          'cost2',
+          item.Cost__c != null ? item.Cost__c.toString() : ''
+        );
+        rowData.put(
+          'costTotalPrice',
+          item.Total_Cost__c != null ? item.Total_Cost__c.toString() : ''
+        );
 
-        rowData.put('listPrice', item.List_Price__c != null ? item.List_Price__c.toString() : '');
-        rowData.put('listPriceTotal', item.List_Price_Total__c != null ? item.List_Price_Total__c.toString() : '');
+        rowData.put(
+          'listPrice',
+          item.List_Price__c != null ? item.List_Price__c.toString() : ''
+        );
+        rowData.put(
+          'listPriceTotal',
+          item.List_Price_Total__c != null
+            ? item.List_Price_Total__c.toString()
+            : ''
+        );
 
         // 필터값들 매핑
-        rowData.put('priceType', item.Price_Type__c != null ? item.Price_Type__c : '');
-        rowData.put('refurbishLevel', item.Ref_Level__c != null ? item.Ref_Level__c : '');
-        rowData.put('referenceFlag', item.Reference_Flag__c != null ? item.Reference_Flag__c : '');
-        rowData.put('surchargeOring', item.Material_Change_Oring__c != null ? item.Material_Change_Oring__c.toString() : '0');
-        rowData.put('surchargeFace', item.Material_Change_Face__c != null ? item.Material_Change_Face__c.toString() : '0');
-        rowData.put('surchargeMatl', item.Material_Change_Metal__c != null ? item.Material_Change_Metal__c.toString() : '0');
+        rowData.put(
+          'priceType',
+          item.Price_Type__c != null ? item.Price_Type__c : ''
+        );
+        rowData.put(
+          'refurbishLevel',
+          item.Ref_Level__c != null ? item.Ref_Level__c : ''
+        );
+        rowData.put(
+          'referenceFlag',
+          item.Reference_Flag__c != null ? item.Reference_Flag__c : ''
+        );
+        rowData.put(
+          'surchargeOring',
+          item.Material_Change_Oring__c != null
+            ? item.Material_Change_Oring__c.toString()
+            : '0'
+        );
+        rowData.put(
+          'surchargeFace',
+          item.Material_Change_Face__c != null
+            ? item.Material_Change_Face__c.toString()
+            : '0'
+        );
+        rowData.put(
+          'surchargeMatl',
+          item.Material_Change_Metal__c != null
+            ? item.Material_Change_Metal__c.toString()
+            : '0'
+        );
 
         // UI 상태 필드들
         rowData.put('priceRowId', item.Id + '_price');
@@ -755,15 +1095,46 @@ public with sharing class Ctr_CreateQuote {
 
         // 단가정보 매핑
         Map<String, Object> priceInfo = new Map<String, Object>();
-        priceInfo.put('Previous_Price__c', item.Previous_Price__c != null ? item.Previous_Price__c.toString() : '');
-        priceInfo.put('Base_Cost__c', item.Base_Cost__c != null ? item.Base_Cost__c.toString() : '');
-        priceInfo.put('Sales_Price__c', item.Sales_Price__c != null ? item.Sales_Price__c.toString() : '');
-        priceInfo.put('List_Price_API__c', item.List_Price_API__c != null ? item.List_Price_API__c.toString() : '');
-        priceInfo.put('Price_Ku__c', item.Price_Ku__c != null ? item.Price_Ku__c : '');
-        priceInfo.put('Base_Date__c', item.Base_Date__c != null ? item.Base_Date__c : null);
-        priceInfo.put('EXP_Delivery__c', item.EXP_Delivery__c != null ? item.EXP_Delivery__c : null);
-        priceInfo.put('Lead_Time__c', item.Lead_Time__c != null ? item.Lead_Time__c : '');
-        priceInfo.put('Reference_Level__c', item.Reference_Level__c != null ? item.Reference_Level__c : '');
+        priceInfo.put(
+          'Previous_Price__c',
+          item.Previous_Price__c != null
+            ? item.Previous_Price__c.toString()
+            : ''
+        );
+        priceInfo.put(
+          'Base_Cost__c',
+          item.Base_Cost__c != null ? item.Base_Cost__c.toString() : ''
+        );
+        priceInfo.put(
+          'Sales_Price__c',
+          item.Sales_Price__c != null ? item.Sales_Price__c.toString() : ''
+        );
+        priceInfo.put(
+          'List_Price_API__c',
+          item.List_Price_API__c != null
+            ? item.List_Price_API__c.toString()
+            : ''
+        );
+        priceInfo.put(
+          'Price_Ku__c',
+          item.Price_Ku__c != null ? item.Price_Ku__c : ''
+        );
+        priceInfo.put(
+          'Base_Date__c',
+          item.Base_Date__c != null ? item.Base_Date__c : null
+        );
+        priceInfo.put(
+          'EXP_Delivery__c',
+          item.EXP_Delivery__c != null ? item.EXP_Delivery__c : null
+        );
+        priceInfo.put(
+          'Lead_Time__c',
+          item.Lead_Time__c != null ? item.Lead_Time__c : ''
+        );
+        priceInfo.put(
+          'Reference_Level__c',
+          item.Reference_Level__c != null ? item.Reference_Level__c : ''
+        );
         // Ref_Level__c, Reference_Flag__c, Material_Change 필드들은 row의 refurbishLevel, referenceFlag, surchargeOring/Face/Matl로 직접 매핑되므로 priceInfo에는 포함하지 않음
 
         rowData.put('priceInfo', priceInfo);
@@ -776,8 +1147,12 @@ public with sharing class Ctr_CreateQuote {
       return result;
     } catch (Exception e) {
       System.debug('기존 견적 행아이템 조회 중 오류: ' + e.getMessage());
-      System.debug('기존 견적 행아이템 조회 중 오류: ' + e.getStackTraceString());
-      throw new AuraHandledException('기존 견적 행아이템 조회 중 오류가 발생했습니다: ' + e.getMessage());
+      System.debug(
+        '기존 견적 행아이템 조회 중 오류: ' + e.getStackTraceString()
+      );
+      throw new AuraHandledException(
+        '기존 견적 행아이템 조회 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 
@@ -818,8 +1193,16 @@ public with sharing class Ctr_CreateQuote {
         result.put('custCd', quoteList[0].Account?.Cust_Cd__c ?? '');
         result.put('coCd', quoteList[0].Account?.Co_Cd__c ?? '');
         result.put('assignYn', quoteList[0].Account?.Assign_Yn__c ?? '');
-        result.put('useCustId', quoteList[0].Use_Cust__c != null ? String.valueOf(quoteList[0].Use_Cust__c) : '');
-        result.put('useCustRepCustCd', quoteList[0].Use_Cust__r?.Rep_Cust_Cd__c ?? '');
+        result.put(
+          'useCustId',
+          quoteList[0].Use_Cust__c != null
+            ? String.valueOf(quoteList[0].Use_Cust__c)
+            : ''
+        );
+        result.put(
+          'useCustRepCustCd',
+          quoteList[0].Use_Cust__r?.Rep_Cust_Cd__c ?? ''
+        );
         result.put('useCustCustCd', quoteList[0].Use_Cust__r?.Cust_Cd__c ?? '');
         result.put('currency', quoteList[0].Currency__c ?? '');
 
@@ -851,7 +1234,9 @@ public with sharing class Ctr_CreateQuote {
             }
 
             if (!targetCurrency.isEmpty()) {
-              targetConversionRate = String.valueOf(targetCurrency[0].ConversionRate);
+              targetConversionRate = String.valueOf(
+                targetCurrency[0].ConversionRate
+              );
             }
           } catch (Exception e) {
             System.debug('CurrencyType 조회 중 오류: ' + e.getMessage());
@@ -860,13 +1245,27 @@ public with sharing class Ctr_CreateQuote {
 
         result.put('krwConversionRate', krwConversionRate);
         result.put('targetConversionRate', targetConversionRate);
-        result.put('optyRecordTypeName', quoteList[0].Opportunity?.RecordType?.DeveloperName ?? '');
+        result.put(
+          'optyRecordTypeName',
+          quoteList[0].Opportunity?.RecordType?.DeveloperName ?? ''
+        );
         result.put('optyType', quoteList[0].Opportunity?.Type ?? '');
 
         // Last 환율 정보 추가
-        result.put('lastAppliedExchangeRate', quoteList[0].Last_Applied_Exchange_Rate__c ?? '');
-        result.put('lastAppliedCurrencyType', quoteList[0].Last_Applied_Currency_Type__c ?? '');
-        result.put('lastExchangeRateDate', quoteList[0].Last_Exchange_Rate_Date__c != null ? String.valueOf(quoteList[0].Last_Exchange_Rate_Date__c) : '');
+        result.put(
+          'lastAppliedExchangeRate',
+          quoteList[0].Last_Applied_Exchange_Rate__c ?? ''
+        );
+        result.put(
+          'lastAppliedCurrencyType',
+          quoteList[0].Last_Applied_Currency_Type__c ?? ''
+        );
+        result.put(
+          'lastExchangeRateDate',
+          quoteList[0].Last_Exchange_Rate_Date__c != null
+            ? String.valueOf(quoteList[0].Last_Exchange_Rate_Date__c)
+            : ''
+        );
       } else {
         // 기본값 설정
         result.put('custCd', '');
@@ -887,8 +1286,13 @@ public with sharing class Ctr_CreateQuote {
       System.debug('Account Opportunity 정보 조회 결과: ' + result);
       return result;
     } catch (Exception e) {
-      System.debug('견적 Account Opportunity 정보 조회 중 오류: ' + e.getMessage());
-      throw new AuraHandledException('견적 Account Opportunity 정보 조회 중 오류가 발생했습니다: ' + e.getMessage());
+      System.debug(
+        '견적 Account Opportunity 정보 조회 중 오류: ' + e.getMessage()
+      );
+      throw new AuraHandledException(
+        '견적 Account Opportunity 정보 조회 중 오류가 발생했습니다: ' +
+        e.getMessage()
+      );
     }
   }
 
@@ -906,16 +1310,41 @@ public with sharing class Ctr_CreateQuote {
         // 테스트 컨텍스트에서는 Test.getStandardPricebookId() 사용
         Id standardPricebookId = Test.getStandardPricebookId();
         pricebookEntries = [
-          SELECT Id, Name, Product2Id, Product2.Name, Product2.ProductCode, Product2.Product_Code__c, UnitPrice, Product2.Is_Basic__c, Product2.Is_Basic_AM__c
+          SELECT
+            Id,
+            Name,
+            Product2Id,
+            Product2.Name,
+            Product2.ProductCode,
+            Product2.Product_Code__c,
+            UnitPrice,
+            Product2.Is_Basic__c,
+            Product2.Is_Basic_AM__c
           FROM PricebookEntry
-          WHERE (Product2.Is_Basic__c = TRUE OR Product2.Is_Basic_AM__c = TRUE) AND IsActive = TRUE
+          WHERE
+            (Product2.Is_Basic__c = TRUE
+            OR Product2.Is_Basic_AM__c = TRUE)
+            AND IsActive = TRUE
           ORDER BY Product2.Name ASC
         ];
       } else {
         pricebookEntries = [
-          SELECT Id, Name, Product2Id, Product2.Name, Product2.ProductCode, Product2.Product_Code__c, UnitPrice, Product2.Is_Basic__c, Product2.Is_Basic_AM__c
+          SELECT
+            Id,
+            Name,
+            Product2Id,
+            Product2.Name,
+            Product2.ProductCode,
+            Product2.Product_Code__c,
+            UnitPrice,
+            Product2.Is_Basic__c,
+            Product2.Is_Basic_AM__c
           FROM PricebookEntry
-          WHERE (Product2.Is_Basic__c = TRUE OR Product2.Is_Basic_AM__c = TRUE) AND IsActive = TRUE AND CurrencyIsoCode = 'KRW'
+          WHERE
+            (Product2.Is_Basic__c = TRUE
+            OR Product2.Is_Basic_AM__c = TRUE)
+            AND IsActive = TRUE
+            AND CurrencyIsoCode = 'KRW'
           ORDER BY Product2.Name ASC
         ];
       }
@@ -929,21 +1358,52 @@ public with sharing class Ctr_CreateQuote {
         entryOption.put('value', entry.Id); // 선택값으로 PricebookEntry Id 사용
         entryOption.put('label', entry.Product2.Name); // 표시용으로 Product Name 사용
         entryOption.put('productId', entry.Product2Id); // Product2Id (참조용)
-        entryOption.put('productCode', entry.Product2.ProductCode != null ? entry.Product2.ProductCode : ''); // ProductCode (참조용)
-        entryOption.put('productCodeCustom', entry.Product2.Product_Code__c != null ? entry.Product2.Product_Code__c : ''); // Product_Code__c (커스텀 필드)
-        entryOption.put('unitPrice', entry.UnitPrice != null ? entry.UnitPrice.toString() : ''); // 단가 (참조용)
-        entryOption.put('isBasic', String.valueOf(entry.Product2.Is_Basic__c != null ? entry.Product2.Is_Basic__c : false));
-        entryOption.put('isBasicAM', String.valueOf(entry.Product2.Is_Basic_AM__c != null ? entry.Product2.Is_Basic_AM__c : false));
+        entryOption.put(
+          'productCode',
+          entry.Product2.ProductCode != null ? entry.Product2.ProductCode : ''
+        ); // ProductCode (참조용)
+        entryOption.put(
+          'productCodeCustom',
+          entry.Product2.Product_Code__c != null
+            ? entry.Product2.Product_Code__c
+            : ''
+        ); // Product_Code__c (커스텀 필드)
+        entryOption.put(
+          'unitPrice',
+          entry.UnitPrice != null ? entry.UnitPrice.toString() : ''
+        ); // 단가 (참조용)
+        entryOption.put(
+          'isBasic',
+          String.valueOf(
+            entry.Product2.Is_Basic__c != null
+              ? entry.Product2.Is_Basic__c
+              : false
+          )
+        );
+        entryOption.put(
+          'isBasicAM',
+          String.valueOf(
+            entry.Product2.Is_Basic_AM__c != null
+              ? entry.Product2.Is_Basic_AM__c
+              : false
+          )
+        );
         result.add(entryOption);
       }
 
-      System.debug('변환된 PricebookEntry 옵션: ' + JSON.serializePretty(result));
+      System.debug(
+        '변환된 PricebookEntry 옵션: ' + JSON.serializePretty(result)
+      );
 
       return result;
     } catch (Exception e) {
       System.debug('활성 PricebookEntry 조회 중 오류: ' + e.getMessage());
-      System.debug('활성 PricebookEntry 조회 중 오류: ' + e.getStackTraceString());
-      throw new AuraHandledException('활성 PricebookEntry 조회 중 오류가 발생했습니다: ' + e.getMessage());
+      System.debug(
+        '활성 PricebookEntry 조회 중 오류: ' + e.getStackTraceString()
+      );
+      throw new AuraHandledException(
+        '활성 PricebookEntry 조회 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 
@@ -955,7 +1415,12 @@ public with sharing class Ctr_CreateQuote {
    * @param appliedCurrencyType LWC에서 적용된 화폐단위 (null이면 Currency__c 사용)
    * @param appliedExchangeRateDate LWC에서 적용된 환율 일자 (null이면 오늘 날짜)
    */
-  private static void updateQuoteExchangeRateFields(Id quoteId, String appliedExchangeRate, String appliedCurrencyType, String appliedExchangeRateDate) {
+  private static void updateQuoteExchangeRateFields(
+    Id quoteId,
+    String appliedExchangeRate,
+    String appliedCurrencyType,
+    String appliedExchangeRateDate
+  ) {
     try {
       System.debug('updateQuoteExchangeRateFields 실행 - quoteId: ' + quoteId);
       System.debug('appliedExchangeRate: ' + appliedExchangeRate);
@@ -994,7 +1459,9 @@ public with sharing class Ctr_CreateQuote {
       // LWC에서 환율 정보를 전달받은 경우 해당 값 사용
       if (String.isNotBlank(appliedExchangeRate)) {
         exchangeRate = appliedExchangeRate;
-        currencyType = String.isNotBlank(appliedCurrencyType) ? appliedCurrencyType : currencyCode;
+        currencyType = String.isNotBlank(appliedCurrencyType)
+          ? appliedCurrencyType
+          : currencyCode;
 
         // 날짜 문자열을 Date로 변환
         if (String.isNotBlank(appliedExchangeRateDate)) {
@@ -1008,11 +1475,20 @@ public with sharing class Ctr_CreateQuote {
           exchangeRateDate = Date.today();
         }
 
-        System.debug('LWC에서 전달받은 환율 정보 사용: ExchangeRate=' + exchangeRate + ', CurrencyType=' + currencyType + ', Date=' + exchangeRateDate);
+        System.debug(
+          'LWC에서 전달받은 환율 정보 사용: ExchangeRate=' +
+            exchangeRate +
+            ', CurrencyType=' +
+            currencyType +
+            ', Date=' +
+            exchangeRateDate
+        );
       } else {
         // LWC에서 환율 정보를 전달받지 않은 경우 업데이트하지 않음
         // (기존 값 유지 - "현재 환율 적용" 버튼을 누르지 않았으면 기존 값으로 저장되어야 함)
-        System.debug('LWC에서 환율 정보를 전달받지 않아 기존 값 유지 (업데이트하지 않음)');
+        System.debug(
+          'LWC에서 환율 정보를 전달받지 않아 기존 값 유지 (업데이트하지 않음)'
+        );
         return;
       }
 
@@ -1026,7 +1502,14 @@ public with sharing class Ctr_CreateQuote {
 
         update quoteToUpdate;
 
-        System.debug('환율 정보 업데이트 완료: ExchangeRate=' + exchangeRate + ', CurrencyType=' + currencyType + ', Date=' + exchangeRateDate);
+        System.debug(
+          '환율 정보 업데이트 완료: ExchangeRate=' +
+            exchangeRate +
+            ', CurrencyType=' +
+            currencyType +
+            ', Date=' +
+            exchangeRateDate
+        );
       } else {
         System.debug('환율 정보가 설정되지 않아 업데이트를 건너뜁니다.');
       }
@@ -1037,7 +1520,6 @@ public with sharing class Ctr_CreateQuote {
     }
   }
 
-
   /**
    * Asset을 Item_No__c 필드와 사용처(AccountId)로 검색
    * @param itemNo Item_No__c 값
@@ -1045,7 +1527,12 @@ public with sharing class Ctr_CreateQuote {
    * @return Asset ID (없으면 null)
    */
   @AuraEnabled(cacheable=false)
-  public static Id searchAssetByItemNo(String itemNo, Id useCustId, String useCustRepCustCd, String useCustCustCd) {
+  public static Id searchAssetByItemNo(
+    String itemNo,
+    Id useCustId,
+    String useCustRepCustCd,
+    String useCustCustCd
+  ) {
     try {
       if (String.isBlank(itemNo)) {
         return null;
@@ -1059,7 +1546,9 @@ public with sharing class Ctr_CreateQuote {
         assets = [
           SELECT Id
           FROM Asset
-          WHERE Item_No__c = :itemNo AND F_Account_Rep_Cust_Cd__c = :useCustRepCustCd
+          WHERE
+            Item_No__c = :itemNo
+            AND F_Account_Rep_Cust_Cd__c = :useCustRepCustCd
           LIMIT 1
         ];
       } else if (String.isNotBlank(useCustCustCd)) {
@@ -1078,7 +1567,9 @@ public with sharing class Ctr_CreateQuote {
 
       return null;
     } catch (Exception e) {
-      throw new AuraHandledException('Asset 검색 중 오류가 발생했습니다: ' + e.getMessage());
+      throw new AuraHandledException(
+        'Asset 검색 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 }

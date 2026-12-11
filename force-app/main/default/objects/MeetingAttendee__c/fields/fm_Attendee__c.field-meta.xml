@@ -1,9 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>fm_Attendee__c</fullName>
     <description>내부, 외부 사용자 표시</description>
     <externalId>false</externalId>
-    <formula>IF(ISBLANK(l_User__c),  HYPERLINK(&quot;&quot;&amp;l_Contact__c, l_Contact__r.LastName&amp;&quot; &quot;&amp;l_Contact__r.FirstName, &quot;_self&quot;),  HYPERLINK(&quot;&quot;&amp;l_User__c, l_User__r.LastName&amp;&quot; &quot;&amp;l_User__r.FirstName, &quot;_self&quot;))</formula>
+    <formula
+  >IF(ISBLANK(l_User__c),  HYPERLINK(&quot;&quot;&amp;l_Contact__c, l_Contact__r.LastName&amp;&quot; &quot;&amp;l_Contact__r.FirstName, &quot;_self&quot;),  HYPERLINK(&quot;&quot;&amp;l_User__c, l_User__r.LastName&amp;&quot; &quot;&amp;l_User__r.FirstName, &quot;_self&quot;))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>참석자</label>
     <required>false</required>

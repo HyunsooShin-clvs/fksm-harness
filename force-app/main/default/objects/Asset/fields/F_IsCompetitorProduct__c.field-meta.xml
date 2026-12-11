@@ -1,8 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>F_IsCompetitorProduct__c</fullName>
     <externalId>false</externalId>
-    <formula>IF(IsCompetitorProduct, &apos;경쟁사 Seal&apos;, &apos;자사 Seal&apos;)</formula>
+    <formula
+  >IF(IsCompetitorProduct, &apos;경쟁사 Seal&apos;, &apos;자사 Seal&apos;)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>구분(수식)</label>
     <required>false</required>

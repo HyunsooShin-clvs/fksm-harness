@@ -7,7 +7,6 @@
 
 @isTest
 private class Que_CreateContentDistribution_Test {
-
   @testSetup
   static void setup() {
     Case c = new Case(Status = 'New', Origin = 'Phone');

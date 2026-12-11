@@ -1,0 +1,683 @@
+# 사용자 교육자료 구성 — 영업 (docs/training/sales/outline.yaml)
+# - 이 파일이 교육자료의 원본이다. PPT는 build_deck.py 로 다시 만든다 (PPT를 직접 고치면 다음 생성 때 사라진다).
+# - 기존 구축분(하네스 도입 전) 기준. 근거는 docs/as-is/ 산출물·docs/org/overview.md·force-app/ Label 만 사용했다.
+#   요구사항(REQ)이 없으므로 req 는 비워 둔다.
+# - 레코드 상세 화면은 테스트 레코드가 있어야 하므로 manual: true 로 두었다. 테스트 데이터를 준비해 Id 를 알면
+#   capture.path (/lightning/r/<객체>/<Id>/view) 로 바꿔 자동 캡쳐할 수 있다.
+# - 캡쳐는 역할별 교육용 사용자 대신 fksm-harness-dev 에 연결된 현재 계정 하나로 한다 (capture.role: 현재계정,
+#   세션 reports/training-auth/현재계정.json). 관리자 계정이면 일반 사용자에게 없는 탭·버튼이 화면에 보일 수 있다.
+#   슬라이드의 roles 는 교육 대상 구분(덱 분리용)이고 캡쳐 계정과는 별개다.
+
+deck:
+  client: "FKSM"
+  project: "Salesforce 영업 관리 (기존 구축분)"
+  title: 사용자 교육자료 — 영업
+  version: v0.1
+  date: 2026-12-10
+  logo: ../assets/client-logo.png
+  output: "FKSM_사용자교육자료_영업_v0.1.pptx"
+  roles: [영업담당, 영업팀장, Application담당] # 확인 필요: Profile·PSG 가 소스에 없어 업무 역할로 임시 구분
+  basis:
+    requirements: 없음 (기존 구축분 — 요구사항 정의서 없음)
+    baseline: docs/as-is/README.md (AS-IS v0.1, 2026-12-09, 운영 소스 커밋 28db868) — 01 객체·03 자동화·04 권한 정의서
+    org: docs/org/overview.md (조사일 2026-12-08)
+    labels: force-app/main/default (quickActions·webLinks·standardValueSets·globalValueSets·recordTypes·lwc)
+    release: 없음
+
+sections:
+  - title: 세일즈포스 기본 사용법
+    slides:
+      - id: 01-01
+        type: step
+        title: "[공통] 로그인"
+        roles: []
+        req: []
+        shots:
+          - file: shots/01-01_login.png
+            desc: Sandbox 로그인 화면 (사용자 이름·비밀번호 입력 전)
+            manual: true
+        panel:
+          heading: 로그인
+          steps:
+            - text: "**로그인 URL** 접속"
+              sub:
+                - "운영: https://fksm.my.salesforce.com"
+                - "교육(Sandbox): 확인 필요"
+            - "사용자 이름과 비밀번호 입력 후 [로그인] 클릭"
+            - "MFA 인증 완료"
+          note: "*운영환경과 Sandbox는 각각 MFA 인증이 필요합니다."
+        notes: "확인 필요: 교육용 Sandbox My Domain URL (fksm-harness-dev). .claude/clvs.json training.baseUrl 은 현재 partial(UAT) 로 되어 있음"
+
+      - id: 01-02
+        type: step
+        title: "[공통] MFA 등록"
+        roles: []
+        req: []
+        shots:
+          - file: shots/01-02_mfa.png
+            desc: 최초 로그인 시 MFA 등록 안내 화면 (Salesforce Authenticator QR 코드)
+            manual: true
+        panel:
+          heading: MFA 등록
+          steps:
+            - "휴대폰에 **Salesforce Authenticator** 앱 설치"
+            - "최초 로그인 시 표시되는 QR 코드를 앱으로 스캔"
+            - "앱에 표시된 두 단어 입력 후 [연결] 클릭"
+          note: "*휴대폰을 바꾸면 관리자에게 MFA 초기화를 요청합니다."
+
+      - id: 01-03
+        type: step
+        title: "[공통] 앱 선택과 탭"
+        roles: []
+        req: []
+        shots:
+          - file: shots/01-03_app-launcher.png
+            desc: 앱 런처 열린 화면
+            capture:
+              role: 현재계정
+              path: /lightning/page/home
+              steps:
+                - click: { selector: "button.slds-icon-waffle_container" }
+              highlight:
+                - {
+                    target: { selector: "button.slds-icon-waffle_container" },
+                    n: 1
+                  }
+        panel:
+          heading: 앱 선택
+          steps:
+            - "왼쪽 위 **앱 런처**(점 9개) 클릭"
+            - "업무에 맞는 **앱** 선택"
+            - "위쪽 **탭**(거래처·프로젝트·기회·견적 등)으로 이동"
+        notes: "확인 필요: 영업 사용자가 실제로 쓰는 앱 이름 (소스의 앱: Sales Leader, Sales Operations, Inside Sales, Success Manager, 미팅 관리, CLVS_Remember)"
+
+      - id: 01-04
+        type: step
+        title: "[공통] 목록보기 사용"
+        roles: []
+        req: []
+        shots:
+          - file: shots/01-04_list-view.png
+            desc: 거래처 목록보기
+            capture:
+              role: 현재계정
+              path: /lightning/o/Account/list?filterName=Recent
+              highlight:
+                - {
+                    target:
+                      {
+                        selector: "button.slds-page-header__name-switcher, .triggerLinkTextAndIconWrapper"
+                      },
+                    n: 1
+                  }
+                - { target: { role: button, name: 목록보기 컨트롤 }, n: 2 }
+                - { target: { role: button, name: 필터 표시 }, n: 3 }
+        panel:
+          heading: 목록보기
+          steps:
+            - "목록보기 이름 옆 ▼ 클릭 후 원하는 **목록보기** 선택"
+            - "**목록보기 컨트롤**(톱니) → [새로 만들기]로 나만의 목록보기 생성"
+            - "**필터**로 조건 추가, 열 머리글 클릭으로 정렬"
+
+      - id: 01-05
+        type: step
+        title: "[공통] 검색과 레코드 상세"
+        roles: []
+        req: []
+        shots:
+          - file: shots/01-05_search.png
+            desc: 전역 검색창에 거래처명 입력
+            capture:
+              role: 현재계정
+              path: /lightning/page/home
+              highlight:
+                - { target: { role: button, name: 검색 }, n: 1 }
+          - file: shots/01-05_record.png
+            desc: 거래처 레코드 상세 (관련 목록·활동 영역)
+            place: { x: 0.40, y: 0.35, w: 0.60 }
+            manual: true
+        marks:
+          - { box: [0.62, 0.20, 0.36, 0.60], n: 2 }
+        panel:
+          heading: 검색과 레코드 상세
+          steps:
+            - "위쪽 **검색**창에 이름·코드 입력"
+            - "레코드 상세의 **세부 사항·관련** 탭과 오른쪽 **활동** 영역 확인"
+
+  - title: 거래처 · 연락처 관리
+    slides:
+      - id: 02-01
+        type: step
+        title: "[거래처] 신규 거래처 등록"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/02-01_account-list.png
+            desc: 거래처 목록보기
+            capture:
+              role: 현재계정
+              path: /lightning/o/Account/list?filterName=Recent
+              highlight:
+                - { target: { role: button, name: 새로 만들기 }, n: 1 }
+          - file: shots/02-01_account-new.png
+            desc: 새 거래처 입력 화면
+            place: { x: 0.42, y: 0.30, w: 0.58 }
+            capture:
+              role: 현재계정
+              path: /lightning/o/Account/list?filterName=Recent
+              steps:
+                - click: { role: button, name: 새로 만들기 }
+              clip: modal
+              highlight:
+                - { target: { role: button, name: 저장 }, n: 3 }
+        panel:
+          heading: 신규 거래처 등록
+          steps:
+            - "**거래처** 탭에서 [새로 만들기] 클릭"
+            - "**필수(*)** 항목 입력"
+            - "[저장] 클릭"
+          note: "*저장하면 ERP 에 거래처가 자동 등록되고, ERP 가 부여한 **거래처코드**가 거래처에 채워집니다."
+        notes: "근거: 03 자동화정의서 Account after insert (IF-ERP-011). 확인 필요: 필수 커스텀 필드 10개의 화면 Label, ERP 등록 실패 시 사용자에게 보이는 표시"
+
+      - id: 02-02
+        type: step
+        title: "[거래처] 대표거래처와 관련 목록"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/02-02_account-record.png
+            desc: 거래처 상세 — 대표거래처 코드·대표거래처 관련 목록(레코드 모두 보기)
+            manual: true
+        marks:
+          - { box: [0.05, 0.30, 0.30, 0.06], n: 1 }
+          - { box: [0.62, 0.30, 0.36, 0.40], n: 2 }
+        panel:
+          heading: 대표거래처
+          steps:
+            - "**대표거래처코드** 입력 후 저장 (비우면 자기 거래처코드로 채워짐)"
+            - "**레코드 모두 보기**로 같은 대표거래처에 묶인 거래처의 기회·활동 한 번에 조회"
+          note: "*대표거래처가 바뀌면 그 거래처의 Seal List 에 대표거래처명이 자동 갱신됩니다."
+        notes: "근거: Account_AfterSave_RepCust_chk, RepCust_SealList_Update, 탭 RepCustRelatedListAll·ActivityRelatedList. 확인 필요: 대표거래처 필드의 화면 Label"
+
+      - id: 02-03
+        type: step
+        title: "[연락처] 연락처 등록과 명함 정보 가져오기"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/02-03_contact.png
+            desc: 연락처 상세 — [명함정보 가져오기] 버튼
+            manual: true
+        marks:
+          - { box: [0.70, 0.12, 0.15, 0.05], n: 2 }
+        panel:
+          heading: 연락처
+          steps:
+            - "거래처 상세 **연락처** 관련 목록에서 [새로 만들기] 클릭 후 입력·저장"
+            - "리멤버 명함이 있으면 [명함정보 가져오기] 클릭"
+        notes: "근거: Contact webLink RememberSelectInfo (CLVS Remember). 확인 필요: 리멤버 연동 사용 여부·대상 사용자"
+
+  - title: 프로젝트 · 패키지 관리
+    slides:
+      - id: 03-00
+        type: overview
+        title: "프로젝트 영업 프로세스 개요"
+        description: "프로젝트를 등록하고, 패키지·기회를 만들어 견적과 수주까지 진행합니다."
+        flow:
+          - { name: 프로젝트 등록, role: 영업담당 }
+          - { name: 패키지 생성, role: 영업담당 }
+          - { name: 기회 생성, role: 영업담당 }
+          - { name: 견적 작성·승인, role: 영업담당 }
+          - { name: 수주 등록, role: 영업담당 }
+        req: []
+
+      - id: 03-01
+        type: step
+        title: "[프로젝트] 신규 프로젝트 등록"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/03-01_project-list.png
+            desc: 프로젝트 목록보기
+            capture:
+              role: 현재계정
+              path: /lightning/o/Project__c/list?filterName=Recent
+              highlight:
+                - { target: { role: button, name: 새로 만들기 }, n: 1 }
+          - file: shots/03-01_project-new.png
+            desc: 새 프로젝트 입력 화면
+            place: { x: 0.42, y: 0.30, w: 0.58 }
+            capture:
+              role: 현재계정
+              path: /lightning/o/Project__c/list?filterName=Recent
+              steps:
+                - click: { role: button, name: 새로 만들기 }
+              clip: modal
+              highlight:
+                - { target: { role: button, name: 저장 }, n: 3 }
+        panel:
+          heading: 신규 프로젝트 등록
+          steps:
+            - "**프로젝트** 탭에서 [새로 만들기] 클릭"
+            - "**사용처**·**EPC** 등 필수(*) 항목 입력"
+            - "[저장] 클릭"
+          note: "*저장하면 ERP 에 프로젝트가 자동 등록되고 **프로젝트 코드**가 채워집니다. (사용처가 연동 예외인 경우 제외)"
+        notes: "근거: Project__c after insert (IF-ERP-013). 확인 필요: '연동 예외' 사용처의 화면 표시"
+
+      - id: 03-02
+        type: step
+        title: "[프로젝트] 단계 관리와 투자취소"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/03-02_project-path.png
+            desc: 프로젝트 상세 — 단계 경로(Path)와 [프로젝트 투자취소] 버튼
+            manual: true
+        marks:
+          - { box: [0.02, 0.18, 0.96, 0.06], n: 1 }
+          - { box: [0.70, 0.10, 0.28, 0.05], n: 2 }
+        panel:
+          heading: 프로젝트 단계
+          steps:
+            - text: "**단계** 경로에서 현재 단계 확인·변경"
+              sub:
+                [
+                  "New → 프로젝트조사 → EPC Bidding → OEM Bidding → Holding → 완료"
+                ]
+            - "프로젝트가 취소되면 [프로젝트 투자취소] 클릭"
+        notes: "근거: globalValueSet Project_Stage, quickAction Project__c.Button_ProjectCancel. 확인 필요: Project_Stage 에 '프로젝트조사'와 '프로젝트 조사'가 둘 다 있음 — 실제 사용 값"
+
+      - id: 03-03
+        type: step
+        title: "[패키지] 패키지 생성"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/03-03_package-create.png
+            desc: 프로젝트 상세에서 [패키지 생성] 클릭 후 입력 창
+            manual: true
+        marks:
+          - { box: [0.70, 0.10, 0.28, 0.05], n: 1 }
+        panel:
+          heading: 패키지 생성
+          steps:
+            - "프로젝트 상세에서 [패키지 생성] 클릭"
+            - "패키지 정보 입력 후 저장"
+            - text: "패키지 **단계** 관리"
+              sub: ["검토 → Bidding → 수주성공 / 수주실패"]
+          note: "*패키지가 수주성공·수주실패가 되면 연결된 First Fit 기회의 단계가 함께 바뀝니다."
+        notes: "근거: quickAction Project__c.Create_Package, Package__c after update. 확인 필요: 패키지 생성 화면의 입력 항목"
+
+  - title: 기회 관리
+    slides:
+      - id: 04-00
+        type: overview
+        title: "기회 단계 개요"
+        description: "기회는 유형(First Fit·After Market·단가계약)별로 단계를 진행하고, 수주 시 견적과 수주 등록이 필요합니다."
+        flow:
+          - { name: 검토, role: 영업담당 }
+          - { name: 예산견적, role: 영업담당 }
+          - { name: 실행견적, role: 영업담당 }
+          - { name: 네고, role: 영업담당 }
+          - { name: 수주검토, role: 영업담당 }
+          - { name: 수주 / 수주실패, role: 영업담당 }
+        req: []
+
+      - id: 04-01
+        type: step
+        title: "[기회] 기회 생성"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/04-01_opportunity-create.png
+            desc: 거래처(또는 프로젝트·패키지) 상세에서 [기회생성] 클릭 후 입력 창
+            manual: true
+        marks:
+          - { box: [0.70, 0.10, 0.28, 0.05], n: 1 }
+        panel:
+          heading: 기회 생성
+          steps:
+            - "**거래처**·**프로젝트**·**패키지** 상세에서 [기회생성] 클릭"
+            - text: "기회 **유형** 선택"
+              sub: ["First Fit · After Market · 단가계약"]
+            - "필수 항목 입력 후 저장"
+        notes: "근거: quickAction Account.Create_Opportunity(기회생성), Project__c/Package__c.Create_Opportunity(기회 생성). 확인 필요: 기회생성 화면에서 유형 선택 방식"
+
+      - id: 04-02
+        type: step
+        title: "[기회] 단계 진행과 마감 규칙"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/04-02_opportunity-path.png
+            desc: 기회 상세(After Market) — 단계 경로
+            manual: true
+        marks:
+          - { box: [0.02, 0.18, 0.96, 0.06], n: 1 }
+        panel:
+          heading: 단계 진행
+          steps:
+            - "**단계** 경로에서 다음 단계 선택 후 [단계를 완료로 표시] 클릭"
+            - text: "**네고**·**수주검토**로 바꾸면 견적이 ERP 로 자동 전송"
+            - text: "**수주**로 바꾸려면 다음이 필요"
+              sub:
+                [
+                  "견적이 연결되어 있을 것 (금액 0 이하 견적은 연결 불가)",
+                  "수주 등록이 되어 있을 것"
+                ]
+          note: "*수주·수주실패로 바꾸면 마감일은 오늘로 바뀌고, 연결된 견적 상태는 '마감'이 됩니다."
+        notes: "근거: TriggerHandler_Opportunity before/after update, IF-ERP-002. After Market 은 실행견적 70%, 네고 90% 확률 자동 설정. '우회수주' 마감유형은 직접 선택 불가. 확인 필요: 각 오류 메시지 문구"
+
+      - id: 04-03
+        type: step
+        title: "[기회] 경쟁사 Seal 등록"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/04-03_competitor-seal.png
+            desc: 기회 상세에서 [경쟁사 Seal 등록] 클릭 후 입력 창
+            manual: true
+        marks:
+          - { box: [0.70, 0.10, 0.28, 0.05], n: 1 }
+        panel:
+          heading: 경쟁사 Seal 등록
+          steps:
+            - "기회 상세에서 [경쟁사 Seal 등록] 클릭"
+            - "Seal 정보 입력 후 저장"
+        notes: "근거: quickAction Opportunity.registerCSeal. 확인 필요: 입력 항목, 등록 결과가 Seal List 에 어떻게 남는지"
+
+  - title: 견적 · 승인
+    slides:
+      - id: 05-00
+        type: overview
+        title: "견적 프로세스 개요"
+        description: "기회에서 견적을 만들고, Application 검토와 결재를 거쳐 고객에게 제출합니다."
+        flow:
+          - { name: 견적 생성 (초안), role: 영업담당 }
+          - { name: Application 검토, role: Application담당 }
+          - { name: 검토완료 → 승인요청, role: 영업담당 }
+          - { name: 결재, role: 영업팀장 }
+          - { name: 고객 제출완료, role: 영업담당 }
+          - { name: 마감, role: 영업담당 }
+        req: []
+
+      - id: 05-01
+        type: step
+        title: "[견적] 견적 생성"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/05-01_quote-create.png
+            desc: 기회 상세에서 [견적생성] 클릭 후 견적 생성 화면
+            manual: true
+        marks:
+          - { box: [0.70, 0.10, 0.28, 0.05], n: 1 }
+        panel:
+          heading: 견적 생성
+          steps:
+            - "기회 상세에서 [견적생성] 클릭"
+            - text: "**Application 의뢰 정보** 입력"
+              sub:
+                ["의뢰구분: 견적의뢰 / 비견적의뢰", "어플리케이션 담당자 지정"]
+            - "**거래처 및 담당자**, **견적 정보**(화폐단위·결제조건), **납품 정보** 입력"
+            - "[견적 생성] 클릭"
+          note: "*어플리케이션 담당자를 지정하면 담당자에게 [견적의뢰 알림]이 갑니다. 견적명은 자동으로 붙습니다."
+        notes: "근거: webLink Opportunity.Create_Quote, lwc createQuote 화면 Label, Quote before/after insert"
+
+      - id: 05-02
+        type: step
+        title: "[견적] 견적제품 관리"
+        roles: [영업담당, Application담당]
+        req: []
+        shots:
+          - file: shots/05-02_quote-line.png
+            desc: 견적 상세에서 [견적제품관리] 클릭 후 견적제품 관리 화면
+            manual: true
+        marks:
+          - { box: [0.70, 0.10, 0.28, 0.05], n: 1 }
+        panel:
+          heading: 견적제품 관리
+          steps:
+            - "견적 상세에서 [견적제품관리] 클릭"
+            - "품목 추가·수정·삭제 후 저장"
+            - "필요하면 [엑셀업로드]로 Survey Sheet 업로드"
+          note: "*기회 단계가 네고·수주검토이면 견적제품 변경 내용이 ERP 로 자동 전송됩니다."
+        notes: "근거: webLink Quote.Create_QuoteLineItemV2, quickAction Quote.Survey_Sheet_Upload, QuoteLineItem after insert/update/delete (IF-ERP-002·006). 확인 필요: 단가 조회(IF-ERP-001)·품목 조회 사용 방법, ERP 전송 실패 시 화면 표시"
+
+      - id: 05-03
+        type: step
+        title: "[견적] 견적 상태와 승인 요청"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/05-03_quote-path.png
+            desc: 견적 상세 — 상태 경로(검토완료)와 [승인 요청] 버튼
+            manual: true
+        marks:
+          - { box: [0.02, 0.18, 0.96, 0.06], n: 1 }
+          - { box: [0.70, 0.10, 0.28, 0.05], n: 2 }
+        panel:
+          heading: 승인 요청
+          steps:
+            - text: "**상태** 경로 확인"
+              sub:
+                [
+                  "초안 → Application 검토 → 검토완료 → 승인요청 → 고객 제출완료 → 마감"
+                ]
+            - "상태가 **검토완료**이면 [승인 요청] 클릭"
+          note: "*할인율·수익성에 따라 팀장 → 부서장 → 본부장까지 결재 단계가 정해지고, 조건에 맞으면 자동 승인됩니다."
+        notes: "근거: 03 자동화정의서 §3 AM_ApprovalProcess(할인율 35% 초과 부서장, 45% 초과 본부장), FirstFit_ApprovalProcess(CMT·DMT 음수 시 부서장·본부장). 의뢰구분 비견적의뢰는 승인 대상 아님. 확인 필요: 승인 요청 버튼 이름, 할인율 필드 Label"
+
+      - id: 05-04
+        type: step
+        title: "[견적] 결재 (승인·반려)"
+        roles: [영업팀장]
+        req: []
+        shots:
+          - file: shots/05-04_approval.png
+            desc: 승인 요청 레코드 화면 — [승인] [거부] 버튼 (테스트 견적으로 승인 요청을 미리 만들어 둔 상태)
+            manual: true
+        marks:
+          - { box: [0.70, 0.10, 0.28, 0.05], n: 2 }
+        panel:
+          heading: 결재
+          steps:
+            - "**알림**(종 모양) 또는 홈의 **승인할 항목**에서 요청 선택"
+            - "견적 내용 확인 후 [승인] 또는 [거부] 클릭"
+          note: "*최종 승인·반려 결과는 요청자에게 메일로 안내됩니다."
+        notes: "근거: Approval_Request_Record_Page, Email Alert ActionEmail_Approved/Rejected. 확인 필요: 메일 수신자·템플릿 (workflows 미retrieve)"
+
+      - id: 05-05
+        type: step
+        title: "[견적] 견적서 PDF와 복제"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/05-05_quote-actions.png
+            desc: 견적 상세 — [견적서 PDF] [견적복제] [기회/견적 복제] [기회에 연결] 버튼
+            manual: true
+        marks:
+          - { box: [0.55, 0.10, 0.43, 0.05], n: 1 }
+        panel:
+          heading: 견적서 출력과 복제
+          steps:
+            - "[견적서 PDF]로 견적서 미리보기·저장"
+            - text: "복제가 필요하면 버튼 선택"
+              sub:
+                [
+                  "[견적복제]: 같은 기회에 견적 복사",
+                  "[기회/견적 복제]: 기회와 견적을 함께 복사",
+                  "[기회에 연결]: 견적을 다른 기회에 연결"
+                ]
+            - "필요하면 [QR JOB 등록]으로 ERP 에 QR Job 등록"
+        notes: "근거: Quote quickActions. 확인 필요: [기회에 연결]·[QR JOB 등록]의 정확한 용도"
+
+  - title: 수주
+    slides:
+      - id: 06-01
+        type: step
+        title: "[수주] 수주 등록"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/06-01_order-create.png
+            desc: 기회 상세에서 [수주등록] 클릭 후 입력 창
+            manual: true
+        marks:
+          - { box: [0.70, 0.10, 0.28, 0.05], n: 1 }
+        panel:
+          heading: 수주 등록
+          steps:
+            - "기회 상세에서 [수주등록] 클릭"
+            - "수주 정보 확인·입력 후 등록"
+            - "**수주** 탭에서 **수주라인상태** 확인"
+          note: "*수주 등록은 ERP 로 바로 전송됩니다. 이후 진행 상태(기술진행중 → 출하완료 → 매출완료 등)는 ERP 에서 받아 표시됩니다."
+        notes: "근거: quickAction Opportunity.Create_Order (IF-ERP-003), IF-ERP-004 Inbound, globalValueSet So_Status. 확인 필요: 수주등록 화면 입력 항목, 오류 시 화면 표시"
+
+  - title: 활동 · 보고
+    slides:
+      - id: 07-01
+        type: step
+        title: "[활동] 활동(작업) 등록"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/07-01_task-new.png
+            desc: 거래처 상세 활동 영역의 새 작업 입력 화면 (활동목적·목적상세)
+            manual: true
+        marks:
+          - { box: [0.62, 0.25, 0.36, 0.40], n: 2 }
+        panel:
+          heading: 활동 등록
+          steps:
+            - "거래처·기회·견적 등 상세 화면 오른쪽 **활동**에서 [새 작업] 또는 [새 이벤트] 클릭"
+            - "**활동목적**과 **목적상세** 선택 (필수)"
+            - "내용 입력 후 저장"
+          note: "*관련 레코드에 따라 프로젝트·거래처가 자동으로 채워집니다."
+        notes: "근거: Task/Event Trigger 매핑, Task Flow 필수 검증 ('활동목적, 목적상세는 필수값입니다.')"
+
+      - id: 07-02
+        type: step
+        title: "[활동] Action Item 등록"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/07-02_action-item.png
+            desc: 작업(또는 이벤트) 상세에서 [Action Item 등록] 클릭 후 화면
+            manual: true
+        marks:
+          - { box: [0.70, 0.10, 0.28, 0.05], n: 1 }
+        panel:
+          heading: Action Item
+          steps:
+            - "작업·이벤트 상세에서 [Action Item 등록] 클릭"
+            - "담당자·기한 입력 후 완료"
+          note: "*담당자에게 [Action Item 할당 알림]이 갑니다."
+        notes: "근거: Task/Event.Create_Action_Item (Screen Flow), Action_Item__c after insert 알림. 확인 필요: Action Item 을 수정할 때마다 알림이 다시 가는 현상(03 자동화정의서 확인 필요 항목)"
+
+      - id: 07-03
+        type: step
+        title: "[보고] 일일보고·보고자료 작성"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/07-03_report.png
+            desc: 보고 레코드 상세 — [보고자료 작성] [보고 PDF] 버튼
+            manual: true
+        marks:
+          - { box: [0.60, 0.10, 0.38, 0.05], n: 1 }
+        panel:
+          heading: 보고 작성
+          steps:
+            - "작업 목록에서 [일일보고 생성] 또는 **보고** 탭에서 [보고자료 작성] 클릭"
+            - "보고 기간·내용 확인 후 저장"
+            - "[보고 PDF]로 출력"
+        notes: "근거: webLink Task.Create_Daily_Report, Report__c.Create_Report·PDF, quickAction Report__c.printReport. 확인 필요: 일일보고 생성 동작 (Select_Task_Period Flow 는 Draft)"
+
+      - id: 07-04
+        type: step
+        title: "[미팅] 미팅·참석자 관리"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/07-04_meeting.png
+            desc: 미팅 목록보기
+            capture:
+              role: 현재계정
+              path: /lightning/o/Meeting__c/list?filterName=Recent
+              highlight:
+                - { target: { role: button, name: 새로 만들기 }, n: 1 }
+        panel:
+          heading: 미팅
+          steps:
+            - "**미팅** 탭에서 [새로 만들기] 클릭 후 거래처·일시 입력"
+            - "미팅 상세의 **참석자** 관련 목록에 연락처·사용자 추가"
+        notes: "근거: Meeting__c, MeetingAttendee__c, 앱 '미팅 관리'. 확인 필요: 미팅 관리 기능의 실제 사용 여부"
+
+  - title: Seal List
+    slides:
+      - id: 08-01
+        type: step
+        title: "[Seal List] 조회와 신규 등록"
+        roles: [영업담당]
+        req: []
+        shots:
+          - file: shots/08-01_seal-list.png
+            desc: Seal List 목록보기
+            capture:
+              role: 현재계정
+              path: /lightning/o/Asset/list?filterName=Recent
+              highlight:
+                - { target: { role: button, name: 새로 만들기 }, n: 1 }
+        panel:
+          heading: Seal List
+          steps:
+            - "**Seal List** 탭에서 목록 조회"
+            - "신규 Seal 은 [새로 만들기] 클릭 후 거래처·BoM·회사 등 필수 항목 입력"
+          note: "*Seal 을 등록·수정하면 대표거래처의 Seal 수가 자동으로 다시 계산됩니다. ERP 에서 받은 Seal 정보도 자동 반영됩니다."
+        notes: "근거: Asset New override (Aura_SealNewRecord), TriggerHandler_Seal, IF-ERP-010. 거래처코드가 없는 거래처로는 등록 불가"
+
+  - title: 자주 묻는 질문
+    slides:
+      - id: 09-01
+        type: text
+        title: 자주 묻는 질문
+        roles: []
+        req: []
+        panel:
+          heading: 자주 묻는 질문
+          steps:
+            - text: "**Q. 활동 저장 시 '활동목적, 목적상세는 필수값입니다.' 오류가 납니다.**"
+              numbered: false
+              sub: ["활동목적과 목적상세를 모두 선택한 뒤 저장하세요."]
+            - text: "**Q. 기회를 '수주'로 바꿀 수 없습니다.**"
+              numbered: false
+              sub:
+                [
+                  "견적이 연결되어 있고, 수주 등록이 되어 있어야 수주로 바꿀 수 있습니다."
+                ]
+            - text: "**Q. 견적을 기회에 연결할 수 없습니다.**"
+              numbered: false
+              sub:
+                [
+                  "금액이 0 이하인 견적은 연결할 수 없습니다. 견적제품 금액을 확인하세요."
+                ]
+            - text: "**Q. 거래처코드·프로젝트 코드가 비어 있습니다.**"
+              numbered: false
+              sub:
+                [
+                  "ERP 등록이 끝나면 자동으로 채워집니다. 오래 비어 있으면 관리자에게 문의하세요."
+                ]
+        notes: "근거: 03 자동화정의서 Task Flow·Opportunity beforeUpdate·Account/Project ERP 연동. 확인 필요: 오류 메시지 실제 문구"
+
+history:
+  - {
+      version: v0.1,
+      date: 2026-12-10,
+      change: "최초 구성 — 기존 구축분 AS-IS 산출물(docs/as-is v0.1) 기준"
+    }
+  - {
+      version: v0.1,
+      date: 2026-12-10,
+      change: "캡쳐 계정을 역할별 사용자에서 현재 연결 계정 하나(현재계정)로 변경"
+    }

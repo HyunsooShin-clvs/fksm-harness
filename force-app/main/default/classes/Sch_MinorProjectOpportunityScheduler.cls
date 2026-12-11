@@ -17,15 +17,11 @@
 *파일설명: 마감기한이 경과한 Minor 프로젝트의 기회 자동마감 처리 스케줄러
 
 *****************************************/
-global class Sch_MinorProjectOpportunityScheduler implements Schedulable{
-    public Sch_MinorProjectOpportunityScheduler() {
+global class Sch_MinorProjectOpportunityScheduler implements Schedulable {
+  public Sch_MinorProjectOpportunityScheduler() {
+  }
 
-    }
-
-    global void execute(SchedulableContext sc){
-
-        Database.executeBatch(new Batch_MinorProjectOpportunity(),100);
-
-    }
-
+  global void execute(SchedulableContext sc) {
+    Database.executeBatch(new Batch_MinorProjectOpportunity(), 100);
+  }
 }

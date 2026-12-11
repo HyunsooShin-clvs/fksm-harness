@@ -22,7 +22,10 @@ public with sharing class Ctr_InsertProjectQueueable implements Queueable, Datab
    * @param projectData 단일 Project 데이터
    * @param retryCount 재시도 횟수
    */
-  public Ctr_InsertProjectQueueable(Map<String, Object> projectData, Integer retryCount) {
+  public Ctr_InsertProjectQueueable(
+    Map<String, Object> projectData,
+    Integer retryCount
+  ) {
     this.projectData = projectData;
     this.retryCount = retryCount;
   }
@@ -35,7 +38,11 @@ public with sharing class Ctr_InsertProjectQueueable implements Queueable, Datab
     try {
       // ENDPOINT 가져오기
       System.debug('----Get Endpoint----');
-      List<FKSM_API_KEY__c> endpointList = [SELECT Id, endpoint__c FROM FKSM_API_KEY__c LIMIT 1];
+      List<FKSM_API_KEY__c> endpointList = [
+        SELECT Id, endpoint__c
+        FROM FKSM_API_KEY__c
+        LIMIT 1
+      ];
       String endpoint = 'http://';
       if ((endpointList.size() > 0) && (endpointList[0].endpoint__c != null)) {
         endpoint = endpointList[0].endpoint__c + '/api/project';
@@ -43,7 +50,11 @@ public with sharing class Ctr_InsertProjectQueueable implements Queueable, Datab
 
       // Access Token 가져오기
       System.debug('----Get Access Token----');
-      List<FKSM_ACCESS_TOKEN__c> accessTokenList = [SELECT Id, access_token__c FROM FKSM_ACCESS_TOKEN__c LIMIT 1];
+      List<FKSM_ACCESS_TOKEN__c> accessTokenList = [
+        SELECT Id, access_token__c
+        FROM FKSM_ACCESS_TOKEN__c
+        LIMIT 1
+      ];
       String accessToken = null;
       if (accessTokenList.size() > 0) {
         accessToken = accessTokenList[0].access_token__c;
@@ -68,7 +79,12 @@ public with sharing class Ctr_InsertProjectQueueable implements Queueable, Datab
 
         // API 호출 로그 생성
         Log.LogWrapper apiLog = new Log.LogWrapper();
-        apiLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+        apiLog.recordTypeId = Schema.getGlobalDescribe()
+          .get('Log__c')
+          .getDescribe()
+          .getRecordTypeInfosByName()
+          .get('Outbound API')
+          .getRecordTypeId();
         apiLog.method = 'POST';
         apiLog.statusCode = String.valueOf(res.getStatusCode());
         apiLog.endpoint = endpoint;
@@ -103,7 +119,10 @@ public with sharing class Ctr_InsertProjectQueueable implements Queueable, Datab
             if (String.isBlank(projectToUpdate.Project_Cd__c)) {
               System.debug('----ERP프로젝트코드 업데이트 진행----');
               // System.debug('----ERP프로젝트코드 업데이트 진행----' + projectToUpdate.Project_No__c);
-              System.debug('----ERP프로젝트코드 업데이트 진행----' + projectToUpdate.Project_Cd__c);
+              System.debug(
+                '----ERP프로젝트코드 업데이트 진행----' +
+                projectToUpdate.Project_Cd__c
+              );
 
               // projectToUpdate.Project_Cd__c = projectToUpdate.Project_No__c;
               update projectToUpdate;
@@ -146,26 +165,39 @@ public with sharing class Ctr_InsertProjectQueueable implements Queueable, Datab
                 Ctr_GetAccessToken.getAccessToken();
 
                 // 재시도용 Queueable 생성 및 실행
-                Ctr_InsertProjectQueueable retryQueueable = new Ctr_InsertProjectQueueable(projectData, retryCount + 1);
+                Ctr_InsertProjectQueueable retryQueueable = new Ctr_InsertProjectQueueable(
+                  projectData,
+                  retryCount + 1
+                );
                 System.enqueueJob(retryQueueable, 1);
 
                 // 로그에 재시도 정보 기록
                 apiLog.status = 'In Progress';
-                apiLog.errorMessage = '401 Unauthorized - Access Token 갱신 후 재시도 (시도 횟수: ' + (retryCount + 1) + ')';
+                apiLog.errorMessage =
+                  '401 Unauthorized - Access Token 갱신 후 재시도 (시도 횟수: ' +
+                  (retryCount + 1) +
+                  ')';
                 Log.createLog(apiLog);
 
-                System.debug('재시도 예약 완료 - 시도 횟수: ' + (retryCount + 1));
+                System.debug(
+                  '재시도 예약 완료 - 시도 횟수: ' + (retryCount + 1)
+                );
               } catch (Exception e) {
                 // Access Token 갱신 실패
                 apiLog.status = 'Error';
-                apiLog.errorMessage = '401 Unauthorized - Access Token 갱신 실패: ' + e.getMessage();
+                apiLog.errorMessage =
+                  '401 Unauthorized - Access Token 갱신 실패: ' +
+                  e.getMessage();
                 Log.createLog(apiLog);
                 System.debug('Access Token 갱신 실패: ' + e.getMessage());
               }
             } else {
               // 최대 재시도 횟수 초과
               apiLog.status = 'Error';
-              apiLog.errorMessage = '401 Unauthorized - 최대 재시도 횟수 초과 (' + MAX_RETRY_COUNT + '회)';
+              apiLog.errorMessage =
+                '401 Unauthorized - 최대 재시도 횟수 초과 (' +
+                MAX_RETRY_COUNT +
+                '회)';
               Log.createLog(apiLog);
               System.debug('최대 재시도 횟수 초과: ' + MAX_RETRY_COUNT + '회');
             }
@@ -173,13 +205,19 @@ public with sharing class Ctr_InsertProjectQueueable implements Queueable, Datab
           when else {
             // 기타 에러 (TODO)
             apiLog.status = 'Error';
-            apiLog.errorMessage = 'API 호출 실패: Status Code ' + res.getStatusCode();
+            apiLog.errorMessage =
+              'API 호출 실패: Status Code ' + res.getStatusCode();
             Log.createLog(apiLog);
           }
         }
       } catch (Exception e) {
         Log.LogWrapper exceptionLog = new Log.LogWrapper();
-        exceptionLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+        exceptionLog.recordTypeId = Schema.getGlobalDescribe()
+          .get('Log__c')
+          .getDescribe()
+          .getRecordTypeInfosByName()
+          .get('Outbound API')
+          .getRecordTypeId();
         exceptionLog.className = 'Ctr_InsertProjectQueueable';
         exceptionLog.status = 'Error';
         exceptionLog.exceptionMessage = e.getMessage();
@@ -188,7 +226,12 @@ public with sharing class Ctr_InsertProjectQueueable implements Queueable, Datab
       }
     } catch (Exception e) {
       Log.LogWrapper exceptionLog = new Log.LogWrapper();
-      exceptionLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Outbound API').getRecordTypeId();
+      exceptionLog.recordTypeId = Schema.getGlobalDescribe()
+        .get('Log__c')
+        .getDescribe()
+        .getRecordTypeInfosByName()
+        .get('Outbound API')
+        .getRecordTypeId();
       exceptionLog.className = 'Ctr_InsertProjectQueueable';
       exceptionLog.status = 'Error';
       exceptionLog.exceptionMessage = e.getMessage();

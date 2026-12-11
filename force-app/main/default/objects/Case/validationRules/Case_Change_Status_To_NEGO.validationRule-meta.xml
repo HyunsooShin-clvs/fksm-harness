@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Case_Change_Status_To_NEGO</fullName>
     <active>true</active>
@@ -10,5 +10,6 @@
             ISPICKVAL(Status, &quot;협의&quot;),
             OR(ISBLANK(Bom_In_Dt__c), ISNULL(Bom_In_Dt__c))
         )</errorConditionFormula>
-    <errorMessage>협의 단계로 변경시, 명세작성일을 작성해야합니다.</errorMessage>
+    <errorMessage
+  >협의 단계로 변경시, 명세작성일을 작성해야합니다.</errorMessage>
 </ValidationRule>

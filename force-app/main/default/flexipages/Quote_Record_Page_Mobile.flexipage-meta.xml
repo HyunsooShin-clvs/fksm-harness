@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPageRegions>
         <itemInstances>
@@ -254,7 +254,8 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Sales_Requested_Delivery_Date__c</fieldItem>
-                <identifier>RecordSales_Requested_Delivery_Date_cField</identifier>
+                <identifier
+        >RecordSales_Requested_Delivery_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -264,7 +265,8 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Specification_Submission_Date__c</fieldItem>
-                <identifier>RecordSpecification_Submission_Date_cField</identifier>
+                <identifier
+        >RecordSpecification_Submission_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>

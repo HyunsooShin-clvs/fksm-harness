@@ -28,7 +28,9 @@ import buttonPrevious from "@salesforce/label/c.Button_Previous";
  * 상위 견적 테이블과 하위 견적상세 테이블을 관리하는 2단계 테이블 구조
  * 각 상위 행을 클릭하면 해당 행의 상세 정보를 하위 테이블에서 관리할 수 있음
  */
-export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElement) {
+export default class CreateQuoteLineItemV2 extends NavigationMixin(
+  LightningElement
+) {
   /* 사용자 정의 라벨 변수 */
   label = {
     buttonCancel,
@@ -60,14 +62,23 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
   // Equipment Item No 필터 (Use_Cust__c의 Rep_Cust_Cd__c 또는 Cust_Cd__c와 일치하는 Asset만 표시)
   get equipmentItemNoFilter() {
-    const useCustRepCustCd = this.accountOpportunityInfo && this.accountOpportunityInfo.useCustRepCustCd;
-    const useCustCustCd = this.accountOpportunityInfo && this.accountOpportunityInfo.useCustCustCd;
+    const useCustRepCustCd =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.useCustRepCustCd;
+    const useCustCustCd =
+      this.accountOpportunityInfo && this.accountOpportunityInfo.useCustCustCd;
 
     // Rep_Cust_Cd__c가 있으면 그것을 사용, 없으면 Cust_Cd__c 사용
     const hasRepCustCd = useCustRepCustCd && useCustRepCustCd.trim() !== "";
-    const filterValue = hasRepCustCd ? useCustRepCustCd : useCustCustCd && useCustCustCd.trim() !== "" ? useCustCustCd : "NONEXISTENT_VALUE";
+    const filterValue = hasRepCustCd
+      ? useCustRepCustCd
+      : useCustCustCd && useCustCustCd.trim() !== ""
+        ? useCustCustCd
+        : "NONEXISTENT_VALUE";
 
-    const fieldPath = hasRepCustCd ? "F_Account_Rep_Cust_Cd__c" : "F_Account_Cust_Cd__c";
+    const fieldPath = hasRepCustCd
+      ? "F_Account_Rep_Cust_Cd__c"
+      : "F_Account_Cust_Cd__c";
 
     return {
       criteria: [
@@ -99,7 +110,8 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
    * @returns {String} - 포맷팅된 값
    */
   formatPrice(value) {
-    if (!value || value === "" || value === null || value === undefined) return "";
+    if (!value || value === "" || value === null || value === undefined)
+      return "";
 
     // 숫자로 변환
     const numValue = parseFloat(value);
@@ -114,21 +126,40 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
     return this.data.map((row) => {
       // 상세 데이터가 있고 단가가 입력된 경우, 총합이 다른지 확인
       let showUnitPriceWarning = false;
-      if (row.details && row.details.length > 0 && row.unitPrice && row.unitPrice.toString().trim() !== "") {
+      if (
+        row.details &&
+        row.details.length > 0 &&
+        row.unitPrice &&
+        row.unitPrice.toString().trim() !== ""
+      ) {
         const detailTotal = this.calculateRowTotalPrice(row.details);
-        const unitPriceTotal = (parseFloat(row.quantity) || 0) * (parseFloat(row.unitPrice) || 0);
+        const unitPriceTotal =
+          (parseFloat(row.quantity) || 0) * (parseFloat(row.unitPrice) || 0);
         showUnitPriceWarning = parseFloat(detailTotal) !== unitPriceTotal;
       }
 
       // Currency__c가 'KRW'가 아닌 경우 일반 단가 필드 비활성화
-      const isCurrencyNotKRW = this.accountOpportunityInfo && this.accountOpportunityInfo.currency !== "KRW";
+      const isCurrencyNotKRW =
+        this.accountOpportunityInfo &&
+        this.accountOpportunityInfo.currency !== "KRW";
 
       // 상세 데이터가 있고 외화 단가가 입력된 경우, 총합이 다른지 확인 (외화일 때만)
       let showUnitPriceForeignWarning = false;
-      if (isCurrencyNotKRW && row.details && row.details.length > 0 && row.unitPriceForeign && row.unitPriceForeign.toString().trim() !== "") {
-        const detailTotalForeign = this.calculateRowTotalPriceForeign(row.details);
-        const unitPriceForeignTotal = (parseFloat(row.quantity) || 0) * (parseFloat(row.unitPriceForeign) || 0);
-        showUnitPriceForeignWarning = parseFloat(detailTotalForeign) !== unitPriceForeignTotal;
+      if (
+        isCurrencyNotKRW &&
+        row.details &&
+        row.details.length > 0 &&
+        row.unitPriceForeign &&
+        row.unitPriceForeign.toString().trim() !== ""
+      ) {
+        const detailTotalForeign = this.calculateRowTotalPriceForeign(
+          row.details
+        );
+        const unitPriceForeignTotal =
+          (parseFloat(row.quantity) || 0) *
+          (parseFloat(row.unitPriceForeign) || 0);
+        showUnitPriceForeignWarning =
+          parseFloat(detailTotalForeign) !== unitPriceForeignTotal;
       }
 
       // 단가정보 제목 생성
@@ -139,22 +170,39 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
       // priceInfo의 가격 필드들 포맷팅
       const formattedPriceInfo = { ...row.priceInfo };
-      formattedPriceInfo.List_Price_API__c_Formatted = this.formatPrice(formattedPriceInfo.List_Price_API__c);
-      formattedPriceInfo.Sales_Price__c_Formatted = this.formatPrice(formattedPriceInfo.Sales_Price__c);
-      formattedPriceInfo.Previous_Price__c_Formatted = this.formatPrice(formattedPriceInfo.Previous_Price__c);
-      formattedPriceInfo.Base_Cost__c_Formatted = this.formatPrice(formattedPriceInfo.Base_Cost__c);
+      formattedPriceInfo.List_Price_API__c_Formatted = this.formatPrice(
+        formattedPriceInfo.List_Price_API__c
+      );
+      formattedPriceInfo.Sales_Price__c_Formatted = this.formatPrice(
+        formattedPriceInfo.Sales_Price__c
+      );
+      formattedPriceInfo.Previous_Price__c_Formatted = this.formatPrice(
+        formattedPriceInfo.Previous_Price__c
+      );
+      formattedPriceInfo.Base_Cost__c_Formatted = this.formatPrice(
+        formattedPriceInfo.Base_Cost__c
+      );
 
       // 할인률 포맷팅 (값이 있으면 % 기호 추가)
-      const formattedDiscountRate = row.discountRate && row.discountRate.toString().trim() !== "" ? `${row.discountRate}%` : "";
+      const formattedDiscountRate =
+        row.discountRate && row.discountRate.toString().trim() !== ""
+          ? `${row.discountRate}%`
+          : "";
 
       // Currency__c가 'KRW'가 아닌 경우 일반 단가 필드 비활성화
       const unitPriceDisabled = row.unitPriceDisabled || isCurrencyNotKRW;
 
       // AM Market일 때 Cartridge Seal인 경우 Equip Item No 필수 여부 확인
       let isEquipItemNoRequired = false;
-      if (!this.shouldShowPriceInfo && row.productCategory && row.productCategory.toString().trim() !== "") {
+      if (
+        !this.shouldShowPriceInfo &&
+        row.productCategory &&
+        row.productCategory.toString().trim() !== ""
+      ) {
         // productCategoryOptionsAll에서 해당 품목분류 찾기
-        const productCategoryOption = this.productCategoryOptionsAll.find((option) => option.value === row.productCategory);
+        const productCategoryOption = this.productCategoryOptionsAll.find(
+          (option) => option.value === row.productCategory
+        );
 
         if (productCategoryOption && productCategoryOption.productCodeCustom) {
           const productCodeCustom = productCategoryOption.productCodeCustom;
@@ -185,13 +233,22 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
   // 선택된 행의 제목 getter
   get selectedRowTitle() {
     if (!this.selectedRow) return "선택된 품목";
-    return this.selectedRow.productName || this.selectedRow.productCode || "선택된 품목";
+    return (
+      this.selectedRow.productName ||
+      this.selectedRow.productCode ||
+      "선택된 품목"
+    );
   }
 
   // 총합계 계산 getter
   get summaryTotals() {
     if (!this.data || this.data.length === 0) {
-      return { salesTotal: "0", directTotal: "0", costTotal: "0", listPriceTotal: "0" };
+      return {
+        salesTotal: "0",
+        directTotal: "0",
+        costTotal: "0",
+        listPriceTotal: "0"
+      };
     }
 
     let salesTotal = 0;
@@ -216,27 +273,40 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
   // 해당 견적의 기회의 RecordType이 First_Fit인경우, 단가정보 표기 X
   get shouldShowPriceInfo() {
-    return this.accountOpportunityInfo && this.accountOpportunityInfo.optyRecordTypeName === "First_Fit";
+    return (
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.optyRecordTypeName === "First_Fit"
+    );
   }
 
   // 기회의 유형(Type)이 Repair인 경우 Price Type을 Refurbish로 고정
   get isRepairOpportunity() {
-    return this.accountOpportunityInfo && this.accountOpportunityInfo.optyType === "Repair";
+    return (
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.optyType === "Repair"
+    );
   }
 
   // Currency__c가 'KRW'인 경우 외화 필드 비활성화 여부
   get isCurrencyKRW() {
-    return this.accountOpportunityInfo && this.accountOpportunityInfo.currency === "KRW";
+    return (
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.currency === "KRW"
+    );
   }
 
   // Currency__c가 'KRW'가 아닌 경우 일반 단가 필드 비활성화 여부
   get isCurrencyNotKRW() {
-    return this.accountOpportunityInfo && this.accountOpportunityInfo.currency !== "KRW";
+    return (
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.currency !== "KRW"
+    );
   }
 
   // 외화 단가 helptext 메시지
   get foreignCurrencyHelpText() {
-    const currency = this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
+    const currency =
+      this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
     if (currency && currency !== "KRW") {
       return `${currency}로 작성해주세요.`;
     }
@@ -245,15 +315,31 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
   // Last 환율 정보 객체 getter
   get lastExchangeRateInfo() {
-    const currency = this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
-    const lastAppliedExchangeRate = this.accountOpportunityInfo && this.accountOpportunityInfo.lastAppliedExchangeRate;
-    const lastAppliedCurrencyType = this.accountOpportunityInfo && this.accountOpportunityInfo.lastAppliedCurrencyType;
-    const lastExchangeRateDate = this.accountOpportunityInfo && this.accountOpportunityInfo.lastExchangeRateDate;
-    const krwConversionRate = this.accountOpportunityInfo && this.accountOpportunityInfo.krwConversionRate;
+    const currency =
+      this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
+    const lastAppliedExchangeRate =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.lastAppliedExchangeRate;
+    const lastAppliedCurrencyType =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.lastAppliedCurrencyType;
+    const lastExchangeRateDate =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.lastExchangeRateDate;
+    const krwConversionRate =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.krwConversionRate;
 
-    if (currency && currency !== "KRW" && lastAppliedExchangeRate && lastAppliedCurrencyType) {
+    if (
+      currency &&
+      currency !== "KRW" &&
+      lastAppliedExchangeRate &&
+      lastAppliedCurrencyType
+    ) {
       const lastRate = parseFloat(lastAppliedExchangeRate) || 0;
-      const dateStr = lastExchangeRateDate ? new Date(lastExchangeRateDate).toLocaleDateString("ko-KR") : "";
+      const dateStr = lastExchangeRateDate
+        ? new Date(lastExchangeRateDate).toLocaleDateString("ko-KR")
+        : "";
 
       // Last 환율 예시 계산
       let example1 = "";
@@ -272,11 +358,22 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       // appliedExchangeRate가 lastAppliedExchangeRate와 정확히 일치하고, 현재 환율과는 다를 때만 true
       // (최종 적용 환율과 현재 환율이 같으면 현재 환율 섹션에 "현재 적용됨" 표시)
       // 문자열과 숫자 모두 비교 가능하도록 처리
-      const appliedRate = this.appliedExchangeRate ? String(this.appliedExchangeRate).trim() : null;
-      const lastRateStr = lastAppliedExchangeRate ? String(lastAppliedExchangeRate).trim() : null;
+      const appliedRate = this.appliedExchangeRate
+        ? String(this.appliedExchangeRate).trim()
+        : null;
+      const lastRateStr = lastAppliedExchangeRate
+        ? String(lastAppliedExchangeRate).trim()
+        : null;
       const targetConversionRateStr =
-        this.accountOpportunityInfo && this.accountOpportunityInfo.targetConversionRate ? String(this.accountOpportunityInfo.targetConversionRate).trim() : null;
-      const isApplied = appliedRate && lastRateStr && appliedRate === lastRateStr && appliedRate !== targetConversionRateStr;
+        this.accountOpportunityInfo &&
+        this.accountOpportunityInfo.targetConversionRate
+          ? String(this.accountOpportunityInfo.targetConversionRate).trim()
+          : null;
+      const isApplied =
+        appliedRate &&
+        lastRateStr &&
+        appliedRate === lastRateStr &&
+        appliedRate !== targetConversionRateStr;
 
       return {
         currency: lastAppliedCurrencyType,
@@ -292,10 +389,17 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
   // 현재 환율 정보 객체 getter
   get currentExchangeRateInfo() {
-    const currency = this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
-    const targetConversionRate = this.accountOpportunityInfo && this.accountOpportunityInfo.targetConversionRate;
-    const krwConversionRate = this.accountOpportunityInfo && this.accountOpportunityInfo.krwConversionRate;
-    const lastAppliedExchangeRate = this.accountOpportunityInfo && this.accountOpportunityInfo.lastAppliedExchangeRate;
+    const currency =
+      this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
+    const targetConversionRate =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.targetConversionRate;
+    const krwConversionRate =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.krwConversionRate;
+    const lastAppliedExchangeRate =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.lastAppliedExchangeRate;
 
     if (currency && currency !== "KRW" && targetConversionRate) {
       const currentRate = parseFloat(targetConversionRate) || 0;
@@ -333,17 +437,26 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       // appliedExchangeRate가 targetConversionRate와 정확히 일치하는 경우에만 true
       // 최종 적용 환율과 현재 환율이 같으면 현재 환율 섹션에 "현재 적용됨" 표시
       // 문자열과 숫자 모두 비교 가능하도록 처리
-      const appliedRate = this.appliedExchangeRate ? String(this.appliedExchangeRate).trim() : null;
-      const targetRateStr = targetConversionRate ? String(targetConversionRate).trim() : null;
+      const appliedRate = this.appliedExchangeRate
+        ? String(this.appliedExchangeRate).trim()
+        : null;
+      const targetRateStr = targetConversionRate
+        ? String(targetConversionRate).trim()
+        : null;
       // appliedRate가 targetRateStr과 같으면 true (최종 적용 환율과 현재 환율이 같아도 현재 환율 섹션에 표시)
-      const isApplied = appliedRate && targetRateStr && appliedRate === targetRateStr;
+      const isApplied =
+        appliedRate && targetRateStr && appliedRate === targetRateStr;
 
       return {
         currency: currency,
         rate: targetConversionRate,
         date: dateStr,
         rateComparison: rateComparison,
-        rateComparisonClass: rateComparison ? (rateComparison.isHigher ? "arrow-up" : "arrow-down") : "",
+        rateComparisonClass: rateComparison
+          ? rateComparison.isHigher
+            ? "arrow-up"
+            : "arrow-down"
+          : "",
         example1: example1,
         example2: example2,
         isApplied: isApplied
@@ -354,7 +467,8 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
   // 환율 비교 정보 표시 여부
   get showExchangeRateComparison() {
-    const currency = this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
+    const currency =
+      this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
     return currency && currency !== "KRW";
   }
 
@@ -365,17 +479,23 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
   // 품목코드 유효성 검사 결과의 반대값을 반환하는 getter
   get productCodeIsNotValid() {
-    return !this.selectedProductCode || this.productCodeSearchResult.length === 0;
+    return (
+      !this.selectedProductCode || this.productCodeSearchResult.length === 0
+    );
   }
 
   // 조회된 건수 반환
   get productCodeSearchCount() {
-    return this.productCodeSearchResult ? this.productCodeSearchResult.length : 0;
+    return this.productCodeSearchResult
+      ? this.productCodeSearchResult.length
+      : 0;
   }
 
   // 조회 결과가 있는지 확인
   get hasProductCodeSearchResult() {
-    return this.productCodeSearchResult && this.productCodeSearchResult.length > 0;
+    return (
+      this.productCodeSearchResult && this.productCodeSearchResult.length > 0
+    );
   }
 
   // 도면번호 조회 결과가 있는지 확인
@@ -498,7 +618,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
   // 고객불만(Case) 레코드 링크 URL (모달용)
   get repairNoCaseUrl() {
-    return this.repairNoCaseId ? `/lightning/r/Case/${this.repairNoCaseId}/view` : null;
+    return this.repairNoCaseId
+      ? `/lightning/r/Case/${this.repairNoCaseId}/view`
+      : null;
   }
 
   /**
@@ -520,9 +642,17 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       ];
     } else if (error) {
       console.error("단위 Picklist 값 로드 실패:", error);
-      this.showToast("오류", "관리자에게 문의하세요. " + JSON.stringify(error), "error");
+      this.showToast(
+        "오류",
+        "관리자에게 문의하세요. " + JSON.stringify(error),
+        "error"
+      );
     } else {
-      this.showToast("오류", "관리자에게 문의하세요. " + JSON.stringify(error), "error");
+      this.showToast(
+        "오류",
+        "관리자에게 문의하세요. " + JSON.stringify(error),
+        "error"
+      );
     }
   }
 
@@ -551,7 +681,8 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
         // 필터링된 옵션 저장 (새 품목 선택용 - shouldShowPriceInfo에 따라 isBasic 또는 isBasicAM만)
         const filtered = data.filter((item) => {
           const isBasic = item.isBasic === true || item.isBasic === "true";
-          const isBasicAM = item.isBasicAM === true || item.isBasicAM === "true";
+          const isBasicAM =
+            item.isBasicAM === true || item.isBasicAM === "true";
           return this.shouldShowPriceInfo ? isBasic : isBasicAM;
         });
 
@@ -571,13 +702,19 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
         if (this.data && this.data.length > 0) {
           this.data = this.data.map((row) => ({
             ...row,
-            productCategoryOptionsForRow: row.salesforceId ? this.productCategoryOptionsAll : this.productCategoryOptions
+            productCategoryOptionsForRow: row.salesforceId
+              ? this.productCategoryOptionsAll
+              : this.productCategoryOptions
           }));
         }
       }
     } catch (error) {
       console.error("활성 PricebookEntry 목록 로드 실패:", error);
-      this.showToast("오류", "품목 분류를 불러오는 중 오류가 발생했습니다: " + JSON.stringify(error), "error");
+      this.showToast(
+        "오류",
+        "품목 분류를 불러오는 중 오류가 발생했습니다: " + JSON.stringify(error),
+        "error"
+      );
     }
   }
 
@@ -625,7 +762,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
    */
   setSelectValues() {
     // select 요소들의 값 설정
-    const selectElements = this.template.querySelectorAll(".price-select-field");
+    const selectElements = this.template.querySelectorAll(
+      ".price-select-field"
+    );
     selectElements.forEach((select) => {
       const rowId = select.dataset.rowId;
       const field = select.dataset.field;
@@ -641,7 +780,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
     // 라디오 버튼들의 값 설정
     this.data.forEach((row) => {
       // Price Type 라디오 버튼 설정
-      const priceTypeRadios = this.template.querySelectorAll(`input[data-field="priceType"][data-row-id="${row.Id}"]`);
+      const priceTypeRadios = this.template.querySelectorAll(
+        `input[data-field="priceType"][data-row-id="${row.Id}"]`
+      );
       priceTypeRadios.forEach((radio) => {
         // 각 행별로 고유한 name 속성 설정
         radio.name = `priceType_${row.Id}`;
@@ -649,7 +790,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       });
 
       // Reference Flag 라디오 버튼 설정
-      const referenceFlagRadios = this.template.querySelectorAll(`input[data-field="referenceFlag"][data-row-id="${row.Id}"]`);
+      const referenceFlagRadios = this.template.querySelectorAll(
+        `input[data-field="referenceFlag"][data-row-id="${row.Id}"]`
+      );
       referenceFlagRadios.forEach((radio) => {
         // 각 행별로 고유한 name 속성 설정
         radio.name = `referenceFlag_${row.Id}`;
@@ -697,11 +840,18 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       // 적용된 환율 초기화 (기존 적용 환율이 있으면 사용, 없으면 null로 유지)
       // "현재 환율 적용" 버튼을 누르지 않으면 기존 값으로 저장되어야 하므로
       // 기존 적용 환율이 없을 때는 현재 환율로 자동 설정하지 않음
-      const currency = this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
+      const currency =
+        this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
       if (currency && currency !== "KRW") {
-        const lastAppliedExchangeRate = this.accountOpportunityInfo && this.accountOpportunityInfo.lastAppliedExchangeRate;
-        const lastAppliedCurrencyType = this.accountOpportunityInfo && this.accountOpportunityInfo.lastAppliedCurrencyType;
-        const lastExchangeRateDate = this.accountOpportunityInfo && this.accountOpportunityInfo.lastExchangeRateDate;
+        const lastAppliedExchangeRate =
+          this.accountOpportunityInfo &&
+          this.accountOpportunityInfo.lastAppliedExchangeRate;
+        const lastAppliedCurrencyType =
+          this.accountOpportunityInfo &&
+          this.accountOpportunityInfo.lastAppliedCurrencyType;
+        const lastExchangeRateDate =
+          this.accountOpportunityInfo &&
+          this.accountOpportunityInfo.lastExchangeRateDate;
 
         // 기존 적용 환율이 있으면 사용, 없으면 null로 유지 (현재 환율로 자동 설정하지 않음)
         this.appliedExchangeRate = lastAppliedExchangeRate || null;
@@ -752,7 +902,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
             // 새로운 입력 필드들 초기화 (기존 데이터에 없을 수 있음)
             discountRate: row.discountRate || "",
             refurbishLevel: row.refurbishLevel || "",
-            priceType: this.isRepairOpportunity ? "Refurbish" : (row.priceType || ""),
+            priceType: this.isRepairOpportunity
+              ? "Refurbish"
+              : row.priceType || "",
             referenceFlag: row.referenceFlag || "",
             surchargeOring: row.surchargeOring || "0",
             surchargeFace: row.surchargeFace || "0",
@@ -800,7 +952,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
               finalTotalPrice = (quantity * unitPrice).toFixed(2);
             } else {
               // 단가가 입력되지 않은 경우 상세 항목들의 합계 사용
-              const calculatedTotalPrice = this.calculateRowTotalPrice(row.details);
+              const calculatedTotalPrice = this.calculateRowTotalPrice(
+                row.details
+              );
               finalTotalPrice = calculatedTotalPrice;
             }
 
@@ -808,13 +962,19 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
             let finalTotalPriceForeign = row.totalPriceForeign;
             if (row.details && row.details.length > 0) {
               // 외화 단가가 직접 입력되어 있으면 수량 × 외화 단가로 계산, 아니면 상세 항목들의 합계 사용
-              if (row.unitPriceForeign && row.unitPriceForeign.toString().trim() !== "") {
+              if (
+                row.unitPriceForeign &&
+                row.unitPriceForeign.toString().trim() !== ""
+              ) {
                 const quantity = parseFloat(row.quantity) || 0;
                 const unitPriceForeign = parseFloat(row.unitPriceForeign) || 0;
-                finalTotalPriceForeign = (quantity * unitPriceForeign).toFixed(2);
+                finalTotalPriceForeign = (quantity * unitPriceForeign).toFixed(
+                  2
+                );
               } else {
                 // 외화 단가가 입력되지 않은 경우 상세 항목들의 합계 사용
-                const calculatedTotalPriceForeign = this.calculateRowTotalPriceForeign(row.details);
+                const calculatedTotalPriceForeign =
+                  this.calculateRowTotalPriceForeign(row.details);
                 finalTotalPriceForeign = calculatedTotalPriceForeign;
               }
             }
@@ -828,7 +988,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
             };
 
             // KRW일 때 외화 단가/금액 초기화
-            const isCurrencyKRW = this.accountOpportunityInfo && this.accountOpportunityInfo.currency === "KRW";
+            const isCurrencyKRW =
+              this.accountOpportunityInfo &&
+              this.accountOpportunityInfo.currency === "KRW";
             if (isCurrencyKRW) {
               updatedRow.unitPriceForeign = "";
               updatedRow.totalPriceForeign = "";
@@ -859,15 +1021,21 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
               const directPrice = parseFloat(updatedRow.directPrice) || 0;
               const productCategoryValue = updatedRow.productCategory || "";
 
-              const productCategoryOption = this.productCategoryOptionsAll.find((option) => option.value === productCategoryValue);
-              const productCategoryLabel = productCategoryOption ? productCategoryOption.label : "";
+              const productCategoryOption = this.productCategoryOptionsAll.find(
+                (option) => option.value === productCategoryValue
+              );
+              const productCategoryLabel = productCategoryOption
+                ? productCategoryOption.label
+                : "";
 
               let cost = 0;
-              if (productCategoryLabel.includes("Seal") || 
-              productCategoryLabel.includes("Spare") || 
-              productCategoryLabel.includes("Cartridge Seal") ||
-              productCategoryLabel.includes("Non Cartridge Seal") ||
-              productCategoryLabel.includes("Part")) {
+              if (
+                productCategoryLabel.includes("Seal") ||
+                productCategoryLabel.includes("Spare") ||
+                productCategoryLabel.includes("Cartridge Seal") ||
+                productCategoryLabel.includes("Non Cartridge Seal") ||
+                productCategoryLabel.includes("Part")
+              ) {
                 cost = directPrice * 1.35;
               } else {
                 cost = directPrice * 1.05;
@@ -893,7 +1061,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           let finalTotalPrice = row.totalPrice; // 기존 totalPrice 값 유지
 
           // 기존 totalPrice가 없거나 0인 경우에만 quantity * unitPrice로 계산
-          if (!finalTotalPrice || finalTotalPrice === "0" || finalTotalPrice === "0.00") {
+          if (
+            !finalTotalPrice ||
+            finalTotalPrice === "0" ||
+            finalTotalPrice === "0.00"
+          ) {
             const quantity = parseFloat(row.quantity) || 0;
             const unitPrice = parseFloat(row.unitPrice) || 0;
             const calculatedTotalPrice = quantity * unitPrice;
@@ -903,7 +1075,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
           // 외화 금액 계산 (상세 데이터가 없는 경우)
           let finalTotalPriceForeign = row.totalPriceForeign; // 기존 totalPriceForeign 값 유지
-          if (!finalTotalPriceForeign || finalTotalPriceForeign === "0" || finalTotalPriceForeign === "0.00") {
+          if (
+            !finalTotalPriceForeign ||
+            finalTotalPriceForeign === "0" ||
+            finalTotalPriceForeign === "0.00"
+          ) {
             const quantity = parseFloat(row.quantity) || 0;
             const unitPriceForeign = parseFloat(row.unitPriceForeign) || 0;
             const calculatedTotalPriceForeign = quantity * unitPriceForeign;
@@ -920,7 +1096,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           };
 
           // KRW일 때 외화 단가/금액 초기화
-          const isCurrencyKRW = this.accountOpportunityInfo && this.accountOpportunityInfo.currency === "KRW";
+          const isCurrencyKRW =
+            this.accountOpportunityInfo &&
+            this.accountOpportunityInfo.currency === "KRW";
           if (isCurrencyKRW) {
             updatedRow.unitPriceForeign = "";
             updatedRow.totalPriceForeign = "";
@@ -952,15 +1130,21 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
             const directPrice = parseFloat(updatedRow.directPrice) || 0;
             const productCategoryValue = updatedRow.productCategory || "";
 
-            const productCategoryOption = this.productCategoryOptions.find((option) => option.value === productCategoryValue);
-            const productCategoryLabel = productCategoryOption ? productCategoryOption.label : "";
+            const productCategoryOption = this.productCategoryOptions.find(
+              (option) => option.value === productCategoryValue
+            );
+            const productCategoryLabel = productCategoryOption
+              ? productCategoryOption.label
+              : "";
 
             let cost = 0;
-            if (productCategoryLabel.includes("Seal") || 
-              productCategoryLabel.includes("Spare") || 
+            if (
+              productCategoryLabel.includes("Seal") ||
+              productCategoryLabel.includes("Spare") ||
               productCategoryLabel.includes("Cartridge Seal") ||
               productCategoryLabel.includes("Non Cartridge Seal") ||
-              productCategoryLabel.includes("Part")) {
+              productCategoryLabel.includes("Part")
+            ) {
               cost = directPrice * 1.35;
             } else {
               cost = directPrice * 1.05;
@@ -995,12 +1179,16 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           if (rowToSelect) {
             // salesforceId로 먼저 찾기
             if (rowToSelect.salesforceId) {
-              foundRow = this.data.find((row) => row.salesforceId === rowToSelect.salesforceId);
+              foundRow = this.data.find(
+                (row) => row.salesforceId === rowToSelect.salesforceId
+              );
             }
 
             // salesforceId로 찾지 못했으면 order로 찾기
             if (!foundRow && rowToSelect.order) {
-              foundRow = this.data.find((row) => row.order === rowToSelect.order);
+              foundRow = this.data.find(
+                (row) => row.order === rowToSelect.order
+              );
             }
           }
 
@@ -1048,7 +1236,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           });
           return { rowId: row.Id, details: details };
         } catch (error) {
-          console.error(`견적 행아이템 상세 로드 실패 (${row.salesforceId}):`, error);
+          console.error(
+            `견적 행아이템 상세 로드 실패 (${row.salesforceId}):`,
+            error
+          );
           return { rowId: row.Id, details: [] };
         }
       });
@@ -1057,10 +1248,14 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
       // 로드된 상세 정보를 해당 행의 details 배열에 저장
       this.data = this.data.map((row) => {
-        const detailResult = detailResults.find((result) => result.rowId === row.Id);
+        const detailResult = detailResults.find(
+          (result) => result.rowId === row.Id
+        );
         if (detailResult) {
           // 상세 항목들의 totalPrice를 다시 계산 (기존 데이터에서 totalPrice가 없거나 잘못된 경우 대비)
-          const isCurrencyKRW = this.accountOpportunityInfo && this.accountOpportunityInfo.currency === "KRW";
+          const isCurrencyKRW =
+            this.accountOpportunityInfo &&
+            this.accountOpportunityInfo.currency === "KRW";
           const updatedDetails = detailResult.details.map((detail) => {
             const quantity = parseFloat(detail.quantity) || 0;
 
@@ -1073,7 +1268,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
             // 외화일 때 환율 재계산하지 않고 기존 값 유지
             // (환율 적용 버튼을 누르면 그때 재계산됨)
             // 단가나 금액이 없으면 기본 계산만 수행
-            if (!detail.totalPrice || detail.totalPrice === "0" || detail.totalPrice === "0.00") {
+            if (
+              !detail.totalPrice ||
+              detail.totalPrice === "0" ||
+              detail.totalPrice === "0.00"
+            ) {
               const unitPrice = parseFloat(detail.unitPrice) || 0;
               const calculatedTotalPrice = quantity * unitPrice;
               detail.totalPrice = calculatedTotalPrice.toFixed(2);
@@ -1094,7 +1293,8 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
             updatedRow.totalPrice = this.calculateRowTotalPrice(updatedDetails);
 
             // 상세 항목들의 totalPriceForeign 합산하여 상위 행의 totalPriceForeign 업데이트
-            updatedRow.totalPriceForeign = this.calculateRowTotalPriceForeign(updatedDetails);
+            updatedRow.totalPriceForeign =
+              this.calculateRowTotalPriceForeign(updatedDetails);
           }
 
           // 단가 필드는 항상 활성화 (상세 데이터 유무와 관계없이)
@@ -1353,7 +1553,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           // 조회 필드의 경우 ID와 표시명을 모두 처리
           if (fieldName === "equipmentItemNo") {
             updatedRow.equipmentItemNoId = value || null;
-            updatedRow.equipmentItemNo = value ? event.detail?.record?.Name || event.detail?.record?.fields?.Name?.value || "" : "";
+            updatedRow.equipmentItemNo = value
+              ? event.detail?.record?.Name ||
+                event.detail?.record?.fields?.Name?.value ||
+                ""
+              : "";
 
             // 값이 선택되면 equipmentItemNoNotFound 초기화
             if (value) {
@@ -1372,17 +1576,29 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
           // 수량이나 단가가 변경되면 금액 계산
           if (fieldName === "quantity" || fieldName === "unitPrice") {
-            const quantity = fieldName === "quantity" ? parseFloat(value) || 0 : parseFloat(row.quantity) || 0;
-            const unitPrice = fieldName === "unitPrice" ? parseFloat(value) || 0 : parseFloat(row.unitPrice) || 0;
+            const quantity =
+              fieldName === "quantity"
+                ? parseFloat(value) || 0
+                : parseFloat(row.quantity) || 0;
+            const unitPrice =
+              fieldName === "unitPrice"
+                ? parseFloat(value) || 0
+                : parseFloat(row.unitPrice) || 0;
 
             // 단가가 입력되어 있으면 수량 × 단가로 계산, 비어있으면 상세 항목들의 합계 사용
-            if (fieldName === "unitPrice" && (!value || value.toString().trim() === "")) {
+            if (
+              fieldName === "unitPrice" &&
+              (!value || value.toString().trim() === "")
+            ) {
               // 단가가 비어있고 상세 데이터가 있으면 상세 합계 사용
               if (row.details && row.details.length > 0) {
-                updatedRow.totalPrice = this.calculateRowTotalPrice(row.details);
+                updatedRow.totalPrice = this.calculateRowTotalPrice(
+                  row.details
+                );
 
                 // 외화 금액도 상세 합계로 계산
-                updatedRow.totalPriceForeign = this.calculateRowTotalPriceForeign(row.details);
+                updatedRow.totalPriceForeign =
+                  this.calculateRowTotalPriceForeign(row.details);
               } else {
                 // 상세 데이터가 없으면 0
                 updatedRow.totalPrice = "0";
@@ -1396,21 +1612,29 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
               // 한화 단가가 입력되면 적용된 환율 기준으로 외화 단가와 금액 자동 계산 (외화일 때만)
               if (fieldName === "unitPrice" && unitPrice > 0) {
-                const isCurrencyNotKRW = this.accountOpportunityInfo && this.accountOpportunityInfo.currency !== "KRW";
+                const isCurrencyNotKRW =
+                  this.accountOpportunityInfo &&
+                  this.accountOpportunityInfo.currency !== "KRW";
                 if (isCurrencyNotKRW && this.appliedExchangeRate) {
-                  const krwConversionRate = this.accountOpportunityInfo && this.accountOpportunityInfo.krwConversionRate;
+                  const krwConversionRate =
+                    this.accountOpportunityInfo &&
+                    this.accountOpportunityInfo.krwConversionRate;
                   const appliedRate = parseFloat(this.appliedExchangeRate);
 
                   if (krwConversionRate && appliedRate > 0) {
                     const krwRate = parseFloat(krwConversionRate);
 
                     // 한화 단가를 외화 단가로 변환: 한화단가 × (적용환율 / KRW환율)
-                    const calculatedUnitPriceForeign = (unitPrice * appliedRate) / krwRate;
-                    updatedRow.unitPriceForeign = calculatedUnitPriceForeign.toFixed(2);
+                    const calculatedUnitPriceForeign =
+                      (unitPrice * appliedRate) / krwRate;
+                    updatedRow.unitPriceForeign =
+                      calculatedUnitPriceForeign.toFixed(2);
 
                     // 외화 금액 계산: 수량 × 외화 단가
-                    const calculatedTotalPriceForeign = quantity * calculatedUnitPriceForeign;
-                    updatedRow.totalPriceForeign = calculatedTotalPriceForeign.toFixed(2);
+                    const calculatedTotalPriceForeign =
+                      quantity * calculatedUnitPriceForeign;
+                    updatedRow.totalPriceForeign =
+                      calculatedTotalPriceForeign.toFixed(2);
                   }
                 }
               }
@@ -1419,8 +1643,14 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
           // 수량이나 외화 단가가 변경되면 외화 금액 계산 및 한화 단가/금액 자동 계산
           if (fieldName === "quantity" || fieldName === "unitPriceForeign") {
-            const quantity = fieldName === "quantity" ? parseFloat(value) || 0 : parseFloat(row.quantity) || 0;
-            const unitPriceForeign = fieldName === "unitPriceForeign" ? parseFloat(value) || 0 : parseFloat(row.unitPriceForeign) || 0;
+            const quantity =
+              fieldName === "quantity"
+                ? parseFloat(value) || 0
+                : parseFloat(row.quantity) || 0;
+            const unitPriceForeign =
+              fieldName === "unitPriceForeign"
+                ? parseFloat(value) || 0
+                : parseFloat(row.unitPriceForeign) || 0;
             const totalPriceForeign = quantity * unitPriceForeign;
 
             updatedRow.totalPriceForeign = totalPriceForeign.toFixed(2);
@@ -1433,14 +1663,17 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
                 updatedRow.totalPrice = "0";
               } else {
                 // 외화 단가가 0보다 크면 환율을 적용하여 계산
-                const krwConversionRate = this.accountOpportunityInfo && this.accountOpportunityInfo.krwConversionRate;
+                const krwConversionRate =
+                  this.accountOpportunityInfo &&
+                  this.accountOpportunityInfo.krwConversionRate;
 
                 if (krwConversionRate && this.appliedExchangeRate) {
                   const krwRate = parseFloat(krwConversionRate);
                   const appliedRate = parseFloat(this.appliedExchangeRate);
 
                   // 외화 단가를 한화 단가로 변환: 외화단가 * KRW환율 / 적용환율
-                  const calculatedUnitPrice = (unitPriceForeign * krwRate) / appliedRate;
+                  const calculatedUnitPrice =
+                    (unitPriceForeign * krwRate) / appliedRate;
                   updatedRow.unitPrice = calculatedUnitPrice.toFixed(2);
 
                   // 한화 금액 계산: 수량 × 한화 단가
@@ -1453,8 +1686,14 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
           // List Price 합계 계산 (항상)
           if (fieldName === "quantity" || fieldName === "listPrice") {
-            const quantity = fieldName === "quantity" ? parseFloat(value) || 0 : parseFloat(row.quantity) || 0;
-            const listPrice = fieldName === "listPrice" ? parseFloat(value) || 0 : parseFloat(row.listPrice) || 0;
+            const quantity =
+              fieldName === "quantity"
+                ? parseFloat(value) || 0
+                : parseFloat(row.quantity) || 0;
+            const listPrice =
+              fieldName === "listPrice"
+                ? parseFloat(value) || 0
+                : parseFloat(row.listPrice) || 0;
             const listPriceTotal = quantity * listPrice;
 
             updatedRow.listPriceTotal = listPriceTotal.toFixed(2);
@@ -1462,8 +1701,14 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
           // 직접비 합계 계산 (항상)
           if (fieldName === "quantity" || fieldName === "directPrice") {
-            const quantity = fieldName === "quantity" ? parseFloat(value) || 0 : parseFloat(row.quantity) || 0;
-            const directPrice = fieldName === "directPrice" ? parseFloat(value) || 0 : parseFloat(row.directPrice) || 0;
+            const quantity =
+              fieldName === "quantity"
+                ? parseFloat(value) || 0
+                : parseFloat(row.quantity) || 0;
+            const directPrice =
+              fieldName === "directPrice"
+                ? parseFloat(value) || 0
+                : parseFloat(row.directPrice) || 0;
             const directTotalPrice = quantity * directPrice;
 
             updatedRow.directTotalPrice = directTotalPrice.toFixed(2);
@@ -1489,23 +1734,32 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           // shouldShowPriceInfo가 true일 때 원가 계산
           if (this.shouldShowPriceInfo) {
             // 직접비 단가가 변경되면 원가 자동 계산
-            if (fieldName === "directPrice" || fieldName === "productCategory") {
+            if (
+              fieldName === "directPrice" ||
+              fieldName === "productCategory"
+            ) {
               const directPrice = parseFloat(updatedRow.directPrice) || 0;
               const productCategoryValue = updatedRow.productCategory || "";
 
               // productCategory의 label 찾기
-              const productCategoryOption = this.productCategoryOptionsAll.find((option) => option.value === productCategoryValue);
-              const productCategoryLabel = productCategoryOption ? productCategoryOption.label : "";
+              const productCategoryOption = this.productCategoryOptionsAll.find(
+                (option) => option.value === productCategoryValue
+              );
+              const productCategoryLabel = productCategoryOption
+                ? productCategoryOption.label
+                : "";
 
               // 품목분류에 따라 원가 계산 (label을 기준으로 판별)
               let cost = 0;
 
               // Seal, Spare 품목: 직접비 × 1.35
-              if (productCategoryLabel.includes("Seal") || 
-              productCategoryLabel.includes("Spare") || 
-              productCategoryLabel.includes("Cartridge Seal") ||
-              productCategoryLabel.includes("Non Cartridge Seal") ||
-              productCategoryLabel.includes("Part")) {
+              if (
+                productCategoryLabel.includes("Seal") ||
+                productCategoryLabel.includes("Spare") ||
+                productCategoryLabel.includes("Cartridge Seal") ||
+                productCategoryLabel.includes("Non Cartridge Seal") ||
+                productCategoryLabel.includes("Part")
+              ) {
                 cost = directPrice * 1.35;
               }
               // Inboard/Outboard/Quench Plan 품목: 직접비 × 1.05
@@ -1654,7 +1908,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
     this.data = this.data.map((row) => {
       if (found) return row; // 이미 찾았으면 건너뛰기
 
-      const detailIndex = row.details.findIndex((detail) => detail.Id === detailId);
+      const detailIndex = row.details.findIndex(
+        (detail) => detail.Id === detailId
+      );
       if (detailIndex !== -1) {
         found = true;
 
@@ -1667,29 +1923,43 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
         // quantity나 unitPrice가 변경되면 totalPrice 자동 계산 및 외화 단가/금액 자동 계산
         if (fieldName === "quantity" || fieldName === "unitPrice") {
-          const quantity = fieldName === "quantity" ? parseFloat(value) || 0 : parseFloat(updatedDetail.quantity) || 0;
-          const unitPrice = fieldName === "unitPrice" ? parseFloat(value) || 0 : parseFloat(updatedDetail.unitPrice) || 0;
+          const quantity =
+            fieldName === "quantity"
+              ? parseFloat(value) || 0
+              : parseFloat(updatedDetail.quantity) || 0;
+          const unitPrice =
+            fieldName === "unitPrice"
+              ? parseFloat(value) || 0
+              : parseFloat(updatedDetail.unitPrice) || 0;
           const totalPrice = quantity * unitPrice;
 
           updatedDetail.totalPrice = totalPrice.toFixed(2);
 
           // 한화 단가가 입력되면 적용된 환율 기준으로 외화 단가와 금액 자동 계산 (외화일 때만)
           if (fieldName === "unitPrice" && unitPrice > 0) {
-            const isCurrencyNotKRW = this.accountOpportunityInfo && this.accountOpportunityInfo.currency !== "KRW";
+            const isCurrencyNotKRW =
+              this.accountOpportunityInfo &&
+              this.accountOpportunityInfo.currency !== "KRW";
             if (isCurrencyNotKRW && this.appliedExchangeRate) {
-              const krwConversionRate = this.accountOpportunityInfo && this.accountOpportunityInfo.krwConversionRate;
+              const krwConversionRate =
+                this.accountOpportunityInfo &&
+                this.accountOpportunityInfo.krwConversionRate;
               const appliedRate = parseFloat(this.appliedExchangeRate);
 
               if (krwConversionRate && appliedRate > 0) {
                 const krwRate = parseFloat(krwConversionRate);
 
                 // 한화 단가를 외화 단가로 변환: 한화단가 × (적용환율 / KRW환율)
-                const calculatedUnitPriceForeign = (unitPrice * appliedRate) / krwRate;
-                updatedDetail.unitPriceForeign = calculatedUnitPriceForeign.toFixed(2);
+                const calculatedUnitPriceForeign =
+                  (unitPrice * appliedRate) / krwRate;
+                updatedDetail.unitPriceForeign =
+                  calculatedUnitPriceForeign.toFixed(2);
 
                 // 외화 금액 계산: 수량 × 외화 단가
-                const calculatedTotalPriceForeign = quantity * calculatedUnitPriceForeign;
-                updatedDetail.totalPriceForeign = calculatedTotalPriceForeign.toFixed(2);
+                const calculatedTotalPriceForeign =
+                  quantity * calculatedUnitPriceForeign;
+                updatedDetail.totalPriceForeign =
+                  calculatedTotalPriceForeign.toFixed(2);
               }
             }
           }
@@ -1697,8 +1967,14 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
         // quantity나 unitPriceForeign가 변경되면 totalPriceForeign 자동 계산 및 한화 단가/금액 자동 계산
         if (fieldName === "quantity" || fieldName === "unitPriceForeign") {
-          const quantity = fieldName === "quantity" ? parseFloat(value) || 0 : parseFloat(updatedDetail.quantity) || 0;
-          const unitPriceForeign = fieldName === "unitPriceForeign" ? parseFloat(value) || 0 : parseFloat(updatedDetail.unitPriceForeign) || 0;
+          const quantity =
+            fieldName === "quantity"
+              ? parseFloat(value) || 0
+              : parseFloat(updatedDetail.quantity) || 0;
+          const unitPriceForeign =
+            fieldName === "unitPriceForeign"
+              ? parseFloat(value) || 0
+              : parseFloat(updatedDetail.unitPriceForeign) || 0;
           const totalPriceForeign = quantity * unitPriceForeign;
 
           updatedDetail.totalPriceForeign = totalPriceForeign.toFixed(2);
@@ -1711,14 +1987,17 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
               updatedDetail.totalPrice = "0";
             } else {
               // 외화 단가가 0보다 크면 환율을 적용하여 계산
-              const krwConversionRate = this.accountOpportunityInfo && this.accountOpportunityInfo.krwConversionRate;
+              const krwConversionRate =
+                this.accountOpportunityInfo &&
+                this.accountOpportunityInfo.krwConversionRate;
 
               if (krwConversionRate && this.appliedExchangeRate) {
                 const krwRate = parseFloat(krwConversionRate);
                 const appliedRate = parseFloat(this.appliedExchangeRate);
 
                 // 외화 단가를 한화 단가로 변환: 외화단가 * KRW환율 / 적용환율
-                const calculatedUnitPrice = (unitPriceForeign * krwRate) / appliedRate;
+                const calculatedUnitPrice =
+                  (unitPriceForeign * krwRate) / appliedRate;
                 updatedDetail.unitPrice = calculatedUnitPrice.toFixed(2);
 
                 // 한화 금액 계산: 수량 × 한화 단가
@@ -1736,20 +2015,24 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
         updatedRow.totalPrice = this.calculateRowTotalPrice(updatedDetails);
 
         // 상세 항목들의 totalPriceForeign 합산하여 상위 행의 totalPriceForeign 업데이트
-        updatedRow.totalPriceForeign = this.calculateRowTotalPriceForeign(updatedDetails);
+        updatedRow.totalPriceForeign =
+          this.calculateRowTotalPriceForeign(updatedDetails);
 
         // 상세 항목이 있을 때 평균 단가 자동 계산하여 상위 행의 unitPrice 업데이트
         if (updatedDetails.length > 0) {
           const quantity = parseFloat(updatedRow.quantity) || 0;
           if (quantity > 0) {
             // 상세 항목들의 합계를 수량으로 나눠서 평균 단가 계산
-            const totalPriceFromDetails = parseFloat(updatedRow.totalPrice) || 0;
+            const totalPriceFromDetails =
+              parseFloat(updatedRow.totalPrice) || 0;
             const averageUnitPrice = totalPriceFromDetails / quantity;
             updatedRow.unitPrice = averageUnitPrice.toFixed(2);
 
             // 상세 항목들의 외화 금액 합계를 수량으로 나눠서 평균 외화 단가 계산
-            const totalPriceForeignFromDetails = parseFloat(updatedRow.totalPriceForeign) || 0;
-            const averageUnitPriceForeign = totalPriceForeignFromDetails / quantity;
+            const totalPriceForeignFromDetails =
+              parseFloat(updatedRow.totalPriceForeign) || 0;
+            const averageUnitPriceForeign =
+              totalPriceForeignFromDetails / quantity;
             updatedRow.unitPriceForeign = averageUnitPriceForeign.toFixed(2);
           }
         }
@@ -1767,7 +2050,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
       // 선택된 행이 업데이트된 행이라면 selectedRow도 업데이트
       if (this.selectedRow && found) {
-        const updatedRow = this.data.find((row) => row.Id === this.selectedRow.Id);
+        const updatedRow = this.data.find(
+          (row) => row.Id === this.selectedRow.Id
+        );
         if (updatedRow) {
           this.selectedRow = { ...updatedRow };
         }
@@ -1900,15 +2185,29 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
     const hasDrawingNo = drawingNo !== "" && drawingNo !== "TBD";
 
     if (!hasProductCode && !hasRefBOM && !hasDrawingNo) {
-      console.log("단가조회 실패 - 최소 한 개의 입력값(품목코드/참조 BOM/도면번호)이 필요합니다.");
-      this.showToast("경고", "단가조회에는 품목코드, 참조 BOM, 도면번호 중 최소 한 개가 필요합니다.", "warning");
+      console.log(
+        "단가조회 실패 - 최소 한 개의 입력값(품목코드/참조 BOM/도면번호)이 필요합니다."
+      );
+      this.showToast(
+        "경고",
+        "단가조회에는 품목코드, 참조 BOM, 도면번호 중 최소 한 개가 필요합니다.",
+        "warning"
+      );
       return;
     }
 
     // PriceType이 Refurbish일 때 Refurbish Level 필수 선택
     if (row.priceType === "Refurbish") {
-      if (!row.refurbishLevel || row.refurbishLevel.trim() === "" || !row.refurbishLevel.startsWith("Level")) {
-        this.showToast("경고", "PriceType이 Refurbish일 경우 Refurbish Level을 선택해주세요.", "warning");
+      if (
+        !row.refurbishLevel ||
+        row.refurbishLevel.trim() === "" ||
+        !row.refurbishLevel.startsWith("Level")
+      ) {
+        this.showToast(
+          "경고",
+          "PriceType이 Refurbish일 경우 Refurbish Level을 선택해주세요.",
+          "warning"
+        );
         return;
       }
     }
@@ -1930,13 +2229,16 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
         console.log(`품목코드가 없어 참조 BOM 값 사용: ${itemCdForApi}`);
       } else {
         // 도면번호만 존재하는 경우 itemCd는 공란으로 전달
-        console.log("품목코드/참조 BOM이 없어 itemCd는 공란으로 전달됩니다. (도면번호 기반 조회)");
+        console.log(
+          "품목코드/참조 BOM이 없어 itemCd는 공란으로 전달됩니다. (도면번호 기반 조회)"
+        );
       }
 
       // API 호출을 위한 파라미터 준비
       // assignYn이 'Y'가 아니면 거래처코드를 빈값으로 전달
       const assignYn = this.accountOpportunityInfo.assignYn;
-      const custCd = assignYn === "Y" ? this.accountOpportunityInfo.custCd || "" : "";
+      const custCd =
+        assignYn === "Y" ? this.accountOpportunityInfo.custCd || "" : "";
 
       const apiParams = {
         coCd: this.accountOpportunityInfo.coCd || "1000", // 견적의 Account Co_Cd__c 사용
@@ -1967,7 +2269,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           Base_Date__c: response.BaseDate || "",
           EXP_Delivery__c: response.EXPDelivery || "",
           Lead_Time__c: response.LeadTime || "",
-          Reference_Level__c: response.RefLevel !== "" || response.RefLevel === undefined ? "Level"+response.RefLevel : ""
+          Reference_Level__c:
+            response.RefLevel !== "" || response.RefLevel === undefined
+              ? "Level" + response.RefLevel
+              : ""
         };
 
         // 해당 행의 단가정보 업데이트
@@ -1985,7 +2290,8 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
               // 수량 × List Price로 List Price 합계 계산
               const quantity = parseFloat(updatedRow.quantity) || 0;
-              const listPriceValue = parseFloat(response.ListPrice.replaceAll(",", "")) || 0;
+              const listPriceValue =
+                parseFloat(response.ListPrice.replaceAll(",", "")) || 0;
               const listPriceTotal = quantity * listPriceValue;
               updatedRow.listPriceTotal = listPriceTotal.toFixed(2);
 
@@ -2030,29 +2336,53 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
         if (hasDrawingNo) {
           itemInfo.push(`도면번호: ${drawingNo}`);
         }
-        const itemInfoText = itemInfo.length > 0 ? ` (${itemInfo.join(", ")})` : "";
+        const itemInfoText =
+          itemInfo.length > 0 ? ` (${itemInfo.join(", ")})` : "";
 
         // PriceKu와 NoReplyReason에 따른 메시지 처리
         if (response.PriceKu === "미등록") {
           // PriceKu가 '미등록'인 경우 List Price 미존재 메시지
-          this.showToast("알림", `List Price가 존재하지 않습니다${itemInfoText}`, "warning");
-        } else if (response.NoReplyReason && response.NoReplyReason.trim() !== "") {
+          this.showToast(
+            "알림",
+            `List Price가 존재하지 않습니다${itemInfoText}`,
+            "warning"
+          );
+        } else if (
+          response.NoReplyReason &&
+          response.NoReplyReason.trim() !== ""
+        ) {
           // PriceKu가 '미등록'이 아닌데 NoReplyReason이 있는 경우
-          this.showToast("알림", `${response.NoReplyReason}${itemInfoText}`, "warning");
+          this.showToast(
+            "알림",
+            `${response.NoReplyReason}${itemInfoText}`,
+            "warning"
+          );
         } else {
           // 정상적인 경우 성공 메시지
-          this.showToast("성공", `단가정보가 조회되었습니다${itemInfoText}`, "success");
+          this.showToast(
+            "성공",
+            `단가정보가 조회되었습니다${itemInfoText}`,
+            "success"
+          );
         }
       } else if (response && response.status === "401") {
         //토큰 발급
         await refreshAccessToken();
-        this.showToast("오류", "인증오류입니다. 다시 한번 시도해주세요.", "warning");
+        this.showToast(
+          "오류",
+          "인증오류입니다. 다시 한번 시도해주세요.",
+          "warning"
+        );
       } else if (response && response.status === "400") {
         console.log(response);
         // response에서 message 추출해서 토스트메시지로 띄워주기
         this.showToast("오류", response.message, "error");
       } else {
-        this.showToast("오류", "단가조회 중 오류가 발생했습니다. : " + JSON.stringify(response), "error");
+        this.showToast(
+          "오류",
+          "단가조회 중 오류가 발생했습니다. : " + JSON.stringify(response),
+          "error"
+        );
         console.error("단가조회 중 오류가 발생했습니다. : ", response);
       }
     } catch (error) {
@@ -2065,7 +2395,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
         // AuraHandledException의 경우 error.body.message에 에러 메시지가 있음
         if (error.body.message) {
           errorMessage = error.body.message;
-        } else if (error.body.output && error.body.output.errors && error.body.output.errors.length > 0) {
+        } else if (
+          error.body.output &&
+          error.body.output.errors &&
+          error.body.output.errors.length > 0
+        ) {
           errorMessage = error.body.output.errors[0].message;
         }
       } else if (error.message) {
@@ -2130,26 +2464,35 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
         }
 
         // 외화 단가가 직접 입력되어 있으면 수량 × 외화 단가로 계산, 아니면 상세 항목들의 합계 사용
-        if (row.unitPriceForeign && row.unitPriceForeign.toString().trim() !== "") {
+        if (
+          row.unitPriceForeign &&
+          row.unitPriceForeign.toString().trim() !== ""
+        ) {
           const quantity = parseFloat(row.quantity) || 0;
           const unitPriceForeign = parseFloat(row.unitPriceForeign) || 0;
-          updatedRow.totalPriceForeign = (quantity * unitPriceForeign).toFixed(2);
+          updatedRow.totalPriceForeign = (quantity * unitPriceForeign).toFixed(
+            2
+          );
         } else {
           // 상세 항목들의 totalPriceForeign 합산하여 상위 행의 totalPriceForeign 업데이트
-          updatedRow.totalPriceForeign = this.calculateRowTotalPriceForeign(updatedDetails);
+          updatedRow.totalPriceForeign =
+            this.calculateRowTotalPriceForeign(updatedDetails);
         }
 
         // 상세 항목이 있을 때 평균 단가 자동 계산하여 상위 행의 unitPrice 업데이트
         if (updatedDetails.length > 0) {
           const quantity = parseFloat(updatedRow.quantity) || 0;
           if (quantity > 0) {
-            const totalPriceFromDetails = parseFloat(updatedRow.totalPrice) || 0;
+            const totalPriceFromDetails =
+              parseFloat(updatedRow.totalPrice) || 0;
             const averageUnitPrice = totalPriceFromDetails / quantity;
             updatedRow.unitPrice = averageUnitPrice.toFixed(2);
 
             // 상세 항목들의 외화 금액 합계를 수량으로 나눠서 평균 외화 단가 계산
-            const totalPriceForeignFromDetails = parseFloat(updatedRow.totalPriceForeign) || 0;
-            const averageUnitPriceForeign = totalPriceForeignFromDetails / quantity;
+            const totalPriceForeignFromDetails =
+              parseFloat(updatedRow.totalPriceForeign) || 0;
+            const averageUnitPriceForeign =
+              totalPriceForeignFromDetails / quantity;
             updatedRow.unitPriceForeign = averageUnitPriceForeign.toFixed(2);
           }
         }
@@ -2184,7 +2527,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
     this.data = this.data.map((row) => {
       if (found) return row; // 이미 찾았으면 건너뛰기
 
-      const detailIndex = row.details.findIndex((detail) => detail.Id === detailId);
+      const detailIndex = row.details.findIndex(
+        (detail) => detail.Id === detailId
+      );
       if (detailIndex !== -1) {
         found = true;
         parentRowId = row.Id;
@@ -2226,17 +2571,21 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           updatedRow.totalPrice = this.calculateRowTotalPrice(updatedDetails);
 
           // 상세 항목이 있으면 상세 합계로 totalPriceForeign 계산
-          updatedRow.totalPriceForeign = this.calculateRowTotalPriceForeign(updatedDetails);
+          updatedRow.totalPriceForeign =
+            this.calculateRowTotalPriceForeign(updatedDetails);
 
           // 상세 항목이 있을 때 평균 단가 자동 계산하여 상위 행의 unitPrice 업데이트
           if (quantity > 0) {
-            const totalPriceFromDetails = parseFloat(updatedRow.totalPrice) || 0;
+            const totalPriceFromDetails =
+              parseFloat(updatedRow.totalPrice) || 0;
             const averageUnitPrice = totalPriceFromDetails / quantity;
             updatedRow.unitPrice = averageUnitPrice.toFixed(2);
 
             // 상세 항목들의 외화 금액 합계를 수량으로 나눠서 평균 외화 단가 계산
-            const totalPriceForeignFromDetails = parseFloat(updatedRow.totalPriceForeign) || 0;
-            const averageUnitPriceForeign = totalPriceForeignFromDetails / quantity;
+            const totalPriceForeignFromDetails =
+              parseFloat(updatedRow.totalPriceForeign) || 0;
+            const averageUnitPriceForeign =
+              totalPriceForeignFromDetails / quantity;
             updatedRow.unitPriceForeign = averageUnitPriceForeign.toFixed(2);
           }
         } else {
@@ -2252,7 +2601,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           // 상세 항목이 없으면 외화 단가가 입력되어 있으면 수량 × 외화 단가로 계산
           const unitPriceForeign = parseFloat(updatedRow.unitPriceForeign) || 0;
           if (unitPriceForeign > 0 && quantity > 0) {
-            updatedRow.totalPriceForeign = (quantity * unitPriceForeign).toFixed(2);
+            updatedRow.totalPriceForeign = (
+              quantity * unitPriceForeign
+            ).toFixed(2);
           } else {
             // 외화 단가가 없으면 totalPriceForeign를 0으로 설정
             updatedRow.totalPriceForeign = "0";
@@ -2286,16 +2637,22 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           const productCategoryValue = updatedRow.productCategory || "";
 
           // productCategory의 label 찾기
-          const productCategoryOption = this.productCategoryOptions.find((option) => option.value === productCategoryValue);
-          const productCategoryLabel = productCategoryOption ? productCategoryOption.label : "";
+          const productCategoryOption = this.productCategoryOptions.find(
+            (option) => option.value === productCategoryValue
+          );
+          const productCategoryLabel = productCategoryOption
+            ? productCategoryOption.label
+            : "";
 
           let cost = 0;
           // 품목분류에 따라 원가 계산 (label을 기준으로 판별)
-          if (productCategoryLabel.includes("Seal") || 
-              productCategoryLabel.includes("Spare") || 
-              productCategoryLabel.includes("Cartridge Seal") ||
-              productCategoryLabel.includes("Non Cartridge Seal") ||
-              productCategoryLabel.includes("Part")) {
+          if (
+            productCategoryLabel.includes("Seal") ||
+            productCategoryLabel.includes("Spare") ||
+            productCategoryLabel.includes("Cartridge Seal") ||
+            productCategoryLabel.includes("Non Cartridge Seal") ||
+            productCategoryLabel.includes("Part")
+          ) {
             cost = directPrice * 1.35;
           } else {
             cost = directPrice * 1.05;
@@ -2324,7 +2681,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
     }
 
     // 선택된 행이 업데이트된 행이라면 selectedRow도 업데이트
-    if (this.selectedRow && parentRowId && this.selectedRow.Id === parentRowId) {
+    if (
+      this.selectedRow &&
+      parentRowId &&
+      this.selectedRow.Id === parentRowId
+    ) {
       const updatedRow = this.data.find((row) => row.Id === parentRowId);
       if (updatedRow) {
         this.selectedRow = { ...updatedRow };
@@ -2418,7 +2779,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
         const missingFields = [];
 
         //품목분류 productCategory도 필수값
-        if (!row.productCategory || row.productCategory.toString().trim() === "") {
+        if (
+          !row.productCategory ||
+          row.productCategory.toString().trim() === ""
+        ) {
           missingFields.push("품목분류");
         }
 
@@ -2432,12 +2796,20 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           missingFields.push("단위");
         }
 
-        if (!row.quantity || row.quantity.toString().trim() === "" || parseFloat(row.quantity) <= 0) {
+        if (
+          !row.quantity ||
+          row.quantity.toString().trim() === "" ||
+          parseFloat(row.quantity) <= 0
+        ) {
           missingFields.push("수량");
         }
 
         // 단가가 필수 (상세 데이터 유무와 관계없이)
-        if (!row.unitPrice || row.unitPrice.toString().trim() === "" || parseFloat(row.unitPrice) < 0) {
+        if (
+          !row.unitPrice ||
+          row.unitPrice.toString().trim() === "" ||
+          parseFloat(row.unitPrice) < 0
+        ) {
           missingFields.push("단가");
         }
 
@@ -2461,16 +2833,27 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           }
 
           // AM Market일 때: Cartridge Seal인 경우 Equip Item No 필수
-          if (row.productCategory && row.productCategory.toString().trim() !== "") {
+          if (
+            row.productCategory &&
+            row.productCategory.toString().trim() !== ""
+          ) {
             // productCategoryOptionsAll에서 해당 품목분류 찾기
-            const productCategoryOption = this.productCategoryOptionsAll.find((option) => option.value === row.productCategory);
+            const productCategoryOption = this.productCategoryOptionsAll.find(
+              (option) => option.value === row.productCategory
+            );
 
-            if (productCategoryOption && productCategoryOption.productCodeCustom) {
+            if (
+              productCategoryOption &&
+              productCategoryOption.productCodeCustom
+            ) {
               const productCodeCustom = productCategoryOption.productCodeCustom;
               // Product_Code__c가 "Dummy_Cartridge_Seal"인 경우 Equip Item No 필수
               if (productCodeCustom === "Dummy_Cartridge_Seal") {
                 // AM Market에서는 equipmentItemNoId가 필수 (레코드 피커)
-                if (!row.equipmentItemNoId || row.equipmentItemNoId.toString().trim() === "") {
+                if (
+                  !row.equipmentItemNoId ||
+                  row.equipmentItemNoId.toString().trim() === ""
+                ) {
                   missingFields.push("Equip Item No");
                 }
               }
@@ -2488,16 +2871,27 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       });
 
       if (invalidRows.length > 0) {
-        const errorMessage = invalidRows.map((row) => `${row.rowNumber}번째 행: ${row.missingFields.join(", ")}`).join("\n");
+        const errorMessage = invalidRows
+          .map(
+            (row) => `${row.rowNumber}번째 행: ${row.missingFields.join(", ")}`
+          )
+          .join("\n");
 
-        this.showToast("경고", `다음 필수 필드가 입력되지 않았습니다:\n${errorMessage}`, "warning");
+        this.showToast(
+          "경고",
+          `다음 필수 필드가 입력되지 않았습니다:\n${errorMessage}`,
+          "warning"
+        );
         return;
       }
 
       // Equip Item No가 Seal List에 등록되지 않은 행들 체크
       const rowsWithUnregisteredEquipItemNo = [];
       this.data.forEach((row, index) => {
-        if (row.equipmentItemNoNotFound && row.equipmentItemNoNotFound.toString().trim() !== "") {
+        if (
+          row.equipmentItemNoNotFound &&
+          row.equipmentItemNoNotFound.toString().trim() !== ""
+        ) {
           rowsWithUnregisteredEquipItemNo.push({
             rowNumber: index + 1,
             equipItemNo: row.equipmentItemNoNotFound
@@ -2506,7 +2900,12 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       });
 
       if (rowsWithUnregisteredEquipItemNo.length > 0) {
-        const warningMessage = rowsWithUnregisteredEquipItemNo.map((item) => `${item.rowNumber}번째 행: Equip Item No (${item.equipItemNo})`).join("\n");
+        const warningMessage = rowsWithUnregisteredEquipItemNo
+          .map(
+            (item) =>
+              `${item.rowNumber}번째 행: Equip Item No (${item.equipItemNo})`
+          )
+          .join("\n");
         this.showToast(
           "알림",
           `다음 행의 Equip Item No가 Seal List에 등록되지 않았습니다. ${warningMessage}. Seal List에 등록 후 다시 저장하세요. (나머지 정보는 정상적으로 저장되었습니다.)`,
@@ -2521,7 +2920,8 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       const itemsToDelete = [...this.deletedItemIds];
 
       // 적용된 환율 정보 준비 (외화일 때만)
-      const currency = this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
+      const currency =
+        this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
       let appliedExchangeRate = null;
       let appliedCurrencyType = null;
       let appliedExchangeRateDate = null;
@@ -2556,10 +2956,17 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           // 저장 전에 선택된 행 정보를 전달하여 같은 행을 다시 선택
           await this.loadExistingData(rowToSelectAfterReload);
 
-          this.showToast("성공", "견적제품이 성공적으로 저장되었습니다.", "success");
+          this.showToast(
+            "성공",
+            "견적제품이 성공적으로 저장되었습니다.",
+            "success"
+          );
         } catch (detailError) {
           // 상세 테이블 유효성 검사 오류인 경우 이미 경고 토스트가 표시되었으므로 에러를 다시 던지지 않음
-          if (detailError.message && detailError.message.includes("상세 필수 필드 누락")) {
+          if (
+            detailError.message &&
+            detailError.message.includes("상세 필수 필드 누락")
+          ) {
             console.warn("상세 테이블 유효성 검사 오류:", detailError);
             // 경고만 표시하고 저장 중단 (에러를 다시 던지지 않음)
             return;
@@ -2573,8 +2980,13 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       }
     } catch (error) {
       console.error("견적 행아이템 저장 중 오류:", error);
-      const errorMessage = error.body?.message || error.message || "알 수 없는 오류";
-      this.showToast("오류", "견적 행아이템 저장 중 오류가 발생했습니다: " + errorMessage, "error");
+      const errorMessage =
+        error.body?.message || error.message || "알 수 없는 오류";
+      this.showToast(
+        "오류",
+        "견적 행아이템 저장 중 오류가 발생했습니다: " + errorMessage,
+        "error"
+      );
     } finally {
       this.isLoading = false;
       this.isSaving = false;
@@ -2589,7 +3001,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
   updateDataWithNewIds(createdItemIds, itemsToCreate) {
     // 생성된 아이템들의 임시 ID와 새로 받은 Salesforce ID를 매핑
     const idMapping = {};
-    for (let i = 0; i < itemsToCreate.length && i < createdItemIds.length; i++) {
+    for (
+      let i = 0;
+      i < itemsToCreate.length && i < createdItemIds.length;
+      i++
+    ) {
       const tempId = itemsToCreate[i].Id;
       const salesforceId = createdItemIds[i];
       idMapping[tempId] = salesforceId;
@@ -2628,11 +3044,19 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
               missingFields.push("품목명");
             }
 
-            if (!detail.quantity || detail.quantity.toString().trim() === "" || parseFloat(detail.quantity) <= 0) {
+            if (
+              !detail.quantity ||
+              detail.quantity.toString().trim() === "" ||
+              parseFloat(detail.quantity) <= 0
+            ) {
               missingFields.push("수량");
             }
 
-            if (!detail.unitPrice || detail.unitPrice.toString().trim() === "" || parseFloat(detail.unitPrice) < 0) {
+            if (
+              !detail.unitPrice ||
+              detail.unitPrice.toString().trim() === "" ||
+              parseFloat(detail.unitPrice) < 0
+            ) {
               missingFields.push("제품상세 단가");
             }
 
@@ -2652,11 +3076,22 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       });
 
       if (invalidDetailRows.length > 0) {
-        const errorMessage = invalidDetailRows.map((item) => `${item.rowNumber}번째 행의 ${item.detailNumber}번째 상세: ${item.missingFields.join(", ")}`).join("\n");
+        const errorMessage = invalidDetailRows
+          .map(
+            (item) =>
+              `${item.rowNumber}번째 행의 ${item.detailNumber}번째 상세: ${item.missingFields.join(", ")}`
+          )
+          .join("\n");
 
-        this.showToast("경고", `다음 상세 필수 필드가 입력되지 않았습니다:\n${errorMessage}`, "warning");
+        this.showToast(
+          "경고",
+          `다음 상세 필수 필드가 입력되지 않았습니다:\n${errorMessage}`,
+          "warning"
+        );
         // 유효성 검사 오류임을 표시하기 위한 커스텀 에러 객체
-        const validationError = new Error(`상세 필수 필드 누락: ${errorMessage}`);
+        const validationError = new Error(
+          `상세 필수 필드 누락: ${errorMessage}`
+        );
         validationError.isValidationError = true;
         validationError.message = `상세 필수 필드 누락: ${errorMessage}`;
         throw validationError;
@@ -2668,7 +3103,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       for (const row of this.data) {
         // salesforceId가 없는 경우 경고 로그만 출력하고 건너뛰기
         if (!row.salesforceId) {
-          console.warn(`행 ${row.Id}는 salesforceId가 없어서 상세 정보 저장을 건너뜀`);
+          console.warn(
+            `행 ${row.Id}는 salesforceId가 없어서 상세 정보 저장을 건너뜀`
+          );
           continue;
         }
 
@@ -2711,7 +3148,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
         }
 
         // 변경사항이 있는 경우만 저장
-        if (detailsToCreate.length > 0 || detailsToUpdate.length > 0 || detailsToDelete.length > 0) {
+        if (
+          detailsToCreate.length > 0 ||
+          detailsToUpdate.length > 0 ||
+          detailsToDelete.length > 0
+        ) {
           allDetailsData[row.salesforceId] = {
             detailsToCreate: detailsToCreate,
             detailsToUpdate: detailsToUpdate,
@@ -2725,7 +3166,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
           // 생성할 상세 데이터의 내용을 자세히 로깅
           if (detailsToCreate.length > 0) {
-            console.log(`생성할 상세 데이터 상세 내용:`, JSON.stringify(detailsToCreate, null, 2));
+            console.log(
+              `생성할 상세 데이터 상세 내용:`,
+              JSON.stringify(detailsToCreate, null, 2)
+            );
           }
         } else {
           console.log(`견적 행아이템 ${row.salesforceId}는 변경사항이 없음`);
@@ -2734,28 +3178,33 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
       // 변경사항이 있는 경우에만 저장
       if (Object.keys(allDetailsData).length > 0) {
-        console.log("견적 행아이템 상세 저장 데이터:", JSON.stringify(allDetailsData, null, 2));
+        console.log(
+          "견적 행아이템 상세 저장 데이터:",
+          JSON.stringify(allDetailsData, null, 2)
+        );
 
         // 각 견적 행아이템별로 상세 정보 저장 (병렬 처리)
-        const savePromises = Object.keys(allDetailsData).map(async (quoteLineItemId) => {
-          const detailData = allDetailsData[quoteLineItemId];
-          console.log(`견적 행아이템 ${quoteLineItemId}의 상세 저장 시작`);
-          console.log(`저장할 데이터:`, {
-            quoteLineItemId: quoteLineItemId,
-            detailsToCreate: detailData.detailsToCreate,
-            detailsToUpdate: detailData.detailsToUpdate,
-            detailsToDelete: detailData.detailsToDelete
-          });
+        const savePromises = Object.keys(allDetailsData).map(
+          async (quoteLineItemId) => {
+            const detailData = allDetailsData[quoteLineItemId];
+            console.log(`견적 행아이템 ${quoteLineItemId}의 상세 저장 시작`);
+            console.log(`저장할 데이터:`, {
+              quoteLineItemId: quoteLineItemId,
+              detailsToCreate: detailData.detailsToCreate,
+              detailsToUpdate: detailData.detailsToUpdate,
+              detailsToDelete: detailData.detailsToDelete
+            });
 
-          const result = await saveQuoteLineDetails({
-            quoteLineItemId: quoteLineItemId,
-            detailsToCreate: detailData.detailsToCreate,
-            detailsToUpdate: detailData.detailsToUpdate,
-            detailsToDelete: detailData.detailsToDelete
-          });
+            const result = await saveQuoteLineDetails({
+              quoteLineItemId: quoteLineItemId,
+              detailsToCreate: detailData.detailsToCreate,
+              detailsToUpdate: detailData.detailsToUpdate,
+              detailsToDelete: detailData.detailsToDelete
+            });
 
-          return result;
-        });
+            return result;
+          }
+        );
 
         // 모든 저장 작업을 병렬로 실행
         await Promise.all(savePromises);
@@ -2764,11 +3213,15 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       }
     } catch (error) {
       // 유효성 검사 오류인 경우 경고로만 출력 (이미 토스트 메시지 표시됨)
-      if (error.isValidationError || (error.message && error.message.includes("상세 필수 필드 누락"))) {
+      if (
+        error.isValidationError ||
+        (error.message && error.message.includes("상세 필수 필드 누락"))
+      ) {
         console.warn("상세 필수 필드 검증 실패:", error.message);
       } else {
         // 실제 저장 오류인 경우 에러로 출력 (읽기 쉽게 메시지만 출력)
-        const errorMessage = error.body?.message || error.message || "알 수 없는 오류";
+        const errorMessage =
+          error.body?.message || error.message || "알 수 없는 오류";
         console.error("견적 행아이템 상세 저장 중 오류:", errorMessage);
         // 에러 객체의 상세 정보가 필요한 경우에만 전체 에러 출력
         if (error.stack) {
@@ -2999,7 +3452,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       if (result && result.status === "401") {
         //토큰 발급
         await refreshAccessToken();
-        this.showToast("오류", "인증오류입니다. 다시 한번 시도해주세요.", "warning");
+        this.showToast(
+          "오류",
+          "인증오류입니다. 다시 한번 시도해주세요.",
+          "warning"
+        );
       } else if (result && result.success === true && result.data) {
         // API 응답은 항상 배열로 반환됨
         const searchResult = result.data.map((item, index) => ({
@@ -3041,12 +3498,19 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       console.error("조회 중 오류:", error);
 
       // AuraHandledException 에러 메시지 추출
-      let errorMessage = flag === "I" ? "품목코드 조회 중 오류가 발생했습니다." : "도면번호 조회 중 오류가 발생했습니다.";
+      let errorMessage =
+        flag === "I"
+          ? "품목코드 조회 중 오류가 발생했습니다."
+          : "도면번호 조회 중 오류가 발생했습니다.";
 
       if (error.body) {
         if (error.body.message) {
           errorMessage = error.body.message;
-        } else if (error.body.output && error.body.output.errors && error.body.output.errors.length > 0) {
+        } else if (
+          error.body.output &&
+          error.body.output.errors &&
+          error.body.output.errors.length > 0
+        ) {
           errorMessage = error.body.output.errors[0].message;
         }
       } else if (error.message) {
@@ -3163,7 +3627,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       ]);
 
       // ── 고객불만(Case) 결과 처리 ──
-      if (caseSettled.status === "fulfilled" && caseSettled.value && caseSettled.value.found) {
+      if (
+        caseSettled.status === "fulfilled" &&
+        caseSettled.value &&
+        caseSettled.value.found
+      ) {
         this.repairNoCaseFound = true;
         this.repairNoCaseId = caseSettled.value.caseId;
         this.repairNoCaseNumber = caseSettled.value.caseNumber || "";
@@ -3190,7 +3658,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
         const result = apiSettled.value;
         if (result && result.status === "401") {
           await refreshAccessToken();
-          this.showToast("오류", "인증오류입니다. 다시 한번 시도해주세요.", "warning");
+          this.showToast(
+            "오류",
+            "인증오류입니다. 다시 한번 시도해주세요.",
+            "warning"
+          );
           this.repairNoSearchResult = [];
           this.repairNoIsValid = false;
           this.repairNoErrorMessage = "";
@@ -3216,16 +3688,21 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
         } else {
           this.repairNoSearchResult = [];
           this.repairNoIsValid = false;
-          this.repairNoErrorMessage = result && result.message ? result.message : "유효하지 않은 REPAIR NO입니다";
+          this.repairNoErrorMessage =
+            result && result.message
+              ? result.message
+              : "유효하지 않은 REPAIR NO입니다";
         }
       } else {
         this.repairNoSearchResult = [];
         this.repairNoIsValid = false;
         const err = apiSettled.reason;
         this.repairNoErrorMessage =
-          err && err.body && err.body.message ? err.body.message :
-          err && err.message ? err.message :
-          "부품목록 조회 중 오류가 발생했습니다.";
+          err && err.body && err.body.message
+            ? err.body.message
+            : err && err.message
+              ? err.message
+              : "부품목록 조회 중 오류가 발생했습니다.";
       }
 
       this.hasAttemptedRepairNoSearch = true;
@@ -3259,7 +3736,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
   selectAllRepairNoItems() {
     if (this.repairNoSearchResult && this.repairNoSearchResult.length > 0) {
       this.selectedRepairNoItems = [...this.repairNoSearchResult];
-      this.selectedRepairNoRows = this.repairNoSearchResult.map((item) => item.id);
+      this.selectedRepairNoRows = this.repairNoSearchResult.map(
+        (item) => item.id
+      );
       this.repairNoIsValid = true;
     }
   }
@@ -3285,7 +3764,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
     }
 
     // 현재 행 찾기
-    const currentRowIndex = this.data.findIndex((row) => row.Id === this.currentRowId);
+    const currentRowIndex = this.data.findIndex(
+      (row) => row.Id === this.currentRowId
+    );
     if (currentRowIndex === -1) {
       this.showToast("오류", "해당 행을 찾을 수 없습니다.", "error");
       return;
@@ -3293,7 +3774,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
     const currentRow = this.data[currentRowIndex];
     const newDetailRows = [];
-    const isCurrencyNotKRW = this.accountOpportunityInfo && this.accountOpportunityInfo.currency !== "KRW";
+    const isCurrencyNotKRW =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.currency !== "KRW";
 
     // 선택된 항목이 있는 경우에만 견적상세 항목 생성
     if (this.selectedRepairNoItems && this.selectedRepairNoItems.length > 0) {
@@ -3325,7 +3808,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
     // 현재 행의 details 배열에 새로운 견적상세 항목들 추가 및 REPAIR NO 반영
     this.data = this.data.map((row, index) => {
       if (index === currentRowIndex) {
-        const updatedDetails = newDetailRows.length > 0 ? [...(row.details || []), ...newDetailRows] : row.details || [];
+        const updatedDetails =
+          newDetailRows.length > 0
+            ? [...(row.details || []), ...newDetailRows]
+            : row.details || [];
         const updatedRow = {
           ...row,
           details: updatedDetails,
@@ -3342,18 +3828,26 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
             updatedRow.totalPrice = (quantity * unitPrice).toString();
           } else {
             // 상세 항목들의 합계 계산
-            const totalPriceFromDetails = this.calculateRowTotalPrice(updatedDetails);
+            const totalPriceFromDetails =
+              this.calculateRowTotalPrice(updatedDetails);
             updatedRow.totalPrice = totalPriceFromDetails;
           }
 
           // 외화 단가가 직접 입력되어 있으면 수량 × 외화 단가로 계산, 아니면 상세 항목들의 합계 사용
-          if (isCurrencyNotKRW && row.unitPriceForeign && row.unitPriceForeign.toString().trim() !== "") {
+          if (
+            isCurrencyNotKRW &&
+            row.unitPriceForeign &&
+            row.unitPriceForeign.toString().trim() !== ""
+          ) {
             const quantity = parseFloat(row.quantity) || 0;
             const unitPriceForeign = parseFloat(row.unitPriceForeign) || 0;
-            updatedRow.totalPriceForeign = (quantity * unitPriceForeign).toString();
+            updatedRow.totalPriceForeign = (
+              quantity * unitPriceForeign
+            ).toString();
           } else if (isCurrencyNotKRW) {
             // 상세 항목들의 외화 합계 계산
-            const totalPriceForeignFromDetails = this.calculateRowTotalPriceForeign(updatedDetails);
+            const totalPriceForeignFromDetails =
+              this.calculateRowTotalPriceForeign(updatedDetails);
             updatedRow.totalPriceForeign = totalPriceForeignFromDetails;
           }
         }
@@ -3376,7 +3870,11 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
     // 선택된 항목이 있으면 성공 메시지, 없으면 정보 메시지
     if (newDetailRows.length > 0) {
-      this.showToast("성공", `${newDetailRows.length}개의 항목이 견적제품상세에 추가되었습니다.`, "success");
+      this.showToast(
+        "성공",
+        `${newDetailRows.length}개의 항목이 견적제품상세에 추가되었습니다.`,
+        "success"
+      );
     } else {
       this.showToast("알림", "REPAIR NO가 반영되었습니다.", "info");
     }
@@ -3416,7 +3914,8 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       } else {
         // AFTER MARKET: Asset에서 Item_No__c로 검색
         try {
-          const useCustRepCustCd = this.accountOpportunityInfo?.useCustRepCustCd;
+          const useCustRepCustCd =
+            this.accountOpportunityInfo?.useCustRepCustCd;
           const useCustCustCd = this.accountOpportunityInfo?.useCustCustCd;
           if (useCustRepCustCd || useCustCustCd) {
             const assetId = await searchAssetByItemNo({
@@ -3432,14 +3931,26 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
             } else {
               // 매칭되지 않은 경우 equipmentItemNoNotFound에 값 설정 (Record Picker 하단에 표시용)
               equipmentItemNoNotFound = equipItemCd;
-              this.showToast("알림", `현재 사용처 Seal List에 등록된 Equip Item No(${equipItemCd})가 없습니다. 등록 후 진행하세요`, "info");
+              this.showToast(
+                "알림",
+                `현재 사용처 Seal List에 등록된 Equip Item No(${equipItemCd})가 없습니다. 등록 후 진행하세요`,
+                "info"
+              );
             }
           } else {
-            this.showToast("알림", "현재 지정된 사용처가 없어 Equip Item No는 적용되지 않습니다.", "info");
+            this.showToast(
+              "알림",
+              "현재 지정된 사용처가 없어 Equip Item No는 적용되지 않습니다.",
+              "info"
+            );
           }
         } catch (error) {
           console.error("Asset 조회 중 오류:", error);
-          this.showToast("오류", "Seal List 조회 중 오류가 발생했습니다.", "error");
+          this.showToast(
+            "오류",
+            "Seal List 조회 중 오류가 발생했습니다.",
+            "error"
+          );
         }
       }
     }
@@ -3512,7 +4023,8 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       } else {
         // AFTER MARKET: Asset에서 Item_No__c로 검색
         try {
-          const useCustRepCustCd = this.accountOpportunityInfo?.useCustRepCustCd;
+          const useCustRepCustCd =
+            this.accountOpportunityInfo?.useCustRepCustCd;
           const useCustCustCd = this.accountOpportunityInfo?.useCustCustCd;
           if (useCustRepCustCd || useCustCustCd) {
             const assetId = await searchAssetByItemNo({
@@ -3528,14 +4040,26 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
             } else {
               // 매칭되지 않은 경우 equipmentItemNoNotFound에 값 설정 (Record Picker 하단에 표시용)
               equipmentItemNoNotFound = equipItemCd;
-              this.showToast("알림", `현재 사용처 Seal List에 등록된 Equip Item No(${equipItemCd})가 없습니다. 등록 후 진행하세요`, "info");
+              this.showToast(
+                "알림",
+                `현재 사용처 Seal List에 등록된 Equip Item No(${equipItemCd})가 없습니다. 등록 후 진행하세요`,
+                "info"
+              );
             }
           } else {
-            this.showToast("알림", "현재 지정된 사용처가 없어 Equip Item No는 적용되지 않습니다.", "info");
+            this.showToast(
+              "알림",
+              "현재 지정된 사용처가 없어 Equip Item No는 적용되지 않습니다.",
+              "info"
+            );
           }
         } catch (error) {
           console.error("Seal List 조회 중 오류:", error);
-          this.showToast("오류", "Seal List 조회 중 오류가 발생했습니다.", "error");
+          this.showToast(
+            "오류",
+            "Seal List 조회 중 오류가 발생했습니다.",
+            "error"
+          );
         }
       }
     }
@@ -3544,7 +4068,8 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       if (index === rowIndex) {
         return {
           ...row,
-          productCode: this.selectedProductCode.productCode || this.modalProductCode,
+          productCode:
+            this.selectedProductCode.productCode || this.modalProductCode,
           productName: this.selectedProductCode.productName || row.productName,
           drawingNo: this.selectedProductCode.drawNo || row.drawingNo,
           dwgSheetNo: this.selectedProductCode.drawSheetNo || row.dwgSheetNo,
@@ -3579,11 +4104,21 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
    * 모든 행과 상세 항목의 금액을 현재 환율 기준으로 재계산
    */
   applyCurrentExchangeRate() {
-    const currency = this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
-    const targetConversionRate = this.accountOpportunityInfo && this.accountOpportunityInfo.targetConversionRate;
-    const krwConversionRate = this.accountOpportunityInfo && this.accountOpportunityInfo.krwConversionRate;
+    const currency =
+      this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
+    const targetConversionRate =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.targetConversionRate;
+    const krwConversionRate =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.krwConversionRate;
 
-    if (!currency || currency === "KRW" || !targetConversionRate || !krwConversionRate) {
+    if (
+      !currency ||
+      currency === "KRW" ||
+      !targetConversionRate ||
+      !krwConversionRate
+    ) {
       this.showToast("경고", "환율 정보가 없습니다.", "warning");
       return;
     }
@@ -3608,7 +4143,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       const quantity = parseFloat(updatedRow.quantity) || 0;
 
       // 외화 단가가 있으면 외화 단가 기준으로 한화 단가 재계산
-      if (updatedRow.unitPriceForeign && updatedRow.unitPriceForeign.toString().trim() !== "") {
+      if (
+        updatedRow.unitPriceForeign &&
+        updatedRow.unitPriceForeign.toString().trim() !== ""
+      ) {
         const unitPriceForeign = parseFloat(updatedRow.unitPriceForeign) || 0;
 
         // 외화 단가를 현재 환율 기준 한화 단가로 재계산
@@ -3631,20 +4169,28 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           const detailQuantity = parseFloat(updatedDetail.quantity) || 0;
 
           // 외화 단가가 있으면 외화 단가 기준으로 한화 단가 재계산
-          if (updatedDetail.unitPriceForeign && updatedDetail.unitPriceForeign.toString().trim() !== "") {
-            const detailUnitPriceForeign = parseFloat(updatedDetail.unitPriceForeign) || 0;
+          if (
+            updatedDetail.unitPriceForeign &&
+            updatedDetail.unitPriceForeign.toString().trim() !== ""
+          ) {
+            const detailUnitPriceForeign =
+              parseFloat(updatedDetail.unitPriceForeign) || 0;
 
             // 외화 단가를 현재 환율 기준 한화 단가로 재계산
-            const recalculatedDetailUnitPrice = (detailUnitPriceForeign * krwRate) / targetRate;
+            const recalculatedDetailUnitPrice =
+              (detailUnitPriceForeign * krwRate) / targetRate;
             updatedDetail.unitPrice = recalculatedDetailUnitPrice.toFixed(2);
 
             // 한화 금액 재계산
-            const recalculatedDetailTotalPrice = detailQuantity * recalculatedDetailUnitPrice;
+            const recalculatedDetailTotalPrice =
+              detailQuantity * recalculatedDetailUnitPrice;
             updatedDetail.totalPrice = recalculatedDetailTotalPrice.toFixed(2);
 
             // 외화 금액 재계산
-            const recalculatedDetailTotalPriceForeign = detailQuantity * detailUnitPriceForeign;
-            updatedDetail.totalPriceForeign = recalculatedDetailTotalPriceForeign.toFixed(2);
+            const recalculatedDetailTotalPriceForeign =
+              detailQuantity * detailUnitPriceForeign;
+            updatedDetail.totalPriceForeign =
+              recalculatedDetailTotalPriceForeign.toFixed(2);
 
             console.log(
               `상세 항목 ${detail.Id}의 금액 재계산 (현재 환율 적용): 외화단가 ${detailUnitPriceForeign} × (KRW환율 ${krwRate} / 현재환율 ${targetRate}) = 한화단가 ${updatedDetail.unitPrice}, 한화금액 ${updatedDetail.totalPrice}`
@@ -3656,7 +4202,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
         // 상세 항목 재계산 후 상위 행의 총합 다시 계산
         updatedRow.totalPrice = this.calculateRowTotalPrice(updatedRow.details);
-        updatedRow.totalPriceForeign = this.calculateRowTotalPriceForeign(updatedRow.details);
+        updatedRow.totalPriceForeign = this.calculateRowTotalPriceForeign(
+          updatedRow.details
+        );
 
         // 평균 단가 재계산
         if (quantity > 0) {
@@ -3664,8 +4212,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           const averageUnitPrice = totalPriceFromDetails / quantity;
           updatedRow.unitPrice = averageUnitPrice.toFixed(2);
 
-          const totalPriceForeignFromDetails = parseFloat(updatedRow.totalPriceForeign) || 0;
-          const averageUnitPriceForeign = totalPriceForeignFromDetails / quantity;
+          const totalPriceForeignFromDetails =
+            parseFloat(updatedRow.totalPriceForeign) || 0;
+          const averageUnitPriceForeign =
+            totalPriceForeignFromDetails / quantity;
           updatedRow.unitPriceForeign = averageUnitPriceForeign.toFixed(2);
         }
       }
@@ -3678,27 +4228,43 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
     // 선택된 행이 있으면 업데이트
     if (this.selectedRow) {
-      const updatedRow = this.data.find((row) => row.Id === this.selectedRow.Id);
+      const updatedRow = this.data.find(
+        (row) => row.Id === this.selectedRow.Id
+      );
       if (updatedRow) {
         this.selectedRow = { ...updatedRow };
       }
     }
 
     // 최종 적용 환율과 현재 환율이 같으면 info 토스트만 표시, 다르면 success 토스트 표시
-    const lastAppliedExchangeRate = this.accountOpportunityInfo && this.accountOpportunityInfo.lastAppliedExchangeRate;
+    const lastAppliedExchangeRate =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.lastAppliedExchangeRate;
     if (lastAppliedExchangeRate && targetConversionRate) {
       const lastRateStr = String(lastAppliedExchangeRate).trim();
       const targetRateStr = String(targetConversionRate).trim();
       if (lastRateStr === targetRateStr) {
         // 두 환율이 같으면 info 토스트만 표시
-        this.showToast("알림", "최종 적용 환율과 현재 환율이 동일합니다. 현재 환율이 적용되어 있습니다.", "info");
+        this.showToast(
+          "알림",
+          "최종 적용 환율과 현재 환율이 동일합니다. 현재 환율이 적용되어 있습니다.",
+          "info"
+        );
       } else {
         // 두 환율이 다르면 success 토스트 표시
-        this.showToast("성공", "현재 환율이 적용되었습니다. 적용 후에는 반드시 하단 저장 버튼을 눌러주세요.", "success");
+        this.showToast(
+          "성공",
+          "현재 환율이 적용되었습니다. 적용 후에는 반드시 하단 저장 버튼을 눌러주세요.",
+          "success"
+        );
       }
     } else {
       // 최종 적용 환율 정보가 없으면 success 토스트 표시
-      this.showToast("성공", "현재 환율이 적용되었습니다. 적용 후에는 반드시 하단 저장 버튼을 눌러주세요.", "success");
+      this.showToast(
+        "성공",
+        "현재 환율이 적용되었습니다. 적용 후에는 반드시 하단 저장 버튼을 눌러주세요.",
+        "success"
+      );
     }
   }
 
@@ -3707,13 +4273,27 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
    * 모든 행과 상세 항목의 금액을 이전 환율(최종 적용 환율) 기준으로 재계산
    */
   applyLastExchangeRate() {
-    const currency = this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
-    const lastAppliedExchangeRate = this.accountOpportunityInfo && this.accountOpportunityInfo.lastAppliedExchangeRate;
-    const lastAppliedCurrencyType = this.accountOpportunityInfo && this.accountOpportunityInfo.lastAppliedCurrencyType;
-    const lastExchangeRateDate = this.accountOpportunityInfo && this.accountOpportunityInfo.lastExchangeRateDate;
-    const krwConversionRate = this.accountOpportunityInfo && this.accountOpportunityInfo.krwConversionRate;
+    const currency =
+      this.accountOpportunityInfo && this.accountOpportunityInfo.currency;
+    const lastAppliedExchangeRate =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.lastAppliedExchangeRate;
+    const lastAppliedCurrencyType =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.lastAppliedCurrencyType;
+    const lastExchangeRateDate =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.lastExchangeRateDate;
+    const krwConversionRate =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.krwConversionRate;
 
-    if (!currency || currency === "KRW" || !lastAppliedExchangeRate || !krwConversionRate) {
+    if (
+      !currency ||
+      currency === "KRW" ||
+      !lastAppliedExchangeRate ||
+      !krwConversionRate
+    ) {
       this.showToast("경고", "이전 환율 정보가 없습니다.", "warning");
       return;
     }
@@ -3738,7 +4318,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
       const quantity = parseFloat(updatedRow.quantity) || 0;
 
       // 외화 단가가 있으면 외화 단가 기준으로 한화 단가 재계산
-      if (updatedRow.unitPriceForeign && updatedRow.unitPriceForeign.toString().trim() !== "") {
+      if (
+        updatedRow.unitPriceForeign &&
+        updatedRow.unitPriceForeign.toString().trim() !== ""
+      ) {
         const unitPriceForeign = parseFloat(updatedRow.unitPriceForeign) || 0;
 
         // 외화 단가를 이전 환율 기준 한화 단가로 재계산
@@ -3765,20 +4348,28 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           const detailQuantity = parseFloat(updatedDetail.quantity) || 0;
 
           // 외화 단가가 있으면 외화 단가 기준으로 한화 단가 재계산
-          if (updatedDetail.unitPriceForeign && updatedDetail.unitPriceForeign.toString().trim() !== "") {
-            const detailUnitPriceForeign = parseFloat(updatedDetail.unitPriceForeign) || 0;
+          if (
+            updatedDetail.unitPriceForeign &&
+            updatedDetail.unitPriceForeign.toString().trim() !== ""
+          ) {
+            const detailUnitPriceForeign =
+              parseFloat(updatedDetail.unitPriceForeign) || 0;
 
             // 외화 단가를 이전 환율 기준 한화 단가로 재계산
-            const recalculatedDetailUnitPrice = (detailUnitPriceForeign * krwRate) / lastRate;
+            const recalculatedDetailUnitPrice =
+              (detailUnitPriceForeign * krwRate) / lastRate;
             updatedDetail.unitPrice = recalculatedDetailUnitPrice.toFixed(2);
 
             // 한화 금액 재계산
-            const recalculatedDetailTotalPrice = detailQuantity * recalculatedDetailUnitPrice;
+            const recalculatedDetailTotalPrice =
+              detailQuantity * recalculatedDetailUnitPrice;
             updatedDetail.totalPrice = recalculatedDetailTotalPrice.toFixed(2);
 
             // 외화 금액 재계산
-            const recalculatedDetailTotalPriceForeign = detailQuantity * detailUnitPriceForeign;
-            updatedDetail.totalPriceForeign = recalculatedDetailTotalPriceForeign.toFixed(2);
+            const recalculatedDetailTotalPriceForeign =
+              detailQuantity * detailUnitPriceForeign;
+            updatedDetail.totalPriceForeign =
+              recalculatedDetailTotalPriceForeign.toFixed(2);
 
             console.log(
               `상세 항목 ${detail.Id}의 금액 재계산 (이전 환율 적용): 외화단가 ${detailUnitPriceForeign} × (KRW환율 ${krwRate} / 이전환율 ${lastRate}) = 한화단가 ${updatedDetail.unitPrice}, 한화금액 ${updatedDetail.totalPrice}`
@@ -3790,7 +4381,9 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
         // 상세 항목 재계산 후 상위 행의 총합 다시 계산
         updatedRow.totalPrice = this.calculateRowTotalPrice(updatedRow.details);
-        updatedRow.totalPriceForeign = this.calculateRowTotalPriceForeign(updatedRow.details);
+        updatedRow.totalPriceForeign = this.calculateRowTotalPriceForeign(
+          updatedRow.details
+        );
 
         // 평균 단가 재계산
         if (quantity > 0) {
@@ -3798,8 +4391,10 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
           const averageUnitPrice = totalPriceFromDetails / quantity;
           updatedRow.unitPrice = averageUnitPrice.toFixed(2);
 
-          const totalPriceForeignFromDetails = parseFloat(updatedRow.totalPriceForeign) || 0;
-          const averageUnitPriceForeign = totalPriceForeignFromDetails / quantity;
+          const totalPriceForeignFromDetails =
+            parseFloat(updatedRow.totalPriceForeign) || 0;
+          const averageUnitPriceForeign =
+            totalPriceForeignFromDetails / quantity;
           updatedRow.unitPriceForeign = averageUnitPriceForeign.toFixed(2);
         }
       }
@@ -3812,27 +4407,43 @@ export default class CreateQuoteLineItemV2 extends NavigationMixin(LightningElem
 
     // 선택된 행이 있으면 업데이트
     if (this.selectedRow) {
-      const updatedRow = this.data.find((row) => row.Id === this.selectedRow.Id);
+      const updatedRow = this.data.find(
+        (row) => row.Id === this.selectedRow.Id
+      );
       if (updatedRow) {
         this.selectedRow = { ...updatedRow };
       }
     }
 
     // 최종 적용 환율과 현재 환율이 같으면 info 토스트만 표시, 다르면 success 토스트 표시
-    const targetConversionRate = this.accountOpportunityInfo && this.accountOpportunityInfo.targetConversionRate;
+    const targetConversionRate =
+      this.accountOpportunityInfo &&
+      this.accountOpportunityInfo.targetConversionRate;
     if (lastAppliedExchangeRate && targetConversionRate) {
       const lastRateStr = String(lastAppliedExchangeRate).trim();
       const targetRateStr = String(targetConversionRate).trim();
       if (lastRateStr === targetRateStr) {
         // 두 환율이 같으면 info 토스트만 표시
-        this.showToast("알림", "최종 적용 환율과 현재 환율이 동일합니다. 현재 환율이 적용되어 있습니다.", "info");
+        this.showToast(
+          "알림",
+          "최종 적용 환율과 현재 환율이 동일합니다. 현재 환율이 적용되어 있습니다.",
+          "info"
+        );
       } else {
         // 두 환율이 다르면 success 토스트 표시
-        this.showToast("성공", "이전 환율이 적용되었습니다. 적용 후에는 반드시 하단 저장 버튼을 눌러주세요.", "success");
+        this.showToast(
+          "성공",
+          "이전 환율이 적용되었습니다. 적용 후에는 반드시 하단 저장 버튼을 눌러주세요.",
+          "success"
+        );
       }
     } else {
       // 현재 환율 정보가 없으면 success 토스트 표시
-      this.showToast("성공", "이전 환율이 적용되었습니다. 적용 후에는 반드시 하단 저장 버튼을 눌러주세요.", "success");
+      this.showToast(
+        "성공",
+        "이전 환율이 적용되었습니다. 적용 후에는 반드시 하단 저장 버튼을 눌러주세요.",
+        "success"
+      );
     }
   }
 }

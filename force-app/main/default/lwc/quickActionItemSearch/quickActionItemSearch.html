@@ -1,10 +1,17 @@
 <template>
-  <lightning-spinner lwc:if={isLoading} alternative-text="처리 중..."></lightning-spinner>
+  <lightning-spinner
+    lwc:if={isLoading}
+    alternative-text="처리 중..."
+  ></lightning-spinner>
 
   <div class="slds-p-around_medium">
     <div class="item-search-section">
       <div class="item-search-section__header">
-        <lightning-icon icon-name="utility:search" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+        <lightning-icon
+          icon-name="utility:search"
+          size="x-small"
+          class="slds-m-right_x-small"
+        ></lightning-icon>
         <span class="slds-text-heading_small">품목 조회</span>
       </div>
 
@@ -30,8 +37,15 @@
 
         <template lwc:if={itemSearchAttempted}>
           <template lwc:if={isItemResultValid}>
-            <div class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_small" role="alert">
-              <lightning-icon icon-name="utility:success" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+            <div
+              class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_small"
+              role="alert"
+            >
+              <lightning-icon
+                icon-name="utility:success"
+                size="x-small"
+                class="slds-m-right_x-small"
+              ></lightning-icon>
               조회된 건수 : {itemSearchResultCount}개
             </div>
             <div class="item-search-section__datatable">
@@ -46,8 +60,15 @@
             </div>
           </template>
           <template lwc:else>
-            <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
-              <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+            <div
+              class="slds-notify slds-notify_alert slds-theme_error"
+              role="alert"
+            >
+              <lightning-icon
+                icon-name="utility:error"
+                size="x-small"
+                class="slds-m-right_x-small"
+              ></lightning-icon>
               조회 결과가 없습니다.
             </div>
           </template>
@@ -56,7 +77,9 @@
     </div>
   </div>
 
-  <div class="slds-grid slds-grid_align-end slds-p-horizontal_medium slds-p-bottom_medium">
+  <div
+    class="slds-grid slds-grid_align-end slds-p-horizontal_medium slds-p-bottom_medium"
+  >
     <lightning-button
       label="취소"
       onclick={handleCancel}

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>CreatedByKSM_SealList_01</fullName>
     <active>true</active>
@@ -7,5 +7,6 @@
     Company__c &lt;&gt; &apos;경쟁사&apos;,
     Company__c &lt;&gt; &apos;FKSM&apos;
 )</errorConditionFormula>
-    <errorMessage>Company는 &apos;경쟁사&apos; 또는 &apos;FKSM&apos;만 입력 가능합니다.</errorMessage>
+    <errorMessage
+  >Company는 &apos;경쟁사&apos; 또는 &apos;FKSM&apos;만 입력 가능합니다.</errorMessage>
 </ValidationRule>

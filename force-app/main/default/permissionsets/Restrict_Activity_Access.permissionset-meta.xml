@@ -1,6 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>task 개체의 제한 범위에 사용하는 활동 조회 제한 권한집합</description>
+    <description
+  >task 개체의 제한 범위에 사용하는 활동 조회 제한 권한집합</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>활동 조회 제한 권한집합</label>
 </PermissionSet>

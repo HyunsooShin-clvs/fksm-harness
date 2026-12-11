@@ -28,24 +28,20 @@ global with sharing class Batch_MinorProjectOpportunity implements Database.Batc
   private List<String> relatedRecordId;
   private String errMsg;
 
-  private Boolean isErrorTest=false;
-  private Integer testMode=0;
+  private Boolean isErrorTest = false;
+  private Integer testMode = 0;
   public Batch_MinorProjectOpportunity() {
     this.query = 'SELECT Id, StageName, CloseDate, Project__r.Name, Project__r.Project_Type__c FROM Opportunity ';
     this.query += ' WHERE Project__r.Project_Type__c = \'Minor\'';
     this.query += ' AND IsClosed = false AND CloseDate < TODAY ';
-    
   }
 
   public Batch_MinorProjectOpportunity(String query) {
-    this.query = query;    
+    this.query = query;
   }
 
   global database.querylocator start(Database.BatchableContext BC) {
-
-    
-    
-    if(Test.isRunningTest() && this.isErrorTest){
+    if (Test.isRunningTest() && this.isErrorTest) {
       this.startDateTime = System.now();
       this.endDateTime = System.now();
       this.totalCount = 100;
@@ -61,7 +57,6 @@ global with sharing class Batch_MinorProjectOpportunity implements Database.Batc
       this.relatedRecordId = new List<String>();
     }
 
-    
     return Database.getQueryLocator(query);
   }
 
@@ -80,12 +75,12 @@ global with sharing class Batch_MinorProjectOpportunity implements Database.Batc
         opp.StageName = '수주실패';
         opp.CloseType__c = '기타예외';
         opp.Other_Exception__c = '자동마감';
-        if(Test.isRunningTest()){
-          if(this.isErrorTest && i ==1){
+        if (Test.isRunningTest()) {
+          if (this.isErrorTest && i == 1) {
             throw new MyCustomException('ERROR_TEST');
           }
         }
-        
+
         i++;
       }
 
@@ -111,7 +106,12 @@ global with sharing class Batch_MinorProjectOpportunity implements Database.Batc
       System.debug('execute Exception = ' + e.getMessage());
 
       Log.LogWrapper exceptionLog = new Log.LogWrapper();
-      exceptionLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Automation').getRecordTypeId();
+      exceptionLog.recordTypeId = Schema.getGlobalDescribe()
+        .get('Log__c')
+        .getDescribe()
+        .getRecordTypeInfosByName()
+        .get('Automation')
+        .getRecordTypeId();
       exceptionLog.className = 'Batch_MinorProjectOpportunity';
       exceptionLog.type = 'Batch';
       exceptionLog.status = 'Error';
@@ -131,7 +131,12 @@ global with sharing class Batch_MinorProjectOpportunity implements Database.Batc
     System.debug('failCount = ' + this.failCount);
 
     Log.LogWrapper successLog = new Log.LogWrapper();
-    successLog.recordTypeId = Schema.getGlobalDescribe().get('Log__c').getDescribe().getRecordTypeInfosByName().get('Automation').getRecordTypeId();
+    successLog.recordTypeId = Schema.getGlobalDescribe()
+      .get('Log__c')
+      .getDescribe()
+      .getRecordTypeInfosByName()
+      .get('Automation')
+      .getRecordTypeId();
     successLog.className = 'Batch_MinorProjectOpportunity';
     successLog.status = 'Success';
     successLog.relatedObject = 'Opportunity';
@@ -148,7 +153,6 @@ global with sharing class Batch_MinorProjectOpportunity implements Database.Batc
     Log.createLog(successLog);
   }
 
-
   public void setIsErrorTest(Boolean isErrorTest) {
     this.isErrorTest = isErrorTest;
   }
@@ -158,5 +162,4 @@ global with sharing class Batch_MinorProjectOpportunity implements Database.Batc
 
   class MyCustomException extends Exception {
   }
-  
 }

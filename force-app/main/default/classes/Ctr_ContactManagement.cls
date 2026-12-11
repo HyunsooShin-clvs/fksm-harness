@@ -41,7 +41,9 @@ public with sharing class Ctr_ContactManagement {
     } catch (Exception e) {
       System.debug('연락처 생성 중 오류: ' + e.getMessage());
       System.debug('연락처 생성 중 오류: ' + e.getStackTraceString());
-      throw new AuraHandledException('연락처 생성 중 오류가 발생했습니다: ' + e.getMessage());
+      throw new AuraHandledException(
+        '연락처 생성 중 오류가 발생했습니다: ' + e.getMessage()
+      );
     }
   }
 }

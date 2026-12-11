@@ -1,41 +1,48 @@
 <template>
-    <lightning-card title="파일 관리" icon-name="utility:file">
-        <template lwc:if={isLoading}>
-            <div class="slds-align_absolute-center slds-p-around_medium">
-                <lightning-spinner
-                    alternative-text="파일 목록 로딩 중..."
-                    size="medium"
-                    variant="base">
-                </lightning-spinner>
-            </div>
-        </template>
+  <lightning-card title="파일 관리" icon-name="utility:file">
+    <template lwc:if={isLoading}>
+      <div class="slds-align_absolute-center slds-p-around_medium">
+        <lightning-spinner
+          alternative-text="파일 목록 로딩 중..."
+          size="medium"
+          variant="base"
+        >
+        </lightning-spinner>
+      </div>
+    </template>
 
-        <template lwc:else>
-            <template lwc:if={hasError}>
-                <div class="slds-p-around_medium">
-                    <lightning-icon icon-name="utility:error" variant="error" size="x-small"></lightning-icon>
-                    <span class="slds-m-left_x-small error-msg">{errorMessage}</span>
-                </div>
+    <template lwc:else>
+      <template lwc:if={hasError}>
+        <div class="slds-p-around_medium">
+          <lightning-icon
+            icon-name="utility:error"
+            variant="error"
+            size="x-small"
+          ></lightning-icon>
+          <span class="slds-m-left_x-small error-msg">{errorMessage}</span>
+        </div>
+      </template>
+      <template lwc:else>
+        <div class="slds-p-around_xx-small">
+          <lightning-accordion
+            allow-multiple-sections-open
+            active-section-name={allSectionNames}
+            onrefreshfiles={handleRefreshFiles}
+          >
+            <template for:each={sections} for:item="section">
+              <c-file-foldering-section
+                key={section.type}
+                section-type={section.type}
+                files={section.files}
+                record-id={recordId}
+                object-api-name={objectApiName}
+                onrefreshfiles={handleRefreshFiles}
+              >
+              </c-file-foldering-section>
             </template>
-            <template lwc:else>
-                <div class="slds-p-around_xx-small">
-                    <lightning-accordion
-                        allow-multiple-sections-open
-                        active-section-name={allSectionNames}
-                        onrefreshfiles={handleRefreshFiles}>
-                        <template for:each={sections} for:item="section">
-                            <c-file-foldering-section
-                                key={section.type}
-                                section-type={section.type}
-                                files={section.files}
-                                record-id={recordId}
-                                object-api-name={objectApiName}
-                                onrefreshfiles={handleRefreshFiles}>
-                            </c-file-foldering-section>
-                        </template>
-                    </lightning-accordion>
-                </div>
-            </template>
-        </template>
-    </lightning-card>
+          </lightning-accordion>
+        </div>
+      </template>
+    </template>
+  </lightning-card>
 </template>

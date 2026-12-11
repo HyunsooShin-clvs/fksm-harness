@@ -1,84 +1,100 @@
 .upload-area {
-    border: 1px dashed var(--lwc-colorBorderInputActive);
-    border-radius: var(--lwc-borderRadiusMedium);
-    padding: var(--lwc-spacingSmall);
-    background-color: var(--lwc-colorBackgroundAlt);
+  border: 1px dashed var(--lwc-colorBorderInputActive);
+  border-radius: var(--lwc-borderRadiusMedium);
+  padding: var(--lwc-spacingSmall);
+  background-color: var(--lwc-colorBackgroundAlt);
 }
 
 .upload-msg {
-    font-size: 0.75rem;
-    color: var(--lwc-colorTextLabel);
-    vertical-align: middle;
+  font-size: 0.75rem;
+  color: var(--lwc-colorTextLabel);
+  vertical-align: middle;
 }
 
 .cancel-btn {
-    font-size: 0.6875rem;
+  font-size: 0.6875rem;
 }
 
 /* ── 파일 테이블 ── */
 .file-table {
-    border: 1px solid var(--lwc-colorBorderSeparator);
-    border-radius: var(--lwc-borderRadiusMedium);
-    overflow: hidden;
-    overflow-x: auto;
+  border: 1px solid var(--lwc-colorBorderSeparator);
+  border-radius: var(--lwc-borderRadiusMedium);
+  overflow: hidden;
+  overflow-x: auto;
 }
 
 .file-table-header {
-    display: flex;
-    align-items: stretch;
-    background-color: var(--lwc-colorBackgroundAlt);
-    border-bottom: 2px solid var(--lwc-colorBorderSeparator);
-    min-height: 2rem;
+  display: flex;
+  align-items: stretch;
+  background-color: var(--lwc-colorBackgroundAlt);
+  border-bottom: 2px solid var(--lwc-colorBorderSeparator);
+  min-height: 2rem;
 }
 
 .th {
-    position: relative;
-    padding: 0 0.5rem;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    color: var(--lwc-colorTextLabel);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    user-select: none;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
+  position: relative;
+  padding: 0 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--lwc-colorTextLabel);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  user-select: none;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
 }
 
-.action-col   { width: 76px; min-width: 76px; }
-.icon-col     { width: 32px; min-width: 32px; }
-.name-col     { width: var(--col-name-width, 200px); min-width: 80px; overflow: hidden; }
-.size-col     { width: var(--col-size-width, 65px);  min-width: 45px; }
-.date-col     { width: var(--col-date-width, 85px);  min-width: 60px; }
+.action-col {
+  width: 76px;
+  min-width: 76px;
+}
+.icon-col {
+  width: 32px;
+  min-width: 32px;
+}
+.name-col {
+  width: var(--col-name-width, 200px);
+  min-width: 80px;
+  overflow: hidden;
+}
+.size-col {
+  width: var(--col-size-width, 65px);
+  min-width: 45px;
+}
+.date-col {
+  width: var(--col-date-width, 85px);
+  min-width: 60px;
+}
 
 .resize-handle {
-    position: absolute;
-    right: 0;
-    top: 0;
-    height: 100%;
-    width: 6px;
-    cursor: col-resize;
-    z-index: 1;
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 1;
 }
 
 .resize-handle::after {
-    content: '';
-    position: absolute;
-    right: 1px;
-    top: 20%;
-    height: 60%;
-    width: 2px;
-    background-color: var(--lwc-colorBorderSeparator);
-    border-radius: 1px;
-    transition: background-color 0.15s;
+  content: "";
+  position: absolute;
+  right: 1px;
+  top: 20%;
+  height: 60%;
+  width: 2px;
+  background-color: var(--lwc-colorBorderSeparator);
+  border-radius: 1px;
+  transition: background-color 0.15s;
 }
 
 .resize-handle:hover::after {
-    background-color: var(--lwc-colorBrand, #0070d2);
+  background-color: var(--lwc-colorBrand, #0070d2);
 }
 
 .empty-msg {
-    font-size: 0.75rem;
+  font-size: 0.75rem;
 }
