@@ -53,6 +53,49 @@ public with sharing class Ctr_DuplicateRecord_Test {
     return source.Id;
   }
 
+  /**
+   * 대량 복제 확인용: 견적제품 detailEvery 건마다 견적제품상세 1건. Sort_Order__c 에 견적제품 순번(i)을 넣어
+   * 복제 뒤 상세가 같은 순번(Std_Dir_Cost__c - STD_DIR_COST)의 견적제품에 붙었는지 확인한다
+   */
+  private static Integer addDetails(Id quoteId, Integer detailEvery) {
+    List<QuoteLineDetail__c> details = new List<QuoteLineDetail__c>();
+    for (QuoteLineItem qli : [
+      SELECT Id, Std_Dir_Cost__c
+      FROM QuoteLineItem
+      WHERE QuoteId = :quoteId
+    ]) {
+      Integer index = (qli.Std_Dir_Cost__c - STD_DIR_COST).intValue();
+      if (Math.mod(index, detailEvery) == 0) {
+        details.add(
+          new QuoteLineDetail__c(
+            QuoteLineItem__c = qli.Id,
+            Sort_Order__c = index,
+            Quantity__c = 1
+          )
+        );
+      }
+    }
+    insert details;
+    return details.size();
+  }
+
+  /** 복제된 견적의 견적제품상세가 같은 순번의 견적제품에 붙었는지 확인하고 건수를 돌려준다 */
+  private static Integer assertDetailsMapped(Id quoteId) {
+    List<QuoteLineDetail__c> details = [
+      SELECT Sort_Order__c, QuoteLineItem__r.Std_Dir_Cost__c
+      FROM QuoteLineDetail__c
+      WHERE QuoteLineItem__r.QuoteId = :quoteId
+    ];
+    for (QuoteLineDetail__c detail : details) {
+      Assert.areEqual(
+        detail.Sort_Order__c,
+        detail.QuoteLineItem__r.Std_Dir_Cost__c - STD_DIR_COST,
+        '견적제품상세가 대응하는 견적제품에 복제'
+      );
+    }
+    return details.size();
+  }
+
   private static List<QuoteLineItem> stdCostLines(Id quoteId) {
     return [
       SELECT Std_Dir_Cost__c, Std_Product_Cost__c, Std_Cost_Date__c
@@ -158,6 +201,7 @@ public with sharing class Ctr_DuplicateRecord_Test {
   @isTest
   public static void test_duplicateQuoteBulk200() {
     Id sourceId = createSourceQuote(200);
+    Integer detailCount = addDetails(sourceId, 10);
 
     Test.startTest();
     Map<String, String> result = Ctr_DuplicateRecord.duplicateQuote(
@@ -176,6 +220,53 @@ public with sharing class Ctr_DuplicateRecord_Test {
       );
       Assert.areEqual(STD_COST_DATE, copied[i].Std_Cost_Date__c, '기준일 일치');
     }
+    Assert.areEqual(
+      detailCount,
+      assertDetailsMapped(result.get('Id')),
+      '견적제품상세 복제 건수'
+    );
+  }
+
+  @isTest
+  public static void test_duplicateOpportunityAndQuoteBulk200() {
+    Id sourceId = createSourceQuote(200);
+    Integer detailCount = addDetails(sourceId, 10);
+    Opportunity opp = [
+      SELECT Id, AccountId, StageName, CloseDate
+      FROM Opportunity
+      WHERE Id IN (SELECT OpportunityId FROM Quote WHERE Id = :sourceId)
+    ];
+
+    Test.startTest();
+    Map<String, String> result = Ctr_DuplicateRecord.duplicateOpportunityAndQuote(
+      new Map<Object, Object>{
+        'Id' => sourceId,
+        'Name' => '[Test] 기회 대량 복제',
+        'AccountId' => opp.AccountId,
+        'StageName' => opp.StageName,
+        'CloseDate' => opp.CloseDate,
+        'QuoteName' => '[Test] 견적 대량 복제'
+      }
+    );
+    Test.stopTest();
+
+    Id newQuoteId = result.get('QuoteId');
+    Assert.areNotEqual(opp.Id, (Id) result.get('OpportunityId'), '새 기회');
+    List<QuoteLineItem> source = stdCostLines(sourceId);
+    List<QuoteLineItem> copied = stdCostLines(newQuoteId);
+    Assert.areEqual(200, copied.size(), '200건 복제');
+    for (Integer i = 0; i < copied.size(); i++) {
+      Assert.areEqual(
+        source[i].Std_Dir_Cost__c,
+        copied[i].Std_Dir_Cost__c,
+        '표준직접비 일치'
+      );
+    }
+    Assert.areEqual(
+      detailCount,
+      assertDetailsMapped(newQuoteId),
+      '견적제품상세 복제 건수'
+    );
   }
 
   @isTest
