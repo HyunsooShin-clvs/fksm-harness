@@ -83,12 +83,26 @@
 }
 
 .output-field .slds-form-element__control .slds-grid .slds-col lightning-input,
-.output-field .slds-form-element__control .slds-grid .slds-col lightning-combobox {
+.output-field
+  .slds-form-element__control
+  .slds-grid
+  .slds-col
+  lightning-combobox {
   width: 100%;
 }
 
-.output-field .slds-form-element__control .slds-grid .slds-col lightning-input .slds-input,
-.output-field .slds-form-element__control .slds-grid .slds-col lightning-combobox .slds-combobox {
+.output-field
+  .slds-form-element__control
+  .slds-grid
+  .slds-col
+  lightning-input
+  .slds-input,
+.output-field
+  .slds-form-element__control
+  .slds-grid
+  .slds-col
+  lightning-combobox
+  .slds-combobox {
   min-width: 0;
   width: 100%;
 }

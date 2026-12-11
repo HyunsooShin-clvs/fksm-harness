@@ -23,6 +23,10 @@
 *수정자 :
 *수정사항: 
 ***********************************************************************/
-trigger Tri_Opportunity on Opportunity (before update, after update, after insert) {
-    new TriggerHandler_Opportunity().run();
+trigger Tri_Opportunity on Opportunity(
+  before update,
+  after update,
+  after insert
+) {
+  new TriggerHandler_Opportunity().run();
 }

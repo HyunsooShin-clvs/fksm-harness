@@ -1,8 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>OpportunityValidationRule_11</fullName>
     <active>true</active>
-    <description>기존 : 기회를 마감단계로 변경할 수 없습니다. 마감된 견적이 연결되어야합니다.
+    <description
+  >기존 : 기회를 마감단계로 변경할 수 없습니다. 마감된 견적이 연결되어야합니다.
 수정
 - 260522 by clvs : 기회의 마감유형을 &apos;수주성공&apos;으로 변경할 수 없습니다. 견적이 연결되어야 합니다.</description>
     <errorConditionFormula>AND(
@@ -16,5 +17,6 @@
  ),
  SyncedQuote__c == null
 )</errorConditionFormula>
-    <errorMessage>기회의 마감유형을 &apos;수주성공&apos;으로 변경할 수 없습니다. 견적이 연결되어야 합니다.</errorMessage>
+    <errorMessage
+  >기회의 마감유형을 &apos;수주성공&apos;으로 변경할 수 없습니다. 견적이 연결되어야 합니다.</errorMessage>
 </ValidationRule>

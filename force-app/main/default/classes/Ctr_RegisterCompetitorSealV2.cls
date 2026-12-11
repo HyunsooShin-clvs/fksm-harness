@@ -47,7 +47,9 @@ public with sharing class Ctr_RegisterCompetitorSealV2 {
         opp.Competitor__c == 'ETC' &&
         String.isEmpty(opp.Competitor_ETC_Detail__c)
       ) {
-        throwAuraException('기회에 경쟁사상세 정보가 없습니다. 경쟁사가 ETC인 경우에는 경쟁사상세 정보를 입력해주세요.');
+        throwAuraException(
+          '기회에 경쟁사상세 정보가 없습니다. 경쟁사가 ETC인 경우에는 경쟁사상세 정보를 입력해주세요.'
+        );
       }
       if (opp.OpportunityLineItems.isEmpty()) {
         throwAuraException('기회에 Seal인 품목이 없습니다.');

@@ -58,78 +58,136 @@ public with sharing class TaskTriggerHandler extends TriggerHandler {
   // 관련거래처 맵핑 로직
   private void applyWhatIdMappings(List<Task> tasks) {
     Map<Id, String> whatIdToApiName = new Map<Id, String>();
-    Set<Id> accountIds     = new Set<Id>();
+    Set<Id> accountIds = new Set<Id>();
     Set<Id> opportunityIds = new Set<Id>();
-    Set<Id> quoteIds       = new Set<Id>();
-    Set<Id> projectIds     = new Set<Id>();
-    Set<Id> packageIds     = new Set<Id>();
-    Set<Id> assetIds       = new Set<Id>();
-    Set<Id> caseIds        = new Set<Id>();
+    Set<Id> quoteIds = new Set<Id>();
+    Set<Id> projectIds = new Set<Id>();
+    Set<Id> packageIds = new Set<Id>();
+    Set<Id> assetIds = new Set<Id>();
+    Set<Id> caseIds = new Set<Id>();
 
     for (Task t : tasks) {
-      if (t.WhatId == null) continue;
+      if (t.WhatId == null)
+        continue;
       if (!whatIdToApiName.containsKey(t.WhatId)) {
-        Map<String, Object> info = Clvs_Util.getSObjectInfoMapByRecordId(t.WhatId);
+        Map<String, Object> info = Clvs_Util.getSObjectInfoMapByRecordId(
+          t.WhatId
+        );
         whatIdToApiName.put(t.WhatId, (String) info.get('apiName'));
       }
       String apiName = whatIdToApiName.get(t.WhatId);
-      if      (apiName == 'Account')     accountIds.add(t.WhatId);
-      else if (apiName == 'Opportunity') opportunityIds.add(t.WhatId);
-      else if (apiName == 'Quote')       quoteIds.add(t.WhatId);
-      else if (apiName == 'Project__c')  projectIds.add(t.WhatId);
-      else if (apiName == 'Package__c')  packageIds.add(t.WhatId);
-      else if (apiName == 'Asset')       assetIds.add(t.WhatId);
-      else if (apiName == 'Case')        caseIds.add(t.WhatId);
+      if (apiName == 'Account')
+        accountIds.add(t.WhatId);
+      else if (apiName == 'Opportunity')
+        opportunityIds.add(t.WhatId);
+      else if (apiName == 'Quote')
+        quoteIds.add(t.WhatId);
+      else if (apiName == 'Project__c')
+        projectIds.add(t.WhatId);
+      else if (apiName == 'Package__c')
+        packageIds.add(t.WhatId);
+      else if (apiName == 'Asset')
+        assetIds.add(t.WhatId);
+      else if (apiName == 'Case')
+        caseIds.add(t.WhatId);
     }
 
-    Map<Id, Account> accountMap = accountIds.isEmpty() ? new Map<Id, Account>()
-      : new Map<Id, Account>([SELECT Id FROM Account WHERE Id IN :accountIds WITH USER_MODE]);
-    Map<Id, Opportunity> opportunityMap = opportunityIds.isEmpty() ? new Map<Id, Opportunity>()
-      : new Map<Id, Opportunity>([SELECT Id, Project__c, AccountId FROM Opportunity WHERE Id IN :opportunityIds WITH USER_MODE]);
-    Map<Id, Quote> quoteMap = quoteIds.isEmpty() ? new Map<Id, Quote>()
-      : new Map<Id, Quote>([SELECT Id, Project__c, AccountId FROM Quote WHERE Id IN :quoteIds WITH USER_MODE]);
-    Map<Id, Project__c> projectMap = projectIds.isEmpty() ? new Map<Id, Project__c>()
-      : new Map<Id, Project__c>([SELECT Id, Use_Cust__c FROM Project__c WHERE Id IN :projectIds WITH USER_MODE]);
-    Map<Id, Package__c> packageMap = packageIds.isEmpty() ? new Map<Id, Package__c>()
-      : new Map<Id, Package__c>([SELECT Id, Project__c, EPC__c FROM Package__c WHERE Id IN :packageIds WITH USER_MODE]);
-    Map<Id, Asset> assetMap = assetIds.isEmpty() ? new Map<Id, Asset>()
-      : new Map<Id, Asset>([SELECT Id, AccountId FROM Asset WHERE Id IN :assetIds WITH USER_MODE]);
-    Map<Id, Case> caseMap = caseIds.isEmpty() ? new Map<Id, Case>()
-      : new Map<Id, Case>([SELECT Id, AccountId FROM Case WHERE Id IN :caseIds WITH USER_MODE]);
+    Map<Id, Account> accountMap = accountIds.isEmpty()
+      ? new Map<Id, Account>()
+      : new Map<Id, Account>(
+          [SELECT Id FROM Account WHERE Id IN :accountIds WITH USER_MODE]
+        );
+    Map<Id, Opportunity> opportunityMap = opportunityIds.isEmpty()
+      ? new Map<Id, Opportunity>()
+      : new Map<Id, Opportunity>(
+          [
+            SELECT Id, Project__c, AccountId
+            FROM Opportunity
+            WHERE Id IN :opportunityIds
+            WITH USER_MODE
+          ]
+        );
+    Map<Id, Quote> quoteMap = quoteIds.isEmpty()
+      ? new Map<Id, Quote>()
+      : new Map<Id, Quote>(
+          [
+            SELECT Id, Project__c, AccountId
+            FROM Quote
+            WHERE Id IN :quoteIds
+            WITH USER_MODE
+          ]
+        );
+    Map<Id, Project__c> projectMap = projectIds.isEmpty()
+      ? new Map<Id, Project__c>()
+      : new Map<Id, Project__c>(
+          [
+            SELECT Id, Use_Cust__c
+            FROM Project__c
+            WHERE Id IN :projectIds
+            WITH USER_MODE
+          ]
+        );
+    Map<Id, Package__c> packageMap = packageIds.isEmpty()
+      ? new Map<Id, Package__c>()
+      : new Map<Id, Package__c>(
+          [
+            SELECT Id, Project__c, EPC__c
+            FROM Package__c
+            WHERE Id IN :packageIds
+            WITH USER_MODE
+          ]
+        );
+    Map<Id, Asset> assetMap = assetIds.isEmpty()
+      ? new Map<Id, Asset>()
+      : new Map<Id, Asset>(
+          [SELECT Id, AccountId FROM Asset WHERE Id IN :assetIds WITH USER_MODE]
+        );
+    Map<Id, Case> caseMap = caseIds.isEmpty()
+      ? new Map<Id, Case>()
+      : new Map<Id, Case>(
+          [SELECT Id, AccountId FROM Case WHERE Id IN :caseIds WITH USER_MODE]
+        );
 
     for (Task t : tasks) {
-      if (t.WhatId == null) continue;
+      if (t.WhatId == null)
+        continue;
       String apiName = whatIdToApiName.get(t.WhatId);
 
       if (apiName == 'Account' && accountMap.containsKey(t.WhatId)) {
-        if (t.Related_Account__c == null) t.Related_Account__c = accountMap.get(t.WhatId).Id;
-
-      } else if (apiName == 'Opportunity' && opportunityMap.containsKey(t.WhatId)) {
+        if (t.Related_Account__c == null)
+          t.Related_Account__c = accountMap.get(t.WhatId).Id;
+      } else if (
+        apiName == 'Opportunity' && opportunityMap.containsKey(t.WhatId)
+      ) {
         Opportunity opp = opportunityMap.get(t.WhatId);
-        if (t.Project__c == null)         t.Project__c         = opp.Project__c;
-        if (t.Related_Account__c == null) t.Related_Account__c = opp.AccountId;
-
+        if (t.Project__c == null)
+          t.Project__c = opp.Project__c;
+        if (t.Related_Account__c == null)
+          t.Related_Account__c = opp.AccountId;
       } else if (apiName == 'Quote' && quoteMap.containsKey(t.WhatId)) {
         Quote qt = quoteMap.get(t.WhatId);
-        if (t.Project__c == null)         t.Project__c         = qt.Project__c;
-        if (t.Related_Account__c == null) t.Related_Account__c = qt.AccountId;
-
+        if (t.Project__c == null)
+          t.Project__c = qt.Project__c;
+        if (t.Related_Account__c == null)
+          t.Related_Account__c = qt.AccountId;
       } else if (apiName == 'Project__c' && projectMap.containsKey(t.WhatId)) {
         Project__c proj = projectMap.get(t.WhatId);
-        if (t.Project__c == null)         t.Project__c         = proj.Id;
-        if (t.Related_Account__c == null) t.Related_Account__c = proj.Use_Cust__c;
-
+        if (t.Project__c == null)
+          t.Project__c = proj.Id;
+        if (t.Related_Account__c == null)
+          t.Related_Account__c = proj.Use_Cust__c;
       } else if (apiName == 'Package__c' && packageMap.containsKey(t.WhatId)) {
         Package__c pkg = packageMap.get(t.WhatId);
-        if (t.Project__c == null)         t.Project__c         = pkg.Project__c;
-        if (t.Related_Account__c == null) t.Related_Account__c = pkg.EPC__c;
-
+        if (t.Project__c == null)
+          t.Project__c = pkg.Project__c;
+        if (t.Related_Account__c == null)
+          t.Related_Account__c = pkg.EPC__c;
       } else if (apiName == 'Asset' && assetMap.containsKey(t.WhatId)) {
-        if (t.Related_Account__c == null) t.Related_Account__c = assetMap.get(t.WhatId).AccountId;
-
+        if (t.Related_Account__c == null)
+          t.Related_Account__c = assetMap.get(t.WhatId).AccountId;
       } else if (apiName == 'Case' && caseMap.containsKey(t.WhatId)) {
-        if (t.Related_Account__c == null) t.Related_Account__c = caseMap.get(t.WhatId).AccountId;
-
+        if (t.Related_Account__c == null)
+          t.Related_Account__c = caseMap.get(t.WhatId).AccountId;
       }
     }
   }

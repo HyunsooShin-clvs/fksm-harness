@@ -11,15 +11,19 @@
 =======================================================================
 */
 /*****************************************
-*파일명: Tri_Quote.cls
-*작성자: CS
-*생성일자: 2025-10-16
-*파일설명: Quote Trigger
-*주요기능: after insert, after update 처리
-*****************************************/
+ *파일명: Tri_Quote.cls
+ *작성자: CS
+ *생성일자: 2025-10-16
+ *파일설명: Quote Trigger
+ *주요기능: after insert, after update 처리
+ *****************************************/
 
-trigger Tri_Quote on Quote (before insert, before update, after insert, after update) {
-
-    new TriggerHandler_Quote().run();
+trigger Tri_Quote on Quote(
+  before insert,
+  before update,
+  after insert,
+  after update
+) {
+  new TriggerHandler_Quote().run();
 
 }

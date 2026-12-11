@@ -21,7 +21,7 @@
            System.schedule('Sch_PackageStatusUpdate', '0 0 3 * * ?', new Sch_PackageStatusUpdate());
 ***********************************************************************/
 global with sharing class Sch_PackageStatusUpdate implements Schedulable {
-    global void execute(SchedulableContext sc) {
-        Database.executeBatch(new Batch_PackageStatusUpdate(), 200);
-    }
+  global void execute(SchedulableContext sc) {
+    Database.executeBatch(new Batch_PackageStatusUpdate(), 200);
+  }
 }

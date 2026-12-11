@@ -5,7 +5,20 @@ public with sharing class Ctr_DuplicateRecord {
     System.debug('recrodId === ' + recordId);
 
     try {
-      Quote qte = [SELECT Id, Name, Quote_Received_Date__c, Adj_Deliv_Dt__c, Req_Deliv_Dt__c, Opportunity.Name, Opportunity.StageName, Opportunity.CloseDate, Opportunity.AccountId FROM Quote WHERE Id = :recordId];
+      Quote qte = [
+        SELECT
+          Id,
+          Name,
+          Quote_Received_Date__c,
+          Adj_Deliv_Dt__c,
+          Req_Deliv_Dt__c,
+          Opportunity.Name,
+          Opportunity.StageName,
+          Opportunity.CloseDate,
+          Opportunity.AccountId
+        FROM Quote
+        WHERE Id = :recordId
+      ];
 
       return new Map<String, Object>{
         'Name' => qte.Opportunity.Name,
@@ -27,7 +40,8 @@ public with sharing class Ctr_DuplicateRecord {
     System.debug('=== duplicateOpportunityAndQuote Start ===');
     System.debug('data === ' + data);
 
-    String quoteReqRecordTypeId = Clvs_Util.getRecordTypeLabelValueMap('Quote').get('Quote_Req');
+    String quoteReqRecordTypeId = Clvs_Util.getRecordTypeLabelValueMap('Quote')
+      .get('Quote_Req');
 
     try {
       Map<Object, Object> mData = (Map<Object, Object>) data;
@@ -259,20 +273,21 @@ public with sharing class Ctr_DuplicateRecord {
               Product_Code__c,
               Reference_Level__c,
               (
-                SELECT Id, 
-                Dwg_Ref__c, 
-                Total_Price__c, 
-                Total_Price_Foreign__c, 
-                Unit_Price__c, 
-                Unit_Price_Foreign__c,
-                Unit__c, 
-                Remarks__c, 
-                Quantity__c, 
-                Sort_Order__c, 
-                Detail_Name__c, 
-                Detail_Product_Code__c, 
-                CurrencyIsoCode, 
-                Name
+                SELECT
+                  Id,
+                  Dwg_Ref__c,
+                  Total_Price__c,
+                  Total_Price_Foreign__c,
+                  Unit_Price__c,
+                  Unit_Price_Foreign__c,
+                  Unit__c,
+                  Remarks__c,
+                  Quantity__c,
+                  Sort_Order__c,
+                  Detail_Name__c,
+                  Detail_Product_Code__c,
+                  CurrencyIsoCode,
+                  Name
                 FROM OpportunityLineDetail__r
               )
             FROM OpportunityLineItems
@@ -313,7 +328,12 @@ public with sharing class Ctr_DuplicateRecord {
         Id newOliId = mOliId.get(oli.Id);
 
         for (OpportunityLineDetail__c old : oli.OpportunityLineDetail__r) {
-          OpportunityLineDetail__c newOld = old.clone(false, false, false, false);
+          OpportunityLineDetail__c newOld = old.clone(
+            false,
+            false,
+            false,
+            false
+          );
           newOld.OpportunityLineItem__c = newOliId;
           liNewOld.add(newOld);
         }
@@ -332,9 +352,16 @@ public with sharing class Ctr_DuplicateRecord {
       newQte.Est_Reg_No_Rev__c = null;
       newQte.Est_Reg_Dt__c = null;
       newQte.Specification_Submission_Date__c = null;
-      newQte.Quote_Received_Date__c = mData.get('Quote_Received_Date__c') != null ? Date.valueOf(String.valueOf(mData.get('Quote_Received_Date__c'))) : null;
-      newQte.Adj_Deliv_Dt__c = mData.get('Adj_Deliv_Dt__c') != null ? Date.valueOf(String.valueOf(mData.get('Adj_Deliv_Dt__c'))) : null;
-      newQte.Req_Deliv_Dt__c = mData.get('Req_Deliv_Dt__c') != null ? Date.valueOf(String.valueOf(mData.get('Req_Deliv_Dt__c'))) : null;
+      newQte.Quote_Received_Date__c = mData.get('Quote_Received_Date__c') !=
+        null
+        ? Date.valueOf(String.valueOf(mData.get('Quote_Received_Date__c')))
+        : null;
+      newQte.Adj_Deliv_Dt__c = mData.get('Adj_Deliv_Dt__c') != null
+        ? Date.valueOf(String.valueOf(mData.get('Adj_Deliv_Dt__c')))
+        : null;
+      newQte.Req_Deliv_Dt__c = mData.get('Req_Deliv_Dt__c') != null
+        ? Date.valueOf(String.valueOf(mData.get('Req_Deliv_Dt__c')))
+        : null;
       newQte.App_Req_Yn__c = 'N';
       newQte.App_Man_Id__c = null;
       newQte.App_Req_Dt__c = null;
@@ -382,11 +409,15 @@ public with sharing class Ctr_DuplicateRecord {
       if (!liNewQld.isEmpty())
         insert liNewQld;
 
-      return new Map<String, String>{ 'OpportunityId' => newOpp.Id, 'QuoteId' => newQte.Id, 'OpportunityName' => newOpp.Name, 'QuoteName' => newQte.Name };
+      return new Map<String, String>{
+        'OpportunityId' => newOpp.Id,
+        'QuoteId' => newQte.Id,
+        'OpportunityName' => newOpp.Name,
+        'QuoteName' => newQte.Name
+      };
     } catch (DmlException de) {
       System.debug('!!!Catch DmlException');
       throw new AuraHandledException(de.getDmlMessage(0));
-
     } catch (Exception e) {
       System.debug(e.getMessage());
       throw new AuraHandledException(e.getMessage());
@@ -398,7 +429,10 @@ public with sharing class Ctr_DuplicateRecord {
     System.debug('=== duplicateQuote Start ===');
     System.debug('data === ' + data);
 
-    String quoteCommonRecordTypeId = Clvs_Util.getRecordTypeLabelValueMap('Quote').get('Common');
+    String quoteCommonRecordTypeId = Clvs_Util.getRecordTypeLabelValueMap(
+        'Quote'
+      )
+      .get('Common');
 
     try {
       Map<Object, Object> mData = (Map<Object, Object>) data;
@@ -552,8 +586,6 @@ public with sharing class Ctr_DuplicateRecord {
         WHERE Id = :recordId
       ];
 
-
-
       /* 견적 복제 */
       Quote newQte = qte.clone(false, false, false, false);
       newQte.Name = String.valueOf(mData.get('Name'));
@@ -566,9 +598,16 @@ public with sharing class Ctr_DuplicateRecord {
       newQte.App_Done_Dt__c = null;
       newQte.Specification_Submission_Date__c = null;
       newQte.Est_Reg_Dt__c = null;
-      newQte.Quote_Received_Date__c = mData.get('Quote_Received_Date__c') != null ? Date.valueOf(String.valueOf(mData.get('Quote_Received_Date__c'))) : null;
-      newQte.Adj_Deliv_Dt__c = mData.get('Adj_Deliv_Dt__c') != null ? Date.valueOf(String.valueOf(mData.get('Adj_Deliv_Dt__c'))) : null;
-      newQte.Req_Deliv_Dt__c = mData.get('Req_Deliv_Dt__c') != null ? Date.valueOf(String.valueOf(mData.get('Req_Deliv_Dt__c'))) : null;
+      newQte.Quote_Received_Date__c = mData.get('Quote_Received_Date__c') !=
+        null
+        ? Date.valueOf(String.valueOf(mData.get('Quote_Received_Date__c')))
+        : null;
+      newQte.Adj_Deliv_Dt__c = mData.get('Adj_Deliv_Dt__c') != null
+        ? Date.valueOf(String.valueOf(mData.get('Adj_Deliv_Dt__c')))
+        : null;
+      newQte.Req_Deliv_Dt__c = mData.get('Req_Deliv_Dt__c') != null
+        ? Date.valueOf(String.valueOf(mData.get('Req_Deliv_Dt__c')))
+        : null;
       newQte.GTEC_Request__c = false;
       newQte.GTEC_Request_Date__c = null;
       newQte.Job_Type__c = null;
@@ -615,13 +654,14 @@ public with sharing class Ctr_DuplicateRecord {
       updateQte.Status = '마감';
       update updateQte;
 
-
-      return new Map<String, String>{ 'Id' => newQte.Id, 'Name' => newQte.Name };
+      return new Map<String, String>{
+        'Id' => newQte.Id,
+        'Name' => newQte.Name
+      };
     } catch (DmlException de) {
       System.debug('!!!Catch DmlException');
       throw new AuraHandledException(de.getDmlMessage(0));
-
-    }catch (Exception e) {
+    } catch (Exception e) {
       System.debug(e.getMessage());
       throw new AuraHandledException(e.getMessage());
     }

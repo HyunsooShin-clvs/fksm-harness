@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPageRegions>
         <itemInstances>
@@ -9,24 +9,28 @@
                         <valueListItems>
                             <value>Quote.copyToOpportunity</value>
                             <visibilityRule>
-                                <booleanFilter>((1 OR 5) AND 2 AND 6) OR ((1 OR 5) AND 3 AND 4 AND 6) OR 7 OR 8</booleanFilter>
+                                <booleanFilter
+                >((1 OR 5) AND 2 AND 6) OR ((1 OR 5) AND 3 AND 4 AND 6) OR 7 OR 8</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.Status}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>고객 제출완료</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.Approval_Status__c}</leftValue>
+                                    <leftValue
+                  >{!Record.Approval_Status__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>승인</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!$User.F_ApprovalStartStep__c}</leftValue>
+                                    <leftValue
+                  >{!$User.F_ApprovalStartStep__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>2</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.F_Approval_Line__c}</leftValue>
+                                    <leftValue
+                  >{!Record.F_Approval_Line__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>팀장</rightValue>
                                 </criteria>
@@ -36,17 +40,20 @@
                                     <rightValue>마감</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.F_IsRecordOwner__c}</leftValue>
+                                    <leftValue
+                  >{!Record.F_IsRecordOwner__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>true</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.Opportunity.StageName}</leftValue>
+                                    <leftValue
+                  >{!Record.Opportunity.StageName}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>수주</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.Opportunity.StageName}</leftValue>
+                                    <leftValue
+                  >{!Record.Opportunity.StageName}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>수주실패</rightValue>
                                 </criteria>
@@ -55,24 +62,28 @@
                         <valueListItems>
                             <value>Submit</value>
                             <visibilityRule>
-                                <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6 AND NOT (7 AND 8)</booleanFilter>
+                                <booleanFilter
+                >1 AND 2 AND 3 AND 4 AND 5 AND 6 AND NOT (7 AND 8)</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.Status}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>검토완료</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.Approval_Status__c}</leftValue>
+                                    <leftValue
+                  >{!Record.Approval_Status__c}</leftValue>
                                     <operator>NE</operator>
                                     <rightValue>대기</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.F_IsRecordOwner__c}</leftValue>
+                                    <leftValue
+                  >{!Record.F_IsRecordOwner__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>true</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                                    <leftValue
+                  >{!Record.RecordType.DeveloperName}</leftValue>
                                     <operator>NE</operator>
                                     <rightValue>NonQuote_Req</rightValue>
                                 </criteria>
@@ -82,17 +93,20 @@
                                     <rightValue>0</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.F_Opportunity_RecordType__c}</leftValue>
+                                    <leftValue
+                  >{!Record.F_Opportunity_RecordType__c}</leftValue>
                                     <operator>NE</operator>
                                     <rightValue>UnitPrice_Contract</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!$User.F_ApprovalStartStep__c}</leftValue>
+                                    <leftValue
+                  >{!$User.F_ApprovalStartStep__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>2</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.F_Approval_Line__c}</leftValue>
+                                    <leftValue
+                  >{!Record.F_Approval_Line__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>팀장</rightValue>
                                 </criteria>
@@ -109,11 +123,13 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
-                            <value>CustomButton.Quote.Create_QuoteLineItemV2</value>
+                            <value
+              >CustomButton.Quote.Create_QuoteLineItemV2</value>
                             <visibilityRule>
                                 <booleanFilter>1 OR 2</booleanFilter>
                                 <criteria>
-                                    <leftValue>{!Record.F_IsApprovalProcessInProgress__c}</leftValue>
+                                    <leftValue
+                  >{!Record.F_IsApprovalProcessInProgress__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>false</rightValue>
                                 </criteria>
@@ -207,8 +223,10 @@
                     <name>variant</name>
                     <value>linear</value>
                 </componentInstanceProperties>
-                <componentName>runtime_sales_pathassistant:pathAssistant</componentName>
-                <identifier>runtime_sales_pathassistant_pathAssistant</identifier>
+                <componentName
+        >runtime_sales_pathassistant:pathAssistant</componentName>
+                <identifier
+        >runtime_sales_pathassistant_pathAssistant</identifier>
             </componentInstance>
         </itemInstances>
         <name>header</name>
@@ -496,7 +514,8 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Sales_Requested_Delivery_Date__c</fieldItem>
-                <identifier>RecordSales_Requested_Delivery_Date__cField</identifier>
+                <identifier
+        >RecordSales_Requested_Delivery_Date__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -506,7 +525,8 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Specification_Submission_Date__c</fieldItem>
-                <identifier>RecordSpecification_Submission_Date__cField</identifier>
+                <identifier
+        >RecordSpecification_Submission_Date__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-10ccbdbd-6de8-426b-bdf9-0c87653ec2ca</name>
@@ -618,7 +638,8 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.GTEC_Adjusted_Delivery_Date__c</fieldItem>
-                <identifier>RecordGTEC_Adjusted_Delivery_Date_cField</identifier>
+                <identifier
+        >RecordGTEC_Adjusted_Delivery_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-9bbf7177-0053-4ca0-9185-865f233575c2</name>
@@ -631,8 +652,10 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.GTEC_First_Quotation_Receipt_Date__c</fieldItem>
-                <identifier>RecordGTEC_First_Quotation_Receipt_Date_cField</identifier>
+                <fieldItem
+        >Record.GTEC_First_Quotation_Receipt_Date__c</fieldItem>
+                <identifier
+        >RecordGTEC_First_Quotation_Receipt_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -641,8 +664,10 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.GTEC_Final_Quotation_Receipt_Date__c</fieldItem>
-                <identifier>RecordGTEC_Final_Quotation_Receipt_Date_cField</identifier>
+                <fieldItem
+        >Record.GTEC_Final_Quotation_Receipt_Date__c</fieldItem>
+                <identifier
+        >RecordGTEC_Final_Quotation_Receipt_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -832,7 +857,8 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Last_Applied_Currency_Type__c</fieldItem>
-                <identifier>RecordLast_Applied_Currency_Type__cField</identifier>
+                <identifier
+        >RecordLast_Applied_Currency_Type__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -842,7 +868,8 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Last_Applied_Exchange_Rate__c</fieldItem>
-                <identifier>RecordLast_Applied_Exchange_Rate__cField</identifier>
+                <identifier
+        >RecordLast_Applied_Exchange_Rate__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-b9793715-87ac-4995-bb17-1a0edcff3b9b</name>
@@ -1625,7 +1652,8 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.GTEC_Adjusted_Delivery_Date__c</fieldItem>
-                <identifier>RecordGTEC_Adjusted_Delivery_Date_cField2</identifier>
+                <identifier
+        >RecordGTEC_Adjusted_Delivery_Date_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-4df0b4eb-e881-4e50-959c-504bac68152f</name>
@@ -1638,8 +1666,10 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.GTEC_First_Quotation_Receipt_Date__c</fieldItem>
-                <identifier>RecordGTEC_First_Quotation_Receipt_Date_cField2</identifier>
+                <fieldItem
+        >Record.GTEC_First_Quotation_Receipt_Date__c</fieldItem>
+                <identifier
+        >RecordGTEC_First_Quotation_Receipt_Date_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1648,8 +1678,10 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.GTEC_Final_Quotation_Receipt_Date__c</fieldItem>
-                <identifier>RecordGTEC_Final_Quotation_Receipt_Date_cField2</identifier>
+                <fieldItem
+        >Record.GTEC_Final_Quotation_Receipt_Date__c</fieldItem>
+                <identifier
+        >RecordGTEC_Final_Quotation_Receipt_Date_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1916,8 +1948,10 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Application_Expected_Completion_Date__c</fieldItem>
-                <identifier>RecordApplication_Expected_Completion_Date_cField2</identifier>
+                <fieldItem
+        >Record.Application_Expected_Completion_Date__c</fieldItem>
+                <identifier
+        >RecordApplication_Expected_Completion_Date_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2035,7 +2069,8 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Specification_Submission_Date__c</fieldItem>
-                <identifier>RecordSpecification_Submission_Date_cField</identifier>
+                <identifier
+        >RecordSpecification_Submission_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2422,7 +2457,8 @@
                 <identifier>force_relatedListSingleContainer3</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <leftValue
+            >{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>NE</operator>
                         <rightValue>NonQuote_Req</rightValue>
                     </criteria>
@@ -2453,7 +2489,8 @@
                     <name>showLegacyActivityComposer</name>
                     <value>false</value>
                 </componentInstanceProperties>
-                <componentName>runtime_sales_activities:activityPanel</componentName>
+                <componentName
+        >runtime_sales_activities:activityPanel</componentName>
                 <identifier>runtime_sales_activities_activityPanel</identifier>
             </componentInstance>
         </itemInstances>
@@ -2531,7 +2568,8 @@
                 <identifier>RecordF_CMT_cField2</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.F_Opportunity_RecordType__c}</leftValue>
+                        <leftValue
+            >{!Record.F_Opportunity_RecordType__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>First_Fit</rightValue>
                     </criteria>
@@ -2548,7 +2586,8 @@
                 <identifier>RecordF_DMT_cField2</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.F_Opportunity_RecordType__c}</leftValue>
+                        <leftValue
+            >{!Record.F_Opportunity_RecordType__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>First_Fit</rightValue>
                     </criteria>
@@ -2613,7 +2652,8 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.F_IsApprovalProcessInProgress__c</fieldItem>
-                <identifier>RecordF_IsApprovalProcessInProgress_cField</identifier>
+                <identifier
+        >RecordF_IsApprovalProcessInProgress_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-37702ee5-579f-4d9d-91b9-fde1b59d2871</name>
@@ -2652,13 +2692,15 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>richTextValue</name>
-                    <value>&lt;h1 style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 36px;&quot;&gt;[결재 대기중]&lt;/strong&gt;&lt;/h1&gt;&lt;h5 style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 20px;&quot;&gt;견적서를 수정할 수 없습니다.&lt;/span&gt;&lt;/h5&gt;</value>
+                    <value
+          >&lt;h1 style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 36px;&quot;&gt;[결재 대기중]&lt;/strong&gt;&lt;/h1&gt;&lt;h5 style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 20px;&quot;&gt;견적서를 수정할 수 없습니다.&lt;/span&gt;&lt;/h5&gt;</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:richText</componentName>
                 <identifier>flexipage_richText</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.F_IsApprovalProcessInProgress__c}</leftValue>
+                        <leftValue
+            >{!Record.F_IsApprovalProcessInProgress__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>true</rightValue>
                     </criteria>
@@ -2697,7 +2739,8 @@
                 <identifier>flexipage_fieldSection14</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <leftValue
+            >{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>NE</operator>
                         <rightValue>NonQuote_Req</rightValue>
                     </criteria>

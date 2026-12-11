@@ -1,6 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Service Console 응용 프로그램의 기본 유틸리티 막대입니다.</description>
+    <description
+  >Service Console 응용 프로그램의 기본 유틸리티 막대입니다.</description>
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>

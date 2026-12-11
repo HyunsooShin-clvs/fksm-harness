@@ -18,14 +18,13 @@
 ***********************************************************************/
 @isTest
 public with sharing class Sch_CaseRemarkDelete_Test {
-
-    @isTest
-    static void test_schedule() {
-        Test.startTest();
-        Sch_CaseRemarkDelete scheduler = new Sch_CaseRemarkDelete();
-        // 매 정시 실행 cron: 0 0 * * * ? *
-        String cron = '0 0 * * * ? *';
-        System.schedule('Sch_CaseRemarkDelete_Test', cron, scheduler);
-        Test.stopTest();
-    }
+  @isTest
+  static void test_schedule() {
+    Test.startTest();
+    Sch_CaseRemarkDelete scheduler = new Sch_CaseRemarkDelete();
+    // 매 정시 실행 cron: 0 0 * * * ? *
+    String cron = '0 0 * * * ? *';
+    System.schedule('Sch_CaseRemarkDelete_Test', cron, scheduler);
+    Test.stopTest();
+  }
 }

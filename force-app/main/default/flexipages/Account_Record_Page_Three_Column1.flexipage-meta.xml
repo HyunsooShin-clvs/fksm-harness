@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPageRegions>
         <itemInstances>
@@ -7,8 +7,10 @@
                     <name>displayOption</name>
                     <value>TOAST</value>
                 </componentInstanceProperties>
-                <componentName>runtime_sales_merge:mergeCandidatesPreviewCard</componentName>
-                <identifier>runtime_sales_merge_mergeCandidatesPreviewCard</identifier>
+                <componentName
+        >runtime_sales_merge:mergeCandidatesPreviewCard</componentName>
+                <identifier
+        >runtime_sales_merge_mergeCandidatesPreviewCard</identifier>
             </componentInstance>
         </itemInstances>
         <name>header</name>
@@ -337,7 +339,8 @@
                     <name>secondaryFields</name>
                     <value>Facet-b11ef95a-0e5f-4cd8-8a61-c9973062c118</value>
                 </componentInstanceProperties>
-                <componentName>record_flexipage:dynamicHighlights</componentName>
+                <componentName
+        >record_flexipage:dynamicHighlights</componentName>
                 <identifier>record_flexipage_dynamicHighlights</identifier>
             </componentInstance>
         </itemInstances>
@@ -501,7 +504,8 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Corporation_Registration_Number__c</fieldItem>
-                <identifier>RecordCorporation_Registration_Number_cField</identifier>
+                <identifier
+        >RecordCorporation_Registration_Number_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1494,7 +1498,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>columnLabelsCSV</name>
-                    <value>구분,이름,기한,담당자,관련항목,관련거래처,상태,중요도</value>
+                    <value
+          >구분,이름,기한,담당자,관련항목,관련거래처,상태,중요도</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>componentTitle</name>
@@ -1502,7 +1507,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>ActivityDate,OwnerId,WhatId,Related_Account__c,Status,Priority</value>
+                    <value
+          >ActivityDate,OwnerId,WhatId,Related_Account__c,Status,Priority</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -1604,7 +1610,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,Use_Cust__c,EPC__c,Stage__c,Project_Type__c,Use_Yn__c</value>
+                    <value
+          >Name,Use_Cust__c,EPC__c,Stage__c,Project_Type__c,Use_Yn__c</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -1653,7 +1660,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,Use_Cust__c,EPC__c,Stage__c,Project_Type__c,Use_Yn__c</value>
+                    <value
+          >Name,Use_Cust__c,EPC__c,Stage__c,Project_Type__c,Use_Yn__c</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -1706,7 +1714,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,Package_No__c,Project__c,EPC__c,Stage__c,Type__c</value>
+                    <value
+          >Name,Package_No__c,Project__c,EPC__c,Stage__c,Type__c</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -1755,7 +1764,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,Package_No__c,Project__c,EPC__c,Stage__c,Type__c</value>
+                    <value
+          >Name,Package_No__c,Project__c,EPC__c,Stage__c,Type__c</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -1808,7 +1818,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,AccountId,Use_Cust__c,EPC__c,OEM__c,RecordTypeId,Type,StageName,Amount</value>
+                    <value
+          >Name,AccountId,Use_Cust__c,EPC__c,OEM__c,RecordTypeId,Type,StageName,Amount</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -1857,7 +1868,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,AccountId,Use_Cust__c,EPC__c,OEM__c,RecordTypeId,Type,StageName,Amount</value>
+                    <value
+          >Name,AccountId,Use_Cust__c,EPC__c,OEM__c,RecordTypeId,Type,StageName,Amount</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -1906,7 +1918,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,AccountId,Use_Cust__c,EPC__c,OEM__c,RecordTypeId,Type,StageName,Amount</value>
+                    <value
+          >Name,AccountId,Use_Cust__c,EPC__c,OEM__c,RecordTypeId,Type,StageName,Amount</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -1955,7 +1968,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,AccountId,Use_Cust__c,EPC__c,OEM__c,RecordTypeId,Type,StageName,Amount</value>
+                    <value
+          >Name,AccountId,Use_Cust__c,EPC__c,OEM__c,RecordTypeId,Type,StageName,Amount</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -2001,7 +2015,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>columnLabelsCSV</name>
-                    <value>견적서 이름,견적제출번호,기회,거래처,상태,견적금액</value>
+                    <value
+          >견적서 이름,견적제출번호,기회,거래처,상태,견적금액</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>componentTitle</name>
@@ -2009,7 +2024,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,Est_Reg_No__c,OpportunityId,AccountId,Status,TotalPrice</value>
+                    <value
+          >Name,Est_Reg_No__c,OpportunityId,AccountId,Status,TotalPrice</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -2051,7 +2067,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>columnLabelsCSV</name>
-                    <value>견적서 이름,견적제출번호,기회,사용처,상태,견적금액</value>
+                    <value
+          >견적서 이름,견적제출번호,기회,사용처,상태,견적금액</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>componentTitle</name>
@@ -2059,7 +2076,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,Est_Reg_No__c,OpportunityId,Use_Cust__c,Status,TotalPrice</value>
+                    <value
+          >Name,Est_Reg_No__c,OpportunityId,Use_Cust__c,Status,TotalPrice</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -2101,7 +2119,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>columnLabelsCSV</name>
-                    <value>견적서 이름,견적제출번호,기회,EPC,상태,견적금액</value>
+                    <value
+          >견적서 이름,견적제출번호,기회,EPC,상태,견적금액</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>componentTitle</name>
@@ -2109,7 +2128,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,Est_Reg_No__c,OpportunityId,Epc_Cust__c,Status,TotalPrice</value>
+                    <value
+          >Name,Est_Reg_No__c,OpportunityId,Epc_Cust__c,Status,TotalPrice</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -2151,7 +2171,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>columnLabelsCSV</name>
-                    <value>견적서 이름,견적제출번호,기회,OEM,상태,견적금액</value>
+                    <value
+          >견적서 이름,견적제출번호,기회,OEM,상태,견적금액</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>componentTitle</name>
@@ -2159,7 +2180,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,Est_Reg_No__c,OpportunityId,Oem_Cust__c,Status,TotalPrice</value>
+                    <value
+          >Name,Est_Reg_No__c,OpportunityId,Oem_Cust__c,Status,TotalPrice</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -2212,7 +2234,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,So_No__c,So_Seq__c,So_Status__c,So_Qty__c,SOAmt__c</value>
+                    <value
+          >Name,So_No__c,So_Seq__c,So_Status__c,So_Qty__c,SOAmt__c</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -2261,7 +2284,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>Name,AccountId,Item_No__c,Dwg_No__c,ER_Job_No__c,ER_Job_Seq__c,</value>
+                    <value
+          >Name,AccountId,Item_No__c,Dwg_No__c,ER_Job_No__c,ER_Job_Seq__c,</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -2314,7 +2338,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>CaseNumber,AccountId,Use_Cust__c,Repair_Req_No__c,OwnerId,Sale_Status__c,Repair_Status__c</value>
+                    <value
+          >CaseNumber,AccountId,Use_Cust__c,Repair_Req_No__c,OwnerId,Sale_Status__c,Repair_Status__c</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -2363,7 +2388,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>CaseNumber,AccountId,Use_Cust__c,Repair_Req_No__c,OwnerId,Sale_Status__c,Repair_Status__c</value>
+                    <value
+          >CaseNumber,AccountId,Use_Cust__c,Repair_Req_No__c,OwnerId,Sale_Status__c,Repair_Status__c</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -2744,7 +2770,8 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Corporation_Registration_Number__c</fieldItem>
-                <identifier>RecordCorporation_Registration_Number__cField</identifier>
+                <identifier
+        >RecordCorporation_Registration_Number__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2998,7 +3025,8 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Prev_Bn_Amt__c</fieldItem>
-                <identifier>RecordPrevious_Year_Sales_Amount__cField</identifier>
+                <identifier
+        >RecordPrevious_Year_Sales_Amount__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3627,7 +3655,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>columnLabelsCSV</name>
-                    <value>구분,이름,기한,담당자,관련항목,관련거래처,상태,중요도</value>
+                    <value
+          >구분,이름,기한,담당자,관련항목,관련거래처,상태,중요도</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>componentTitle</name>
@@ -3635,7 +3664,8 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldsToDisplay</name>
-                    <value>ActivityDate,OwnerId,WhatId,Related_Account__c,Status,Priority</value>
+                    <value
+          >ActivityDate,OwnerId,WhatId,Related_Account__c,Status,Priority</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>iconName</name>
@@ -5104,7 +5134,8 @@
         </properties>
         <properties>
             <name>saveOptions</name>
-            <value>[{&quot;name&quot;:&quot;UseDefaultAssignmentRule&quot;,&quot;value&quot;:&quot;NONE&quot;}]</value>
+            <value
+      >[{&quot;name&quot;:&quot;UseDefaultAssignmentRule&quot;,&quot;value&quot;:&quot;NONE&quot;}]</value>
         </properties>
     </template>
     <type>RecordPage</type>

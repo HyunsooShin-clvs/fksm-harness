@@ -7,7 +7,18 @@ private class Ctr_GetListPrice_Test {
 
     Test.startTest();
     try {
-      Ctr_GetListPrice.getListPrice('TEST_CO', 'TEST_CUST', 'TEST_ITEM', 'TEST_DWG', 'TEST_PRICE', 'TEST_REP', 'TEST_REF', 'TEST_ORING', 'TEST_FACE', 'TEST_MATL');
+      Ctr_GetListPrice.getListPrice(
+        'TEST_CO',
+        'TEST_CUST',
+        'TEST_ITEM',
+        'TEST_DWG',
+        'TEST_PRICE',
+        'TEST_REP',
+        'TEST_REF',
+        'TEST_ORING',
+        'TEST_FACE',
+        'TEST_MATL'
+      );
     } catch (AuraHandledException e) {
       // 예상된 예외 - API KEY가 없을 때 예외 발생이 정상
       System.debug('Expected exception: ' + e.getMessage());
@@ -27,7 +38,18 @@ private class Ctr_GetListPrice_Test {
 
     Test.startTest();
     try {
-      Ctr_GetListPrice.getListPrice('TEST_CO', 'TEST_CUST', 'TEST_ITEM', 'TEST_DWG', 'TEST_PRICE', 'TEST_REP', 'TEST_REF', 'TEST_ORING', 'TEST_FACE', 'TEST_MATL');
+      Ctr_GetListPrice.getListPrice(
+        'TEST_CO',
+        'TEST_CUST',
+        'TEST_ITEM',
+        'TEST_DWG',
+        'TEST_PRICE',
+        'TEST_REP',
+        'TEST_REF',
+        'TEST_ORING',
+        'TEST_FACE',
+        'TEST_MATL'
+      );
     } catch (AuraHandledException e) {
       // 예상된 예외 - Access Token이 없을 때 예외 발생이 정상
       System.debug('Expected exception: ' + e.getMessage());
@@ -52,11 +74,31 @@ private class Ctr_GetListPrice_Test {
     // 200 응답 Mock 설정
     Test.setMock(
       HttpCalloutMock.class,
-      new ListPriceHttpCalloutMock(200, 'Success', new Map<String, Object>{ 'CoCd' => 'TEST_CO', 'CustCd' => 'TEST_CUST', 'ItemCd' => 'TEST_ITEM', 'price' => 1000 })
+      new ListPriceHttpCalloutMock(
+        200,
+        'Success',
+        new Map<String, Object>{
+          'CoCd' => 'TEST_CO',
+          'CustCd' => 'TEST_CUST',
+          'ItemCd' => 'TEST_ITEM',
+          'price' => 1000
+        }
+      )
     );
 
     Test.startTest();
-    Ctr_GetListPrice.getListPrice('TEST_CO', 'TEST_CUST', 'TEST_ITEM', 'TEST_DWG', 'TEST_PRICE', 'TEST_REP', 'TEST_REF', 'TEST_ORING', 'TEST_FACE', 'TEST_MATL');
+    Ctr_GetListPrice.getListPrice(
+      'TEST_CO',
+      'TEST_CUST',
+      'TEST_ITEM',
+      'TEST_DWG',
+      'TEST_PRICE',
+      'TEST_REP',
+      'TEST_REF',
+      'TEST_ORING',
+      'TEST_FACE',
+      'TEST_MATL'
+    );
     Test.stopTest();
   }
 
@@ -75,11 +117,29 @@ private class Ctr_GetListPrice_Test {
     insert accessToken;
 
     // 401 응답 Mock 설정 (Access Token 갱신도 Mock 필요)
-    Test.setMock(HttpCalloutMock.class, new ListPriceHttpCalloutMock(401, 'Unauthorized', new Map<String, Object>{}));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ListPriceHttpCalloutMock(
+        401,
+        'Unauthorized',
+        new Map<String, Object>{}
+      )
+    );
 
     Test.startTest();
     try {
-      Ctr_GetListPrice.getListPrice('TEST_CO', 'TEST_CUST', 'TEST_ITEM', 'TEST_DWG', 'TEST_PRICE', 'TEST_REP', 'TEST_REF', 'TEST_ORING', 'TEST_FACE', 'TEST_MATL');
+      Ctr_GetListPrice.getListPrice(
+        'TEST_CO',
+        'TEST_CUST',
+        'TEST_ITEM',
+        'TEST_DWG',
+        'TEST_PRICE',
+        'TEST_REP',
+        'TEST_REF',
+        'TEST_ORING',
+        'TEST_FACE',
+        'TEST_MATL'
+      );
     } catch (AuraHandledException e) {
       // Access Token 갱신 실패 시 예상된 예외
       System.debug('Expected exception: ' + e.getMessage());
@@ -101,10 +161,28 @@ private class Ctr_GetListPrice_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ListPriceHttpCalloutMock(400, 'Bad Request', new Map<String, Object>{ 'error' => 'Invalid request' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ListPriceHttpCalloutMock(
+        400,
+        'Bad Request',
+        new Map<String, Object>{ 'error' => 'Invalid request' }
+      )
+    );
 
     Test.startTest();
-    Ctr_GetListPrice.getListPrice('TEST_CO', 'TEST_CUST', 'TEST_ITEM', 'TEST_DWG', 'TEST_PRICE', 'TEST_REP', 'TEST_REF', 'TEST_ORING', 'TEST_FACE', 'TEST_MATL');
+    Ctr_GetListPrice.getListPrice(
+      'TEST_CO',
+      'TEST_CUST',
+      'TEST_ITEM',
+      'TEST_DWG',
+      'TEST_PRICE',
+      'TEST_REP',
+      'TEST_REF',
+      'TEST_ORING',
+      'TEST_FACE',
+      'TEST_MATL'
+    );
     Test.stopTest();
   }
 
@@ -122,10 +200,28 @@ private class Ctr_GetListPrice_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ListPriceHttpCalloutMock(404, 'Not Found', new Map<String, Object>{ 'error' => 'Price not found' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ListPriceHttpCalloutMock(
+        404,
+        'Not Found',
+        new Map<String, Object>{ 'error' => 'Price not found' }
+      )
+    );
 
     Test.startTest();
-    Ctr_GetListPrice.getListPrice('TEST_CO', 'TEST_CUST', 'TEST_ITEM', 'TEST_DWG', 'TEST_PRICE', 'TEST_REP', 'TEST_REF', 'TEST_ORING', 'TEST_FACE', 'TEST_MATL');
+    Ctr_GetListPrice.getListPrice(
+      'TEST_CO',
+      'TEST_CUST',
+      'TEST_ITEM',
+      'TEST_DWG',
+      'TEST_PRICE',
+      'TEST_REP',
+      'TEST_REF',
+      'TEST_ORING',
+      'TEST_FACE',
+      'TEST_MATL'
+    );
     Test.stopTest();
   }
 
@@ -143,10 +239,28 @@ private class Ctr_GetListPrice_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ListPriceHttpCalloutMock(500, 'Internal Server Error', new Map<String, Object>{ 'error' => 'Server error' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ListPriceHttpCalloutMock(
+        500,
+        'Internal Server Error',
+        new Map<String, Object>{ 'error' => 'Server error' }
+      )
+    );
 
     Test.startTest();
-    Ctr_GetListPrice.getListPrice('TEST_CO', 'TEST_CUST', 'TEST_ITEM', 'TEST_DWG', 'TEST_PRICE', 'TEST_REP', 'TEST_REF', 'TEST_ORING', 'TEST_FACE', 'TEST_MATL');
+    Ctr_GetListPrice.getListPrice(
+      'TEST_CO',
+      'TEST_CUST',
+      'TEST_ITEM',
+      'TEST_DWG',
+      'TEST_PRICE',
+      'TEST_REP',
+      'TEST_REF',
+      'TEST_ORING',
+      'TEST_FACE',
+      'TEST_MATL'
+    );
     Test.stopTest();
   }
 
@@ -164,10 +278,28 @@ private class Ctr_GetListPrice_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ListPriceHttpCalloutMock(502, 'Bad Gateway', new Map<String, Object>{ 'error' => 'Gateway error' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ListPriceHttpCalloutMock(
+        502,
+        'Bad Gateway',
+        new Map<String, Object>{ 'error' => 'Gateway error' }
+      )
+    );
 
     Test.startTest();
-    Ctr_GetListPrice.getListPrice('TEST_CO', 'TEST_CUST', 'TEST_ITEM', 'TEST_DWG', 'TEST_PRICE', 'TEST_REP', 'TEST_REF', 'TEST_ORING', 'TEST_FACE', 'TEST_MATL');
+    Ctr_GetListPrice.getListPrice(
+      'TEST_CO',
+      'TEST_CUST',
+      'TEST_ITEM',
+      'TEST_DWG',
+      'TEST_PRICE',
+      'TEST_REP',
+      'TEST_REF',
+      'TEST_ORING',
+      'TEST_FACE',
+      'TEST_MATL'
+    );
     Test.stopTest();
   }
 
@@ -185,10 +317,28 @@ private class Ctr_GetListPrice_Test {
     accessToken.access_token__c = 'test_access_token';
     insert accessToken;
 
-    Test.setMock(HttpCalloutMock.class, new ListPriceHttpCalloutMock(503, 'Service Unavailable', new Map<String, Object>{ 'error' => 'Service unavailable' }));
+    Test.setMock(
+      HttpCalloutMock.class,
+      new ListPriceHttpCalloutMock(
+        503,
+        'Service Unavailable',
+        new Map<String, Object>{ 'error' => 'Service unavailable' }
+      )
+    );
 
     Test.startTest();
-    Ctr_GetListPrice.getListPrice('TEST_CO', 'TEST_CUST', 'TEST_ITEM', 'TEST_DWG', 'TEST_PRICE', 'TEST_REP', 'TEST_REF', 'TEST_ORING', 'TEST_FACE', 'TEST_MATL');
+    Ctr_GetListPrice.getListPrice(
+      'TEST_CO',
+      'TEST_CUST',
+      'TEST_ITEM',
+      'TEST_DWG',
+      'TEST_PRICE',
+      'TEST_REP',
+      'TEST_REF',
+      'TEST_ORING',
+      'TEST_FACE',
+      'TEST_MATL'
+    );
     Test.stopTest();
   }
 
@@ -198,7 +348,11 @@ private class Ctr_GetListPrice_Test {
     private String statusMessage;
     private Map<String, Object> responseData;
 
-    public ListPriceHttpCalloutMock(Integer statusCode, String statusMessage, Map<String, Object> responseData) {
+    public ListPriceHttpCalloutMock(
+      Integer statusCode,
+      String statusMessage,
+      Map<String, Object> responseData
+    ) {
       this.statusCode = statusCode;
       this.statusMessage = statusMessage;
       this.responseData = responseData;

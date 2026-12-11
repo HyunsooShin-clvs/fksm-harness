@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Reason_Success__c</fullName>
     <label>수주성공 사유</label>
@@ -72,9 +72,11 @@
                 <label>경쟁사 이슈 (납기/가격/품질/기술 미충족)</label>
             </value>
             <value>
-                <fullName>외부 환경 영향 (환율/경쟁사 국가리스크/공급망 이슈)</fullName>
+                <fullName
+        >외부 환경 영향 (환율/경쟁사 국가리스크/공급망 이슈)</fullName>
                 <default>false</default>
-                <label>외부 환경 영향 (환율/경쟁사 국가리스크/공급망 이슈)</label>
+                <label
+        >외부 환경 영향 (환율/경쟁사 국가리스크/공급망 이슈)</label>
             </value>
             <value>
                 <fullName>기타</fullName>
@@ -133,7 +135,8 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>수주성공</controllingFieldValue>
-            <valueName>외부 환경 영향 (환율/경쟁사 국가리스크/공급망 이슈)</valueName>
+            <valueName
+      >외부 환경 영향 (환율/경쟁사 국가리스크/공급망 이슈)</valueName>
         </valueSettings>
     </valueSet>
 </CustomField>

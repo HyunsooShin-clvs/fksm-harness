@@ -36,7 +36,6 @@ public with sharing class Batch_MinorProjectOpportunity_Test {
     Test.startTest();
     Database.executeBatch(new Batch_MinorProjectOpportunity());
     Test.stopTest();
-    
   }
 
   @IsTest
@@ -46,11 +45,11 @@ public with sharing class Batch_MinorProjectOpportunity_Test {
     b.setIsErrorTest(true);
     b.setTestMode(1);
     try {
-          Database.executeBatch(b);
-          System.assert(true, 'ERROR_TEST');
-        } catch (Exception e) {
-          System.assertEquals('ERROR_TEST', e.getMessage());
-       }
+      Database.executeBatch(b);
+      System.assert(true, 'ERROR_TEST');
+    } catch (Exception e) {
+      System.assertEquals('ERROR_TEST', e.getMessage());
+    }
     Test.stopTest();
   }
 }

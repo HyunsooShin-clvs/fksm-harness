@@ -1,48 +1,72 @@
 <template>
-    <div class="file-row">
-        <!-- 액션 버튼 (맨 앞) -->
-        <div class="col action-col">
-            <template lwc:if={isDeleting}>
-                <lightning-spinner alternative-text="삭제 중..." size="x-small" variant="base"></lightning-spinner>
-            </template>
-            <template lwc:else>
-                <template lwc:if={isPreviewable}>
-                    <button class="action-btn" title="미리보기" onclick={handlePreview}>
-                        <lightning-icon icon-name="utility:preview" size="x-small" alternative-text="미리보기"></lightning-icon>
-                    </button>
-                </template>
-                <a href={downloadUrl} target="_blank" class="action-btn" title="다운로드">
-                    <lightning-icon icon-name="utility:download" size="x-small" alternative-text="다운로드"></lightning-icon>
-                </a>
-                <button class="action-btn" title="삭제" onclick={handleDelete}>
-                    <lightning-icon icon-name="utility:delete" size="x-small" alternative-text="삭제"></lightning-icon>
-                </button>
-            </template>
-        </div>
-
-        <!-- 파일 아이콘 -->
-        <div class="col icon-col">
-            <lightning-icon icon-name={fileIcon} size="x-small" alternative-text={file.fileExtension}></lightning-icon>
-        </div>
-
-        <!-- 파일명 -->
-        <div class="col name-col" title={file.fileName}>
-            <a href={viewUrl} target="_blank" class="file-link">{file.fileName}</a>
-        </div>
-
-        <!-- 파일 크기 -->
-        <div class="col size-col">
-            {formattedSize}
-        </div>
-
-        <!-- 업로드 일시 -->
-        <div class="col date-col">
-            <lightning-formatted-date-time
-                value={file.uploadedDate}
-                year="2-digit"
-                month="2-digit"
-                day="2-digit">
-            </lightning-formatted-date-time>
-        </div>
+  <div class="file-row">
+    <!-- 액션 버튼 (맨 앞) -->
+    <div class="col action-col">
+      <template lwc:if={isDeleting}>
+        <lightning-spinner
+          alternative-text="삭제 중..."
+          size="x-small"
+          variant="base"
+        ></lightning-spinner>
+      </template>
+      <template lwc:else>
+        <template lwc:if={isPreviewable}>
+          <button class="action-btn" title="미리보기" onclick={handlePreview}>
+            <lightning-icon
+              icon-name="utility:preview"
+              size="x-small"
+              alternative-text="미리보기"
+            ></lightning-icon>
+          </button>
+        </template>
+        <a
+          href={downloadUrl}
+          target="_blank"
+          class="action-btn"
+          title="다운로드"
+        >
+          <lightning-icon
+            icon-name="utility:download"
+            size="x-small"
+            alternative-text="다운로드"
+          ></lightning-icon>
+        </a>
+        <button class="action-btn" title="삭제" onclick={handleDelete}>
+          <lightning-icon
+            icon-name="utility:delete"
+            size="x-small"
+            alternative-text="삭제"
+          ></lightning-icon>
+        </button>
+      </template>
     </div>
+
+    <!-- 파일 아이콘 -->
+    <div class="col icon-col">
+      <lightning-icon
+        icon-name={fileIcon}
+        size="x-small"
+        alternative-text={file.fileExtension}
+      ></lightning-icon>
+    </div>
+
+    <!-- 파일명 -->
+    <div class="col name-col" title={file.fileName}>
+      <a href={viewUrl} target="_blank" class="file-link">{file.fileName}</a>
+    </div>
+
+    <!-- 파일 크기 -->
+    <div class="col size-col">{formattedSize}</div>
+
+    <!-- 업로드 일시 -->
+    <div class="col date-col">
+      <lightning-formatted-date-time
+        value={file.uploadedDate}
+        year="2-digit"
+        month="2-digit"
+        day="2-digit"
+      >
+      </lightning-formatted-date-time>
+    </div>
+  </div>
 </template>

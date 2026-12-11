@@ -11,14 +11,13 @@
 =======================================================================
 */
 /*****************************************
-*파일명: Tri_TaskTrigger.cls
-*작성자: CS
-*생성일자: 2025-10-02
-*파일설명: Task Trigger
-*주요기능: before insert, before update 처리
-*****************************************/
-trigger Tri_TaskTrigger on Task (before insert, before update) {
-
-    new TaskTriggerHandler().run();
+ *파일명: Tri_TaskTrigger.cls
+ *작성자: CS
+ *생성일자: 2025-10-02
+ *파일설명: Task Trigger
+ *주요기능: before insert, before update 처리
+ *****************************************/
+trigger Tri_TaskTrigger on Task(before insert, before update) {
+  new TaskTriggerHandler().run();
 
 }
